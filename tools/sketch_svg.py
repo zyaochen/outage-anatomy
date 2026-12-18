@@ -2042,7 +2042,7 @@ def render_matrix_diff(spec: dict, seed: str) -> SketchCanvas:
     name_w = float(spec.get("name_col_width", 172.0))
     rem_w = table_w - name_w
     col_weights = spec.get("col_weights") or [1.0] * len(cols)
-    w_sum = sum(col_weights)
+    w_sum = math.fsum(col_weights)
     col_ws = [rem_w * (cw / w_sum) for cw in col_weights]
 
     # Pre-wrap header & cells
