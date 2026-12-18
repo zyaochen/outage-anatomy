@@ -1,0 +1,77 @@
+{
+  "type": "log_tape",
+  "width": 1140,
+  "title": "未过滤库名的元数据查询在权限变更后行翻倍，击穿 200 槽预分配上限",
+  "subtitle": "对比 11:05 前后 system.columns 输出行与 FL2 Rust Features 缓冲区（200 硬上限）的内存写入结果",
+  "panels": [
+    {
+      "label": "A. 11:05 UTC 前：仅可见 default 分布式表元数据（安全落在 200 槽预分配上限内）",
+      "replicas": [
+        {
+          "label": "system.columns",
+          "role": "仅返回 default 库",
+          "icon": "server",
+          "entries": [
+            {"idx": 1, "term": "def", "cmd": "col_001", "state": "committed"},
+            {"idx": 2, "term": "def", "cmd": "col_002", "state": "committed"},
+            {"idx": 3, "term": "def", "cmd": "col_003", "state": "committed"},
+            {"idx": 60, "term": "def", "cmd": "active~60", "state": "committed"},
+            {"idx": 105, "term": "def", "cmd": "cand_end", "state": "committed"},
+            {"idx": 150, "term": "-", "cmd": "free", "state": "empty"},
+            {"idx": 200, "term": "CAP", "cmd": "slot_200", "state": "empty"}
+          ]
+        },
+        {
+          "label": "FL2 Features 缓冲",
+          "role": "Ok(feature_values)",
+          "icon": "bolt",
+          "entries": [
+            {"idx": 1, "term": "OK", "cmd": "f[0]", "state": "committed"},
+            {"idx": 2, "term": "OK", "cmd": "f[1]", "state": "committed"},
+            {"idx": 3, "term": "OK", "cmd": "f[2]", "state": "committed"},
+            {"idx": 60, "term": "OK", "cmd": "f[59]", "state": "committed"},
+            {"idx": 105, "term": "OK", "cmd": "f[104]", "state": "committed"},
+            {"idx": 150, "term": "free", "cmd": "余量充足", "state": "empty"},
+            {"idx": 200, "term": "200", "cmd": "硬上限", "state": "empty"}
+          ]
+        }
+      ],
+      "callout": "常态：ML 活跃约 60 特征（示意候选/元数据行 105），远低于 200 槽上限，.unwrap() 长期静默通过"
+    },
+    {
+      "label": "B. 11:05 UTC 后：显式授权 r0 使未滤库名查询返回双份列，append_with_names 越界返回 Err",
+      "replicas": [
+        {
+          "label": "system.columns",
+          "role": "default + r0 重复",
+          "icon": "server",
+          "entries": [
+            {"idx": 1, "term": "def", "cmd": "col_001", "state": "uncommitted"},
+            {"idx": 2, "term": "r0", "cmd": "col_001*", "state": "ghost"},
+            {"idx": 3, "term": "def", "cmd": "col_002", "state": "uncommitted"},
+            {"idx": 4, "term": "r0", "cmd": "col_002*", "state": "ghost"},
+            {"idx": 200, "term": "r0", "cmd": "slot_200", "state": "uncommitted"},
+            {"idx": 201, "term": "OVF", "cmd": "越界行!", "state": "conflict"},
+            {"idx": 210, "term": "OVF", "cmd": "行翻倍", "state": "conflict"}
+          ]
+        },
+        {
+          "label": "FL2 / FL1 行为分叉",
+          "role": "Panic vs Score=0",
+          "icon": "crash",
+          "entries": [
+            {"idx": 1, "term": "L78", "cmd": "checksum", "state": "uncommitted"},
+            {"idx": 2, "term": "L81", "cmd": "append()", "state": "uncommitted"},
+            {"idx": 3, "term": "ERR", "cmd": ">200 Err", "state": "conflict"},
+            {"idx": 4, "term": "L82", "cmd": ".unwrap()", "state": "conflict"},
+            {"idx": 5, "term": "FL2", "cmd": "5xx Panic", "state": "conflict"},
+            {"idx": 6, "term": "FL1", "cmd": "Score=0", "state": "ghost"},
+            {"idx": 7, "term": "OBS", "cmd": "调试耗CPU", "state": "conflict"}
+          ]
+        }
+      ],
+      "callout": "结果：FL2 线程崩溃返回 HTTP 5xx 并触发高 CPU 调试增强；旧版 FL1 不报错却将全流量 bot score 置 0 致规则误杀"
+    }
+  ],
+  "note": "槽位编号 105->210 为配合 calc/05.py 的示意行规模；200 槽预分配上限、~60 活跃特征、default/r0 重复列与 fetch_features 第 82 行 .unwrap() 均为官方一手事实。"
+}

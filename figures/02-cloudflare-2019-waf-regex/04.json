@@ -1,0 +1,113 @@
+{
+  "type": "quorum_ring",
+  "mode": "gossip",
+  "width": 1120,
+  "body_height": 470,
+  "title": "Quicksilver 2.29 秒同步半径覆盖 180+ 城市，令边缘静态自治在规则毒丸下失效",
+  "subtitle": "本地只读 KV 能抵御中心失联，却会把未经灰度的配置毒丸在 3 秒内同步引爆到全球节点与自托管控制面",
+  "nodes": [
+    {
+      "id": "qs",
+      "label": "Quicksilver 根写层",
+      "tag": "350 变更/s · p99 2.29 s",
+      "x": 0.31,
+      "y": 0.5,
+      "tone": "blue",
+      "icon": "bolt"
+    },
+    {
+      "id": "na",
+      "label": "北美边缘集群",
+      "tag": "CPU ~100% · 502",
+      "x": 0.14,
+      "y": 0.2,
+      "tone": "red",
+      "icon": "server"
+    },
+    {
+      "id": "eu",
+      "label": "欧洲边缘集群",
+      "tag": "CPU ~100% · 502",
+      "x": 0.48,
+      "y": 0.2,
+      "tone": "red",
+      "icon": "server"
+    },
+    {
+      "id": "apac",
+      "label": "亚太边缘集群",
+      "tag": "CPU ~100% · 502",
+      "x": 0.14,
+      "y": 0.8,
+      "tone": "red",
+      "icon": "server"
+    },
+    {
+      "id": "ctrl",
+      "label": "Access / Jira / 控制台",
+      "tag": "经自家边缘 · 认证锁死",
+      "x": 0.48,
+      "y": 0.78,
+      "tone": "purple",
+      "icon": "crash"
+    }
+  ],
+  "groups": [
+    {
+      "label": "同步毒丸数据面（180+ 城 100% 命中）",
+      "members": ["na", "eu", "apac"],
+      "tone": "red"
+    },
+    {
+      "label": "狗粮自依赖失明域",
+      "members": ["eu", "ctrl"],
+      "tone": "purple",
+      "dashed": true
+    }
+  ],
+  "edges": [
+    {
+      "from": "qs",
+      "to": "na",
+      "label": "2.29 s",
+      "tone": "red"
+    },
+    {
+      "from": "qs",
+      "to": "eu",
+      "label": "2.29 s",
+      "tone": "red"
+    },
+    {
+      "from": "qs",
+      "to": "apac",
+      "label": "2.29 s",
+      "tone": "red"
+    },
+    {
+      "from": "qs",
+      "to": "ctrl",
+      "label": "同步连坐",
+      "tone": "purple",
+      "style": "dashed"
+    }
+  ],
+  "side_notes": [
+    {
+      "title": "静态自治为何挡不住毒丸？",
+      "text": "Quicksilver 让每个边缘 PoP 本地保存全量配置，在中心失联时可独立续命；但「高一致、低延迟」的反面是坏配置 2.29 秒同步毒化全网。",
+      "tone": "amber"
+    },
+    {
+      "title": "速度是双刃剑",
+      "text": "2019 年 5 月紧急拦截 SharePoint 漏洞靠它立功，7 月 2 日非紧急 XSS 规则借同一通道跳过 DOG/PIG/Canary，直接造成 80%~82% 流量损失。",
+      "tone": "red"
+    },
+    {
+      "title": "双向耦合放大恢复成本",
+      "text": "客户 Dashboard/API 与内部 Access 同走边缘，既让客户无法自救，又迫使 SRE 在 14:02–14:07 翻找冷门旁路通道。",
+      "tone": "purple"
+    }
+  ],
+  "note": "节点位置为逻辑拓扑示意；Quicksilver 吞吐（350 次/秒）、同步延迟（p99 2.29 s）及覆盖 180+ 城市均引自 Cloudflare 2019-07-12 官方复盘。"
+}

@@ -1,0 +1,54 @@
+{
+  "type": "evolution_chain",
+  "width": 1120,
+  "cols": 2,
+  "title": "从无害社区标签到半数全球断流：四重级联放大将 1 分钟配置错拖成 75 分钟事故",
+  "subtitle": "架构分层盲区 × 顺序敏感策略 × 内部均衡耦合 × 无锁并发回滚，四层脆弱点依次接棒放大影响",
+  "steps": [
+    {
+      "era": "第 1 环 · 灰度盲区",
+      "title": "按机房计数分波把 19 座 MCP 留到末波",
+      "tone": "amber",
+      "problem": "前 2 h 31 min 仅覆盖非 MCP 旧架构（456 站假设口径），未触达 Spine 独有的 AGGREGATES-OUT",
+      "breakthrough": "表面按流程执行了干跑、同行评审与分波发布，制造零风险假象",
+      "new_pain": "末波 19 座 MCP（仅 4% 机房数）一次性齐推，直接暴露 50% 全球 HTTP 流量"
+    },
+    {
+      "era": "第 2 环 · 策略截断",
+      "title": "感叹号重排触发 site-local 精确撤回",
+      "tone": "red",
+      "problem": "Junos diff 中 ! 重排标记隐蔽，评审只盯住新增 BGP Community 信息标签",
+      "breakthrough": "4/6-ADV-SITE-LOCALS 掉到 REJECT-THE-REST 之后，单播前缀瞬间全撤",
+      "new_pain": "Anycast 客户前缀仍在宣告，19 座机房变为持续吸流却无法回源的半盲黑洞"
+    },
+    {
+      "era": "第 3 环 · 内部过载",
+      "title": "Multimog 失去跨集群转发压垮小集群",
+      "tone": "purple",
+      "problem": "MCP 内异构计算集群依赖 site-local 前缀进行 L4 服务器间请求转发",
+      "breakthrough": "Multimog 失效后流量失去按容量加权能力，退化为大小集群近似均摊",
+      "new_pain": "65% 均载下占 15% 容量的小集群飙至 108.3% 过载，80% 均载时达 133.3%"
+    },
+    {
+      "era": "第 4 环 · 恢复拉锯",
+      "title": "直连断联迫走带外，并发回滚互相覆盖",
+      "tone": "blue",
+      "problem": "site-local 撤回同步切断主运维路径，团队耗时 31 min 才借备用通道查明根因",
+      "breakthrough": "多名网络工程师并行手工回滚 19 座机房，力图快速抢修",
+      "new_pain": "缺少排他锁与幂等目标态提交，后手回滚覆盖先手回滚，拖长至 44 min 才收敛"
+    }
+  ],
+  "sticky_notes": [
+    {
+      "title": "流量密度算术（calc/04.py）",
+      "text": "4% 机房承载 50% 流量意味着单座 MCP 平均流量密度是旧架构站点的 24.0 倍（0.96/0.04），绝不能按机房个数等权排波。",
+      "tone": "amber"
+    },
+    {
+      "title": "回滚拉锯算术（calc/04.py）",
+      "text": "4 人加锁分片回滚 19 站仅需 10.0 min；一旦出现无锁非幂等互相覆盖（w=0.19），期望回滚耗时膨胀 4.37 倍至 43.7 min。",
+      "tone": "red"
+    }
+  ],
+  "note": "定量指标由 spec/calc/04.py 实跑核算，一手事件事实锚定 Cloudflare 2022-06-21 官方复盘与 Kentik 遥测。"
+}

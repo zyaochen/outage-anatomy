@@ -1,0 +1,130 @@
+{
+  "type": "quorum_ring",
+  "mode": "gossip",
+  "title": "单主单备与跨介质分裂：GitLab.com 事发前五道备份各自孤立且缺口隐蔽",
+  "subtitle": "生产库 db1 与热备 db2 未开启 WAL 归档，而 S3 逻辑备份、Azure 磁盘快照与 LVM 定时快照均存在隐性盲区",
+  "badge": "架构拓扑",
+  "width": 1140,
+  "body_height": 480,
+  "nodes": [
+    {
+      "id": "db1",
+      "label": "db1.cluster 主库",
+      "tag": "PG 9.6 / ~300 GB",
+      "angle": 205,
+      "r_scale": 0.9,
+      "tone": "red",
+      "icon": "crown"
+    },
+    {
+      "id": "db2",
+      "label": "db2.cluster 热备",
+      "tag": "流复制 / 无 WAL 归档",
+      "angle": 145,
+      "r_scale": 0.9,
+      "tone": "amber",
+      "icon": "server"
+    },
+    {
+      "id": "nfs",
+      "label": "NFS Git/Wiki 集群",
+      "tag": "独享 Azure 盘快照",
+      "angle": 85,
+      "r_scale": 0.9,
+      "tone": "green",
+      "icon": "server"
+    },
+    {
+      "id": "s3",
+      "label": "Amazon S3 备份桶",
+      "tag": "pg_dump 9.2 空桶",
+      "angle": 25,
+      "r_scale": 0.9,
+      "tone": "red",
+      "icon": "crash"
+    },
+    {
+      "id": "lvm",
+      "label": "每日 LVM 快照",
+      "tag": "01:00 UTC / 滞后 23h",
+      "angle": 325,
+      "r_scale": 0.9,
+      "tone": "slate",
+      "icon": "clock"
+    },
+    {
+      "id": "stg",
+      "label": "Staging 手工快照",
+      "tag": "17:20 UTC 偶发救命",
+      "angle": 265,
+      "r_scale": 0.9,
+      "tone": "blue",
+      "icon": "bolt"
+    }
+  ],
+  "groups": [
+    {
+      "label": "生产库强耦合区（无 WAL 归档）",
+      "members": ["db1", "db2"],
+      "tone": "red"
+    },
+    {
+      "label": "未演练备份区（静默失效）",
+      "members": ["s3", "lvm"],
+      "tone": "amber"
+    }
+  ],
+  "edges": [
+    {
+      "from": "db1",
+      "to": "db2",
+      "label": "流复制（易断）",
+      "tone": "amber",
+      "curve": 16
+    },
+    {
+      "from": "db1",
+      "to": "s3",
+      "label": "9.2 撞 9.6 失败",
+      "tone": "red",
+      "dashed": true,
+      "curve": -24
+    },
+    {
+      "from": "db1",
+      "to": "lvm",
+      "label": "01:00 定时拍",
+      "tone": "slate",
+      "curve": 20
+    },
+    {
+      "from": "db1",
+      "to": "stg",
+      "label": "17:20 手工拍",
+      "tone": "blue",
+      "dashed": true,
+      "curve": -16
+    },
+    {
+      "from": "db1",
+      "to": "nfs",
+      "label": "元数据/代码分离",
+      "tone": "teal",
+      "dashed": true,
+      "curve": 22
+    }
+  ],
+  "side_notes": [
+    {
+      "title": "潜伏缺口 A",
+      "text": "无 WAL 归档导致流复制一旦超窗，只能清库重拉 300 GB。",
+      "tone": "red"
+    },
+    {
+      "title": "潜伏缺口 B",
+      "text": "cron 报错邮件缺 DMARC 被静默丢弃，Azure 快照漏配 DB。",
+      "tone": "amber"
+    }
+  ],
+  "note": "依据 GitLab 2017-02-10 官方复盘还原：Git 代码与 Wiki 位于独立 NFS 未丢数据，但与回滚 6 小时的数据库形成跨存储状态分裂。"
+}

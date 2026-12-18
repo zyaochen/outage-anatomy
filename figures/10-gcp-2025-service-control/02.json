@@ -1,0 +1,166 @@
+{
+  "type": "spacetime",
+  "title": "从空字段写入到跨云长尾收敛的全栈七小时因果泳道",
+  "subtitle": "时间轴按 2025-06-12 UTC 关键节点排布（非等比例），突出 17:45 至次日 01:18 的跨层传导与二次阻塞",
+  "badge": "全栈时序",
+  "width": 1160,
+  "lane_height": 102,
+  "nodes": [
+    {
+      "id": "policy",
+      "label": "策略与 Spanner",
+      "role": "全局元数据层",
+      "tone": "amber",
+      "icon": "crown"
+    },
+    {
+      "id": "sc",
+      "label": "全球 Service Control",
+      "role": "区域 API 配额面",
+      "tone": "red",
+      "icon": "crash"
+    },
+    {
+      "id": "usc1",
+      "label": "us-central1 集群",
+      "role": "重负载核心区",
+      "tone": "red",
+      "icon": "server"
+    },
+    {
+      "id": "cf",
+      "label": "Cloudflare 边缘",
+      "role": "Workers KV / DO",
+      "tone": "purple",
+      "icon": "bolt"
+    },
+    {
+      "id": "ops",
+      "label": "值班与状态页",
+      "role": "观测与止血面",
+      "tone": "blue",
+      "icon": "clock"
+    }
+  ],
+  "events": [
+    {
+      "node": "policy",
+      "t": 6,
+      "label": "~17:45 写入空白字段",
+      "tone": "amber",
+      "kind": "dot",
+      "pos": "above"
+    },
+    {
+      "node": "sc",
+      "t": 18,
+      "label": "17:49 崩溃启动",
+      "tone": "red",
+      "kind": "crash",
+      "pos": "above"
+    },
+    {
+      "node": "sc",
+      "t": 62,
+      "label": "19:48 多数区域缓解",
+      "tone": "green",
+      "kind": "dot",
+      "pos": "above"
+    },
+    {
+      "node": "usc1",
+      "t": 40,
+      "t2": 82,
+      "label": "~18:29 起惊群过载 Spanner (+61m)",
+      "tone": "red",
+      "kind": "gc_pause",
+      "pos": "above"
+    },
+    {
+      "node": "usc1",
+      "t": 82,
+      "label": "20:49 核心恢复",
+      "tone": "green",
+      "kind": "dot",
+      "pos": "below"
+    },
+    {
+      "node": "cf",
+      "t": 27,
+      "t2": 75,
+      "label": "17:52-20:28 KV 失败 90.22% (导语记 2h28m)",
+      "tone": "purple",
+      "kind": "gc_pause",
+      "pos": "below"
+    },
+    {
+      "node": "ops",
+      "t": 50,
+      "label": "延误约 1h 首次公告",
+      "tone": "amber",
+      "kind": "dot",
+      "pos": "below"
+    },
+    {
+      "node": "ops",
+      "t": 94,
+      "label": "+1d 01:18 全面关闭",
+      "tone": "green",
+      "kind": "dot",
+      "pos": "above"
+    }
+  ],
+  "messages": [
+    {
+      "from": "policy",
+      "to": "sc",
+      "t1": 8,
+      "t2": 16,
+      "label": "秒级全球复制",
+      "tone": "red"
+    },
+    {
+      "from": "sc",
+      "to": "cf",
+      "t1": 20,
+      "t2": 26,
+      "label": "17:51 大规模 503",
+      "tone": "purple"
+    },
+    {
+      "from": "ops",
+      "to": "sc",
+      "t1": 33,
+      "t2": 39,
+      "label": "~18:29 推完 Kill Switch",
+      "tone": "blue"
+    },
+    {
+      "from": "usc1",
+      "to": "policy",
+      "t1": 44,
+      "t2": 50,
+      "label": "无退避重启打满 Spanner",
+      "tone": "red",
+      "dashed": true
+    },
+    {
+      "from": "ops",
+      "to": "usc1",
+      "t1": 68,
+      "t2": 76,
+      "label": "限流重建 + 多区域切库",
+      "tone": "green"
+    }
+  ],
+  "callouts": [
+    {
+      "node": "ops",
+      "t": 50,
+      "text": "T+40m (~18:29) 即推完 Kill Switch，早于延误约 1h 的首次状态页公告",
+      "side": "bottom",
+      "tone": "amber"
+    }
+  ],
+  "note": "所有绝对时间戳严格采自 Google Cloud Incident #25005 与 Cloudflare 官方复盘（2025-06-12 UTC）。"
+}

@@ -1,0 +1,97 @@
+{
+  "type": "decision_tree",
+  "width": 1160,
+  "title": "多机房架构与托管机房审计决策树：先斩断跨平面隐性依赖，再验收物理孤岛演练",
+  "subtitle": "将 PM-16 教训落回 SRE 正传各卷：按「数据面静态稳定 → 跨平面解耦 → 物理供电共因 → 整域拉黑演练」四关逐项过筛",
+  "badge": "审计决策树",
+  "nodes": [
+    {
+      "id": "q1",
+      "kind": "question",
+      "label": "控制面停摆时，数据面能否靠本地缓存继续服务？",
+      "detail": "检查边缘/转发节点是否静态稳定",
+      "tone": "blue"
+    },
+    {
+      "id": "a1",
+      "kind": "antipattern",
+      "label": "高危反模式：控制面雪崩直传数据面",
+      "detail": "先补 EDGE-20 本地不可变快照与降级兜底",
+      "tone": "red"
+    },
+    {
+      "id": "q2",
+      "kind": "question",
+      "label": "多机房 HA 控制面是否零硬依赖单机房日志/分析组件？",
+      "detail": "排查 Kafka/ClickHouse 与未入 HA 的新产品",
+      "tone": "blue"
+    },
+    {
+      "id": "a2",
+      "kind": "antipattern",
+      "label": "隐性单点：串行耦合抹平多机房冗余",
+      "detail": "按 PLT-18 依赖绘图 + DATA-16/OBS-08 解耦",
+      "tone": "red"
+    },
+    {
+      "id": "q3",
+      "kind": "question",
+      "label": "托管机房柴发是否开路隔离，且 UPS 老化满载 > 复位时间？",
+      "detail": "核验 β_bus 共因、门禁备电与降级态告警",
+      "tone": "amber"
+    },
+    {
+      "id": "a3",
+      "kind": "antipattern",
+      "label": "纸面 Tier III 幻觉：共因跳闸 + 物理死锁",
+      "detail": "按 FAC-02/FAC-04/FAC-11 复核并网与黑启动",
+      "tone": "red"
+    },
+    {
+      "id": "r_ok",
+      "kind": "recommend",
+      "label": "执行季度整机房物理拉黑演练（含非 HA 集群）",
+      "detail": "按 PLT-17 整域验证，严禁只切单个 HA 分区",
+      "tone": "green"
+    }
+  ],
+  "edges": [
+    {
+      "from": "q1",
+      "to": "a1",
+      "label": "否（实时查控制面）",
+      "tone": "red"
+    },
+    {
+      "from": "q1",
+      "to": "q2",
+      "label": "是（静态稳定）",
+      "tone": "green"
+    },
+    {
+      "from": "q2",
+      "to": "a2",
+      "label": "否（存在暗绑）",
+      "tone": "red"
+    },
+    {
+      "from": "q2",
+      "to": "q3",
+      "label": "是（严格解耦）",
+      "tone": "green"
+    },
+    {
+      "from": "q3",
+      "to": "a3",
+      "label": "否（并网/短续航）",
+      "tone": "red"
+    },
+    {
+      "from": "q3",
+      "to": "r_ok",
+      "label": "是（物理达标）",
+      "tone": "green"
+    }
+  ],
+  "note": "节点映射至 SRE 正传 FAC-02/04/11、DATA-16、OBS-08、EDGE-20 与 PLT-17/18，详见本文第 5 章跨书索引。"
+}

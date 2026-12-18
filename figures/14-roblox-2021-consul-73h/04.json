@@ -1,0 +1,117 @@
+{
+  "type": "state_machine",
+  "title": "流式锁竞争与 BoltDB 写放大相互掩护，将集群锁死在亚稳态",
+  "subtitle": "两类独立缺陷在误判扩容、选主切换与监控失明下形成自维持循环，单纯降载无法逃逸",
+  "badge": "PM-14 · 亚稳态死锁",
+  "width": 1140,
+  "row_height": 175,
+  "states": [
+    {
+      "id": "healthy",
+      "label": "健康稳态",
+      "sub": "Consul 1.10 / 64核",
+      "row": 0,
+      "col": 0,
+      "tone": "green",
+      "icon": "server"
+    },
+    {
+      "id": "stream_lock",
+      "label": "流式锁竞争",
+      "sub": "Go channel 汇聚阻塞",
+      "row": 0,
+      "col": 1,
+      "tone": "amber",
+      "icon": "clock"
+    },
+    {
+      "id": "numa_amp",
+      "label": "128核负扩展",
+      "sub": "跨 NUMA 一致性放大",
+      "row": 0,
+      "col": 2,
+      "tone": "red",
+      "icon": "bolt"
+    },
+    {
+      "id": "bolt_stall",
+      "label": "BoltDB 写停顿",
+      "sub": "膨胀节点当选 Leader",
+      "row": 1,
+      "col": 2,
+      "tone": "red",
+      "icon": "crash"
+    },
+    {
+      "id": "meta_lock",
+      "label": "遥测失明亚稳态",
+      "sub": "低载复崩 + 重试风暴",
+      "row": 1,
+      "col": 1,
+      "tone": "purple",
+      "icon": "zzz"
+    },
+    {
+      "id": "recover",
+      "label": "逃逸与分阶段回拉",
+      "sub": "禁流 + 避选主 + 暖缓存",
+      "row": 1,
+      "col": 0,
+      "tone": "teal",
+      "icon": "crown"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "healthy",
+      "to": "stream_lock",
+      "label": "启用 Streaming",
+      "tone": "amber"
+    },
+    {
+      "from": "stream_lock",
+      "to": "numa_amp",
+      "label": "误判升 128 核",
+      "tone": "red"
+    },
+    {
+      "from": "numa_amp",
+      "to": "bolt_stall",
+      "label": "超时触发选主",
+      "tone": "red"
+    },
+    {
+      "from": "bolt_stall",
+      "to": "meta_lock",
+      "label": "500x 写放大",
+      "tone": "purple"
+    },
+    {
+      "from": "meta_lock",
+      "to": "stream_lock",
+      "label": "重启放流复发",
+      "tone": "red",
+      "style": "dashed",
+      "curve": 45
+    },
+    {
+      "from": "meta_lock",
+      "to": "recover",
+      "label": "剖析禁流+禁选",
+      "tone": "green"
+    },
+    {
+      "from": "recover",
+      "to": "healthy",
+      "label": "24.9h 分级放量",
+      "tone": "teal"
+    }
+  ],
+  "guards_title": "逃逸亚稳态必须同时满足的三个断环条件",
+  "guards": [
+    "先剖析定位锁竞争根因再动硬件：64→128 核在 USL 负扩展区反而使有效吞吐下跌 18.4%–46.2%",
+    "禁用 Streaming 后必须识别并剔除高延迟膨胀 Leader，否则 BoltDB 7.8 MB freelist 继续维持 2 s 延迟",
+    "逃逸后必须分阶段放量预热冷缓存，防止 17 万容器同步重连再次击穿控制面"
+  ],
+  "note": "依据 HotOS 2021 / OSDI 2022 亚稳态模型与 Roblox 复盘双根因叠加路径绘制。"
+}

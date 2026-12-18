@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="658" viewBox="0 0 1180 658" role="img" aria-label="12 类系统性放大器反复主导 22 起事故：局部触发只占起点，跨层放大决定真实 MTTR" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', -apple-system, BlinkMacSystemFont, sans-serif">
+<defs>
+<pattern id="dotgrid" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="11" cy="11" r="1.0" fill="#E7E1D3"/></pattern>
+<clipPath id="hc1"><rect x="30.0" y="100.0" width="1120.0" height="36.0" rx="8.0"/></clipPath>
+</defs>
+<rect x="0" y="0" width="1180" height="658" rx="12" fill="#FCFBF7" stroke="#DFD8C8" stroke-width="1.5"/>
+<rect x="10" y="10" width="1160" height="638" rx="8" fill="url(#dotgrid)" opacity="0.7"/>
+<path d="M 31.0 34.4 Q 509.3 33.0, 987.7 33.8" fill="none" stroke="#FFE66D" stroke-width="13.7" stroke-linecap="round" opacity="0.52"/>
+<text x="34.0" y="38.0" font-family="'HanziPen SC', 'Kaiti SC', 'STKaiti', 'LXGW WenKai', 'Comic Sans MS', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="20" font-weight="700" fill="#2B2D42">12 类系统性放大器反复主导 22 起事故：局部触发只占起点，跨层放大决定真实 MTTR</text>
+<rect x="1034.3" y="18.0" width="111.7" height="26.0" rx="13.0" fill="#EDE9FE" fill-opacity="0.9"/><path d="M 1040.7 17.6 Q 1089.5 18.8, 1139.9 17.3 Q 1145.7 17.7, 1145.3 24.0 Q 1146.2 32.0, 1145.7 38.0 Q 1145.4 44.2, 1140.0 44.0 Q 1090.5 43.9, 1041.2 43.9 Q 1034.5 44.3, 1034.9 37.7 Q 1033.3 30.6, 1034.4 23.9 Q 1034.9 18.6, 1041.4 18.4" fill="none" stroke="#6D28D9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/><path d="M 1041.3 17.4 Q 1089.7 17.2, 1138.6 18.3 Q 1146.2 17.6, 1145.7 24.2 Q 1146.6 29.6, 1145.5 38.2 Q 1145.7 44.2, 1138.6 44.5 Q 1088.4 44.0, 1041.4 43.8 Q 1034.2 43.6, 1034.3 37.6 Q 1032.8 30.5, 1033.5 24.3 Q 1034.2 18.9, 1041.5 17.8" fill="none" stroke="#6D28D9" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>
+<text x="1090.1" y="35.5" text-anchor="middle" font-family="'HanziPen SC', 'Kaiti SC', 'STKaiti', 'LXGW WenKai', 'Comic Sans MS', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12" font-weight="700" fill="#4C1D95">企业魔改对照</text>
+<text x="34.0" y="62.0" font-size="13.5" fill="#5C6378">按触发传播、反馈自锁、拓扑共因与观测恢复四大家族归并 PM-01..22 中反复现身的 12 类机制</text>
+<path d="M 34.4 81.8 C 401.0 80.6, 779.0 81.5, 1146.0 81.5" fill="none" stroke="#D4CBB8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<rect x="30.0" y="100.0" width="1120.0" height="36.0" rx="8.0" fill="#EDE9FE" fill-opacity="0.9"/><path d="M -6.8 136.0 L 25.4 100.0 M 2.3 136.0 L 33.6 100.0 M 12.4 136.0 L 41.7 100.0 M 20.6 136.0 L 50.4 100.0 M 27.9 136.0 L 59.7 100.0 M 37.7 136.0 L 67.5 100.0 M 47.0 136.0 L 77.1 100.0 M 56.0 136.0 L 85.4 100.0 M 65.6 136.0 L 95.2 100.0 M 74.2 136.0 L 104.4 100.0 M 83.5 136.0 L 114.1 100.0 M 93.0 136.0 L 123.8 100.0 M 100.7 136.0 L 132.9 100.0 M 109.9 136.0 L 141.1 100.0 M 119.1 136.0 L 150.4 100.0 M 129.3 136.0 L 158.3 100.0 M 138.3 136.0 L 168.0 100.0 M 146.5 136.0 L 177.8 100.0 M 156.2 136.0 L 186.1 100.0 M 163.6 136.0 L 195.8 100.0 M 174.7 136.0 L 203.6 100.0 M 182.5 136.0 L 214.6 100.0 M 191.9 136.0 L 223.4 100.0 M 202.6 136.0 L 231.6 100.0 M 210.9 136.0 L 240.5 100.0 M 219.9 136.0 L 250.1 100.0 M 229.4 136.0 L 259.5 100.0 M 237.7 136.0 L 267.9 100.0 M 246.7 136.0 L 275.6 100.0 M 254.5 136.0 L 284.6 100.0 M 262.9 136.0 L 294.5 100.0 M 271.8 136.0 L 303.5 100.0 M 282.5 136.0 L 311.5 100.0 M 290.8 136.0 L 321.9 100.0 M 300.4 136.0 L 330.1 100.0 M 308.8 136.0 L 340.4 100.0 M 319.2 136.0 L 349.1 100.0 M 328.5 136.0 L 359.4 100.0 M 338.0 136.0 L 367.7 100.0 M 346.6 136.0 L 376.3 100.0 M 355.4 136.0 L 386.7 100.0 M 365.0 136.0 L 396.5 100.0 M 374.0 136.0 L 404.6 100.0 M 383.6 136.0 L 413.6 100.0 M 392.5 136.0 L 423.5 100.0 M 401.8 136.0 L 430.8 100.0 M 409.8 136.0 L 440.7 100.0 M 419.3 136.0 L 450.4 100.0 M 427.6 136.0 L 459.6 100.0 M 436.3 136.0 L 467.4 100.0 M 445.4 136.0 L 477.2 100.0 M 453.9 136.0 L 485.8 100.0 M 464.2 136.0 L 495.0 100.0 M 473.8 136.0 L 503.4 100.0 M 482.8 136.0 L 512.8 100.0 M 490.8 136.0 L 522.7 100.0 M 499.5 136.0 L 530.7 100.0 M 509.1 136.0 L 540.0 100.0 M 516.9 136.0 L 549.2 100.0 M 527.3 136.0 L 558.1 100.0 M 536.2 136.0 L 566.6 100.0 M 544.4 136.0 L 575.5 100.0 M 553.0 136.0 L 585.3 100.0 M 562.6 136.0 L 594.9 100.0 M 571.8 136.0 L 603.2 100.0 M 581.3 136.0 L 612.7 100.0 M 590.0 136.0 L 622.0 100.0 M 599.8 136.0 L 629.1 100.0 M 608.5 136.0 L 638.1 100.0 M 616.8 136.0 L 647.5 100.0 M 626.4 136.0 L 656.2 100.0 M 635.9 136.0 L 665.9 100.0 M 644.9 136.0 L 676.2 100.0 M 653.9 136.0 L 686.0 100.0 M 662.9 136.0 L 694.4 100.0 M 673.3 136.0 L 702.8 100.0 M 680.7 136.0 L 712.1 100.0 M 688.6 136.0 L 720.6 100.0 M 698.3 136.0 L 729.3 100.0 M 708.1 136.0 L 737.3 100.0 M 716.3 136.0 L 746.6 100.0 M 724.8 136.0 L 756.9 100.0 M 733.7 136.0 L 765.9 100.0 M 743.0 136.0 L 775.1 100.0 M 751.5 136.0 L 783.5 100.0 M 761.9 136.0 L 790.9 100.0 M 770.5 136.0 L 800.1 100.0 M 779.1 136.0 L 810.6 100.0 M 788.8 136.0 L 820.6 100.0 M 799.6 136.0 L 828.4 100.0 M 808.8 136.0 L 838.2 100.0 M 816.6 136.0 L 848.1 100.0 M 826.8 136.0 L 855.7 100.0 M 835.7 136.0 L 865.2 100.0 M 844.1 136.0 L 873.5 100.0 M 852.7 136.0 L 882.9 100.0 M 860.6 136.0 L 892.7 100.0 M 870.6 136.0 L 901.6 100.0 M 879.2 136.0 L 910.4 100.0 M 888.2 136.0 L 919.3 100.0 M 896.9 136.0 L 927.3 100.0 M 906.3 136.0 L 936.3 100.0 M 915.2 136.0 L 946.7 100.0 M 923.8 136.0 L 955.3 100.0 M 933.4 136.0 L 965.1 100.0 M 943.2 136.0 L 972.2 100.0 M 950.6 136.0 L 982.9 100.0 M 960.4 136.0 L 990.1 100.0 M 968.8 136.0 L 999.1 100.0 M 979.0 136.0 L 1007.9 100.0 M 986.5 136.0 L 1018.9 100.0 M 996.1 136.0 L 1026.1 100.0 M 1004.5 136.0 L 1034.8 100.0 M 1013.2 136.0 L 1042.7 100.0 M 1021.3 136.0 L 1052.7 100.0 M 1030.3 136.0 L 1061.2 100.0 M 1038.3 136.0 L 1070.1 100.0 M 1048.4 136.0 L 1079.4 100.0 M 1056.7 136.0 L 1088.5 100.0 M 1067.8 136.0 L 1096.9 100.0 M 1075.3 136.0 L 1107.3 100.0 M 1083.8 136.0 L 1115.4 100.0 M 1092.4 136.0 L 1124.8 100.0 M 1102.5 136.0 L 1133.8 100.0 M 1110.7 136.0 L 1142.8 100.0 M 1120.9 136.0 L 1151.3 100.0 M 1130.9 136.0 L 1160.4 100.0 M 1140.0 136.0 L 1170.2 100.0 M 1149.6 136.0 L 1178.6 100.0 M 1157.5 136.0 L 1189.7 100.0 M 1166.4 136.0 L 1197.4 100.0 M 1175.8 136.0 L 1205.7 100.0 M 1184.4 136.0 L 1214.3 100.0" clip-path="url(#hc1)" fill="none" stroke="#2B2D42" stroke-width="1.2" stroke-linecap="round" opacity="0.22"/><path d="M 38.6 99.4 Q 590.4 99.8, 1141.4 99.5 Q 1149.7 99.8, 1150.5 107.6 Q 1148.8 116.9, 1150.4 128.3 Q 1150.6 135.7, 1141.9 135.9 Q 589.5 136.6, 37.8 135.9 Q 29.7 136.4, 29.4 128.5 Q 29.1 118.0, 29.9 107.5 Q 29.9 99.6, 37.6 100.4" fill="none" stroke="#2B2D42" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/><path d="M 38.9 100.6 Q 590.1 99.8, 1141.1 99.8 Q 1149.7 99.7, 1150.2 108.1 Q 1148.8 118.0, 1150.1 128.9 Q 1149.7 136.3, 1141.3 135.4 Q 589.0 134.5, 37.9 136.3 Q 29.2 136.3, 29.1 127.7 Q 30.6 117.4, 29.1 108.7 Q 30.0 100.9, 37.8 99.3" fill="none" stroke="#2B2D42" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>
+<text x="42.0" y="123.0" font-family="'HanziPen SC', 'Kaiti SC', 'STKaiti', 'LXGW WenKai', 'Comic Sans MS', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="13.5" font-weight="700" fill="#2B2D42">放大器家族（12 类）</text>
+<path d="M 244.9 103.8 C 244.7 113.2, 245.1 122.8, 245.4 132.4" fill="none" stroke="#B4AEC8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="255.0" y="123.0" font-family="'HanziPen SC', 'Kaiti SC', 'STKaiti', 'LXGW WenKai', 'Comic Sans MS', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="13" font-weight="700" fill="#2B2D42">细分模式与核心机理</text>
+<path d="M 497.7 103.6 C 497.8 113.2, 498.2 122.8, 498.0 132.1" fill="none" stroke="#B4AEC8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="507.6" y="123.0" font-family="'HanziPen SC', 'Kaiti SC', 'STKaiti', 'LXGW WenKai', 'Comic Sans MS', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="13" font-weight="700" fill="#2B2D42">命中事故（PM-NN）</text>
+<path d="M 708.0 104.4 C 707.5 113.2, 707.6 122.8, 708.5 132.2" fill="none" stroke="#B4AEC8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="718.0" y="123.0" font-family="'HanziPen SC', 'Kaiti SC', 'STKaiti', 'LXGW WenKai', 'Comic Sans MS', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="13" font-weight="700" fill="#2B2D42">典型后果与放大倍速</text>
+<path d="M 918.9 104.1 C 918.5 113.2, 917.9 122.8, 918.7 132.3" fill="none" stroke="#B4AEC8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="928.5" y="123.0" font-family="'HanziPen SC', 'Kaiti SC', 'STKaiti', 'LXGW WenKai', 'Comic Sans MS', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="13" font-weight="700" fill="#2B2D42">共同工程破局原则</text>
+<rect x="30.0" y="144.0" width="1120.0" height="93.0" rx="8.0" fill="#FFFFFF" fill-opacity="0.9"/><path d="M 38.4 144.4 Q 589.1 142.8, 1142.0 144.0 Q 1150.2 144.6, 1149.5 151.8 Q 1149.3 190.8, 1149.8 229.5 Q 1150.1 237.2, 1142.0 236.8 Q 589.0 236.0, 37.6 237.0 Q 30.1 237.0, 29.3 228.7 Q 29.4 189.4, 30.0 151.9 Q 29.4 144.3, 38.2 144.2" fill="none" stroke="#CFC7B6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/><path d="M 38.2 144.5 Q 589.8 145.0, 1142.7 143.3 Q 1150.6 143.3, 1149.2 152.3 Q 1148.5 191.9, 1150.0 228.8 Q 1150.9 237.3, 1142.5 236.7 Q 588.5 238.0, 37.7 236.7 Q 29.3 236.8, 30.6 229.8 Q 29.5 188.9, 29.6 152.7 Q 29.2 144.6, 37.6 143.5" fill="none" stroke="#CFC7B6" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>
+<rect x="32.0" y="146.0" width="6" height="89.0" rx="3" fill="#DC2626" opacity="0.82"/>
+<text x="46.0" y="165.0" font-family="'HanziPen SC', 'Kaiti SC', 'STKaiti', 'LXGW WenKai', 'Comic Sans MS', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="13.5" font-weight="700" fill="#991B1B">家族一：变更与传播</text>
+<text x="46.0" y="184.0" font-size="11" fill="#5C6378">A1 配置毒丸 / A2 潜伏引爆 / A3</text>
+<text x="46.0" y="199.0" font-size="11" fill="#5C6378">并发回滚</text>
+<rect x="46.0" y="204.0" width="69.4" height="18" rx="9" fill="#FEE2E2" stroke="#DC2626" stroke-width="1"/><text x="80.7" y="216.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#991B1B">命中 11 起</text>
+<path d="M 245.1 150.2 C 244.5 176.7, 246.1 204.3, 245.0 231.1" fill="none" stroke="#E5DFD3" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="255.0" y="165.0" font-size="12.2" fill="#2B2D42">A1 全局秒推毒丸（绕过区域灰度）；</text>
+<text x="255.0" y="183.0" font-size="12.2" fill="#2B2D42">A2 潜伏数周至数年的休眠代码/定时</text>
+<text x="255.0" y="201.0" font-size="12.2" fill="#2B2D42">器被单次有效操作引爆；A3 多人并</text>
+<text x="255.0" y="219.0" font-size="12.2" fill="#2B2D42">行手工回滚或误卸健康节点反向扩损。</text>
+<path d="M 497.4 150.3 C 496.9 176.7, 496.9 204.3, 497.1 231.4" fill="none" stroke="#E5DFD3" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="507.6" y="165.0" font-size="12.2" fill="#2B2D42">A1: PM-02、03、04、05、10、</text>
+<text x="507.6" y="183.0" font-size="12.2" fill="#2B2D42">18、20；A2: PM-03、05、10、</text>
+<text x="507.6" y="201.0" font-size="12.2" fill="#2B2D42">15、19；A3: PM-04、19</text>
+<path d="M 707.9 150.5 C 707.5 176.7, 708.4 204.3, 708.3 231.4" fill="none" stroke="#E5DFD3" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="718.0" y="165.0" font-size="12.2" fill="#2B2D42">秒级至 78 min 覆盖全网；</text>
+<text x="718.0" y="183.0" font-size="12.2" fill="#2B2D42">Knight 误回滚将 1/8 故障放</text>
+<text x="718.0" y="201.0" font-size="12.2" fill="#2B2D42">大 8x，45 min 亏超 4.6 亿美</text>
+<text x="718.0" y="219.0" font-size="12.2" fill="#2B2D42">元。</text>
+<path d="M 918.6 149.9 C 918.0 176.7, 918.2 204.3, 918.3 231.5" fill="none" stroke="#E5DFD3" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="928.5" y="165.0" font-size="12.2" fill="#2B2D42">数据/配置与代码同级分环灰度；</text>
+<text x="928.5" y="183.0" font-size="12.2" fill="#2B2D42">静态 schema 与硬上限熔断；回</text>
+<text x="928.5" y="201.0" font-size="12.2" fill="#2B2D42">滚须序列化且先验证单点。</text>
+<rect x="30.0" y="245.0" width="1120.0" height="110.0" rx="8.0" fill="#FBF8F1" fill-opacity="0.9"/><path d="M 37.6 245.0 Q 589.8 245.4, 1142.0 245.0 Q 1149.4 244.9, 1150.6 252.6 Q 1148.9 301.1, 1149.9 346.8 Q 1149.9 355.2, 1141.7 354.5 Q 589.0 356.0, 38.1 355.5 Q 30.4 354.6, 30.1 347.6 Q 30.4 301.0, 29.3 252.4 Q 29.6 244.6, 38.5 244.9" fill="none" stroke="#CFC7B6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/><path d="M 38.3 245.7 Q 588.3 244.5, 1141.7 245.7 Q 1149.5 244.8, 1150.6 253.0 Q 1150.6 301.6, 1149.1 347.7 Q 1150.8 354.2, 1142.0 354.5 Q 589.5 355.2, 38.2 354.9 Q 30.9 355.0, 30.6 347.3 Q 31.1 299.8, 29.6 252.2 Q 30.9 244.6, 38.2 244.9" fill="none" stroke="#CFC7B6" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>
+<rect x="32.0" y="247.0" width="6" height="106.0" rx="3" fill="#B45309" opacity="0.82"/>
+<text x="46.0" y="266.0" font-family="'HanziPen SC', 'Kaiti SC', 'STKaiti', 'LXGW WenKai', 'Comic Sans MS', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="13.5" font-weight="700" fill="#78350F">家族二：反馈与规模</text>
+<text x="46.0" y="285.0" font-size="11" fill="#5C6378">B1 重试亚稳态 / B2 反向扩缩 /</text>
+<text x="46.0" y="300.0" font-size="11" fill="#5C6378">B3 O(N^2) 撞墙</text>
+<rect x="46.0" y="305.0" width="71.9" height="18" rx="9" fill="#FEF3C7" stroke="#B45309" stroke-width="1"/><text x="81.9" y="317.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#78350F">命中 10 起</text>
+<path d="M 245.0 251.4 C 245.6 283.3, 245.1 316.7, 244.6 348.5" fill="none" stroke="#E5DFD3" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="255.0" y="266.0" font-size="12.2" fill="#2B2D42">B1 无退避/无预算重试锁死过载稳态；</text>
+<text x="255.0" y="284.0" font-size="12.2" fill="#2B2D42">B2 吞吐掉底拉低 CPU 触发反向缩容</text>
+<text x="255.0" y="302.0" font-size="12.2" fill="#2B2D42">或撞穿云 API 配额；B3 全互联线程/</text>
+<text x="255.0" y="320.0" font-size="12.2" fill="#2B2D42">遥测列表随规模 N 呈二次方撞穿硬上</text>
+<text x="255.0" y="338.0" font-size="12.2" fill="#2B2D42">限。</text>
+<path d="M 497.2 251.2 C 497.2 283.3, 498.3 316.7, 497.4 349.1" fill="none" stroke="#E5DFD3" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="507.6" y="266.0" font-size="12.2" fill="#2B2D42">B1: PM-01、08、09、10、13、</text>
+<text x="507.6" y="284.0" font-size="12.2" fill="#2B2D42">14；B2: PM-08、13、20；B3:</text>
+<text x="507.6" y="302.0" font-size="12.2" fill="#2B2D42">PM-07、14、21</text>
+<path d="M 708.2 251.2 C 706.9 283.3, 708.9 316.7, 708.3 349.4" fill="none" stroke="#E5DFD3" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="718.0" y="266.0" font-size="12.2" fill="#2B2D42">DNS 查询放大 30x；Kinesis</text>
+<text x="718.0" y="284.0" font-size="12.2" fill="#2B2D42">扩容反而瘫痪 17 h 8 min；</text>
+<text x="718.0" y="302.0" font-size="12.2" fill="#2B2D42">Staging 绿灯到生产 O(N^2)</text>
+<text x="718.0" y="320.0" font-size="12.2" fill="#2B2D42">崩塌。</text>
+<path d="M 918.7 251.4 C 917.9 283.3, 918.1 316.7, 918.8 348.9" fill="none" stroke="#E5DFD3" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="928.5" y="266.0" font-size="12.2" fill="#2B2D42">全链路重试预算 + 带抖动指数退</text>
+<text x="928.5" y="284.0" font-size="12.2" fill="#2B2D42">避 + 入口弃载；扩缩容引入下限</text>
+<text x="928.5" y="302.0" font-size="12.2" fill="#2B2D42">与请求队列信号；细胞化封顶 N。</text>
+<rect x="30.0" y="363.0" width="1120.0" height="110.0" rx="8.0" fill="#FFFFFF" fill-opacity="0.9"/><path d="M 37.4 363.3 Q 588.8 361.9, 1142.4 363.3 Q 1149.7 363.1, 1150.1 370.5 Q 1149.9 418.6, 1150.1 464.6 Q 1149.7 472.5, 1142.3 472.8 Q 590.8 473.8, 37.9 472.8 Q 30.0 473.4, 29.9 464.8 Q 30.1 417.5, 30.7 370.5 Q 29.8 363.3, 37.5 363.5" fill="none" stroke="#CFC7B6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/><path d="M 37.6 363.5 Q 591.0 363.8, 1142.3 363.6 Q 1150.9 363.7, 1149.8 370.9 Q 1148.7 419.0, 1150.8 464.4 Q 1150.6 472.9, 1141.7 472.9 Q 589.3 474.4, 37.4 472.2 Q 30.5 472.5, 30.5 465.4 Q 31.0 416.8, 30.2 371.0 Q 30.0 363.8, 38.0 363.9" fill="none" stroke="#CFC7B6" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>
+<rect x="32.0" y="365.0" width="6" height="106.0" rx="3" fill="#6D28D9" opacity="0.82"/>
+<text x="46.0" y="384.0" font-family="'HanziPen SC', 'Kaiti SC', 'STKaiti', 'LXGW WenKai', 'Comic Sans MS', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="13.5" font-weight="700" fill="#4C1D95">家族三：共因与边界</text>
+<text x="46.0" y="403.0" font-size="11" fill="#5C6378">C1 物理破多活 / C2 局部护栏共</text>
+<text x="46.0" y="418.0" font-size="11" fill="#5C6378">振 / C3 内核自锁</text>
+<rect x="46.0" y="423.0" width="67.4" height="18" rx="9" fill="#EDE9FE" stroke="#6D28D9" stroke-width="1"/><text x="79.7" y="435.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#4C1D95">命中 9 起</text>
+<path d="M 245.2 369.2 C 243.9 401.3, 244.9 434.7, 245.1 466.5" fill="none" stroke="#E5DFD3" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="255.0" y="384.0" font-size="12.2" fill="#2B2D42">C1 柴发并网、2/3 副本同楼、双 AZ</text>
+<text x="255.0" y="402.0" font-size="12.2" fill="#2B2D42">共控对象击穿逻辑隔离；C2 局部自</text>
+<text x="255.0" y="420.0" font-size="12.2" fill="#2B2D42">保探活/切主/切区在全域故障下集体</text>
+<text x="255.0" y="438.0" font-size="12.2" fill="#2B2D42">重击；C3 boot-start 驱动或无锁切</text>
+<text x="255.0" y="456.0" font-size="12.2" fill="#2B2D42">主阻断远端接入。</text>
+<path d="M 497.5 368.5 C 496.8 401.3, 498.7 434.7, 497.7 466.7" fill="none" stroke="#E5DFD3" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="507.6" y="384.0" font-size="12.2" fill="#2B2D42">C1: PM-15、16、17；C2: PM-</text>
+<text x="507.6" y="402.0" font-size="12.2" fill="#2B2D42">01、04、09、11；C3: PM-18、</text>
+<text x="507.6" y="420.0" font-size="12.2" fill="#2B2D42">20</text>
+<path d="M 707.9 369.1 C 708.0 401.3, 708.7 434.7, 707.9 467.4" fill="none" stroke="#E5DFD3" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="718.0" y="384.0" font-size="12.2" fill="#2B2D42">10 台柴发 4 min 齐跳；巴黎水</text>
+<text x="718.0" y="402.0" font-size="12.2" fill="#2B2D42">冷火灾致全球 Console 断 4 h</text>
+<text x="718.0" y="420.0" font-size="12.2" fill="#2B2D42">23 min；850 万 Windows 开</text>
+<text x="718.0" y="438.0" font-size="12.2" fill="#2B2D42">机蓝屏。</text>
+<path d="M 918.6 368.5 C 918.3 401.3, 918.7 434.7, 918.5 466.5" fill="none" stroke="#E5DFD3" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="928.5" y="384.0" font-size="12.2" fill="#2B2D42">物理故障域图谱审计；自动撤路由</text>
+<text x="928.5" y="402.0" font-size="12.2" fill="#2B2D42">/切主/切区必设全局下限与</text>
+<text x="928.5" y="420.0" font-size="12.2" fill="#2B2D42">Fencing；安全内容移出 Ring 0。</text>
+<rect x="30.0" y="481.0" width="1120.0" height="110.0" rx="8.0" fill="#FBF8F1" fill-opacity="0.9"/><path d="M 37.5 480.5 Q 590.6 481.9, 1142.4 480.4 Q 1150.2 480.3, 1149.7 489.2 Q 1150.1 537.0, 1149.6 582.6 Q 1149.3 591.5, 1142.3 591.1 Q 590.9 590.4, 37.7 590.7 Q 30.6 591.4, 30.1 583.3 Q 29.3 537.0, 29.5 489.5 Q 30.1 480.4, 38.2 481.6" fill="none" stroke="#CFC7B6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/><path d="M 37.1 481.7 Q 589.9 481.4, 1142.8 480.9 Q 1149.2 481.5, 1149.7 489.2 Q 1149.4 534.6, 1149.5 582.4 Q 1150.0 590.8, 1142.4 591.7 Q 590.6 592.4, 37.6 590.9 Q 29.9 590.1, 29.8 583.4 Q 28.5 536.5, 29.7 489.8 Q 29.3 480.3, 37.6 481.8" fill="none" stroke="#CFC7B6" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>
+<rect x="32.0" y="483.0" width="6" height="106.0" rx="3" fill="#0F766E" opacity="0.82"/>
+<text x="46.0" y="502.0" font-family="'HanziPen SC', 'Kaiti SC', 'STKaiti', 'LXGW WenKai', 'Comic Sans MS', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="13.5" font-weight="700" fill="#134E4A">家族四：观测与恢复</text>
+<text x="46.0" y="521.0" font-size="11" fill="#5C6378">D1 带外监控自依赖 / D2 静默腐</text>
+<text x="46.0" y="536.0" font-size="11" fill="#5C6378">烂 / D3 冷启积压</text>
+<rect x="46.0" y="541.0" width="71.9" height="18" rx="9" fill="#CCFBF1" stroke="#0F766E" stroke-width="1"/><text x="81.9" y="553.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#134E4A">命中 15 起</text>
+<path d="M 244.7 486.8 C 245.0 519.3, 243.9 552.7, 245.3 585.1" fill="none" stroke="#E5DFD3" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="255.0" y="502.0" font-size="12.2" fill="#2B2D42">D1 监控、状态页、Access/OOB 与</text>
+<text x="255.0" y="520.0" font-size="12.2" fill="#2B2D42">受损控制面同域失明；D2 五道备份</text>
+<text x="255.0" y="538.0" font-size="12.2" fill="#2B2D42">或推理质量全程 200 OK 静默失效；</text>
+<text x="255.0" y="556.0" font-size="12.2" fill="#2B2D42">D3 多年未冷启债务与断流积压拖垮</text>
+<text x="255.0" y="574.0" font-size="12.2" fill="#2B2D42">恢复爬坡。</text>
+<path d="M 497.9 486.6 C 496.4 519.3, 496.4 552.7, 497.6 585.5" fill="none" stroke="#E5DFD3" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="507.6" y="502.0" font-size="12.2" fill="#2B2D42">D1: PM-01、02、06、08、13、</text>
+<text x="507.6" y="520.0" font-size="12.2" fill="#2B2D42">14、20、21；D2: PM-12、22；</text>
+<text x="507.6" y="538.0" font-size="12.2" fill="#2B2D42">D3: PM-01、06、07、09、11、</text>
+<text x="507.6" y="556.0" font-size="12.2" fill="#2B2D42">14、16、20</text>
+<path d="M 708.0 487.5 C 708.0 519.3, 707.4 552.7, 707.6 584.8" fill="none" stroke="#E5DFD3" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="718.0" y="502.0" font-size="12.2" fill="#2B2D42">状态页绿灯盲飞 2 h；Roblox</text>
+<text x="718.0" y="520.0" font-size="12.2" fill="#2B2D42">遥测失明耗 47 h 定因；</text>
+<text x="718.0" y="538.0" font-size="12.2" fill="#2B2D42">Anthropic 静默劣化潜伏 44</text>
+<text x="718.0" y="556.0" font-size="12.2" fill="#2B2D42">天。</text>
+<path d="M 918.5 487.3 C 918.3 519.3, 918.8 552.7, 918.1 584.8" fill="none" stroke="#E5DFD3" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="928.5" y="502.0" font-size="12.2" fill="#2B2D42">异域独立监控与静态 IP Break-</text>
+<text x="928.5" y="520.0" font-size="12.2" fill="#2B2D42">Glass；端到端定期恢复演练与语</text>
+<text x="928.5" y="538.0" font-size="12.2" fill="#2B2D42">义 SLO；Tier-0 破环与分波放量。</text>
+<rect x="34.0" y="603.0" width="1112.0" height="34.5" rx="8.0" fill="#F7F3E8" fill-opacity="0.9"/><path d="M 42.1 602.9 Q 590.2 603.6, 1137.4 602.9 Q 1146.5 603.2, 1146.3 610.5 Q 1145.7 621.5, 1145.7 629.1 Q 1146.6 637.2, 1137.5 637.4 Q 591.2 638.0, 42.2 637.7 Q 33.7 636.9, 34.6 629.4 Q 33.7 621.2, 34.4 610.9 Q 34.1 602.5, 42.4 603.2" fill="none" stroke="#C7BEAA" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/><path d="M 42.2 602.3 Q 589.6 603.4, 1137.2 602.9 Q 1146.3 603.5, 1146.2 611.7 Q 1147.2 620.4, 1145.9 630.1 Q 1146.8 636.9, 1138.3 637.8 Q 591.1 637.8, 42.8 637.7 Q 34.4 637.9, 34.3 629.3 Q 33.0 618.9, 34.6 611.2 Q 33.1 603.8, 42.6 603.6" fill="none" stroke="#C7BEAA" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>
+<text x="46.0" y="623.0" font-size="12.5" fill="#5C6378">注：单起事故往往同时命中 2–4 类放大器（如 PM-01 叠加 A1/B1/C2/D1/D3），故各家族命中计数有交集。</text>
+</svg>

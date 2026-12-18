@@ -1,0 +1,235 @@
+{
+  "type": "spacetime",
+  "width": 1200,
+  "lane_height": 106,
+  "title": "10:44 常规扩容触发 17 小时 8 分钟跨服务连坐，冷重启吞掉超七成恢复窗口",
+  "subtitle": "2020-11-25 至 11-26 全栈 UTC 时间线（全部精确分钟由 AWS 官方复盘 PST/UTC-8 严格换算）",
+  "nodes": [
+    {
+      "id": "fe",
+      "label": "Kinesis 前端",
+      "role": "全互联 shard-map",
+      "tone": "red",
+      "icon": "bolt"
+    },
+    {
+      "id": "ops",
+      "label": "排障与恢复",
+      "role": "定因/摘容/冷重启",
+      "tone": "purple",
+      "icon": "clock"
+    },
+    {
+      "id": "cw",
+      "label": "CloudWatch/AS",
+      "role": "指标/告警/弹性",
+      "tone": "amber",
+      "icon": "server"
+    },
+    {
+      "id": "cog",
+      "label": "Cognito/SHD",
+      "role": "认证与状态页通报",
+      "tone": "teal",
+      "icon": "server"
+    },
+    {
+      "id": "app",
+      "label": "Lambda/EB/K8s",
+      "role": "函数与容器编排",
+      "tone": "blue",
+      "icon": "server"
+    }
+  ],
+  "partitions": [
+    {
+      "t1": 1.8,
+      "t2": 9.4,
+      "after_row": 0,
+      "label": "Kinesis 前端路由受损（13:15 至次日 06:23 UTC，17 h 8 min）"
+    }
+  ],
+  "messages": [
+    {
+      "from": "fe",
+      "to": "cw",
+      "t1": 1.8,
+      "t2": 2.3,
+      "label": "PutMetric/Log 报错",
+      "tone": "amber",
+      "style": "drop",
+      "label_pos": 0.5
+    },
+    {
+      "from": "cw",
+      "to": "app",
+      "t1": 2.6,
+      "t2": 3.2,
+      "label": "指标缓冲撑爆内存",
+      "tone": "blue",
+      "style": "dashed",
+      "label_pos": 0.5
+    },
+    {
+      "from": "fe",
+      "to": "cog",
+      "t1": 2.8,
+      "t2": 3.4,
+      "label": "缓冲阻塞 WebServer",
+      "tone": "teal",
+      "style": "drop",
+      "label_pos": 0.72
+    },
+    {
+      "from": "ops",
+      "to": "fe",
+      "t1": 6.1,
+      "t2": 6.5,
+      "label": "18:07 分批冷重启",
+      "tone": "green",
+      "style": "solid",
+      "label_pos": 0.10
+    },
+    {
+      "from": "fe",
+      "to": "cw",
+      "t1": 8.0,
+      "t2": 8.6,
+      "label": "01:47 CW 显现复苏",
+      "tone": "green",
+      "style": "solid",
+      "label_pos": 0.5
+    }
+  ],
+  "events": [
+    {
+      "node": "fe",
+      "t": 0.45,
+      "label": "10:44-11:47 扩容",
+      "tone": "amber",
+      "kind": "event",
+      "pos": "above"
+    },
+    {
+      "node": "fe",
+      "t": 2.05,
+      "label": "13:15 首批 Put/Get 告警",
+      "tone": "red",
+      "kind": "crash",
+      "pos": "above"
+    },
+    {
+      "node": "ops",
+      "t": 4.70,
+      "label": "15:51 锁定需全量重启",
+      "tone": "purple",
+      "kind": "event",
+      "pos": "above"
+    },
+    {
+      "node": "ops",
+      "t": 5.2,
+      "label": "17:39 确认 OS 线程超限",
+      "tone": "red",
+      "kind": "event",
+      "pos": "below"
+    },
+    {
+      "node": "fe",
+      "t": 6.3,
+      "t2": 9.1,
+      "label": "数百台/小时受控重启 (12 h 16 min)",
+      "tone": "purple",
+      "kind": "gc_pause",
+      "pos": "above"
+    },
+    {
+      "node": "cw",
+      "t": 2.4,
+      "label": "告警转 INSUFFICIENT_DATA",
+      "tone": "amber",
+      "kind": "crash",
+      "pos": "below"
+    },
+    {
+      "node": "cog",
+      "t": 3.7,
+      "label": "15:01 错误飙升/SHD受阻",
+      "tone": "red",
+      "kind": "crash",
+      "pos": "below"
+    },
+    {
+      "node": "cog",
+      "t": 7.0,
+      "label": "22:18 Cognito 恢复正常",
+      "tone": "green",
+      "kind": "commit",
+      "pos": "above"
+    },
+    {
+      "node": "app",
+      "t": 2.9,
+      "label": "14:15 Lambda 错误上升",
+      "tone": "red",
+      "kind": "crash",
+      "pos": "below"
+    },
+    {
+      "node": "app",
+      "t": 6.2,
+      "label": "18:36 Lambda 缓解",
+      "tone": "green",
+      "kind": "commit",
+      "pos": "below"
+    },
+    {
+      "node": "app",
+      "t": 7.8,
+      "label": "00:15 ECS/EKS 大部恢复",
+      "tone": "green",
+      "kind": "commit",
+      "pos": "below"
+    },
+    {
+      "node": "fe",
+      "t": 9.6,
+      "label": "06:23 Kinesis 恢复",
+      "tone": "green",
+      "kind": "commit",
+      "pos": "above"
+    },
+    {
+      "node": "cw",
+      "t": 9.7,
+      "label": "06:31 CW 全面恢复",
+      "tone": "green",
+      "kind": "commit",
+      "pos": "below"
+    }
+  ],
+  "callouts": [
+    {
+      "node": "fe",
+      "t": 1.4,
+      "text": "11:47 扩容完成后，存量前端节点需最长 1 小时发现新成员并建线程，13:15 才引爆全池告警",
+      "side": "bottom",
+      "tone": "amber"
+    },
+    {
+      "node": "ops",
+      "t": 4.8,
+      "text": "初期怀疑内存压力，但若押错方案将触发第二轮 12 小时全量重启（总耗时翻倍至约 29.4 小时）",
+      "side": "bottom",
+      "tone": "purple"
+    },
+    {
+      "node": "cw",
+      "t": 8.6,
+      "text": "18:07 首波重启节点接流，正午 PST（20:00 UTC）后错误率稳降，CloudWatch 于 01:47 显现复苏",
+      "side": "bottom",
+      "tone": "green"
+    }
+  ],
+  "note": "所有 UTC 时刻均严格换算自 AWS 2020-11-25 官方复盘（PST = UTC-8）：10:44 (02:44 PST)、11:47 (03:47)、13:15 (05:15)、14:15 (06:15)、15:01 (07:01)、15:51 (07:51)、17:39 (09:39)、18:07 (10:07)、18:36 (10:36)、22:18 (14:18)、次日 00:15 (16:15)、01:47 (17:47)、06:23 (22:23)、06:31 (22:31)。"
+}

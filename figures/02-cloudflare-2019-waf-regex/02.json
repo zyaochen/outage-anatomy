@@ -1,0 +1,207 @@
+{
+  "type": "spacetime",
+  "width": 1180,
+  "lane_height": 98,
+  "title": "13:42 秒级推送 3 分钟内击穿全球边缘，Access 自锁将止血拉长至 27 分钟",
+  "subtitle": "2019-07-02 全栈 UTC 时间线（精确分钟全部直接引自 Cloudflare 2019-07-02 与 2019-07-12 官方复盘）",
+  "nodes": [
+    {
+      "id": "ci",
+      "label": "CI 与 Quicksilver",
+      "role": "TeamCity / 全球 KV",
+      "tone": "blue",
+      "icon": "bolt"
+    },
+    {
+      "id": "edge",
+      "label": "全球 180+ 边缘节点",
+      "role": "LuaJIT / PCRE WAF",
+      "tone": "red",
+      "icon": "server"
+    },
+    {
+      "id": "front",
+      "label": "前端代理与公网",
+      "role": "HTTP 502 / 流量",
+      "tone": "amber",
+      "icon": "clock"
+    },
+    {
+      "id": "obs",
+      "label": "拨测与 SRE 团队",
+      "role": "PagerDuty / strace",
+      "tone": "purple",
+      "icon": "server"
+    },
+    {
+      "id": "ctrl",
+      "label": "Access 与控制台",
+      "role": "全局 WAF 停用开关",
+      "tone": "teal",
+      "icon": "crown"
+    }
+  ],
+  "events": [
+    {
+      "node": "ci",
+      "t": 0.4,
+      "label": "13:31 合并 PR",
+      "tone": "blue",
+      "pos": "above"
+    },
+    {
+      "node": "ci",
+      "t": 1.4,
+      "label": "13:37 CI 绿灯",
+      "tone": "green",
+      "pos": "below"
+    },
+    {
+      "node": "ci",
+      "t": 2.7,
+      "label": "13:42 全球推送",
+      "tone": "red",
+      "pos": "above"
+    },
+    {
+      "node": "edge",
+      "t": 3.0,
+      "t2": 8.0,
+      "kind": "gc_pause",
+      "label": "HTTP/HTTPS 核心 CPU ~100%",
+      "tone": "red",
+      "pos": "above"
+    },
+    {
+      "node": "front",
+      "t": 3.5,
+      "kind": "crash",
+      "label": "广泛 502 · 流量跌 80%~82%",
+      "tone": "red",
+      "pos": "above"
+    },
+    {
+      "node": "obs",
+      "t": 4.2,
+      "label": "13:45 首条拨测告警",
+      "tone": "amber",
+      "pos": "below"
+    },
+    {
+      "node": "obs",
+      "t": 5.0,
+      "label": "14:00 CPU/strace 锁 WAF",
+      "tone": "purple",
+      "pos": "above"
+    },
+    {
+      "node": "obs",
+      "t": 7.0,
+      "label": "14:02 决定全局停用",
+      "tone": "blue",
+      "pos": "above"
+    },
+    {
+      "node": "ctrl",
+      "t": 7.8,
+      "kind": "commit",
+      "label": "14:07 旁路执行停用",
+      "tone": "green",
+      "pos": "below"
+    },
+    {
+      "node": "front",
+      "t": 8.6,
+      "kind": "commit",
+      "label": "14:09 全球 CPU/流量恢复",
+      "tone": "green",
+      "pos": "above"
+    },
+    {
+      "node": "edge",
+      "t": 9.8,
+      "kind": "commit",
+      "label": "14:52 单城验证后重开 WAF",
+      "tone": "teal",
+      "pos": "above"
+    }
+  ],
+  "messages": [
+    {
+      "from": "ci",
+      "to": "edge",
+      "t1": 2.7,
+      "t2": 3.0,
+      "label": "p99 2.29 s",
+      "tone": "red",
+      "mono": true
+    },
+    {
+      "from": "edge",
+      "to": "front",
+      "t1": 3.1,
+      "t2": 3.45,
+      "label": "进程不可达",
+      "tone": "red",
+      "style": "dashed"
+    },
+    {
+      "from": "front",
+      "to": "obs",
+      "t1": 3.65,
+      "t2": 4.2,
+      "label": "外部合成失败",
+      "tone": "amber"
+    },
+    {
+      "from": "obs",
+      "to": "ctrl",
+      "t1": 7.0,
+      "t2": 7.6,
+      "label": "Access 登录受阻",
+      "tone": "red",
+      "style": "drop"
+    },
+    {
+      "from": "ctrl",
+      "to": "edge",
+      "t1": 7.8,
+      "t2": 8.3,
+      "label": "Global Terminate",
+      "tone": "green",
+      "mono": true
+    }
+  ],
+  "partitions": [
+    {
+      "after_row": 3,
+      "t1": 6.5,
+      "t2": 7.7,
+      "label": "Access 不可达 + 凭据过期自锁 (5 min)"
+    }
+  ],
+  "callouts": [
+    {
+      "node": "obs",
+      "t": 4.6,
+      "text": "13:45–14:00 的 15 分钟里，团队一度怀疑遭遇新型全网攻击，直到实机拉出 CPU 剖析与 strace 才排除攻击。",
+      "tone": "amber",
+      "side": "bottom"
+    },
+    {
+      "node": "ctrl",
+      "t": 7.2,
+      "text": "14:02 已拍板止血，但 Access 与 Jira 走自家边缘，且部分 SRE 久未登录控制台凭据失效，启用冷门旁路耗去 5 分钟。",
+      "tone": "red",
+      "side": "bottom"
+    },
+    {
+      "node": "edge",
+      "t": 9.4,
+      "text": "14:09–14:52 团队在单城摘除付费流量后做正反双测，100% 确认回滚有效才重开全球 WAF。",
+      "tone": "green",
+      "side": "bottom"
+    }
+  ],
+  "note": "横轴为非等距事件序，精确 UTC 时间点见各事件标签；核心 HTTP/HTTPS 业务中断窗口为 13:42–14:09 UTC（27 min），WAF 停用窗口为 14:07–14:52 UTC（45 min）。"
+}

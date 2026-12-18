@@ -1,0 +1,93 @@
+{
+  "type": "decision_tree",
+  "width": 1160,
+  "title": "按角色与当前工程痛点选路：用最短路径把 22 起事故教训转化为架构评审与桌面演练议题",
+  "subtitle": "四条差异化阅读与演练路线，覆盖一线值班排障、高可用架构评审、平台冷启动改造与 AI 推理稳定性治理",
+  "nodes": [
+    {
+      "id": "q1",
+      "kind": "question",
+      "label": "你的首要目标是「应急排障与复盘演练」还是「架构评审与治理」？",
+      "tone": "amber"
+    },
+    {
+      "id": "q2",
+      "kind": "question",
+      "label": "一线值班更怕「监控/通道自锁」还是「过载与误操作扩损」？",
+      "tone": "blue"
+    },
+    {
+      "id": "c_lock",
+      "kind": "choice",
+      "label": "路线 A：自锁破冰与带外演练",
+      "detail": "精读 PM-01 -> PM-04 -> PM-06 -> PM-14 -> PM-18 -> PM-20 -> PM-21，核查 OBS-05 与 PLT-08",
+      "tone": "red"
+    },
+    {
+      "id": "c_over",
+      "kind": "choice",
+      "label": "路线 B：过载亚稳态与止血回滚",
+      "detail": "精读 PM-02 -> PM-05 -> PM-08 -> PM-09 -> PM-13 -> PM-19，对照 CTL-03/07/13 与 SRE-09",
+      "tone": "amber"
+    },
+    {
+      "id": "q3",
+      "kind": "question",
+      "label": "架构评审聚焦「物理多活与数据韧性」还是「云原生舰队与 AI 推理」？",
+      "tone": "purple"
+    },
+    {
+      "id": "c_dr",
+      "kind": "choice",
+      "label": "路线 C：多活故障域与数据零丢失",
+      "detail": "精读 PM-07 -> PM-11 -> PM-12 -> PM-15 -> PM-16 -> PM-17，对照 DATA-05/06/10 与 FAC-11",
+      "tone": "teal"
+    },
+    {
+      "id": "c_ai",
+      "kind": "choice",
+      "label": "路线 D：多云底座与 AI 静默劣化",
+      "detail": "精读 PM-03 -> PM-10 -> PM-20 -> PM-21 -> PM-22，对照 AI-14/15/24、CTL-15 与 PLT-09/19",
+      "tone": "green"
+    }
+  ],
+  "edges": [
+    {
+      "from": "q1",
+      "to": "q2",
+      "label": "值班排障 / 桌面演练",
+      "tone": "blue"
+    },
+    {
+      "from": "q1",
+      "to": "q3",
+      "label": "架构评审 / 专项治理",
+      "tone": "purple"
+    },
+    {
+      "from": "q2",
+      "to": "c_lock",
+      "label": "怕失明与远程锁死",
+      "tone": "red"
+    },
+    {
+      "from": "q2",
+      "to": "c_over",
+      "label": "怕重试雪崩与误回滚",
+      "tone": "amber"
+    },
+    {
+      "from": "q3",
+      "to": "c_dr",
+      "label": "多活 / 备份 / 物理共因",
+      "tone": "teal"
+    },
+    {
+      "from": "q3",
+      "to": "c_ai",
+      "label": "跨云 / K8s / LLM 推理",
+      "tone": "green"
+    }
+  ],
+  "note": "团队桌面演练建议每次任选 1 篇 PM-NN：遮盖第 3–4 章，仅按第 2 章逐分钟信号推演 45 分钟，再对照反事实推演与对应 SRE 正传章节复盘。"
+}

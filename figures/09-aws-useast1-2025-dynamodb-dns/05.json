@@ -1,0 +1,59 @@
+{
+  "type": "evolution_chain",
+  "width": 1160,
+  "cols": 2,
+  "title": "五段异步控制回路依次接棒放大，把一次 DNS 竞态拖成 14h32m 全区中断与 28h17m 长尾",
+  "subtitle": "每一层的原始设计都在常态下提升可用性或自动化效率，却在「上游停摆 -> 恢复积压」的相变点接连失稳",
+  "steps": [
+    {
+      "era": "第 1 棒 · 06:48–09:40 UTC（2h52m）",
+      "title": "DynamoDB DNS 竞态与 15 min 负缓存拖尾",
+      "problem": "大规模异构负载均衡机队需高频更新数十万条 DNS 记录以应对扩容与故障",
+      "breakthrough": "DNS Planner + 3-AZ 独立 Enactor 自动经 Route 53 事务刷新并清理旧计划",
+      "new_pain": "一次性新旧校验漏拦延迟写，清理删光区域端点 IP；09:25 人工修复后仍受 15 min 缓存排空约束",
+      "tone": "red"
+    },
+    {
+      "era": "第 2 棒 · 09:25–12:28 UTC（3h03m）",
+      "title": "EC2 DWFM 租约惊群与零吞吐拥塞崩塌",
+      "problem": "EC2 控制面须掌握每台物理宿主机健康与实例生命周期状态",
+      "breakthrough": "DWFM 借助 DynamoDB 每数分钟刷新宿主机租约；无租约节点不接受新实例调度",
+      "new_pain": "上游停摆致全区租约过期；09:25 恢复瞬间重建惊群触发 109 min 拥塞崩塌，靠限流+重启 74 min 排空",
+      "tone": "purple"
+    },
+    {
+      "era": "第 3 棒 · 12:28–17:36 UTC（5h08m）",
+      "title": "Network Manager 积压与半就绪实例放行",
+      "problem": "新老 EC2 实例变更需向 VPC 与网络设备异步下发路由和 ENI 状态",
+      "breakthrough": "Network Manager 集中异步收敛全区网络配置，实现弹性扩缩解耦",
+      "new_pain": "数小时积压令传播延迟在 13:21 激增；新实例已起但网络未就绪，EC2 新启动受阻累计达 8h11m",
+      "tone": "blue"
+    },
+    {
+      "era": "第 4/5 棒 · 12:30–次日 11:05 UTC",
+      "title": "NLB 探活抖动切区与跨服务二次雪崩",
+      "problem": "单节点或单 AZ 故障需由负载均衡探活自动摘除，避免持续黑洞",
+      "breakthrough": "NLB 分布式健康检查自动将异常节点与 AZ 从 DNS 移除并转移流量",
+      "new_pain": "半就绪新实例诱发失败/健康交替抖动，压垮探活并误摘健康 AZ，引发 Lambda/Connect/STS 二波故障与 Redshift 28h17m 长尾",
+      "tone": "teal"
+    }
+  ],
+  "sticky_notes": [
+    {
+      "title": "时间放大倍数（一手锚点）",
+      "text": "DynamoDB 根因仅 172 min，全区主事件被下游接力放大 5.07x 至 872 min（14h32m），Redshift 替换长尾达 1,697 min（28h17m）。",
+      "tone": "red"
+    },
+    {
+      "title": "队列算术（示意）",
+      "text": "Network Manager 若净排空余量仅 400 ops/min，120,000 条积压需 300 min（5.0 h）排干，与实测 308 min 高度吻合。",
+      "tone": "blue"
+    },
+    {
+      "title": "NLB 切区过载（示意）",
+      "text": "3-AZ 集群基线负载 65%：误摘 1 个 AZ 负载升至 97.5%，误摘 2 个 AZ 飙至 195%；加 25% 速度控制封顶可压在 86.7%。",
+      "tone": "teal"
+    }
+  ],
+  "note": "本图呈现「根因短、级联长」的典型云底座雪崩特征：四个下游子系统把 2h52m 的上游中断放大了 5 倍以上。"
+}

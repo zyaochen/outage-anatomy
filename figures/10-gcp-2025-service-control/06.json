@@ -1,0 +1,97 @@
+{
+  "type": "decision_tree",
+  "title": "控制面策略推送与跨云存储迁移的三问防线选型树",
+  "subtitle": "逐层拷问全局同步半径、双闸门防御与恢复/迁移冗余，定位高危架构反模式与工程落点",
+  "badge": "架构选型",
+  "width": 1160,
+  "nodes": [
+    {
+      "id": "q1",
+      "kind": "question",
+      "label": "配额/配置数据是否全局秒级复制？",
+      "detail": "检查是否存在共享 Spanner 或全局配置总线",
+      "tone": "blue"
+    },
+    {
+      "id": "r1",
+      "kind": "recommend",
+      "label": "区域细胞化自治 + 静态稳定兜底",
+      "detail": "数据与代码同域灰度，单区故障不跨区扩散",
+      "tone": "green"
+    },
+    {
+      "id": "q2",
+      "kind": "question",
+      "label": "写前校验、空值容错与 Flag 是否齐备？",
+      "detail": "确认能否拒绝脏数据并按区域分波开启",
+      "tone": "amber"
+    },
+    {
+      "id": "a1",
+      "kind": "antipattern",
+      "label": "高危毒丸通道：单条空字段瞬杀全球",
+      "detail": "仅靠代码灰度无法覆盖潜伏分支（本次 GCP 根因）",
+      "tone": "red"
+    },
+    {
+      "id": "q3",
+      "kind": "question",
+      "label": "恢复有抖动退避且下游保持 M>=2 冗余？",
+      "detail": "核查重负载区重启峰值与跨云迁移重叠窗口",
+      "tone": "purple"
+    },
+    {
+      "id": "a2",
+      "kind": "antipattern",
+      "label": "二次惊群自锁 + 跨云迁移低谷放大",
+      "detail": "止血期击穿数据库，下游单点连坐（us-central1 & KV）",
+      "tone": "red"
+    },
+    {
+      "id": "r2",
+      "kind": "recommend",
+      "label": "Full Jitter 错峰 + 重叠双活 + 独立观测",
+      "detail": "同步保住恢复面、跨云面与独立状态页通告链路",
+      "tone": "green"
+    }
+  ],
+  "edges": [
+    {
+      "from": "q1",
+      "to": "r1",
+      "label": "否·已按区域隔离",
+      "tone": "green"
+    },
+    {
+      "from": "q1",
+      "to": "q2",
+      "label": "是·全局共享表",
+      "tone": "amber"
+    },
+    {
+      "from": "q2",
+      "to": "a1",
+      "label": "否·缺防护闸门",
+      "tone": "red"
+    },
+    {
+      "from": "q2",
+      "to": "q3",
+      "label": "是·具备双闸门",
+      "tone": "blue"
+    },
+    {
+      "from": "q3",
+      "to": "a2",
+      "label": "否·同步重启/单云",
+      "tone": "red"
+    },
+    {
+      "from": "q3",
+      "to": "r2",
+      "label": "是·韧性全闭环",
+      "tone": "green"
+    }
+  ],
+  "note": "对应 SRE 正传落点：CTL-13/CTL-16（毒丸与开关）、CTL-07（退避）、PLT-19/EDGE-10（跨云与边缘状态）、OBS-05（元观测）。"
+}

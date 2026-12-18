@@ -1,0 +1,55 @@
+{
+  "type": "evolution_chain",
+  "width": 1140,
+  "cols": 2,
+  "badge": "四级级联放大",
+  "title": "从 50 节点到 5,000 节点，尺度相关缺陷经四级放大演变为 4 h 22 min 全局停摆",
+  "subtitle": "单一配置缺陷穿过测试盲区、平方级负载、缓存遮蔽与自锁恢复四道关卡，逐级抬升爆炸半径与恢复时间",
+  "steps": [
+    {
+      "era": "第 1 级 · 测试失真",
+      "title": "50 节点 Staging 完全隐形",
+      "problem": "12-10 在小型 Staging 集群验证，单次 LIST 仅 ~7.8 MiB",
+      "breakthrough": "全集群轮询仅 0.38 GiB（0.013 GiB/s），指标全绿放行",
+      "new_pain": "O(N^2) 尺度敏感缺陷顺利合入主干（22:23 UTC）",
+      "tone": "blue"
+    },
+    {
+      "era": "第 2 级 · 平方爆炸",
+      "title": "5,000 节点触发 10,000x 放大",
+      "problem": "节点数扩 100 倍，每节点查询体积与并发均扩 100 倍",
+      "breakthrough": "单轮序列化暴增至 3,815 GiB，127 GiB/s 远超 API 吞吐",
+      "new_pain": "API Server 堆内存 458 GiB 触发 OOM 循环，etcd 锁死",
+      "tone": "red"
+    },
+    {
+      "era": "第 3 级 · 延迟遮蔽",
+      "title": "20 分钟 DNS 缓存盲推全网",
+      "problem": "29 分钟全量推送期间，节点 DNS 缓存仍返回有效旧地址",
+      "breakthrough": "23:13 首次告警时约 76% 集群已中毒，23:20 达 100%",
+      "new_pain": "23:40 缓存集中过期，ChatGPT/API/Sora 同步断崖雪崩",
+      "tone": "amber"
+    },
+    {
+      "era": "第 4 级 · 恢复自锁",
+      "title": "回滚依赖已被打死的控制面",
+      "problem": "卸载遥测需访问 K8s API，但管理流量与风暴同池争抢",
+      "breakthrough": "被迫执行缩节点 + 封非管理流量 + 扩 API 三路破冰",
+      "new_pain": "首集群耗时 80 min 恢复，全网完全复原拉长至 262 min",
+      "tone": "purple"
+    }
+  ],
+  "sticky_notes": [
+    {
+      "title": "定量复算口径",
+      "text": "50 vs 5,000 节点吞吐/内存数值取自 spec/calc/21.py 示意模型，29m/20m/80m/262m 为官方复盘实测",
+      "tone": "amber"
+    },
+    {
+      "title": "核心教训",
+      "text": "缓存让系统在 20 分钟内显得正常，却把局部故障放大为全球数百集群共因宕机",
+      "tone": "red"
+    }
+  ],
+  "note": "串联 OpenAI 官方时间线与 spec/calc/21.py 模型 1/2/3 的跨层因果量化结果。"
+}

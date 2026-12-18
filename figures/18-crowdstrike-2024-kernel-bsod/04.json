@@ -1,0 +1,119 @@
+{
+  "type": "state_machine",
+  "title": "boot-start 驱动早于网络栈加载，把单次通道文件缺陷放大为不可远程自愈的死循环",
+  "subtitle": "红色回路展示 2024-07-19 真实自锁路径；绿色分支展示增加启动崩溃计数或用户态隔离后的自动脱困路径",
+  "badge": "自锁状态机",
+  "width": 1140,
+  "row_height": 168,
+  "states": [
+    {
+      "id": "boot",
+      "label": "1. BIOS / Windows 启动",
+      "sub": "加载 boot-start 驱动",
+      "row": 0,
+      "col": 0,
+      "tone": "blue",
+      "icon": "server"
+    },
+    {
+      "id": "load291",
+      "label": "2. csagent.sys 读 291",
+      "sub": "Ring 0 加载本地磁盘规则",
+      "row": 0,
+      "col": 1,
+      "tone": "amber",
+      "icon": "bolt"
+    },
+    {
+      "id": "bsod",
+      "label": "3. IPC 触发越界 BSOD",
+      "sub": "内核崩溃强制重启",
+      "row": 0,
+      "col": 2,
+      "tone": "red",
+      "icon": "crash"
+    },
+    {
+      "id": "winre",
+      "label": "4. 人工进 WinRE / Safe Mode",
+      "sub": "输 48 位 BitLocker 密钥删文件",
+      "row": 1,
+      "col": 2,
+      "tone": "purple",
+      "icon": "clock"
+    },
+    {
+      "id": "bypass",
+      "label": "5. 连续 3 次崩溃安全跳过",
+      "sub": "反事实护栏：禁用新通道文件",
+      "row": 1,
+      "col": 1,
+      "tone": "green",
+      "icon": "crown"
+    },
+    {
+      "id": "online",
+      "label": "6. 网络栈就绪并自愈",
+      "sub": "在线拉取已撤回的新版本",
+      "row": 1,
+      "col": 0,
+      "tone": "green",
+      "icon": "server"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "boot",
+      "to": "load291",
+      "label": "早于网络栈启动",
+      "tone": "amber"
+    },
+    {
+      "from": "load291",
+      "to": "bsod",
+      "label": "首个 OS IPC 解引用 ptr[20]",
+      "tone": "red"
+    },
+    {
+      "from": "bsod",
+      "to": "boot",
+      "label": "无计数：重启仍读坏文件（死循环）",
+      "tone": "red",
+      "curve": -105
+    },
+    {
+      "from": "bsod",
+      "to": "winre",
+      "label": "连续崩溃落入恢复界面",
+      "tone": "purple"
+    },
+    {
+      "from": "winre",
+      "to": "online",
+      "label": "手工删 C-00000291*.sys",
+      "tone": "purple",
+      "curve": 75
+    },
+    {
+      "from": "load291",
+      "to": "bypass",
+      "label": "计次 >= 3（反事实防线）",
+      "tone": "green",
+      "style": "dashed"
+    },
+    {
+      "from": "bypass",
+      "to": "online",
+      "label": "跳过 291，网络栈正常拉起",
+      "tone": "green",
+      "style": "dashed"
+    }
+  ],
+  "guards_title": "打破启动自锁的工程不变量（Safety Guards）",
+  "guards": [
+    "启动健康票据：驱动在网络栈就绪并确认健康前记为未完成，连续 3 次未完成即自动旁路最近更新的通道文件",
+    "权限最小化：将高频规则解释器迁出 Ring 0 至用户态（Ring 3）或受验证沙箱，确保规则异常绝不拖垮内核",
+    "数据面静态稳定：任何远端热更下发都不得破坏宿主机完成启动与连接回滚通道的能力"
+  ],
+  "note": "实线为 2024-07-19 真实演化路径；虚线为第 3 章与第 4 章定量推演的自动破环护栏。"
+}

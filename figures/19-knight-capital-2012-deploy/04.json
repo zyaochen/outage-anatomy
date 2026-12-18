@@ -1,0 +1,71 @@
+{
+  "type": "evolution_chain",
+  "width": 1160,
+  "cols": 3,
+  "badge": "九年隐患累积",
+  "title": "四笔跨九年的工程债在开盘瞬间对齐：任何一环被清偿都不会发生 4.6 亿美元事故",
+  "subtitle": "从 2003 年懒删死代码到 2012 年 8 月 1 日实盘盲查，技术债以乘法而非加法叠加",
+  "steps": [
+    {
+      "era": "2003 年",
+      "title": "停用不删死代码",
+      "problem": "Power Peg 退出业务但仍驻留 SMARS 代码库",
+      "breakthrough": "仅通过上层关闭调用入口，省去清理与回归成本",
+      "new_pain": "可被调用的僵尸路径长期潜伏在生产二进制中",
+      "tone": "slate"
+    },
+    {
+      "era": "2005 年",
+      "title": "重构破坏刹车且未重测",
+      "problem": "SMARS 优化累计成交跟踪，将停单函数前移",
+      "breakthrough": "现役路由路径跑通测试，快速交付主线优化",
+      "new_pain": "休眠的 Power Peg 彻底失去母单满额停机条件",
+      "tone": "amber"
+    },
+    {
+      "era": "2012-07-27",
+      "title": "复用旧标志 + 人工漏发 1 台",
+      "problem": "赶工 8/1 NYSE RLP 上线，手工拷贝 8 台服务器",
+      "breakthrough": "复用了原 Power Peg 激活标志位，节省协议改动",
+      "new_pain": "漏掉第 8 台且无复核，集群进入致命混布态",
+      "tone": "red"
+    },
+    {
+      "era": "08-01 12:01 UTC",
+      "title": "97 封预警邮件沉没",
+      "problem": "系统开盘前连续发出 97 封 Power Peg disabled 邮件",
+      "breakthrough": "日志邮件默认抄送邮箱，未分级为 P1 强提醒",
+      "new_pain": "白白浪费 89 分钟零损失排障窗口",
+      "tone": "amber"
+    },
+    {
+      "era": "08-01 13:30 UTC",
+      "title": "无硬熔断下的实盘盲查",
+      "problem": "无交易前数量/资金硬断路器，无书面应急规程",
+      "breakthrough": "开盘流量以每分钟超千万美元速率持续失血",
+      "new_pain": "误卸载 7 台新版 RLP，把失控从 1/8 扩成 8/8",
+      "tone": "red"
+    },
+    {
+      "era": "08-01 14:15 UTC",
+      "title": "45 分钟资本穿透",
+      "problem": "154 只股票 400 万+成交、3.97 亿+股、66.5 亿美元毛敞口",
+      "breakthrough": "最终停掉 SMARS 止血，但实现亏损超 4.6 亿美元",
+      "new_pain": "濒临破产被收购，遭 SEC 依据 Rule 15c3-5 首罚 1200 万美元",
+      "tone": "purple"
+    }
+  ],
+  "sticky_notes": [
+    {
+      "title": "瑞士奶酪对齐律",
+      "text": "九年间的四笔懒账彼此独立，但「标志位复用」充当了把 2003 死代码、2005 坏刹车与 2012 漏发串成一条因果链的引信。",
+      "tone": "amber"
+    },
+    {
+      "title": "监管分水岭",
+      "text": "这是 SEC 依据 Rule 15c3-5 市场准入规则作出的首宗执法案，迫使整个华尔街把交易前风控从软监控升级为硬熔断。",
+      "tone": "blue"
+    }
+  ],
+  "note": "所有年代、数量与处罚口径均来自 SEC Exchange Act Release No. 70694。"
+}

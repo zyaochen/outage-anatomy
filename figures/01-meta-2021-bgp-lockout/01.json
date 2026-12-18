@@ -1,0 +1,117 @@
+{
+  "type": "quorum_ring",
+  "mode": "gossip",
+  "width": 1120,
+  "body_height": 470,
+  "title": "骨干网同时承载数据面、带外通道与内部工具，埋下全域共因失联隐患",
+  "subtitle": "2021-10-04 事发前拓扑逻辑：四个看似独立的平面在底层收敛到同一骨干网与 AS32934 权威 DNS",
+  "nodes": [
+    {
+      "id": "bb",
+      "label": "全球私有骨干网",
+      "tag": "CBB / EBB 跨洲光纤",
+      "x": 0.30,
+      "y": 0.48,
+      "tone": "red",
+      "icon": "bolt"
+    },
+    {
+      "id": "dc",
+      "label": "大型计算数据中心",
+      "tag": "核心存储/计算/数十 MW 负载",
+      "x": 0.13,
+      "y": 0.22,
+      "tone": "blue",
+      "icon": "server"
+    },
+    {
+      "id": "edge",
+      "label": "边缘 POP 与权威 DNS",
+      "tag": "AS32934 Anycast BGP",
+      "x": 0.50,
+      "y": 0.22,
+      "tone": "teal",
+      "icon": "server"
+    },
+    {
+      "id": "oob",
+      "label": "主运维与带外管理",
+      "tag": "共享骨干连通性",
+      "x": 0.13,
+      "y": 0.76,
+      "tone": "amber",
+      "icon": "clock"
+    },
+    {
+      "id": "tools",
+      "label": "内部排障与协作工具",
+      "tag": "依赖内部域名解析",
+      "x": 0.50,
+      "y": 0.76,
+      "tone": "purple",
+      "icon": "server"
+    }
+  ],
+  "groups": [
+    {
+      "label": "共因故障域：骨干断链即同步瘫痪",
+      "members": ["bb", "dc", "oob", "tools"],
+      "tone": "red",
+      "dashed": true
+    }
+  ],
+  "edges": [
+    {
+      "from": "dc",
+      "to": "bb",
+      "label": "跨区复制",
+      "tone": "blue"
+    },
+    {
+      "from": "edge",
+      "to": "bb",
+      "label": "探活失败即撤 BGP",
+      "tone": "amber"
+    },
+    {
+      "from": "oob",
+      "to": "bb",
+      "label": "远程通道",
+      "tone": "amber",
+      "style": "dashed"
+    },
+    {
+      "from": "tools",
+      "to": "edge",
+      "label": "DNS 依赖",
+      "tone": "purple",
+      "style": "dashed",
+      "curve": -36
+    },
+    {
+      "from": "tools",
+      "to": "bb",
+      "label": "控制面流量",
+      "tone": "red",
+      "style": "dashed"
+    }
+  ],
+  "side_notes": [
+    {
+      "title": "隐性耦合 #1：权威 DNS 反向绑死骨干",
+      "text": "边缘权威 DNS 节点一旦探测不到核心 DC，就会主动撤回 BGP 前缀，本意防局部黑洞，却在全域断链时把域名从公网抹除。",
+      "tone": "amber"
+    },
+    {
+      "title": "隐性耦合 #2：带外与内部工具未独立",
+      "text": "主运维路径与带外网络随骨干一并失联，依赖内部域名的诊断与协作工具同步瘫痪，迫使工程师赶赴现场物理抢修。",
+      "tone": "red"
+    },
+    {
+      "title": "隐性耦合 #3：单道审计防线无爆炸半径封顶",
+      "text": "容量评估命令由集中系统全网下发，审计工具缺陷漏拦后，缺乏分平面灰度与路由侧最大撤回熔断。",
+      "tone": "purple"
+    }
+  ],
+  "note": "依据 Meta Engineering 2021-10-05 复盘与 Express Backbone 公开架构整理；虚线表示平时隐蔽、事故时暴露的恢复期循环依赖。"
+}

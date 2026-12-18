@@ -1,0 +1,146 @@
+{
+  "type": "spacetime",
+  "title": "从滥用潮到误删主库：18 小时故障全栈时序与五道防线逐一落空",
+  "subtitle": "时间轴按官方复盘近似 UTC 锚点还原（±17:20 / ±19:00 / ±23:00 / ±23:30 UTC 与次日 17:00–18:00 UTC）",
+  "badge": "全栈时序",
+  "width": 1200,
+  "lane_height": 108,
+  "nodes": [
+    {
+      "id": "abuse",
+      "label": "滥用潮与后台",
+      "role": "外部触发源",
+      "tone": "amber",
+      "icon": "bolt"
+    },
+    {
+      "id": "db1",
+      "label": "db1.cluster 主库",
+      "role": "PG 9.6 / 300 GB",
+      "tone": "red",
+      "icon": "crown"
+    },
+    {
+      "id": "db2",
+      "label": "db2.cluster 热备",
+      "role": "流复制备库",
+      "tone": "purple",
+      "icon": "server"
+    },
+    {
+      "id": "ops",
+      "label": "运维终端操作",
+      "role": "多窗排障",
+      "tone": "blue",
+      "icon": "clock"
+    },
+    {
+      "id": "bak",
+      "label": "五道备份与 Staging",
+      "role": "恢复防线",
+      "tone": "green",
+      "icon": "server"
+    }
+  ],
+  "events": [
+    {
+      "node": "bak",
+      "t": 6,
+      "label": "17:20 手工 LVM 快照",
+      "tone": "blue",
+      "kind": "dot"
+    },
+    {
+      "node": "db2",
+      "t": 25,
+      "label": "WAL 过期流复制断链",
+      "tone": "red",
+      "kind": "crash"
+    },
+    {
+      "node": "db1",
+      "t": 40,
+      "t2": 52,
+      "label": "调参重启撞信号量上限",
+      "tone": "amber",
+      "kind": "gc_pause",
+      "pos": "above"
+    },
+    {
+      "node": "db1",
+      "t": 71,
+      "label": "±23:30 删约 300 GB",
+      "tone": "red",
+      "kind": "crash"
+    }
+  ],
+  "messages": [
+    {
+      "from": "abuse",
+      "to": "db1",
+      "t1": 14,
+      "t2": 18,
+      "label": "垃圾注册+硬删误标账号",
+      "tone": "amber"
+    },
+    {
+      "from": "ops",
+      "to": "db2",
+      "t1": 31,
+      "t2": 35,
+      "label": "清空备库重拉",
+      "tone": "purple"
+    },
+    {
+      "from": "db2",
+      "to": "db1",
+      "t1": 54,
+      "t2": 59,
+      "label": "pg_basebackup 静默等",
+      "tone": "slate",
+      "dashed": true
+    },
+    {
+      "from": "ops",
+      "to": "db1",
+      "t1": 64,
+      "t2": 68,
+      "label": "误敲 rm -rf 删 300 GB",
+      "tone": "red"
+    },
+    {
+      "from": "ops",
+      "to": "bak",
+      "t1": 78,
+      "t2": 82,
+      "label": "S3 空/Azure 漏配",
+      "tone": "red",
+      "lost": true
+    },
+    {
+      "from": "bak",
+      "to": "db1",
+      "t1": 87,
+      "t2": 95,
+      "label": "跨网回拷+找回 webhook（约 18h）",
+      "tone": "green"
+    }
+  ],
+  "callouts": [
+    {
+      "node": "bak",
+      "t": 12,
+      "text": "原本仅为测负载均衡，意外成唯一救命稻草",
+      "side": "bottom",
+      "tone": "blue"
+    },
+    {
+      "node": "ops",
+      "t": 62,
+      "text": "误认旧目录卡住同步，未核对主机名",
+      "side": "bottom",
+      "tone": "red"
+    }
+  ],
+  "note": "官方复盘披露 ±17:20 快照、±19:00 负载攀升、±23:00 断链、±23:30 误删（约 60 Mbps 限速回拷约 18h 至次日 17:00/18:00 UTC）；约 4.5 GB 残留出自当晚公开事故文档。"
+}

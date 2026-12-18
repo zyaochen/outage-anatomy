@@ -1,0 +1,86 @@
+{
+  "type": "log_tape",
+  "width": 1160,
+  "title": "一次性新鲜度校验遇上长尾重试延迟，旧计划覆盖新计划后被清理进程当场删除",
+  "subtitle": "3-AZ DNS Enactor 并发交错切片：无提交期 Fencing Token 与活跃引用锁，把局部延迟放大为全局空解析",
+  "panels": [
+    {
+      "label": "阶段 A · 停顿前的正常开工（t = T0）",
+      "callout": "Enactor 1 开工前做完一次性新鲜度检查（g100 > g99），随后在多个端点事务冲突中陷入长尾重试停顿",
+      "replicas": [
+        {
+          "label": "DNS Planner",
+          "role": "持续产新代",
+          "icon": "clock",
+          "tone": "blue",
+          "entries": [
+            {"idx": "g100", "term": "T0", "cmd": "IP 集合 v100", "state": "committed"},
+            {"idx": "g101", "term": "T0+1m", "cmd": "IP 集合 v101", "state": "normal"},
+            {"idx": "...", "term": "递增", "cmd": "多代连续演进", "state": "normal"},
+            {"idx": "g112", "term": "T0+12m", "cmd": "最新计划 v112", "state": "committed"}
+          ]
+        },
+        {
+          "label": "Enactor 1 (AZ-a)",
+          "role": "重试停顿中",
+          "icon": "zzz",
+          "tone": "amber",
+          "entries": [
+            {"idx": "check", "term": "一次性", "cmd": "g100 > g99 通过", "state": "committed"},
+            {"idx": "ep-1..k", "term": "重试", "cmd": "事务阻塞高延迟", "state": "conflict"},
+            {"idx": "regional", "term": "待写", "cmd": "持有过期 g100", "state": "ghost"}
+          ]
+        },
+        {
+          "label": "Enactor 2 (AZ-b)",
+          "role": "快速推进",
+          "icon": "bolt",
+          "tone": "green",
+          "entries": [
+            {"idx": "check", "term": "一次性", "cmd": "g112 > g111 通过", "state": "committed"},
+            {"idx": "all-ep", "term": "原子写", "cmd": "全端点切至 g112", "state": "committed"},
+            {"idx": "cleanup", "term": "待触发", "cmd": "扫描 <= g102 旧代", "state": "normal"}
+          ]
+        }
+      ]
+    },
+    {
+      "label": "阶段 B · 致命 TOCTOU 交错与空记录自锁（2025-10-20 06:48 UTC）",
+      "callout": "Enactor 1 跳过提交期代际校验将 g100 覆写到区域端点，Enactor 2 清理任务随即删掉 g100，Route 53 变空且自动修复彻底卡死",
+      "replicas": [
+        {
+          "label": "Enactor 1 (AZ-a)",
+          "role": "迟到覆写",
+          "icon": "crash",
+          "tone": "red",
+          "entries": [
+            {"idx": "regional", "term": "覆写!", "cmd": "旧计划 g100 覆盖 g112", "state": "conflict"},
+            {"idx": "guard", "term": "缺失", "cmd": "无提交期 CAS 拦截", "state": "ghost"}
+          ]
+        },
+        {
+          "label": "Enactor 2 (AZ-b)",
+          "role": "盲删旧代",
+          "icon": "bolt",
+          "tone": "red",
+          "entries": [
+            {"idx": "cleanup", "term": "判定", "cmd": "g100 远旧于 g112", "state": "conflict"},
+            {"idx": "delete", "term": "执行", "cmd": "删除 g100 全部 IP", "state": "conflict"}
+          ]
+        },
+        {
+          "label": "Route 53 端点",
+          "role": "权威空记录",
+          "icon": "crash",
+          "tone": "red",
+          "entries": [
+            {"idx": "RRset", "term": "06:48", "cmd": "0 个 IP（NODATA）", "state": "conflict"},
+            {"idx": "state", "term": "不一致", "cmd": "后续 Enactor 均卡死", "state": "conflict"},
+            {"idx": "fix", "term": "09:25", "cmd": "仅能人工介入重写", "state": "committed"}
+          ]
+        }
+      ]
+    }
+  ],
+  "note": "g100/g112 为机制示意代际编号，用于直观展示 AWS 复盘描述的「多代落后计划覆写 + 清理进程删除活跃计划」精确交错。"
+}

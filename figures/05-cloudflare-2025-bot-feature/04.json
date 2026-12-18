@@ -1,0 +1,119 @@
+{
+  "type": "state_machine",
+  "width": 1160,
+  "row_height": 205,
+  "title": "渐进更新制造 5 分钟好坏交替震荡，叠加状态页巧合将排障引入 DDoS 误区",
+  "subtitle": "状态机揭示为何一次数据库权限变更竟拖延 3 小时核心恢复，并衍生出调试 CPU 溢出与登录积压二阶故障",
+  "states": [
+    {
+      "id": "s0",
+      "label": "S0 常态双代运行",
+      "sub": "仅 default 可见 / <200 槽",
+      "row": 0,
+      "col": 0,
+      "tone": "green",
+      "icon": "server"
+    },
+    {
+      "id": "s1",
+      "label": "S1 5 min 锯齿震荡",
+      "sub": "11:20-13:00 抽中旧/新节点交替",
+      "row": 0,
+      "col": 1,
+      "tone": "amber",
+      "icon": "clock"
+    },
+    {
+      "id": "s2",
+      "label": "S2 误判 DDoS 认知陷阱",
+      "sub": "状态页巧合宕机 + Aisuru 先验",
+      "row": 0,
+      "col": 2,
+      "tone": "purple",
+      "icon": "bolt"
+    },
+    {
+      "id": "s3",
+      "label": "S3 全网稳态 5xx 平台",
+      "sub": "13:00-14:30 ~25M/s + 调试占 CPU",
+      "row": 1,
+      "col": 2,
+      "tone": "red",
+      "icon": "crash"
+    },
+    {
+      "id": "s4",
+      "label": "S4 停发注旧与代理重启",
+      "sub": "14:24-14:30 核心恢复 + 长尾重启",
+      "row": 1,
+      "col": 1,
+      "tone": "teal",
+      "icon": "server"
+    },
+    {
+      "id": "s5",
+      "label": "S5 登录积压二次降级",
+      "sub": "14:40-15:30 扩容并发后 17:06 全稳",
+      "row": 1,
+      "col": 0,
+      "tone": "blue",
+      "icon": "clock"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "s0",
+      "to": "s1",
+      "label": "11:05 渐进授予 r0 权限",
+      "tone": "amber",
+      "curve": -16
+    },
+    {
+      "from": "s1",
+      "to": "s2",
+      "label": "间歇自愈+状态页离线",
+      "tone": "purple",
+      "curve": -16
+    },
+    {
+      "from": "s2",
+      "to": "s3",
+      "label": "全部 ClickHouse 更新完毕",
+      "tone": "red",
+      "curve": 180
+    },
+    {
+      "from": "s3",
+      "to": "s3",
+      "label": "每 5 min 重写毒丸+调试抢 CPU",
+      "tone": "red"
+    },
+    {
+      "from": "s3",
+      "to": "s4",
+      "label": "13:37 定界 -> 14:24 停发回滚",
+      "tone": "teal",
+      "curve": 18
+    },
+    {
+      "from": "s4",
+      "to": "s5",
+      "label": "Turnstile 恢复放行积压重试",
+      "tone": "blue",
+      "curve": 18
+    },
+    {
+      "from": "s5",
+      "to": "s0",
+      "label": "控制面扩容+残余服务重启",
+      "tone": "green",
+      "curve": -28
+    }
+  ],
+  "guards": [
+    "防线 A（数据与配置）：元数据查询显式限定 database，且把内部生成配置按不可信外部输入做模式与行数校验",
+    "防线 B（边缘运行时）：禁止生产路径裸 .unwrap()，解析失败执行 fail stale（保留旧版好配置）并限流错误栈采集",
+    "防线 C（发布与止血）：采用 Snapstone/HMD 分阶段健康介导推送 + 一键全局 Kill Switch 切断毒丸自动生成"
+  ],
+  "note": "S3 顶部自环刻画双层放大：一方面 5 分钟任务持续用坏文件覆盖队列，另一方面未采样错误调试增强把正常流量的边缘 CPU 一起拖高。"
+}

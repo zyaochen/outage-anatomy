@@ -1,0 +1,109 @@
+{
+  "type": "state_machine",
+  "title": "冷启动时序掩盖了 systemd 热重启清空 Cilium 策略路由",
+  "subtitle": "新开节点与重启机器永远按先 networkd 后 Cilium 执行，唯独在线热更新反序触发默认路由清空",
+  "badge": "隐性竞态",
+  "width": 1140,
+  "row_height": 175,
+  "states": [
+    {
+      "id": "boot",
+      "label": "冷启动初始化",
+      "sub": "networkd 先于 Cilium",
+      "row": 0,
+      "col": 0,
+      "tone": "slate",
+      "icon": "clock"
+    },
+    {
+      "id": "healthy",
+      "label": "策略路由完整",
+      "sub": "Cilium 写入 ip rule",
+      "row": 0,
+      "col": 1,
+      "tone": "green",
+      "icon": "server"
+    },
+    {
+      "id": "upgrade",
+      "label": "在线安全热更新",
+      "sub": "06:00 UTC 触发补丁",
+      "row": 0,
+      "col": 2,
+      "tone": "amber",
+      "icon": "bolt"
+    },
+    {
+      "id": "wiped",
+      "label": "外部规则被清空",
+      "sub": "ManageForeign 默认开",
+      "row": 1,
+      "col": 2,
+      "tone": "red",
+      "icon": "crash"
+    },
+    {
+      "id": "blackhole",
+      "label": "回程流量黑洞",
+      "sub": "错走默认网卡遭云丢弃",
+      "row": 1,
+      "col": 1,
+      "tone": "red",
+      "icon": "crash"
+    },
+    {
+      "id": "recover",
+      "label": "整机重启重建",
+      "sub": "恢复正向初始化顺序",
+      "row": 1,
+      "col": 0,
+      "tone": "blue",
+      "icon": "server"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "boot",
+      "to": "healthy",
+      "label": "Cilium 后启动写入",
+      "tone": "green"
+    },
+    {
+      "from": "healthy",
+      "to": "upgrade",
+      "label": "apt-daily-upgrade",
+      "tone": "amber"
+    },
+    {
+      "from": "upgrade",
+      "to": "wiped",
+      "label": "networkd 原地重启",
+      "tone": "red"
+    },
+    {
+      "from": "wiped",
+      "to": "blackhole",
+      "label": "策略路由规则丢失",
+      "tone": "red"
+    },
+    {
+      "from": "blackhole",
+      "to": "recover",
+      "label": "SSH 与 API 全断",
+      "tone": "blue"
+    },
+    {
+      "from": "recover",
+      "to": "boot",
+      "label": "云平台强制重启/替换",
+      "tone": "blue"
+    }
+  ],
+  "guards_title": "打破隐性启动竞态的三条不变量",
+  "guards": [
+    "显式设置 ManageForeignRoutingPolicyRules=no 与 ManageForeignRoutes=no，禁止 networkd 接管 CNI 规则",
+    "全面禁用生产节点 unattended-upgrades，所有 OS 与内核补丁必须经不可变镜像工厂重新烘焙",
+    "镜像 CI 必须覆盖热重启混沌验证（模拟守护进程独立重启），而非仅校验冷启动存活"
+  ],
+  "note": "systemd v248 起引入默认清理外部策略路由规则行为；Ubuntu 22.04 搭载 v249 成为本次跨云共因引爆点。"
+}

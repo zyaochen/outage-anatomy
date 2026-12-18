@@ -1,0 +1,107 @@
+{
+  "type": "state_machine",
+  "width": 1140,
+  "row_height": 175,
+  "title": "粘性会话把 16% 请求误路由放大为 30% 用户踩坑与 12.3 倍半数轮次崩坏",
+  "subtitle": "无状态路由下错误被多轮重试稀释，粘性亲和却把首轮误路由锁死为整场会话持续退化，撕裂社区口碑",
+  "badge": "放大机理",
+  "states": [
+    {
+      "id": "entry",
+      "label": "新会话首轮入口",
+      "sub": "Claude Code 多轮任务",
+      "row": 0,
+      "col": 0,
+      "tone": "blue",
+      "icon": "crown"
+    },
+    {
+      "id": "good_pool",
+      "label": "标准 200K 健康池",
+      "sub": "1-p 命中，体感完全正常",
+      "row": 0,
+      "col": 1,
+      "tone": "green",
+      "icon": "server"
+    },
+    {
+      "id": "bad_pool",
+      "label": "1M 错误上下文池",
+      "sub": "p=0.8%→16% 误入",
+      "row": 0,
+      "col": 2,
+      "tone": "red",
+      "icon": "crash"
+    },
+    {
+      "id": "split",
+      "label": "社区口碑两极撕裂",
+      "sub": "个体方差放大 10x (K=10)",
+      "row": 1,
+      "col": 1,
+      "tone": "amber",
+      "icon": "clock"
+    },
+    {
+      "id": "blind",
+      "label": "工程误判与延迟立项",
+      "sub": "内部抽检常落健康池",
+      "row": 1,
+      "col": 2,
+      "tone": "purple",
+      "icon": "zzz"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "entry",
+      "to": "good_pool",
+      "label": "概率 1-p（84%~99.2%）",
+      "tone": "green"
+    },
+    {
+      "from": "entry",
+      "to": "bad_pool",
+      "label": "短上下文误路由 p",
+      "tone": "red",
+      "curve": -55
+    },
+    {
+      "from": "good_pool",
+      "to": "good_pool",
+      "label": "粘性锁健康（s→1）",
+      "tone": "green"
+    },
+    {
+      "from": "bad_pool",
+      "to": "bad_pool",
+      "label": "粘性锁错池（10/10 轮退化）",
+      "tone": "red"
+    },
+    {
+      "from": "good_pool",
+      "to": "split",
+      "label": "「完全没变笨」阵营",
+      "tone": "teal"
+    },
+    {
+      "from": "bad_pool",
+      "to": "split",
+      "label": "「彻底不能用」阵营",
+      "tone": "red"
+    },
+    {
+      "from": "split",
+      "to": "blind",
+      "label": "30% 用户踩坑但复现率低",
+      "tone": "purple"
+    }
+  ],
+  "guards_title": "定量复算不变量（spec/calc/22.py，K=10 轮示意）",
+  "guards": [
+    "用户跨会话触达：峰值 16% 仅发起 2 次会话即达 29.44% 踩坑，24 次基线+1 次峰值达 30.73%",
+    "半数轮次崩坏（≥5/10 轮）：峰值期无状态仅 1.30%，纯粘性跃升至 16.00%（放大 12.3 倍）",
+    "口碑极化方差：纯粘性个体受损比例方差为 p(1-p)，是无状态 p(1-p)/K 的整整 K=10 倍"
+  ],
+  "note": "粘性路由原本为提升 KV Cache 命中率而设，在跨池误路由叠加时反转为故障放大器与复现屏障。"
+}

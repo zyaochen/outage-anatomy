@@ -1,0 +1,120 @@
+{
+  "type": "quorum_ring",
+  "mode": "gossip",
+  "width": 1140,
+  "body_height": 480,
+  "title": "俄勒冈三机房控制面表面多活，却经单机房 Kafka 与 ClickHouse 暗绑于 PDX-04",
+  "subtitle": "控制面 HA 跨三座机房部署，但隐性硬依赖 PDX-04 单点分析集群；全球边缘靠本地快照保持静态稳定",
+  "badge": "事发前拓扑",
+  "nodes": [
+    {
+      "id": "dc1",
+      "label": "俄勒冈机房 A",
+      "tag": "控制面 HA 1/3",
+      "angle": 215,
+      "r_scale": 0.92,
+      "tone": "blue",
+      "icon": "server"
+    },
+    {
+      "id": "dc2",
+      "label": "俄勒冈机房 B",
+      "tag": "控制面 HA 1/3",
+      "angle": 145,
+      "r_scale": 0.92,
+      "tone": "blue",
+      "icon": "server"
+    },
+    {
+      "id": "pdx_ha",
+      "label": "PDX-04 HA 区",
+      "tag": ">1/3 控制面 + 新产品",
+      "angle": 35,
+      "r_scale": 0.92,
+      "tone": "amber",
+      "icon": "crown"
+    },
+    {
+      "id": "pdx_ana",
+      "label": "PDX-04 分析集群",
+      "tag": "Kafka / ClickHouse 单点",
+      "angle": 325,
+      "r_scale": 0.92,
+      "tone": "red",
+      "icon": "crash"
+    },
+    {
+      "id": "edge",
+      "label": "全球边缘 PoP",
+      "tag": "本地配置快照零中断",
+      "angle": 270,
+      "r_scale": 0.96,
+      "tone": "green",
+      "icon": "bolt"
+    }
+  ],
+  "groups": [
+    {
+      "label": "控制面三机房 Active-Active 集群",
+      "members": ["dc1", "dc2", "pdx_ha"],
+      "tone": "blue"
+    },
+    {
+      "label": "PDX-04 同物理供电域（Flexential Tier III）",
+      "members": ["pdx_ha", "pdx_ana"],
+      "tone": "red"
+    }
+  ],
+  "edges": [
+    {
+      "from": "dc1",
+      "to": "dc2",
+      "label": "多活同步",
+      "tone": "blue"
+    },
+    {
+      "from": "dc1",
+      "to": "pdx_ana",
+      "label": "隐性硬依赖",
+      "tone": "red",
+      "dashed": true,
+      "curve": 28
+    },
+    {
+      "from": "dc2",
+      "to": "pdx_ana",
+      "label": "未演练断联",
+      "tone": "red",
+      "dashed": true,
+      "curve": -28
+    },
+    {
+      "from": "pdx_ha",
+      "to": "edge",
+      "label": "配置异步下发",
+      "tone": "green",
+      "dashed": true,
+      "curve": -35
+    },
+    {
+      "from": "edge",
+      "to": "pdx_ana",
+      "label": "边缘日志回传",
+      "tone": "amber",
+      "curve": 20
+    }
+  ],
+  "side_notes": [
+    {
+      "title": "演练盲区",
+      "text": "曾演练过拉黑机房 A/B 及切掉 PDX-04 的 HA 分区，唯独从未整座拉黑 PDX-04。",
+      "tone": "red"
+    },
+    {
+      "title": "静态稳定防线",
+      "text": "边缘 PoP 持本地不可变配置快照；控制面停摆 6h13m 期间代理、缓存、DNS、WAF 零中断。",
+      "tone": "green"
+    }
+  ],
+  "note": "依据 Cloudflare 2023-11-04 官方复盘整理：PDX-04 租用 Flexential 约 10% 容量，承载 >1/3 控制面、单点分析集群及未入 HA 的新产品。"
+}

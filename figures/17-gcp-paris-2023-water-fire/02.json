@@ -1,0 +1,208 @@
+{
+  "type": "spacetime",
+  "title": "一次租户漏水在 26 小时内如何沿物理与控制面穿透到全球控制台",
+  "subtitle": "2023-04-25 23:46 UTC 至 04-27 02:00 UTC 跨五层精确泳道（横轴为事件顺序坐标，标注官方精确 UTC）",
+  "badge": "全栈时间线",
+  "width": 1180,
+  "lane_height": 100,
+  "nodes": [
+    {
+      "id": "fac",
+      "label": "建筑1设施/消防",
+      "role": "水冷·UPS·电力",
+      "tone": "red",
+      "icon": "bolt"
+    },
+    {
+      "id": "ew9a",
+      "label": "ew9-a 计算/PD",
+      "role": "数据面集群",
+      "tone": "amber",
+      "icon": "server"
+    },
+    {
+      "id": "sp",
+      "label": "区域 Spanner",
+      "role": "2/3 在建筑1",
+      "tone": "purple",
+      "icon": "crown"
+    },
+    {
+      "id": "reg",
+      "label": "ew9 38 项服务",
+      "role": "IAM/PubSub/BQ",
+      "tone": "blue",
+      "icon": "server"
+    },
+    {
+      "id": "glb",
+      "label": "全球控制面",
+      "role": "Console/GCE API",
+      "tone": "teal",
+      "icon": "clock"
+    }
+  ],
+  "events": [
+    {
+      "node": "fac",
+      "t": 0.5,
+      "label": "23:46 租户漏水",
+      "tone": "amber",
+      "kind": "dot",
+      "pos": "above"
+    },
+    {
+      "node": "fac",
+      "t": 2.4,
+      "label": "02:14 烟雾 / 03:08 电池室告警",
+      "tone": "red",
+      "kind": "crash",
+      "pos": "above"
+    },
+    {
+      "node": "fac",
+      "t": 3.8,
+      "label": "05:45 耗水/05:51 令断电",
+      "tone": "red",
+      "kind": "dot",
+      "pos": "above"
+    },
+    {
+      "node": "fac",
+      "t": 4.6,
+      "t2": 7.6,
+      "label": "06:04–18:00 整楼断电与复燃管控",
+      "tone": "red",
+      "kind": "gc_pause",
+      "pos": "above"
+    },
+    {
+      "node": "ew9a",
+      "t": 1.6,
+      "t2": 3.0,
+      "label": "01:37–02:42 主动关停 58% VM",
+      "tone": "amber",
+      "kind": "gc_pause",
+      "pos": "below"
+    },
+    {
+      "node": "ew9a",
+      "t": 9.5,
+      "label": "次日 02:00 未淹水 PD 上线",
+      "tone": "green",
+      "kind": "dot",
+      "pos": "above"
+    },
+    {
+      "node": "sp",
+      "t": 4.9,
+      "label": "06:04 失多数派",
+      "tone": "red",
+      "kind": "crash",
+      "pos": "above"
+    },
+    {
+      "node": "sp",
+      "t": 8.1,
+      "label": "19:47 恢复多数派",
+      "tone": "green",
+      "kind": "dot",
+      "pos": "above"
+    },
+    {
+      "node": "reg",
+      "t": 5.3,
+      "t2": 8.4,
+      "label": "38 项服务控制面瘫痪",
+      "tone": "red",
+      "kind": "gc_pause",
+      "pos": "below"
+    },
+    {
+      "node": "reg",
+      "t": 8.8,
+      "label": "21:42 IAM→00:05 BQ 恢复",
+      "tone": "green",
+      "kind": "dot",
+      "pos": "above"
+    },
+    {
+      "node": "glb",
+      "t": 5.6,
+      "t2": 7.0,
+      "label": "06:15–10:38 全球控制台中断 4h23m",
+      "tone": "red",
+      "kind": "gc_pause",
+      "pos": "below"
+    }
+  ],
+  "messages": [
+    {
+      "from": "fac",
+      "to": "ew9a",
+      "t1": 0.9,
+      "t2": 1.4,
+      "label": "00:31 渗水告警",
+      "tone": "amber"
+    },
+    {
+      "from": "fac",
+      "to": "sp",
+      "t1": 4.6,
+      "t2": 4.9,
+      "label": "断电夺走 2/3 副本",
+      "tone": "red"
+    },
+    {
+      "from": "sp",
+      "to": "reg",
+      "t1": 5.0,
+      "t2": 5.3,
+      "label": "区域元数据停摆",
+      "tone": "red"
+    },
+    {
+      "from": "glb",
+      "to": "reg",
+      "t1": 5.6,
+      "t2": 6.1,
+      "label": "全区扇出超时失败",
+      "tone": "red",
+      "lost": true
+    },
+    {
+      "from": "glb",
+      "to": "reg",
+      "t1": 6.9,
+      "t2": 7.2,
+      "label": "10:38 摘除 ew9",
+      "tone": "green",
+      "dashed": true
+    },
+    {
+      "from": "sp",
+      "to": "reg",
+      "t1": 8.1,
+      "t2": 8.6,
+      "label": "逐层放行恢复",
+      "tone": "green"
+    }
+  ],
+  "callouts": [
+    {
+      "node": "fac",
+      "t": 6.2,
+      "text": "11:11 火势受控但复燃风险锁死现场至 18:00",
+      "side": "top",
+      "tone": "amber"
+    },
+    {
+      "node": "glb",
+      "t": 7.9,
+      "text": "摘区后全球先恢复，巴黎本地仍待 Spanner",
+      "side": "bottom",
+      "tone": "blue"
+    }
+  ],
+  "note": "所有时刻均由 Google Cloud 官方报告 PDT (UTC-7) 精确换算为 UTC；横轴采用阶段压缩坐标以避免长尾时段挤占前期细节。"
+}

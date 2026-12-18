@@ -1,0 +1,97 @@
+{
+  "type": "decision_tree",
+  "title": "高频下发到百万终端的热更内容，必须按代码发布标准执行隔离、校验与分环灰度",
+  "subtitle": "面向上百万宿主机的安全代理与内核配置热更架构决策树，定位何时留在内核态、何时必须隔离与分环",
+  "badge": "工程决策树",
+  "width": 1160,
+  "nodes": [
+    {
+      "id": "q1",
+      "kind": "question",
+      "label": "规则解析必须运行在 Ring 0？",
+      "detail": "评估能否把策略匹配迁到用户态",
+      "tone": "blue"
+    },
+    {
+      "id": "q2",
+      "kind": "question",
+      "label": "采用 eBPF 类静态校验沙箱？",
+      "detail": "如编译校验 + 严格边界检查",
+      "tone": "amber"
+    },
+    {
+      "id": "q3",
+      "kind": "question",
+      "label": "高频配置是否走分环灰度？",
+      "detail": "含 0.1% 金丝雀与心跳熔断",
+      "tone": "blue"
+    },
+    {
+      "id": "anti1",
+      "kind": "antipattern",
+      "label": "高危反模式：无护栏 Ring 0 直推",
+      "detail": "对应 PM-18 事发态，一次越界即全局自锁",
+      "tone": "red"
+    },
+    {
+      "id": "rec_kern",
+      "kind": "recommend",
+      "label": "受控内核态 + 启动崩溃计数",
+      "detail": "强边界校验 + 3 次启动崩溃自动旁路 + 五环灰度",
+      "tone": "teal"
+    },
+    {
+      "id": "anti2",
+      "kind": "antipattern",
+      "label": "残缺防护：隔离但全量直推",
+      "detail": "虽不蓝屏，仍可能瞬间致盲全网安全防护或打满 CPU",
+      "tone": "red"
+    },
+    {
+      "id": "rec_user",
+      "kind": "recommend",
+      "label": "推荐架构：用户态解析 + 五环灰度",
+      "detail": "最小内核采集 + Ring 3 沙箱 + 客户自主灰度环与熔断",
+      "tone": "green"
+    }
+  ],
+  "edges": [
+    {
+      "from": "q1",
+      "to": "q2",
+      "label": "是（强实时拦截）",
+      "tone": "amber"
+    },
+    {
+      "from": "q1",
+      "to": "q3",
+      "label": "否（仅内核采集）",
+      "tone": "green"
+    },
+    {
+      "from": "q2",
+      "to": "anti1",
+      "label": "否（裸指针解析）",
+      "tone": "red"
+    },
+    {
+      "from": "q2",
+      "to": "rec_kern",
+      "label": "是（有校验与旁路）",
+      "tone": "teal"
+    },
+    {
+      "from": "q3",
+      "to": "anti2",
+      "label": "否（全量直推）",
+      "tone": "red"
+    },
+    {
+      "from": "q3",
+      "to": "rec_user",
+      "label": "是（分环 + 自动回滚）",
+      "tone": "green"
+    }
+  ],
+  "note": "呼应 SRE 正传 SEC-12（eBPF 安全校验）、SYS-09（内核补丁与崩溃恢复）、CTL-13（配置毒丸）与 CTL-14（渐进交付）。"
+}

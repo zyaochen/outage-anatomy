@@ -1,0 +1,110 @@
+{
+  "type": "decision_tree",
+  "width": 1160,
+  "title": "大模型推理 HTTP 200 静默劣化排障与发布门禁决策树",
+  "subtitle": "把 PM-22 教训落为可执行分流路径，并精确映射到 SRE 正传 AI-14 / AI-15 / AI-24 / CTL-15 / OBS-19",
+  "badge": "工程落点",
+  "nodes": [
+    {
+      "id": "root",
+      "kind": "question",
+      "label": "5xx 与延迟全绿，但质量吐槽上升？",
+      "detail": "先拒绝把 HTTP 200 当健康证",
+      "tone": "blue"
+    },
+    {
+      "id": "q_tag",
+      "kind": "question",
+      "label": "能否按 模型×硬件×池 切片？",
+      "detail": "查 hw_platform / pool_id / xla_rev",
+      "tone": "amber"
+    },
+    {
+      "id": "anti_global",
+      "kind": "antipattern",
+      "label": "反模式：继续盯全局聚合报表",
+      "detail": "0.8% 稀释需 83 万样本，注定漏报（见 AI-24）",
+      "tone": "red"
+    },
+    {
+      "id": "q_char",
+      "kind": "question",
+      "label": "异常字符或语法突变？",
+      "detail": "跨语种乱码 / JSON 崩坏 / Top-K 偏离",
+      "tone": "purple"
+    },
+    {
+      "id": "rec_tpu",
+      "kind": "recommend",
+      "label": "立即冻结硬件/编译发布并回滚",
+      "detail": "跑 exact top-k 等价比对与异常字符 SPRT（见 AI-15）",
+      "tone": "green"
+    },
+    {
+      "id": "q_sticky",
+      "kind": "question",
+      "label": "投诉呈两极分化且会话内连续复现？",
+      "detail": "排查跨上下文池误路由 + 粘性锁定",
+      "tone": "teal"
+    },
+    {
+      "id": "rec_route",
+      "kind": "recommend",
+      "label": "审计路由规则 + 临时解绑粘性止血",
+      "detail": "强隔离上下文池，评估 KV Cache 回退水位（见 AI-14）",
+      "tone": "green"
+    },
+    {
+      "id": "rec_sprt",
+      "kind": "recommend",
+      "label": "启动池级连续 SPRT 语义金丝雀",
+      "detail": "真实分布采样 + 全链路语义 Trace（见 CTL-15 / OBS-19）",
+      "tone": "green"
+    }
+  ],
+  "edges": [
+    {
+      "from": "root",
+      "to": "q_tag",
+      "label": "是",
+      "tone": "blue"
+    },
+    {
+      "from": "q_tag",
+      "to": "anti_global",
+      "label": "否（无标签）",
+      "tone": "red"
+    },
+    {
+      "from": "q_tag",
+      "to": "q_char",
+      "label": "是（已分层）",
+      "tone": "green"
+    },
+    {
+      "from": "q_char",
+      "to": "rec_tpu",
+      "label": "是（采样/编译层）",
+      "tone": "purple"
+    },
+    {
+      "from": "q_char",
+      "to": "q_sticky",
+      "label": "否（软退化）",
+      "tone": "teal"
+    },
+    {
+      "from": "q_sticky",
+      "to": "rec_route",
+      "label": "是（路由/亲和层）",
+      "tone": "amber"
+    },
+    {
+      "from": "q_sticky",
+      "to": "rec_sprt",
+      "label": "否（持续漂移）",
+      "tone": "green"
+    }
+  ],
+  "note": "对应 SRE 正传：AI-14（模型网关与路由）、AI-15（数值漂移与评测门禁）、AI-24（大模型可观测）、CTL-15（序贯金丝雀）、OBS-19（推理语义追踪）。"
+}

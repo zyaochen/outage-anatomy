@@ -1,0 +1,125 @@
+{
+  "type": "quorum_ring",
+  "mode": "gossip",
+  "width": 1140,
+  "body_height": 490,
+  "title": "后端已细胞化而前端仍全互联，隐性线程耦合把区域核心服务绑进同一故障域",
+  "subtitle": "2020-11-25 事发前 US-EAST-1 Kinesis 与上游 AWS 服务耦合拓扑：单一大池前端成为全区域放大器",
+  "nodes": [
+    {
+      "id": "fe",
+      "label": "Kinesis 前端大池",
+      "tag": "数千台全互联 OS 线程",
+      "x": 0.31,
+      "y": 0.48,
+      "tone": "red",
+      "icon": "bolt"
+    },
+    {
+      "id": "be",
+      "label": "后端细胞集群",
+      "tag": "已隔离的 Shard 处理单元",
+      "x": 0.11,
+      "y": 0.80,
+      "tone": "green",
+      "icon": "server"
+    },
+    {
+      "id": "meta",
+      "label": "成员服务与 DynamoDB",
+      "tag": "shard-map 元数据权威源",
+      "x": 0.51,
+      "y": 0.80,
+      "tone": "slate",
+      "icon": "server"
+    },
+    {
+      "id": "cw",
+      "label": "CloudWatch 与 AS",
+      "tag": "指标/日志/弹性伸缩",
+      "x": 0.11,
+      "y": 0.18,
+      "tone": "amber",
+      "icon": "clock"
+    },
+    {
+      "id": "cog",
+      "label": "Cognito 与状态页",
+      "tag": "认证/临时凭证/SHD 发布",
+      "x": 0.32,
+      "y": 0.15,
+      "tone": "purple",
+      "icon": "server"
+    },
+    {
+      "id": "eb",
+      "label": "EventBridge/Lambda",
+      "tag": "触发 ECS/EKS 与函数指标",
+      "x": 0.53,
+      "y": 0.22,
+      "tone": "blue",
+      "icon": "server"
+    }
+  ],
+  "groups": [
+    {
+      "label": "未隔离的前端单点：O(N^2) 全互联共因故障域",
+      "members": ["fe", "cw", "cog", "eb"],
+      "tone": "red",
+      "dashed": true
+    }
+  ],
+  "edges": [
+    {
+      "from": "fe",
+      "to": "be",
+      "label": "路由至分片",
+      "tone": "green"
+    },
+    {
+      "from": "fe",
+      "to": "meta",
+      "label": "拉取配置",
+      "tone": "slate",
+      "style": "dashed"
+    },
+    {
+      "from": "cw",
+      "to": "fe",
+      "label": "PutMetric/Log",
+      "tone": "amber"
+    },
+    {
+      "from": "cog",
+      "to": "fe",
+      "label": "缓冲阻塞缺陷",
+      "tone": "purple",
+      "style": "dashed"
+    },
+    {
+      "from": "eb",
+      "to": "fe",
+      "label": "事件流/指标链",
+      "tone": "blue",
+      "style": "dashed"
+    }
+  ],
+  "side_notes": [
+    {
+      "title": "脆弱点 #1：前端 O(N) 单机线程",
+      "text": "后端流处理集群早已按细胞隔离，但前端鉴权与路由池仍是单一大池；每台前端为所有其他前端建 OS 线程，总线程随规模呈 O(N^2) 膨胀。",
+      "tone": "red"
+    },
+    {
+      "title": "脆弱点 #2：缓冲与监控隐性反噬",
+      "text": "Cognito「尽力而为」缓冲在长时故障下触发潜伏阻塞缺陷；CloudWatch 写入失败令告警转 INSUFFICIENT_DATA，反过来阻滞 Lambda 与弹性伸缩。",
+      "tone": "amber"
+    },
+    {
+      "title": "脆弱点 #3：状态页通路同域自锁",
+      "text": "AWS 主状态页（SHD）发布工具依赖 Cognito 鉴权，Kinesis 中断经 Cognito 传导至通报链路，迫使团队转用生疏的手动备用工具。",
+      "tone": "purple"
+    }
+  ],
+  "note": "依据 AWS 2020-11-25 官方复盘（aws.amazon.com/message/11201/）整理；实线为主数据路径，虚线为在长时故障中被放大的控制/缓冲耦合路径。"
+}

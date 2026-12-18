@@ -1,0 +1,55 @@
+{
+  "type": "evolution_chain",
+  "title": "四道隔离防线如何被潜伏代码与迁移低谷逐层穿透",
+  "subtitle": "代码灰度、全局存储复制、无退避恢复与跨云单点过渡期形成四段串联放大器",
+  "badge": "因果穿透",
+  "width": 1140,
+  "cols": 2,
+  "steps": [
+    {
+      "era": "T-14d · 2025-05-29",
+      "title": "1. 代码灰度漏过潜伏空指针",
+      "problem": "Service Control 新增配额校验逻辑，未加空字段容错且未挂 Feature Flag。",
+      "breakthrough": "代码按区域逐批灰度并连续平稳运行 14 天，所有区域全量覆盖。",
+      "new_pain": "期间无任何策略命中新分支，金丝雀覆盖率为零，埋下全网同步引爆条件。",
+      "tone": "slate"
+    },
+    {
+      "era": "T+0 · 17:45 UTC",
+      "title": "2. 全局数据复制秒级绕过灰度",
+      "problem": "策略写入含意外空白字段，缺少写前强 Schema 拦截。",
+      "breakthrough": "依托 Spanner 全局复制能力，配额元数据在数秒内抵达所有区域。",
+      "new_pain": "区域代码隔离瞬间失效，全球 Service Control 同步陷入空指针崩溃循环。",
+      "tone": "red"
+    },
+    {
+      "era": "T+40m~119m · ~18:29–19:48 UTC",
+      "title": "3. 止血开关撞上无抖动惊群",
+      "problem": "40 分钟内推完 red-button kill switch 后，各区域任务需重启恢复配额检查。",
+      "breakthrough": "除 us-central1 外所有区域在约 2 小时内顺利缓解。",
+      "new_pain": "us-central1 缺乏随机指数退避，同步重启打穿 Spanner，多拖延 61 分钟。",
+      "tone": "amber"
+    },
+    {
+      "era": "T+3m~159m · 跨云连坐",
+      "title": "4. 迁移低谷放大成边缘雪崩",
+      "problem": "Cloudflare 迁往自有 R2 前已提前撤掉第二家第三方存储商。",
+      "breakthrough": "过渡期消除多方一致性与驻留冲突，简化了迁移前链路。",
+      "new_pain": "形成单云强耦合：Workers KV 失败率达 90.22%，波及 Access/WARP 等产品。",
+      "tone": "purple"
+    }
+  ],
+  "sticky_notes": [
+    {
+      "title": "结构教训一",
+      "text": "只要数据面可全局秒级推送，代码面的区域灰度就只是单向护栏，无法阻挡数据毒丸。",
+      "tone": "red"
+    },
+    {
+      "title": "结构教训二",
+      "text": "跨云迁移切忌先删旧冗余再建新底座；冗余度从 2 跌到 1 的低谷窗口就是最高危暴露期。",
+      "tone": "purple"
+    }
+  ],
+  "note": "四阶段因果严格对应 Google Cloud Incident #25005 与 Cloudflare 2025-06-12 复盘披露事实。"
+}

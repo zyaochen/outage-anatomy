@@ -1,0 +1,109 @@
+{
+  "type": "state_machine",
+  "width": 1140,
+  "row_height": 165,
+  "title": "保护数据完整性的理性决策将集群锁入跨岸高延迟与备份重建长尾状态",
+  "subtitle": "亚稳态自锁路径：从 43 秒物理闪断进入跨岸写放大、状态页循环依赖与 11 小时多 TB 备份重建",
+  "badge": "亚稳态自锁",
+  "states": [
+    {
+      "id": "s0",
+      "label": "正常稳态",
+      "sub": "美东主写 <2ms\n美西异步只读",
+      "row": 0,
+      "col": 0,
+      "tone": "green",
+      "icon": "crown"
+    },
+    {
+      "id": "s1",
+      "label": "43s 孤岛分区",
+      "sub": "光设备断联\n美东 Raft 失主",
+      "row": 0,
+      "col": 1,
+      "tone": "amber",
+      "icon": "bolt"
+    },
+    {
+      "id": "s2",
+      "label": "双主分叉态",
+      "sub": "美西提主写入\n美东含孤儿事务",
+      "row": 0,
+      "col": 2,
+      "tone": "red",
+      "icon": "crash"
+    },
+    {
+      "id": "s3",
+      "label": "跨岸降级自锁",
+      "sub": "东→西 70ms RTT\n停 Webhook/Pages",
+      "row": 1,
+      "col": 2,
+      "tone": "red",
+      "icon": "zzz"
+    },
+    {
+      "id": "s4",
+      "label": "云备份慢重建",
+      "sub": "5TB 下载+校验\n出口受限 ~11h",
+      "row": 1,
+      "col": 1,
+      "tone": "amber",
+      "icon": "clock"
+    },
+    {
+      "id": "s5",
+      "label": "直传切回与长尾",
+      "sub": "06:51 美西直传\n11:12 切回→16:24 追平",
+      "row": 1,
+      "col": 0,
+      "tone": "blue",
+      "icon": "server"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "s0",
+      "to": "s1",
+      "label": "22:52 100G 断联",
+      "tone": "amber"
+    },
+    {
+      "from": "s1",
+      "to": "s2",
+      "label": "Orch 28s 内切主",
+      "tone": "red"
+    },
+    {
+      "from": "s2",
+      "to": "s3",
+      "label": "拒绝丢 40m 数据",
+      "tone": "red"
+    },
+    {
+      "from": "s3",
+      "to": "s4",
+      "label": "00:41 启动云备份",
+      "tone": "amber"
+    },
+    {
+      "from": "s4",
+      "to": "s5",
+      "label": "06:51 绕开云瓶颈",
+      "tone": "teal"
+    },
+    {
+      "from": "s5",
+      "to": "s0",
+      "label": "23:03 队列清零",
+      "tone": "green"
+    }
+  ],
+  "guards_title": "逃逸亚稳态的三道硬护栏（Escape Guards）",
+  "guards": [
+    "护栏 1（防入坑）：跨地域切主必须设置远大于物理闪断窗口的 Hold-Down 或人工确认门禁，并辅以同城半同步零丢数。",
+    "护栏 2（快重建）：主中心保留本地快速快照或直连专线流式克隆路径，将 5 TB 重建从 11 小时压缩至 2.6 小时以内。",
+    "护栏 3（独立发声）：状态页与事件通告平台与核心业务（GitHub Pages / 主数据库）完全物理隔离，避免止血动作封死沟通通道。"
+  ],
+  "note": "切主耗时 28s、云备份重建 11.1h 与美西直传 2.6h 来自 spec/calc/11.py 示意模型，与 GitHub 实际观察窗口（00:41→06:51→11:12 UTC）量级吻合。"
+}

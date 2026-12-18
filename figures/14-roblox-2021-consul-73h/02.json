@@ -1,0 +1,188 @@
+{
+  "type": "spacetime",
+  "title": "从流式启用到全量放量，73 小时跨层因果在五条泳道上依次锁死",
+  "subtitle": "时间轴按 UTC 标注（PDT + 7 h），展示触发、误判扩容、两次重启失败、禁用流式与分阶段恢复",
+  "badge": "PM-14 · 全栈时间线",
+  "width": 1180,
+  "lane_height": 104,
+  "nodes": [
+    {
+      "id": "ops",
+      "label": "运维与排障",
+      "role": "变更/决策",
+      "tone": "blue",
+      "icon": "clock"
+    },
+    {
+      "id": "consul",
+      "label": "Consul 1.10",
+      "role": "Streaming/Raft",
+      "tone": "red",
+      "icon": "crown"
+    },
+    {
+      "id": "bolt",
+      "label": "BoltDB/NVMe",
+      "role": "WAL/Freelist",
+      "tone": "amber",
+      "icon": "server"
+    },
+    {
+      "id": "stack",
+      "label": "Nomad/Vault",
+      "role": "17万容器",
+      "tone": "teal",
+      "icon": "bolt"
+    },
+    {
+      "id": "obs",
+      "label": "监控遥测",
+      "role": "依赖 Consul",
+      "tone": "purple",
+      "icon": "crash"
+    }
+  ],
+  "events": [
+    {
+      "node": "ops",
+      "t": 6,
+      "label": "10/27 21:00 开 Streaming",
+      "tone": "blue",
+      "kind": "dot",
+      "pos": "above"
+    },
+    {
+      "node": "consul",
+      "t": 18,
+      "label": "10/28 20:37 CPU飙高",
+      "tone": "amber",
+      "kind": "dot",
+      "pos": "above"
+    },
+    {
+      "node": "stack",
+      "t": 29,
+      "label": "23:35 玩家跌半→全瘫",
+      "tone": "red",
+      "kind": "crash",
+      "pos": "below"
+    },
+    {
+      "node": "obs",
+      "t": 31,
+      "t2": 72,
+      "label": "监控失明，退回 OS/htop/剖析",
+      "tone": "purple",
+      "kind": "gc_pause",
+      "pos": "below"
+    },
+    {
+      "node": "ops",
+      "t": 44,
+      "label": "10/29 09:00 重启#1 失败",
+      "tone": "amber",
+      "kind": "dot",
+      "pos": "above"
+    },
+    {
+      "node": "ops",
+      "t": 58,
+      "label": "10/29 23:00 缩容重启#2",
+      "tone": "amber",
+      "kind": "dot",
+      "pos": "above"
+    },
+    {
+      "node": "consul",
+      "t": 67,
+      "label": "10/30 09:00 极低载复崩",
+      "tone": "red",
+      "kind": "crash",
+      "pos": "above"
+    },
+    {
+      "node": "consul",
+      "t": 78,
+      "label": "10/30 22:51 禁流→300ms",
+      "tone": "green",
+      "kind": "dot",
+      "pos": "above"
+    },
+    {
+      "node": "bolt",
+      "t": 84,
+      "label": "绕过膨胀节点当选 Leader",
+      "tone": "amber",
+      "kind": "dot",
+      "pos": "below"
+    },
+    {
+      "node": "stack",
+      "t": 95,
+      "label": "10/31 23:45 100% 恢复",
+      "tone": "green",
+      "kind": "dot",
+      "pos": "below"
+    }
+  ],
+  "messages": [
+    {
+      "from": "ops",
+      "to": "consul",
+      "t1": 8,
+      "t2": 14,
+      "label": "后端路由启流",
+      "tone": "blue"
+    },
+    {
+      "from": "consul",
+      "to": "stack",
+      "t1": 20,
+      "t2": 26,
+      "label": "Vault 降级",
+      "tone": "amber"
+    },
+    {
+      "from": "ops",
+      "to": "consul",
+      "t1": 34,
+      "t2": 40,
+      "label": "换 128 核(加剧)",
+      "tone": "red"
+    },
+    {
+      "from": "consul",
+      "to": "bolt",
+      "t1": 48,
+      "t2": 54,
+      "label": "放流→写延迟2s",
+      "tone": "red"
+    },
+    {
+      "from": "ops",
+      "to": "consul",
+      "t1": 74,
+      "t2": 77,
+      "label": "全局禁用流式",
+      "tone": "green"
+    },
+    {
+      "from": "consul",
+      "to": "stack",
+      "t1": 88,
+      "t2": 93,
+      "label": "12:00起分阶段放量",
+      "tone": "teal"
+    }
+  ],
+  "callouts": [
+    {
+      "node": "bolt",
+      "t": 62,
+      "text": "缩容降载仍崩：排除纯容量不足",
+      "side": "bottom",
+      "tone": "amber"
+    }
+  ],
+  "note": "全部时间戳由官方 PDT 时刻严格换算 UTC = PDT + 7 h；总核心中断窗口 2021-10-28 23:35 至 10-31 23:45 UTC（约 73 小时）。"
+}

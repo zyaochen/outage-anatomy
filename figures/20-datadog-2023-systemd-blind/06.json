@@ -1,0 +1,97 @@
+{
+  "type": "decision_tree",
+  "title": "大规模云原生节点安全更新与故障自愈架构选型树",
+  "subtitle": "从镜像不可变性、跨区错峰到云 API 限流护栏的三步工程裁决路径",
+  "badge": "治理决策树",
+  "width": 1140,
+  "nodes": [
+    {
+      "id": "q1",
+      "kind": "question",
+      "label": "生产节点是否允许原地包管理自动更新？",
+      "detail": "含 unattended-upgrades 与后台守护热重启",
+      "tone": "blue"
+    },
+    {
+      "id": "a1",
+      "kind": "antipattern",
+      "label": "高危反模式：绕过灰度的全局共因通道",
+      "detail": "统一时钟窗将击穿多云多区隔离，触发隐性热重启竞态（见 PLT-04 / SYS-09）",
+      "tone": "red"
+    },
+    {
+      "id": "q2",
+      "kind": "question",
+      "label": "不可变镜像替换是否跨云跨区错峰且带自动熔断？",
+      "detail": "金丝雀 ≤1% 叠加区域间隔 ≥6h 与 CNI 健康门禁",
+      "tone": "blue"
+    },
+    {
+      "id": "a2",
+      "kind": "antipattern",
+      "label": "失控反模式：单波同步升级击穿多区域",
+      "detail": "缺乏独立带外健康门禁时，镜像缺陷将跨区并发扩散（见 PLT-10）",
+      "tone": "amber"
+    },
+    {
+      "id": "q3",
+      "kind": "question",
+      "label": "大规模节点失联时自愈循环是否带配额熔断？",
+      "detail": "失联率超阈值即冻结自动替换并保留实时遥测通道",
+      "tone": "blue"
+    },
+    {
+      "id": "a3",
+      "kind": "antipattern",
+      "label": "风暴反模式：ASG 替换耗尽云 API 桶",
+      "detail": "无退避重试与父子无序重启延长恢复至数十小时（见 CTL-09 / OBS-05）",
+      "tone": "amber"
+    },
+    {
+      "id": "r1",
+      "kind": "recommend",
+      "label": "推荐基线：不可变镜像 + 错峰蓝绿 + 静态稳定恢复",
+      "detail": "禁用自动更新、锁定 networkd 策略路由、限速自愈并保证实时遥测优先（NET-14）",
+      "tone": "green"
+    }
+  ],
+  "edges": [
+    {
+      "from": "q1",
+      "to": "a1",
+      "label": "是（保留热更新）",
+      "tone": "red"
+    },
+    {
+      "from": "q1",
+      "to": "q2",
+      "label": "否（纯不可变镜像）",
+      "tone": "green"
+    },
+    {
+      "from": "q2",
+      "to": "a2",
+      "label": "否（全局同时推）",
+      "tone": "amber"
+    },
+    {
+      "from": "q2",
+      "to": "q3",
+      "label": "是（按区错峰+熔断）",
+      "tone": "green"
+    },
+    {
+      "from": "q3",
+      "to": "a3",
+      "label": "否（无护栏扩缩）",
+      "tone": "amber"
+    },
+    {
+      "from": "q3",
+      "to": "r1",
+      "label": "是（熔断+实时优先）",
+      "tone": "green"
+    }
+  ],
+  "note": "括号内编号对应《SRE 正传》各卷具体工程落点章节，正文第 5 章提供完整直达链接。"
+}

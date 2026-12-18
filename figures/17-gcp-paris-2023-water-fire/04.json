@@ -1,0 +1,59 @@
+{
+  "type": "evolution_chain",
+  "title": "全区域同步扇出无部分降级把单区失活放大为 40 区全局黑屏",
+  "subtitle": "从物理单楼断电到全球控制台失效的三段因果链，以及部分降级与熔断的对照分支",
+  "badge": "级联放大链",
+  "width": 1160,
+  "cols": 3,
+  "steps": [
+    {
+      "era": "第 1 跳 · 设施 → 共识",
+      "title": "建筑 1 断电击穿 Spanner",
+      "problem": "消防水源耗尽后下令整楼紧急断电（06:04 UTC）",
+      "breakthrough": "2/3 副本同楼导致 Paxos 瞬间失多数派，健康两楼也无法写",
+      "new_pain": "整个 europe-west9 的 38 项受影响云服务控制面同步停摆",
+      "tone": "red"
+    },
+    {
+      "era": "第 2 跳 · 区域 → 全球",
+      "title": "聚合接口同步扇出全部区域",
+      "problem": "Cloud Console 与 GCE 全局 API 遍历全部 R=40 区域拉状态",
+      "breakthrough": "请求遇 europe-west9 黑洞既无单区熔断也无部分结果降级",
+      "new_pain": "单区失活令全局成功率从 100% 跌至 0%（06:15 UTC）",
+      "tone": "purple"
+    },
+    {
+      "era": "第 3 跳 · 人工摘区止血",
+      "title": "临时剔除 ew9 才恢复全球",
+      "problem": "缺乏自动隔离摘区开关，全球影响持续 4 h 23 min",
+      "breakthrough": "10:38 UTC 人工把 ew9 移出 GCE 控制面可见区域列表",
+      "new_pain": "全球恢复但巴黎本地仍需等待物理安全解除与校验",
+      "tone": "amber"
+    }
+  ],
+  "branches": [
+    {
+      "title": "反模式：All-or-Nothing 全扇出",
+      "detail": "U = 1-(1-p)^40；单区 99.99% 稳态时全局跌破 3 个 9（99.60%），单区硬故障时全局 0% 可用。",
+      "tone": "red"
+    },
+    {
+      "title": "推荐：分区超时 + 部分降级 + 自动摘区",
+      "detail": "单区 1s 截止时间 + 返回 39/40（97.5%）健康区数据并标 warning，把爆炸半径锁死在单区。",
+      "tone": "green"
+    }
+  ],
+  "sticky_notes": [
+    {
+      "title": "队列雪崩乘数（示意）",
+      "text": "2000 worker 池遇 30s 黑洞超时且 QPS=2000 时，1 秒即打满并发槽位，阻塞健康区域请求。",
+      "tone": "amber"
+    },
+    {
+      "title": "静态稳定性教训",
+      "text": "全局控制面不能把「所有区域都活着」当成页面渲染的前置条件。",
+      "tone": "blue"
+    }
+  ],
+  "note": "R=40 区域数与 worker 池容量为定量建模示意参数；06:04/06:15/10:38 UTC 为官方实录时刻。"
+}

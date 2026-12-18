@@ -1,0 +1,100 @@
+{
+  "type": "quorum_ring",
+  "mode": "quorum",
+  "title": "多云五区域物理隔离却被同一 06:00 UTC 更新窗击穿",
+  "subtitle": "三大云厂商五个独立区域共享 Ubuntu 22.04 基础镜像中的 unattended-upgrades 定时通道",
+  "badge": "共因爆炸半径",
+  "width": 1100,
+  "body_height": 470,
+  "nodes": [
+    {
+      "id": "us1",
+      "label": "US1 区域",
+      "tag": "AWS · ASG 替换",
+      "angle": -90,
+      "tone": "red",
+      "icon": "crash"
+    },
+    {
+      "id": "eu1",
+      "label": "EU1 区域",
+      "tag": "GCP · 父子集群",
+      "angle": -30,
+      "tone": "red",
+      "icon": "crash"
+    },
+    {
+      "id": "us3",
+      "label": "US3 区域",
+      "tag": "Azure · 串行重启",
+      "angle": 30,
+      "tone": "red",
+      "icon": "crash"
+    },
+    {
+      "id": "us4",
+      "label": "US4 区域",
+      "tag": "未公开云 · 同步命中",
+      "angle": 90,
+      "tone": "red",
+      "icon": "crash"
+    },
+    {
+      "id": "us5",
+      "label": "US5 区域",
+      "tag": "GCP · 同步命中",
+      "angle": 150,
+      "tone": "red",
+      "icon": "crash"
+    },
+    {
+      "id": "oob",
+      "label": "旧版 OS 与带外",
+      "tag": "未命中 v249 竞态",
+      "angle": 210,
+      "tone": "green",
+      "icon": "server"
+    }
+  ],
+  "groups": [
+    {
+      "label": "06:00-07:00 UTC 自动更新共因域（>60% 节点失联）",
+      "members": ["us1", "eu1", "us3", "us4", "us5"],
+      "tone": "red"
+    }
+  ],
+  "edges": [
+    {
+      "from": "us1",
+      "to": "eu1",
+      "label": "同源镜像配置",
+      "tone": "amber",
+      "dashed": true
+    },
+    {
+      "from": "eu1",
+      "to": "us3",
+      "tone": "amber",
+      "dashed": true
+    },
+    {
+      "from": "us4",
+      "to": "us5",
+      "tone": "amber",
+      "dashed": true
+    }
+  ],
+  "side_notes": [
+    {
+      "title": "表面隔离的幻觉",
+      "text": "五个生产区域横跨 AWS、Azure 与 GCP，日常发布采用区域蓝绿替换，彼此无数据面同步依赖。",
+      "tone": "blue"
+    },
+    {
+      "title": "隐藏的全局时钟",
+      "text": "镜像中残留的 unattended-upgrades 在 06:00-07:00 UTC 同步应用 systemd 补丁，在占全网超 90% 的 Ubuntu 22.04 节点中引发一小时内全网超 60% 节点失联。",
+      "tone": "amber"
+    }
+  ],
+  "note": "依据 Datadog 官方事故总览与平台层影响复盘整理；节点相对位置仅示意多云拓扑与共因圈选。"
+}

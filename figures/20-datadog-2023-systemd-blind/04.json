@@ -1,0 +1,59 @@
+{
+  "type": "evolution_chain",
+  "title": "单一 OS 补丁经三层自动反馈回路放大为 27 小时全局中断",
+  "subtitle": "从宿主机网络栈到云控制面配额，再到父子集群冷启动与积压争抢的级联放大链",
+  "badge": "三层放大链",
+  "width": 1160,
+  "cols": 3,
+  "steps": [
+    {
+      "era": "第 1 跳 · OS 与 CNI 层",
+      "title": "自动补丁触发热重启失联",
+      "problem": "长寿命镜像残留安全更新通道以修补 CVE",
+      "breakthrough": "unattended-upgrades 在 06:00 UTC 同步安装 systemd 补丁",
+      "new_pain": "networkd 重启抹除 Cilium 路由，一小时内逾 60% 节点失联",
+      "tone": "amber"
+    },
+    {
+      "era": "第 2 跳 · 云控制面层",
+      "title": "自愈扩缩撞穿云 API 限流",
+      "problem": "节点大规模 NotReady 触发 ASG 与扩缩控制器自动止血",
+      "breakthrough": "并发发起数万台实例销毁、重建、挂网卡与高频状态轮询",
+      "new_pain": "撞穿账号级 API 配额与令牌桶，重试风暴将重建耗时拉长数倍",
+      "tone": "red"
+    },
+    {
+      "era": "第 3 跳 · 编排与数据面",
+      "title": "层级依赖与积压回放锁死",
+      "problem": "子集群控制面运行在父集群工作节点且自带监控同时失明",
+      "breakthrough": "按父控制面→父工作节点→子应用三层串行人工重启恢复算力",
+      "new_pain": "断流积压回补与实时遥测争抢摄取容量，全关闭拉长至 48h25m",
+      "tone": "purple"
+    }
+  ],
+  "branches": [
+    {
+      "title": "AWS US1 恢复瓶颈",
+      "detail": "依赖 ASG 自动替换撞穿 API 限流与实例上限，15:15 UTC 算力恢复、19:00 UTC 底座恢复。",
+      "tone": "blue"
+    },
+    {
+      "title": "GCP EU1 / Azure 恢复瓶颈",
+      "detail": "必须严格按三层父子依赖手工脚本重启，08:30 确认有效至 12:05 完成 100% 算力恢复。",
+      "tone": "teal"
+    }
+  ],
+  "sticky_notes": [
+    {
+      "title": "自愈为何反成放大器",
+      "text": "面向单台或单机架故障设计的自动替换，在 60% 共因失联下会瞬间耗尽云 API 桶并阻断人工排障。",
+      "tone": "amber"
+    },
+    {
+      "title": "可观测性循环依赖",
+      "text": "Datadog 自身监控跑在受灾集群之上，失明期只能靠独立带外告警与底层的云控制台盲飞。",
+      "tone": "red"
+    }
+  ],
+  "note": "依据 Datadog 官方平台层影响与平台层恢复复盘整理，聚焦跨层正反馈耦合。"
+}

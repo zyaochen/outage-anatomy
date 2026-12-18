@@ -1,0 +1,191 @@
+{
+  "type": "spacetime",
+  "width": 1180,
+  "lane_height": 96,
+  "title": "06:48 区域 DNS 清空仅持续 2h52m，DWFM 崩塌与 NLB 抖动把全区恢复拉长至 14h32m",
+  "subtitle": "2025-10-20 全栈 UTC 逐分钟时间线（所有时刻按 PDT+7h 严格换算自 AWS 官方复盘 aws.amazon.com/message/101925/）",
+  "nodes": [
+    {
+      "id": "dns",
+      "label": "DynamoDB DNS",
+      "role": "Enactor / Route 53",
+      "tone": "red",
+      "icon": "bolt"
+    },
+    {
+      "id": "ddb",
+      "label": "DynamoDB 与 IAM",
+      "role": "区域 API / Global Tables",
+      "tone": "amber",
+      "icon": "server"
+    },
+    {
+      "id": "dwfm",
+      "label": "EC2 DWFM",
+      "role": "物理宿主机租约控制面",
+      "tone": "purple",
+      "icon": "clock"
+    },
+    {
+      "id": "nm",
+      "label": "Network Manager",
+      "role": "VPC / ENI 状态传播",
+      "tone": "blue",
+      "icon": "server"
+    },
+    {
+      "id": "nlb",
+      "label": "NLB 与下游服务",
+      "role": "Lambda / Connect / STS / EKS",
+      "tone": "teal",
+      "icon": "server"
+    }
+  ],
+  "partitions": [
+    {
+      "t1": 0.6,
+      "t2": 2.9,
+      "after_row": 0,
+      "label": "区域端点空记录期（06:48 至 09:25 UTC，2 h 37 min）"
+    }
+  ],
+  "messages": [
+    {
+      "from": "dns",
+      "to": "ddb",
+      "t1": 0.6,
+      "t2": 1.1,
+      "label": "06:48 公共端点清空",
+      "tone": "red",
+      "style": "drop",
+      "label_pos": 0.5
+    },
+    {
+      "from": "ddb",
+      "to": "dwfm",
+      "t1": 1.2,
+      "t2": 2.4,
+      "label": "状态校验失败/租约超时",
+      "tone": "amber",
+      "style": "drop",
+      "label_pos": 0.5
+    },
+    {
+      "from": "dns",
+      "to": "ddb",
+      "t1": 2.9,
+      "t2": 3.4,
+      "label": "09:25 人工恢复 DNS",
+      "tone": "green",
+      "style": "solid",
+      "label_pos": 0.5
+    },
+    {
+      "from": "dwfm",
+      "to": "nm",
+      "t1": 5.3,
+      "t2": 6.0,
+      "label": "12:28 租约恢复/推积压",
+      "tone": "purple",
+      "style": "solid",
+      "label_pos": 0.5
+    },
+    {
+      "from": "nm",
+      "to": "nlb",
+      "t1": 6.2,
+      "t2": 6.9,
+      "label": "新实例网络滞后致抖动",
+      "tone": "blue",
+      "style": "dashed",
+      "label_pos": 0.5
+    },
+    {
+      "from": "nlb",
+      "to": "dwfm",
+      "t1": 7.4,
+      "t2": 8.0,
+      "label": "16:36 禁用 NLB 自动切区",
+      "tone": "green",
+      "style": "solid",
+      "label_pos": 0.5
+    }
+  ],
+  "events": [
+    {
+      "node": "dns",
+      "t": 1.8,
+      "label": "07:38 定位 DNS / 08:15 内部缓解",
+      "tone": "amber",
+      "kind": "event",
+      "pos": "above"
+    },
+    {
+      "node": "ddb",
+      "t": 3.5,
+      "label": "09:32 Global Tables 追平 / 09:40 缓存清",
+      "tone": "green",
+      "kind": "commit",
+      "pos": "above"
+    },
+    {
+      "node": "dwfm",
+      "t": 3.1,
+      "t2": 4.9,
+      "label": "09:25-11:14 拥塞崩塌（109m）",
+      "tone": "red",
+      "kind": "gc_pause",
+      "pos": "below"
+    },
+    {
+      "node": "dwfm",
+      "t": 5.1,
+      "label": "11:14 限流重启 -> 12:28 复原",
+      "tone": "purple",
+      "kind": "commit",
+      "pos": "above"
+    },
+    {
+      "node": "nm",
+      "t": 6.1,
+      "t2": 8.4,
+      "label": "13:21 延迟飙升 -> 17:36 恢复（NM 积压 5h08m）",
+      "tone": "blue",
+      "kind": "gc_pause",
+      "pos": "below"
+    },
+    {
+      "node": "nlb",
+      "t": 6.8,
+      "label": "14:04 Lambda/Connect 二波受损",
+      "tone": "red",
+      "kind": "crash",
+      "pos": "below"
+    },
+    {
+      "node": "nlb",
+      "t": 9.3,
+      "label": "20:50 EC2 / 21:20 全区结案",
+      "tone": "green",
+      "kind": "commit",
+      "pos": "above"
+    }
+  ],
+  "callouts": [
+    {
+      "node": "ddb",
+      "t": 1.6,
+      "text": "08:25 IAM 控制台登录恢复；存量 EC2 实例全程健康，受影响的是新建连接与新实例启动",
+      "side": "bottom",
+      "tone": "amber"
+    },
+    {
+      "node": "nlb",
+      "t": 8.8,
+      "text": "长尾延展：Redshift 受损计算集群替换工作流直至次日 10-21 11:05 UTC 才全部收尾（28h17m）",
+      "side": "bottom",
+      "tone": "teal"
+    }
+  ],
+  "note": "全部时间戳直接源自 AWS 官方复盘（PDT + 7 h = UTC）；2025-10-20 06:48 UTC 起至 21:20 UTC 止共计 14 h 32 min。"
+}

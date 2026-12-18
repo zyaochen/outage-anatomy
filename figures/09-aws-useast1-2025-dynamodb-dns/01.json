@@ -1,0 +1,132 @@
+{
+  "type": "quorum_ring",
+  "mode": "gossip",
+  "width": 1140,
+  "body_height": 480,
+  "title": "us-east-1 内 EC2、NLB、Lambda 与全球 IAM 均耦合至单一 DynamoDB 区域端点",
+  "subtitle": "2025-10-19/20 事发前拓扑：DNS Planner 与 3-AZ Enactor 自动化控制面位于全区基础服务依赖漏斗的最顶端",
+  "nodes": [
+    {
+      "id": "planner",
+      "label": "DNS Planner",
+      "tag": "周期生成区域 DNS 计划",
+      "x": 0.12,
+      "y": 0.19,
+      "tone": "blue",
+      "icon": "clock"
+    },
+    {
+      "id": "enactors",
+      "label": "3-AZ DNS Enactors",
+      "tag": "独立运行 / 一次性新鲜度校验",
+      "x": 0.36,
+      "y": 0.19,
+      "tone": "red",
+      "icon": "bolt"
+    },
+    {
+      "id": "r53",
+      "label": "Route 53 区域端点",
+      "tag": "dynamodb.us-east-1.amazonaws.com",
+      "x": 0.36,
+      "y": 0.49,
+      "tone": "amber",
+      "icon": "server"
+    },
+    {
+      "id": "ec2",
+      "label": "EC2 DWFM 与 Network Mgr",
+      "tag": "物理宿主机租约 / VPC 状态传播",
+      "x": 0.12,
+      "y": 0.78,
+      "tone": "purple",
+      "icon": "server"
+    },
+    {
+      "id": "nlb",
+      "label": "NLB 与 Serverless 集群",
+      "tag": "健康检查 / Lambda / ECS / EKS",
+      "x": 0.36,
+      "y": 0.81,
+      "tone": "teal",
+      "icon": "server"
+    },
+    {
+      "id": "global",
+      "label": "IAM / STS / Redshift",
+      "tag": "跨区域登录与认证查询耦合美东",
+      "x": 0.56,
+      "y": 0.52,
+      "tone": "red",
+      "icon": "server"
+    }
+  ],
+  "groups": [
+    {
+      "label": "单一解析瓶颈：清空即阻断全区新建连接",
+      "members": ["enactors", "r53"],
+      "tone": "red",
+      "dashed": true
+    }
+  ],
+  "edges": [
+    {
+      "from": "planner",
+      "to": "enactors",
+      "label": "推送计划代际",
+      "tone": "blue"
+    },
+    {
+      "from": "enactors",
+      "to": "r53",
+      "label": "事务写入+清理旧代",
+      "tone": "red"
+    },
+    {
+      "from": "ec2",
+      "to": "r53",
+      "label": "租约与网络状态依赖",
+      "tone": "purple",
+      "style": "dashed"
+    },
+    {
+      "from": "nlb",
+      "to": "ec2",
+      "label": "新实例网络就绪依赖",
+      "tone": "teal",
+      "style": "dashed"
+    },
+    {
+      "from": "nlb",
+      "to": "r53",
+      "label": "控制面与事件源依赖",
+      "tone": "teal",
+      "style": "dashed"
+    },
+    {
+      "from": "global",
+      "to": "r53",
+      "label": "美东 IAM/查询依赖",
+      "tone": "amber",
+      "style": "dashed"
+    }
+  ],
+  "side_notes": [
+    {
+      "title": "潜伏脆弱点 #1：单区域共享计划 + 无提交期 CAS",
+      "text": "公共端点与 FIPS/IPv6 共用单一区域计划；3-AZ Enactor 仅在开工时检查一次计划新旧，慢节点延迟后可覆写新计划。",
+      "tone": "red"
+    },
+    {
+      "title": "潜伏脆弱点 #2：基础服务控制面隐式反依赖 DynamoDB",
+      "text": "EC2 存量实例具备静态稳定性，但 DWFM 宿主机租约与 Network Manager 状态传播重度依赖 DynamoDB 新建连接。",
+      "tone": "purple"
+    },
+    {
+      "title": "潜伏脆弱点 #3：全球登录与跨区 Redshift 锚定 us-east-1",
+      "text": "根账号/联邦登录 signin.aws.amazon.com 及他区 Redshift IAM 组解析均回源美东，令区域 DNS 故障外溢至全球。",
+      "tone": "amber"
+    }
+  ],
+  "note": "依据 AWS 官方复盘（aws.amazon.com/message/101925/）与 DynamoDB/NLB 公开文档整理；虚线表示常态隐蔽、故障期触发级联的控制面依赖。"
+}

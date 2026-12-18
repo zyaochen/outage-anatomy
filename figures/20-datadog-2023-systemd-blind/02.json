@@ -1,0 +1,196 @@
+{
+  "type": "spacetime",
+  "title": "06:00 UTC 更新触发全网失明并演化为 27 小时跨云恢复",
+  "subtitle": "2023-03-08 06:00 UTC 起跨 OS、网络栈、双云恢复线与值班指挥的真实时刻演进",
+  "badge": "全栈时序",
+  "width": 1160,
+  "lane_height": 108,
+  "nodes": [
+    {
+      "id": "apt",
+      "label": "APT 自动更新",
+      "role": "06:00 UTC 窗口",
+      "tone": "red",
+      "icon": "clock"
+    },
+    {
+      "id": "net",
+      "label": "systemd + Cilium",
+      "role": "宿主机策略路由",
+      "tone": "amber",
+      "icon": "bolt"
+    },
+    {
+      "id": "us1",
+      "label": "US1 (AWS)",
+      "role": "ASG 自动替换线",
+      "tone": "blue",
+      "icon": "server"
+    },
+    {
+      "id": "eu1",
+      "label": "EU1 (GCP)",
+      "role": "父子集群重启线",
+      "tone": "purple",
+      "icon": "server"
+    },
+    {
+      "id": "ops",
+      "label": "值班与带外指挥",
+      "role": "盲飞排障面",
+      "tone": "green",
+      "icon": "crown"
+    }
+  ],
+  "events": [
+    {
+      "node": "apt",
+      "t": 0.4,
+      "label": "06:00 触发补丁",
+      "tone": "red",
+      "kind": "dot",
+      "pos": "above"
+    },
+    {
+      "node": "net",
+      "t": 1.3,
+      "t2": 3.0,
+      "label": ">60% 节点失联扩散",
+      "tone": "red",
+      "kind": "gc_pause",
+      "pos": "above"
+    },
+    {
+      "node": "us1",
+      "t": 3.2,
+      "label": "08:00 多数控制面恢复",
+      "tone": "blue",
+      "kind": "dot",
+      "pos": "above"
+    },
+    {
+      "node": "us1",
+      "t": 7.6,
+      "label": "15:15 算力恢复",
+      "tone": "blue",
+      "kind": "dot",
+      "pos": "above"
+    },
+    {
+      "node": "us1",
+      "t": 9.1,
+      "label": "19:00 底座全恢复",
+      "tone": "green",
+      "kind": "dot",
+      "pos": "above"
+    },
+    {
+      "node": "eu1",
+      "t": 4.2,
+      "label": "08:45 父控恢复",
+      "tone": "purple",
+      "kind": "dot",
+      "pos": "below"
+    },
+    {
+      "node": "eu1",
+      "t": 5.5,
+      "label": "09:30 子控恢复",
+      "tone": "purple",
+      "kind": "dot",
+      "pos": "above"
+    },
+    {
+      "node": "eu1",
+      "t": 6.8,
+      "label": "12:05 算力全恢复",
+      "tone": "green",
+      "kind": "dot",
+      "pos": "below"
+    },
+    {
+      "node": "ops",
+      "t": 1.0,
+      "label": "06:03 发现异常",
+      "tone": "amber",
+      "kind": "dot",
+      "pos": "below"
+    },
+    {
+      "node": "ops",
+      "t": 2.3,
+      "label": "06:32 确认全球故障",
+      "tone": "red",
+      "kind": "dot",
+      "pos": "below"
+    },
+    {
+      "node": "ops",
+      "t": 6.2,
+      "label": "11:36 锁定根因",
+      "tone": "green",
+      "kind": "dot",
+      "pos": "above"
+    },
+    {
+      "node": "ops",
+      "t": 8.2,
+      "label": "15:54 全局加固",
+      "tone": "green",
+      "kind": "dot",
+      "pos": "below"
+    },
+    {
+      "node": "ops",
+      "t": 9.6,
+      "label": "次日 08:58 全恢复",
+      "tone": "green",
+      "kind": "dot",
+      "pos": "above"
+    }
+  ],
+  "messages": [
+    {
+      "from": "apt",
+      "to": "net",
+      "t1": 0.5,
+      "t2": 1.1,
+      "label": "重启 networkd",
+      "tone": "red"
+    },
+    {
+      "from": "net",
+      "to": "us1",
+      "t1": 1.8,
+      "t2": 2.5,
+      "label": "失联触发 ASG 替换",
+      "tone": "amber"
+    },
+    {
+      "from": "ops",
+      "to": "eu1",
+      "t1": 3.5,
+      "t2": 4.1,
+      "label": "08:30 分层重启",
+      "tone": "purple"
+    },
+    {
+      "from": "ops",
+      "to": "apt",
+      "t1": 8.2,
+      "t2": 8.7,
+      "label": "禁用自动更新",
+      "tone": "green",
+      "dashed": true
+    }
+  ],
+  "partitions": [
+    {
+      "t1": 1.3,
+      "t2": 3.0,
+      "between": ["net", "ops"],
+      "label": "监控自盲期"
+    }
+  ],
+  "note": "横轴按事件阶段非等比展开以兼顾首小时爆发与 27 小时恢复长尾；全部时刻严格取自 Datadog 官方 UTC 复盘。"
+}

@@ -1,0 +1,198 @@
+{
+  "type": "spacetime",
+  "title": "14:57–18:40 UTC 全栈时间线：TGW 丢包引发三重自锁，3 小时 43 分后靠手动扩容解套",
+  "subtitle": "时间轴按官方复盘 PST 精确换算 UTC（UTC = PST + 8 h），串联网络、Web、供给与云厂商五层交互",
+  "badge": "全栈时序",
+  "width": 1180,
+  "lane_height": 98,
+  "note": "官方公布时刻：14:57 / 15:00 / 15:01-15:15 / 16:15 / 17:15 / 18:40 UTC；未公布分钟级细节仅以相对窗口标示",
+  "nodes": [
+    {
+      "id": "client",
+      "label": "全球客户端",
+      "role": "节后冷缓存",
+      "tone": "slate",
+      "icon": "bolt"
+    },
+    {
+      "id": "lb_web",
+      "label": "LB + Web 层",
+      "role": "Apache/双信号扩缩",
+      "tone": "blue",
+      "icon": "server"
+    },
+    {
+      "id": "tgw",
+      "label": "AWS TGW",
+      "role": "跨 VPC 单枢纽",
+      "tone": "red",
+      "icon": "crash"
+    },
+    {
+      "id": "prov",
+      "label": "供给 + ASG",
+      "role": "provision-service",
+      "tone": "purple",
+      "icon": "clock"
+    },
+    {
+      "id": "ops",
+      "label": "SRE + AWS",
+      "role": "看板失明/处置",
+      "tone": "amber",
+      "icon": "crown"
+    }
+  ],
+  "partitions": [
+    {
+      "t1": 8,
+      "t2": 90,
+      "between": ["lb_web", "tgw"],
+      "label": "TGW 突增 PPS 持续丢包"
+    }
+  ],
+  "events": [
+    {
+      "node": "tgw",
+      "t": 8,
+      "label": "14:57 成功率跌至99%",
+      "tone": "red",
+      "kind": "dot",
+      "pos": "above"
+    },
+    {
+      "node": "ops",
+      "t": 10,
+      "t2": 48,
+      "label": "看板跨TGW不可用（盲飞）",
+      "tone": "amber",
+      "kind": "gc_pause",
+      "pos": "below"
+    },
+    {
+      "node": "lb_web",
+      "t": 22,
+      "label": "15:00 线程池打满全宕",
+      "tone": "red",
+      "kind": "crash",
+      "pos": "above"
+    },
+    {
+      "node": "prov",
+      "t": 34,
+      "t2": 58,
+      "label": "15:01-15:15 撞穿NOFILE+僵尸占满ASG",
+      "tone": "purple",
+      "kind": "gc_pause",
+      "pos": "below"
+    },
+    {
+      "node": "prov",
+      "t": 64,
+      "label": "16:15 供给服务恢复",
+      "tone": "green",
+      "kind": "dot",
+      "pos": "above"
+    },
+    {
+      "node": "lb_web",
+      "t": 78,
+      "label": "17:15 Panic Mode降级可用",
+      "tone": "teal",
+      "kind": "dot",
+      "pos": "above"
+    },
+    {
+      "node": "tgw",
+      "t": 93,
+      "label": "18:40 AWS全AZ扩TGW",
+      "tone": "green",
+      "kind": "dot",
+      "pos": "above"
+    }
+  ],
+  "messages": [
+    {
+      "from": "client",
+      "to": "lb_web",
+      "t1": 4,
+      "t2": 10,
+      "label": "复工冷缓存洪峰",
+      "tone": "slate"
+    },
+    {
+      "from": "client",
+      "to": "lb_web",
+      "t1": 18,
+      "t2": 22,
+      "label": "15:00 整点cron",
+      "tone": "red"
+    },
+    {
+      "from": "lb_web",
+      "to": "prov",
+      "t1": 28,
+      "t2": 34,
+      "label": "先缩容后暴扩1200台",
+      "tone": "purple"
+    },
+    {
+      "from": "ops",
+      "to": "lb_web",
+      "t1": 38,
+      "t2": 43,
+      "label": "关自动缩容(防踢SSH)",
+      "tone": "amber",
+      "dashed": true
+    },
+    {
+      "from": "prov",
+      "to": "tgw",
+      "t1": 45,
+      "t2": 50,
+      "label": "新机验收丢包",
+      "tone": "red",
+      "lost": true
+    },
+    {
+      "from": "prov",
+      "to": "lb_web",
+      "t1": 66,
+      "t2": 72,
+      "label": "健康Web缓慢补入",
+      "tone": "green"
+    },
+    {
+      "from": "client",
+      "to": "lb_web",
+      "t1": 79,
+      "t2": 84,
+      "label": "客户端重试+兜底",
+      "tone": "teal"
+    },
+    {
+      "from": "ops",
+      "to": "tgw",
+      "t1": 88,
+      "t2": 93,
+      "label": "手工调大TGW容量",
+      "tone": "green"
+    }
+  ],
+  "callouts": [
+    {
+      "node": "lb_web",
+      "t": 31,
+      "text": "I/O卡死→CPU反降→反向缩容踢掉排障SSH",
+      "side": "top",
+      "tone": "red"
+    },
+    {
+      "node": "ops",
+      "t": 93,
+      "text": "总耗时 3h43m，根因在云托管网络弹性滞后",
+      "side": "bottom",
+      "tone": "green"
+    }
+  ]
+}

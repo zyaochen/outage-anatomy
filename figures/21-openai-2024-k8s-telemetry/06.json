@@ -1,0 +1,94 @@
+{
+  "type": "decision_tree",
+  "width": 1160,
+  "badge": "SRE 落点路由",
+  "title": "面向数百集群的 K8s 舰队应按静态稳定、APF 隔离与领先门禁三层设防",
+  "subtitle": "把 OpenAI 2024 故障的架构改造拆解为可执行判定链，并精确映射回 SRE 正传对应章节",
+  "nodes": [
+    {
+      "id": "q1",
+      "kind": "question",
+      "label": "控制面离线超 20 min 时，\n数据面服务发现能否继续工作？",
+      "tone": "blue"
+    },
+    {
+      "id": "a1",
+      "kind": "antipattern",
+      "label": "强依赖 K8s API 实时同步",
+      "detail": "DNS 缓存一到期即全局失联；需先改造静态稳定（CTL-11 / EDGE-02）",
+      "tone": "red"
+    },
+    {
+      "id": "q2",
+      "kind": "question",
+      "label": "遥测/插件是否受 APF 限额\n且管理员有独立 Break-Glass？",
+      "tone": "purple"
+    },
+    {
+      "id": "a2",
+      "kind": "antipattern",
+      "label": "共享无界 API 席位池",
+      "detail": "高载即触发回滚自锁；需配置 APF 10% 上限与独立管理池（PLT-08 / DATA-08）",
+      "tone": "red"
+    },
+    {
+      "id": "q3",
+      "kind": "question",
+      "label": "发布浸泡期 > 1.5x 最大缓存 TTL\n并接入控制面领先告警吗？",
+      "tone": "amber"
+    },
+    {
+      "id": "a3",
+      "kind": "antipattern",
+      "label": "仅看业务滞后指标快推全网",
+      "detail": "缓存会遮蔽故障直至全舰队中毒；需分波金丝雀 + 领先门禁（PLT-09 / OBS-03）",
+      "tone": "amber"
+    },
+    {
+      "id": "r1",
+      "kind": "recommend",
+      "label": "三层纵深防御闭环达标",
+      "detail": "静态稳定兜底 + Break-Glass 秒级逃逸 + 生产尺度仿真门禁（AI-24）",
+      "tone": "green"
+    }
+  ],
+  "edges": [
+    {
+      "from": "q1",
+      "to": "a1",
+      "label": "否（缓存过期即断崖）",
+      "tone": "red"
+    },
+    {
+      "from": "q1",
+      "to": "q2",
+      "label": "是（支持静态稳定）",
+      "tone": "green"
+    },
+    {
+      "from": "q2",
+      "to": "a2",
+      "label": "否（可能自锁）",
+      "tone": "red"
+    },
+    {
+      "from": "q2",
+      "to": "q3",
+      "label": "是（席位与网络双隔离）",
+      "tone": "green"
+    },
+    {
+      "from": "q3",
+      "to": "a3",
+      "label": "否（存在遮蔽盲区）",
+      "tone": "amber"
+    },
+    {
+      "from": "q3",
+      "to": "r1",
+      "label": "是（领先指标自动熔断）",
+      "tone": "green"
+    }
+  ],
+  "note": "节点内括号编号对应 SRE 正传在线章节：CTL-11、DATA-08、PLT-08、PLT-09、OBS-03、AI-24、EDGE-02。"
+}

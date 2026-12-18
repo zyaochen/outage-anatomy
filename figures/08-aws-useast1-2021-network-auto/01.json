@@ -1,0 +1,117 @@
+{
+  "type": "quorum_ring",
+  "mode": "gossip",
+  "width": 1140,
+  "body_height": 480,
+  "title": "主网与内部网络共用桥接路由与 NAT 池，把监控、DNS 与控制面锁入同一故障域",
+  "subtitle": "2021-12-07 事发前 us-east-1 双网拓扑：主网客户数据面本应隔离，却经共享桥接把基础服务绑进同一拥塞瓶口",
+  "nodes": [
+    {
+      "id": "bridge",
+      "label": "桥接路由与 NAT 设备池",
+      "tag": "多地隔离但全业务共池",
+      "x": 0.32,
+      "y": 0.48,
+      "tone": "red",
+      "icon": "bolt"
+    },
+    {
+      "id": "main_svc",
+      "label": "主网客户与应用服务",
+      "tag": "EC2/S3/DDB/Lambda/API GW",
+      "x": 0.12,
+      "y": 0.20,
+      "tone": "blue",
+      "icon": "server"
+    },
+    {
+      "id": "scale_svc",
+      "label": "主网自动扩缩目标服务",
+      "tag": "15:30 UTC 触发源",
+      "x": 0.12,
+      "y": 0.78,
+      "tone": "amber",
+      "icon": "bolt"
+    },
+    {
+      "id": "mon_dns",
+      "label": "内部监控与内部 DNS",
+      "tag": "实时遥测 / 解析 / 部署工具",
+      "x": 0.54,
+      "y": 0.20,
+      "tone": "purple",
+      "icon": "clock"
+    },
+    {
+      "id": "cp_auth",
+      "label": "控制面与鉴权支持系统",
+      "tag": "EC2/R53 API / STS / Support",
+      "x": 0.54,
+      "y": 0.78,
+      "tone": "teal",
+      "icon": "server"
+    }
+  ],
+  "groups": [
+    {
+      "label": "共因瓶颈：桥接饱和即同步致盲监控、部署与控制面",
+      "members": ["bridge", "mon_dns", "cp_auth"],
+      "tone": "red",
+      "dashed": true
+    }
+  ],
+  "edges": [
+    {
+      "from": "main_svc",
+      "to": "bridge",
+      "label": "API GW / VPC EP 跨网调用",
+      "tone": "blue"
+    },
+    {
+      "from": "scale_svc",
+      "to": "bridge",
+      "label": "扩缩诱发异常连接风暴",
+      "tone": "amber"
+    },
+    {
+      "from": "mon_dns",
+      "to": "bridge",
+      "label": "遥测/部署同道拥塞",
+      "tone": "purple",
+      "style": "dashed"
+    },
+    {
+      "from": "cp_auth",
+      "to": "bridge",
+      "label": "控制面通信与工单受阻",
+      "tone": "teal",
+      "style": "dashed"
+    },
+    {
+      "from": "mon_dns",
+      "to": "cp_auth",
+      "label": "内部 DNS 依赖",
+      "tone": "red",
+      "style": "dashed",
+      "curve": 36
+    }
+  ],
+  "side_notes": [
+    {
+      "title": "潜伏耦合 #1：超额冗余不等于故障隔离",
+      "text": "桥接池虽跨物理位置冗余且平时容量充裕（示意水位 8.3%），但全服务共用路由与 NAT 状态表，单一客户端风暴即可打穿全局。",
+      "tone": "red"
+    },
+    {
+      "title": "潜伏耦合 #2：监控与部署运行在同一内部网络",
+      "text": "实时监控、内部 DNS、内部部署系统与支持中心全托管在内部网络侧，桥接一旦饱和，发现根因与发布止血同时失灵。",
+      "tone": "purple"
+    },
+    {
+      "title": "潜伏耦合 #3：数据面藏着控制面隐性依赖",
+      "text": "存量 EC2/ELB/S3/DDB 虽在主网幸存，但 API Gateway 失联后须靠 EC2 控制面回收重建，进而连坐 Amazon Connect。",
+      "tone": "amber"
+    }
+  ],
+  "note": "依据 AWS 2021-12-10 官方复盘（aws.amazon.com/message/12721/）拓扑描述整理；虚线表示事故时同步暴露的跨网控制与恢复环路。"
+}

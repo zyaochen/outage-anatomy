@@ -1,0 +1,132 @@
+{
+  "type": "quorum_ring",
+  "mode": "quorum",
+  "title": "单个共享 Consul 集群同时托住业务控制面与可观测性平面",
+  "subtitle": "5 个 Raft Voter（单 Leader）与 5 个 Non-Voter 承载 18,000 台服务器、170,000 容器及监控自身",
+  "badge": "PM-14 · 拓扑共因",
+  "width": 1140,
+  "body_height": 480,
+  "nodes": [
+    {
+      "id": "leader",
+      "label": "Consul Leader",
+      "tag": "单写瓶颈",
+      "angle": 270,
+      "r_scale": 0.72,
+      "tone": "red",
+      "icon": "crown"
+    },
+    {
+      "id": "v2",
+      "label": "Voter #2",
+      "tag": "4.2 GiB WAL",
+      "angle": 225,
+      "r_scale": 0.78,
+      "tone": "amber",
+      "icon": "server"
+    },
+    {
+      "id": "v3",
+      "label": "Voter #3",
+      "tag": "Raft 投票",
+      "angle": 180,
+      "r_scale": 0.78,
+      "tone": "blue",
+      "icon": "server"
+    },
+    {
+      "id": "v4",
+      "label": "Voter #4",
+      "tag": "4.2 GiB WAL",
+      "angle": 315,
+      "r_scale": 0.78,
+      "tone": "amber",
+      "icon": "server"
+    },
+    {
+      "id": "v5",
+      "label": "Voter #5",
+      "tag": "+5 Non-Voter",
+      "angle": 0,
+      "r_scale": 0.78,
+      "tone": "blue",
+      "icon": "server"
+    },
+    {
+      "id": "nomad",
+      "label": "Nomad 调度",
+      "tag": "17 万容器",
+      "angle": 48,
+      "r_scale": 0.86,
+      "tone": "teal",
+      "icon": "bolt"
+    },
+    {
+      "id": "vault",
+      "label": "Vault 密钥",
+      "tag": "强依赖 KV",
+      "angle": 90,
+      "r_scale": 0.86,
+      "tone": "purple",
+      "icon": "server"
+    },
+    {
+      "id": "obs",
+      "label": "监控与遥测",
+      "tag": "共因失明",
+      "angle": 132,
+      "r_scale": 0.86,
+      "tone": "red",
+      "icon": "crash"
+    }
+  ],
+  "groups": [
+    {
+      "label": "单共享 Consul Raft 集群（5 Voter）",
+      "members": ["leader", "v2", "v3", "v4", "v5"],
+      "tone": "blue"
+    },
+    {
+      "label": "命运绑定平面（业务 + 排障眼睛）",
+      "members": ["nomad", "vault", "obs"],
+      "tone": "red"
+    }
+  ],
+  "edges": [
+    {
+      "from": "leader",
+      "to": "nomad",
+      "label": "服务发现/锁",
+      "tone": "teal",
+      "curve": 28
+    },
+    {
+      "from": "leader",
+      "to": "vault",
+      "label": "KV/健康检查",
+      "tone": "purple",
+      "curve": 0
+    },
+    {
+      "from": "leader",
+      "to": "obs",
+      "label": "自依赖遥测",
+      "tone": "red",
+      "dashed": true,
+      "curve": -28
+    }
+  ],
+  "side_notes": [
+    {
+      "title": "隐性定时炸弹 1",
+      "text": "Consul 1.10 Streaming 把高并发读写汇聚到更少的 Go channel，形成共享锁竞争热点。",
+      "tone": "amber"
+    },
+    {
+      "title": "隐性定时炸弹 2",
+      "text": "部分节点 BoltDB 膨胀至 4.2 GiB（有效 489 MiB），一旦当选 Leader 即触发 ~500 倍写放大。",
+      "tone": "red"
+    }
+  ],
+  "note": "依据 Roblox 2022-01-20 官方复盘：单 Consul 集群（5 voter + 5 non-voter）服务超 18,000 台服务器与 5,000 万 DAU。"
+}

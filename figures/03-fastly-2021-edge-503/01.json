@@ -1,0 +1,116 @@
+{
+  "type": "quorum_ring",
+  "mode": "gossip",
+  "width": 1140,
+  "body_height": 470,
+  "title": "全球边缘共享单一 VCL 运行时机队，令单客户有效配置获得全域爆炸半径",
+  "subtitle": "2021-06-08 事发前拓扑逻辑：快速全球配置推送与多租户共享 Varnish 运行时把单客户变更直接映射到全网 POP",
+  "nodes": [
+    {
+      "id": "ctrl",
+      "label": "Fastly 配置控制面",
+      "tag": "不可变版本锁 / 秒级全网推送",
+      "x": 0.31,
+      "y": 0.46,
+      "tone": "red",
+      "icon": "bolt"
+    },
+    {
+      "id": "cust",
+      "label": "单客户有效配置",
+      "tag": "VCL / 控制台 / API 激活",
+      "x": 0.12,
+      "y": 0.22,
+      "tone": "amber",
+      "icon": "clock"
+    },
+    {
+      "id": "rel",
+      "label": "05-12 软件发布",
+      "tag": "含未检出边界缺陷",
+      "x": 0.12,
+      "y": 0.74,
+      "tone": "purple",
+      "icon": "server"
+    },
+    {
+      "id": "pop",
+      "label": "全球边缘 POP 机队",
+      "tag": "Anycast + 共享 Varnish 进程",
+      "x": 0.51,
+      "y": 0.22,
+      "tone": "blue",
+      "icon": "server"
+    },
+    {
+      "id": "shield",
+      "label": "Origin Shield 与源站",
+      "tag": "GOV.UK 93% 缓存护源依赖",
+      "x": 0.51,
+      "y": 0.74,
+      "tone": "teal",
+      "icon": "server"
+    }
+  ],
+  "groups": [
+    {
+      "label": "共因故障域：85% 边缘节点同步暴露于同一潜伏运行时",
+      "members": ["ctrl", "rel", "pop"],
+      "tone": "red",
+      "dashed": true
+    }
+  ],
+  "edges": [
+    {
+      "from": "cust",
+      "to": "ctrl",
+      "label": "合规配置提交",
+      "tone": "amber"
+    },
+    {
+      "from": "rel",
+      "to": "pop",
+      "label": "潜伏 27 天",
+      "tone": "purple",
+      "style": "dashed",
+      "curve": 34
+    },
+    {
+      "from": "ctrl",
+      "to": "pop",
+      "label": "秒级全球下发",
+      "tone": "red"
+    },
+    {
+      "from": "pop",
+      "to": "shield",
+      "label": "缓存未命中回源",
+      "tone": "teal"
+    },
+    {
+      "from": "ctrl",
+      "to": "shield",
+      "label": "护源配置同步",
+      "tone": "blue",
+      "style": "dashed"
+    }
+  ],
+  "side_notes": [
+    {
+      "title": "隐性耦合 #1：跨租户共享运行时",
+      "text": "多租户 VCL 编译进同一 Varnish 边缘运行时机队，缺少 Shuffle Sharding 或请求级 Wasm 沙箱硬隔离，单客户触发可牵连全网。",
+      "tone": "red"
+    },
+    {
+      "title": "隐性耦合 #2：无渐进灰度的全球秒推",
+      "text": "自 2011 年起主打秒级全球配置生效，未对客户有效配置实施按细胞/区域分波灰度与异常熔断，几秒内引爆 85% POP。",
+      "tone": "amber"
+    },
+    {
+      "title": "隐性耦合 #3：客户侧单 CDN 高度集中",
+      "text": "众多门户、媒体与开源基础设施仅绑定单家 CDN 且缓存命中率高达 93% 以上，既无快速逃逸通道，也难承受直切冷源站冲击。",
+      "tone": "teal"
+    }
+  ],
+  "note": "依据 Fastly 2021-06-08 官方复盘、Fastly VCL/Clustering/Shielding 文档与 GOV.UK 2021-06-11 复盘整理。"
+}

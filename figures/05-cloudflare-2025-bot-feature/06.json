@@ -1,0 +1,112 @@
+{
+  "type": "decision_tree",
+  "width": 1160,
+  "title": "面对全球边缘周期性 5xx 震荡，按变更关联与代理失效模式分流止血并回查正传",
+  "subtitle": "从 PM-05 提炼的跨层排障分流图与 12 本 SRE 正传对应工程手册索引",
+  "nodes": [
+    {
+      "id": "q1",
+      "kind": "question",
+      "label": "全球 5xx 是否呈固定周期（如 5 min）好坏交替震荡？",
+      "tone": "amber"
+    },
+    {
+      "id": "c_ddos",
+      "kind": "choice",
+      "label": "按 DDoS / 拥塞路径核查",
+      "detail": "核对入口带宽、SYN/UDP 特征与清洗容量 -> 见 EDGE-11 / SEC-17",
+      "tone": "blue"
+    },
+    {
+      "id": "q2",
+      "kind": "question",
+      "label": "近 60 min 内有无 DB 权限、定时生成或配置推送变更？",
+      "tone": "amber"
+    },
+    {
+      "id": "c_poison",
+      "kind": "choice",
+      "label": "锁定配置毒丸：停发并回退 LKG",
+      "detail": "立即冻结定时生成器、注入最后已知良好版本并走 HMD 灰度 -> 见 CTL-13 / CTL-14",
+      "tone": "green"
+    },
+    {
+      "id": "a_trap",
+      "kind": "anti_pattern",
+      "label": "警惕「无特征 DDoS」认知陷阱",
+      "detail": "外部状态页巧合离线不等于攻击，须用变更时间线证伪 -> 见 OBS-16 / OBS-05",
+      "tone": "red"
+    },
+    {
+      "id": "q3",
+      "kind": "question",
+      "label": "代理是否因 panic / 调试采集导致 CPU 飙升或连坐控制面？",
+      "tone": "amber"
+    },
+    {
+      "id": "c_isolate",
+      "kind": "choice",
+      "label": "切旁路 + 限流错误栈 + 防登录回流",
+      "detail": "KV/控制面切应急通道、降采样错误增强、恢复前预扩并发 -> 见 RT-18 / PLT-08 / CTL-16",
+      "tone": "teal"
+    },
+    {
+      "id": "c_db",
+      "kind": "choice",
+      "label": "核查上游元数据引擎与静默降级",
+      "detail": "审计 ClickHouse system.columns 显式库名与旧代代理 bot score=0 误杀 -> 见 DATA-17 / DATA-08",
+      "tone": "purple"
+    }
+  ],
+  "edges": [
+    {
+      "from": "q1",
+      "to": "c_ddos",
+      "label": "无周期且伴大流量",
+      "tone": "blue"
+    },
+    {
+      "from": "q1",
+      "to": "q2",
+      "label": "固定周期锯齿震荡",
+      "tone": "red"
+    },
+    {
+      "from": "q2",
+      "to": "c_poison",
+      "label": "命中上游定时/RBAC 变更",
+      "tone": "green"
+    },
+    {
+      "from": "q2",
+      "to": "a_trap",
+      "label": "只看外部巧合下结论",
+      "tone": "red"
+    },
+    {
+      "from": "c_poison",
+      "to": "q3",
+      "label": "同步排查二阶放大",
+      "tone": "green"
+    },
+    {
+      "from": "a_trap",
+      "to": "q3",
+      "label": "纠偏后回查全栈",
+      "tone": "amber"
+    },
+    {
+      "from": "q3",
+      "to": "c_isolate",
+      "label": "CPU 溢出或控制面连坐",
+      "tone": "teal"
+    },
+    {
+      "from": "q3",
+      "to": "c_db",
+      "label": "单模块报错/静默零分",
+      "tone": "purple"
+    }
+  ],
+  "note": "本图将 PM-05 的跨层定界与止血分流精确映射至 SRE 正传对应卷（CTL-13/14/16、RT-18、EDGE-11、OBS-05/16、DATA-08/17、SEC-17、PLT-08）。"
+}

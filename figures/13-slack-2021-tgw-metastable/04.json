@@ -1,0 +1,67 @@
+{
+  "type": "evolution_chain",
+  "title": "四阶跨层放大链：从单点网络丢包到控制面自锁，再到 Panic Mode 破局",
+  "subtitle": "每层局部合理的自动化都在缺少跨层负反馈时把局部丢包放大成全局 3 小时 43 分钟停摆",
+  "badge": "因果四阶",
+  "width": 1160,
+  "cols": 2,
+  "note": "定量口径来自 spec/calc/13.py：示意单机 8 vCPU / 256 线程、14 分钟 1,200 台官方突发速率、Envoy 默认 50% Panic Threshold",
+  "steps": [
+    {
+      "era": "第 1 阶 · 网络→运行时",
+      "title": "TGW 丢包触发 TCP RTO 膨胀",
+      "problem": "假期低谷跳变至复工冷缓存洪峰，单 TGW 未及时弹性扩容",
+      "breakthrough": "10% 丢包下 4 跳 RPC 耗时从 50ms 涨至 448ms，线程 100% 锁死",
+      "new_pain": "吞吐按 Little 定律跌 76%，纯计算减少导致 CPU 反降至 14.3%",
+      "tone": "amber"
+    },
+    {
+      "era": "第 2 阶 · 运行时→扩缩容",
+      "title": "双信号脑裂引发先缩后暴扩",
+      "problem": "CPU 与工作线程两套指标独立触发动作，缺少冲突否决门禁",
+      "breakthrough": "低 CPU 先缩容砍节点并踢掉 SSH，线程满载再拉起 14 分钟 1,200 台暴扩",
+      "new_pain": "每分钟 85.7 台的扩容脉冲远超供给面与 AWS API 常态配额",
+      "tone": "red"
+    },
+    {
+      "era": "第 3 阶 · 供给面→编排上限",
+      "title": "NOFILE 枯竭与僵尸机锁死 ASG",
+      "problem": "provision-service 同走丢包 TGW，单任务持 FD 时间从 1.5m 拉长至 8m",
+      "breakthrough": "4096 句柄上限约 3.9 分钟撞穿 EMFILE，AWS API 超配额 1.71 倍",
+      "new_pain": "未验收 EC2 塞满 ASG 上限（示意 949 台僵尸），健康新机与看板均被挡",
+      "tone": "purple"
+    },
+    {
+      "era": "第 4 阶 · 恢复面→负载兜底",
+      "title": "清僵尸 + LB Panic Mode 临时救活",
+      "problem": "16:15 供给恢复后健康检查仍高失败，严格摘除会把流量压垮幸存机",
+      "breakthrough": "健康占比跌破 50% 后 Panic Mode 全量均分流量，单机压回安全线内",
+      "new_pain": "仅在僵尸率压低至 10% 以下叠加有限重试才稳住降级可用，根治仍需扩 TGW",
+      "tone": "teal"
+    }
+  ],
+  "branches": [
+    {
+      "title": "无 Panic Mode（严格摘除）",
+      "detail": "健康占比低于 75% 即超单机 800 rps 上限，引发多米诺摘除全灭",
+      "tone": "red"
+    },
+    {
+      "title": "Panic Mode + 限次重试",
+      "detail": "17:15 僵尸清减后 2 次尝试达 89.4% 成功率，撑至 18:40 TGW 扩容",
+      "tone": "green"
+    }
+  ],
+  "sticky_notes": [
+    {
+      "title": "核心反直觉",
+      "text": "低 CPU 不等于系统空闲：\nI/O 阻塞型服务越拥堵，CPU 越低",
+      "tone": "amber"
+    },
+    {
+      "title": "供给面不是免费无限的",
+      "text": "扩容脉冲本身就是一次控制面 DDoS，\n必须按最大步长做破坏性压测",
+      "tone": "blue"
+    }
+  ]
+}

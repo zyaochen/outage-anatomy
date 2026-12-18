@@ -1,0 +1,109 @@
+{
+  "type": "quorum_ring",
+  "mode": "quorum",
+  "width": 1120,
+  "body_height": 470,
+  "title": "美东主中心孤立后美西与公有云凑齐法定多数，合法但错误地夺取主库控制权",
+  "subtitle": "2018-10-21 22:52 UTC 100G 光设备更换致美东主 DC 断联 43 秒，Orchestrator Raft 多数派落在美西与美东公有云侧",
+  "badge": "拓扑共因",
+  "nodes": [
+    {
+      "id": "e1",
+      "label": "Orch-East-1",
+      "tag": "美东主DC·原Leader",
+      "angle": 155,
+      "r_scale": 0.95,
+      "tone": "red",
+      "icon": "crash"
+    },
+    {
+      "id": "e2",
+      "label": "Orch-East-2",
+      "tag": "美东主DC·失联",
+      "angle": 205,
+      "r_scale": 0.95,
+      "tone": "red",
+      "icon": "server"
+    },
+    {
+      "id": "c1",
+      "label": "Orch-Cloud-1",
+      "tag": "美东公有云·仲裁票",
+      "angle": 90,
+      "r_scale": 0.92,
+      "tone": "amber",
+      "icon": "server"
+    },
+    {
+      "id": "w1",
+      "label": "Orch-West-1",
+      "tag": "美西DC·新Leader",
+      "angle": 20,
+      "r_scale": 0.95,
+      "tone": "blue",
+      "icon": "crown"
+    },
+    {
+      "id": "w2",
+      "label": "Orch-West-2",
+      "tag": "美西DC·投票",
+      "angle": -35,
+      "r_scale": 0.95,
+      "tone": "blue",
+      "icon": "server"
+    },
+    {
+      "id": "dbw",
+      "label": "MySQL-West",
+      "tag": "被提升为新主库",
+      "angle": -88,
+      "r_scale": 0.96,
+      "tone": "purple",
+      "icon": "crown"
+    }
+  ],
+  "groups": [
+    {
+      "label": "失联少数派 (2/5)：美东主中心被光设备割断",
+      "members": ["e1", "e2"],
+      "tone": "red"
+    },
+    {
+      "label": "新 Raft 多数派 (3/5)：合法当选并触发跨岸切主",
+      "members": ["c1", "w1", "w2"],
+      "tone": "blue"
+    }
+  ],
+  "edges": [
+    {
+      "from": "e1",
+      "to": "c1",
+      "label": "100G 枢纽断联 43s",
+      "tone": "red",
+      "dashed": true,
+      "curve": -25
+    },
+    {
+      "from": "c1",
+      "to": "w1",
+      "label": "Raft Vote = 3/5",
+      "tone": "blue",
+      "curve": 20
+    },
+    {
+      "from": "w1",
+      "to": "dbw",
+      "label": "自动切主 Promote",
+      "tone": "purple",
+      "curve": 35
+    }
+  ],
+  "side_notes": [
+    {
+      "title": "控制面与数据面错位",
+      "text": "Orchestrator 节点跨三地部署保证控制面高可用，但 MySQL 仅用异步复制且无跨岸 Fencing，控制面「正确」选主反而制造了数据面分叉。",
+      "tone": "amber"
+    }
+  ],
+  "note": "节点数 5 票（2+2+1）为基于 GitHub 2018-10-30 复盘三地部署事实的机制示意；原复盘确认美东主 DC 与美东网络枢纽断联 43 秒期间，美西与美东公有云 Orchestrator 形成多数派。"
+}

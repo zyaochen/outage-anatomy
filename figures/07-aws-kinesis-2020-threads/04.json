@@ -1,0 +1,54 @@
+{
+  "type": "evolution_chain",
+  "width": 1140,
+  "cols": 2,
+  "title": "从内核线程耗尽到状态页失声，局部缓冲缺陷把单服务故障放大为区域级雪崩",
+  "subtitle": "2020-11-25 US-EAST-1 四层跨服务级联放大链：每一层的「容错设计」在长时故障下意外演变为故障放大器",
+  "steps": [
+    {
+      "era": "第 1 跳 · System 层",
+      "title": "前端全互联线程撞穿 OS 上限",
+      "problem": "存量节点为每台对端维护独立 OS 线程，小幅扩容后全池同时越过系统线程上限。",
+      "breakthrough": "clone()/pthread_create() 返回 EAGAIN，shard-map 缓存构建失败，前端丧失路由能力。",
+      "new_pain": "错误分散在所有调用链路中，初期被误判为内存压力，拖慢定因至 4 h 24 min。",
+      "tone": "red"
+    },
+    {
+      "era": "第 2 跳 · Data / Obs 层",
+      "title": "CloudWatch 与 EventBridge 同步受损",
+      "problem": "CloudWatch 依赖 Kinesis 处理指标与日志，EventBridge 依赖流通道驱动事件工作流。",
+      "breakthrough": "13:15 UTC 起 PutMetricData / PutLogEvents 报错激增，大量告警掉入 INSUFFICIENT_DATA。",
+      "new_pain": "弹性伸缩响应延迟 12 h 32 min，ECS/EKS 集群开通、扩缩与任务下线受阻 11 h。",
+      "tone": "amber"
+    },
+    {
+      "era": "第 3 跳 · Runtime 层",
+      "title": "「尽力而为」本地缓冲反向阻塞业务",
+      "problem": "Cognito 与 Lambda 为容忍短时抖动，在本地进程/宿主机缓存待写 Kinesis 与指标数据。",
+      "breakthrough": "长时中断触发 Cognito 缓冲潜伏阻塞缺陷，Lambda 指标代理 14:15 起引发宿主机内存争用。",
+      "new_pain": "原本非核心的审计/指标旁路反向拖垮核心登录鉴权（Cognito）与函数调用（Lambda）。",
+      "tone": "purple"
+    },
+    {
+      "era": "第 4 跳 · Platform 层",
+      "title": "主状态页依赖 Cognito 触发通报自锁",
+      "problem": "AWS 面向全网发布故障公告的 Service Health Dashboard 工具使用 Cognito 鉴权。",
+      "breakthrough": "Cognito 报错导致主发布工具失灵，支持团队被迫切换至低依赖但更生疏的手动备用工具。",
+      "new_pain": "事故早期客户沟通出现多次延迟，只能并行借助 Personal Health Dashboard 与全局横幅补救。",
+      "tone": "blue"
+    }
+  ],
+  "sticky_notes": [
+    {
+      "title": "静态稳定性反例",
+      "text": "「尽力而为」旁路若缺严格有界丢弃（drop-on-full）与长时黑洞混沌演练，就会在真正的大故障中升级为同步强依赖。",
+      "tone": "amber"
+    },
+    {
+      "title": "错判方案的双倍惩罚",
+      "text": "单轮全池冷重启耗时 736 min（12 h 16 min）；AWS 明确指出若按初期内存假设贸然重启，错误修复会让总中断拉长至 1,764 min（29.4 h）。",
+      "tone": "red"
+    }
+  ],
+  "note": "所有受影响服务清单、机理与耗时均引自 AWS 官方复盘 aws.amazon.com/message/11201/；双倍重启耗时由 spec/calc/07.py 基于实测 736 min 冷重启窗口复算。"
+}

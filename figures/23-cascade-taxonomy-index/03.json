@@ -1,0 +1,116 @@
+{
+  "type": "state_machine",
+  "width": 1160,
+  "row_height": 205,
+  "title": "跨事故通用四阶段演进状态机：阻断「放大」比阻止「触发」更能决定是否演变为小时级灾难",
+  "subtitle": "22 起生产事故的共同生命周期：真正拖长 MTTR 的不是 S0->S1 的单一触发，而是跌入 S2/S3 自锁环",
+  "states": [
+    {
+      "id": "s0",
+      "label": "S0 潜伏带病稳态",
+      "sub": "隐性耦合 / 失效备份 / 休眠代码 / 规模逼近拐点",
+      "row": 0,
+      "col": 0,
+      "tone": "blue",
+      "icon": "server"
+    },
+    {
+      "id": "s1",
+      "label": "S1 触发与跨层放大",
+      "sub": "配置秒推 / 扩容撞墙 / 闪断切主 / 物理失电",
+      "row": 0,
+      "col": 1,
+      "tone": "amber",
+      "icon": "bolt"
+    },
+    {
+      "id": "s2",
+      "label": "S2 失明与自锁死环",
+      "sub": "监控/带外同域失联 · 重试亚稳态 · 蓝屏循环",
+      "row": 0,
+      "col": 2,
+      "tone": "red",
+      "icon": "crash"
+    },
+    {
+      "id": "s3",
+      "label": "S3 非常规破冰止血",
+      "sub": "物理入场 / 旁路强杀 / 入口硬限流 / 停自动扩缩",
+      "row": 1,
+      "col": 2,
+      "tone": "purple",
+      "icon": "clock"
+    },
+    {
+      "id": "s4",
+      "label": "S4 分波冷启与清积压",
+      "sub": "Tier-0 顺序自举 · 缓存预热 · 避开二次惊群",
+      "row": 1,
+      "col": 1,
+      "tone": "teal",
+      "icon": "server"
+    },
+    {
+      "id": "s5",
+      "label": "S5 稳态与架构固封",
+      "sub": "数据对账闭环 · 演练验证 · 拆除同域耦合",
+      "row": 1,
+      "col": 0,
+      "tone": "green",
+      "icon": "server"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "s0",
+      "to": "s1",
+      "label": "例行维护/单次有效变更引爆",
+      "tone": "amber",
+      "curve": -16
+    },
+    {
+      "from": "s1",
+      "to": "s2",
+      "label": "无熔断+自依赖+重试放大",
+      "tone": "red",
+      "curve": -16
+    },
+    {
+      "from": "s2",
+      "to": "s2",
+      "label": "自动重试/误回滚/反向缩容持续锁死",
+      "tone": "red",
+      "loop_dir": "top"
+    },
+    {
+      "from": "s2",
+      "to": "s3",
+      "label": "切出常规路径走 Break-Glass",
+      "tone": "purple",
+      "curve": 22
+    },
+    {
+      "from": "s3",
+      "to": "s4",
+      "label": "主自锁解除但队列与冷缓存堆积",
+      "tone": "teal",
+      "curve": 16
+    },
+    {
+      "from": "s4",
+      "to": "s2",
+      "label": "无退避全量重启触发二次惊群",
+      "tone": "red",
+      "curve": -26,
+      "style": "dashed"
+    },
+    {
+      "from": "s4",
+      "to": "s5",
+      "label": "受控爬坡 + 全量对账通过",
+      "tone": "green",
+      "curve": 16
+    }
+  ],
+  "note": "虚线 S4->S2 在真实历史中反复重演（PM-10 us-central1 停开关后重启惊群 61 min、PM-09 NLB 探活振荡、PM-16 切欧 DR 积压洪峰）。"
+}

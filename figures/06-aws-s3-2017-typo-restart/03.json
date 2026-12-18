@@ -1,0 +1,119 @@
+{
+  "type": "state_machine",
+  "width": 1160,
+  "row_height": 200,
+  "title": "无速率与下限保护的摘除命令击穿稳态底线，迫使索引与放置进入串行冷重启",
+  "subtitle": "状态机揭示为何一次例行排障参数输入错误，会跨过容错余量跌入长达四小时以上的串行冷重启与排空通道",
+  "states": [
+    {
+      "id": "normal",
+      "label": "S0 正常在线稳态",
+      "sub": "容量高于安全底线 / 支持在线换机",
+      "row": 0,
+      "col": 0,
+      "tone": "green",
+      "icon": "server"
+    },
+    {
+      "id": "typo_drain",
+      "label": "S1 笔误过量摘除",
+      "sub": "无速率限制与下限锁（43.6 s 击穿）",
+      "row": 0,
+      "col": 1,
+      "tone": "amber",
+      "icon": "bolt"
+    },
+    {
+      "id": "index_cold",
+      "label": "S2 索引全量冷重启",
+      "sub": "全量元数据完整性校验（221 min）",
+      "row": 0,
+      "col": 2,
+      "tone": "red",
+      "icon": "crash"
+    },
+    {
+      "id": "shd_blind",
+      "label": "S3 状态页控制面自锁",
+      "sub": "SHD 依赖 S3 / 绿灯失真 120 min",
+      "row": 1,
+      "col": 2,
+      "tone": "purple",
+      "icon": "zzz"
+    },
+    {
+      "id": "place_cold",
+      "label": "S4 放置串行冷重启",
+      "sub": "依赖索引先可用（至 257 min 完成）",
+      "row": 1,
+      "col": 1,
+      "tone": "blue",
+      "icon": "clock"
+    },
+    {
+      "id": "backlog",
+      "label": "S5 下游积压排空",
+      "sub": "EC2/Lambda/异步队列长尾消化",
+      "row": 1,
+      "col": 0,
+      "tone": "teal",
+      "icon": "server"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "normal",
+      "to": "typo_drain",
+      "label": "输入错误参数（示意 55x）",
+      "tone": "amber",
+      "curve": -16
+    },
+    {
+      "from": "typo_drain",
+      "to": "index_cold",
+      "label": "剩余容量跌破最小底线",
+      "tone": "red",
+      "curve": -16
+    },
+    {
+      "from": "index_cold",
+      "to": "shd_blind",
+      "label": "SHD 管理台写 S3 失败",
+      "tone": "purple",
+      "curve": 180
+    },
+    {
+      "from": "shd_blind",
+      "to": "shd_blind",
+      "label": "无跨区冗余持续失明",
+      "tone": "purple"
+    },
+    {
+      "from": "index_cold",
+      "to": "place_cold",
+      "label": "20:26-21:18 索引就绪",
+      "tone": "blue",
+      "curve": 24
+    },
+    {
+      "from": "place_cold",
+      "to": "backlog",
+      "label": "21:54 PUT 完全恢复",
+      "tone": "teal",
+      "curve": 18
+    },
+    {
+      "from": "backlog",
+      "to": "normal",
+      "label": "积压队列排空回归稳态",
+      "tone": "green",
+      "curve": -28
+    }
+  ],
+  "guards": [
+    "防线 A（工具层）：节点摘除施加低速率上限（如 1%/min）与单次批量硬上限，把击穿时间拉长至人工可中断窗口",
+    "防线 B（容量层）：在编排器后端强制校验子系统最小安全容量底线（如 >=75%），任何参数输入均不可绕过",
+    "防线 C（架构与观测层）：将巨石索引拆为有界细胞并定期演练冷重启，同时把状态页与告警面移出被监控故障域"
+  ],
+  "note": "「43.6 s 击穿」与「55x」为 spec/calc/06.py 模型 3 示意参数；221 min / 257 min / 120 min 均取自 AWS 官方复盘精确时刻。"
+}

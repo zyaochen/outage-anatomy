@@ -1,0 +1,85 @@
+{
+  "type": "state_machine",
+  "title": "缺少随机退避的重启动作把止血开关拖进 Spanner 亚稳态自锁",
+  "subtitle": "绕过空指针后，us-central1 同步拉起的任务以 4.2 倍额定峰值冲击底层数据库，把 2 小时故障拉长至 3 小时",
+  "badge": "亚稳态自锁",
+  "width": 1100,
+  "row_height": 185,
+  "states": [
+    {
+      "id": "normal",
+      "label": "S0 · 稳态配额放行",
+      "sub": "基线负载 3,000 RPC/s · 冗余充足",
+      "row": 0,
+      "col": 0,
+      "tone": "green",
+      "icon": "server"
+    },
+    {
+      "id": "crash",
+      "label": "S1 · 空指针崩溃循环",
+      "sub": "无 Flag 保护 · 76 项产品返回 503",
+      "row": 0,
+      "col": 1,
+      "tone": "red",
+      "icon": "crash"
+    },
+    {
+      "id": "herd",
+      "label": "S2 · 同步重启惊群自锁",
+      "sub": "63,000 RPC/s (4.20x C) · 吞吐塌陷",
+      "row": 1,
+      "col": 1,
+      "tone": "red",
+      "icon": "bolt"
+    },
+    {
+      "id": "drain",
+      "label": "S3 · 限流重建与多区域切库",
+      "sub": "人工错峰削峰 · 耗时追加 61 分钟",
+      "row": 1,
+      "col": 0,
+      "tone": "blue",
+      "icon": "clock"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "normal",
+      "to": "crash",
+      "label": "17:45 空白字段秒级同步",
+      "tone": "red"
+    },
+    {
+      "from": "crash",
+      "to": "herd",
+      "label": "触发 Kill Switch 后同步重启",
+      "tone": "amber"
+    },
+    {
+      "from": "herd",
+      "to": "herd",
+      "label": "无抖动重试持续拥塞 Spanner",
+      "tone": "red"
+    },
+    {
+      "from": "herd",
+      "to": "drain",
+      "label": "强制限流 + 切换多区域实例",
+      "tone": "blue"
+    },
+    {
+      "from": "drain",
+      "to": "normal",
+      "label": "20:49 UTC 核心服务收敛",
+      "tone": "green"
+    }
+  ],
+  "guards_title": "打破亚稳态的恢复期不变量（Recovery Safety Guards）",
+  "guards": [
+    "Full Jitter 指数退避 + 启动错峰（30s 窗口）：示意模型峰值由 4.20x 额定容量压降至 0.35x",
+    "写路径与恢复路径共享依赖须设令牌桶准入：优先保活存活实例，拒绝同步冷启动风暴",
+    "高密度大区（如 us-central1）必须单独做恢复压力演练，避免小区域验证掩盖规模阈值"
+  ],
+  "note": "RPC 峰值倍率来自 spec/calc/10.py 模型 2（示意参数：N=12,000 任务、C=15,000 RPC/s）；61 分钟额外延迟为官方时间线实测差值。"
+}

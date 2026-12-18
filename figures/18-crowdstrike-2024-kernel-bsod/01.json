@@ -1,0 +1,129 @@
+{
+  "type": "quorum_ring",
+  "mode": "gossip",
+  "title": "无灰度全球直推把单处 20 与 21 字段失配直接注入 850 万台宿主机的 Ring 0 启动态",
+  "subtitle": "事发前 Falcon 7.11 架构拓扑：云端 Rapid Response 通道无分环直连全球终端，宿主机内契约裂口在内核态潜伏 5 个月",
+  "badge": "架构与潜伏面",
+  "width": 1140,
+  "body_height": 480,
+  "nodes": [
+    {
+      "id": "def",
+      "label": "Template Definition",
+      "tag": "声称 21 个输入字段",
+      "x": 0.17,
+      "y": 0.24,
+      "tone": "amber",
+      "icon": "clock"
+    },
+    {
+      "id": "validator",
+      "label": "Content Validator",
+      "tag": "按 21 字段放行 291",
+      "x": 0.44,
+      "y": 0.22,
+      "tone": "red",
+      "icon": "bolt"
+    },
+    {
+      "id": "push",
+      "label": "云端直推通道",
+      "tag": "无分环直推 100% 终端",
+      "x": 0.72,
+      "y": 0.24,
+      "tone": "red",
+      "icon": "server"
+    },
+    {
+      "id": "cpp",
+      "label": "Sensor 7.11 C++ 代码",
+      "tag": "仅传 20 个指针",
+      "x": 0.20,
+      "y": 0.74,
+      "tone": "purple",
+      "icon": "server"
+    },
+    {
+      "id": "ring0",
+      "label": "Ring 0 csagent.sys",
+      "tag": "boot-start 早于网络栈",
+      "x": 0.52,
+      "y": 0.74,
+      "tone": "red",
+      "icon": "crash"
+    },
+    {
+      "id": "fleet",
+      "label": "850 万 Windows 终端",
+      "tag": "航空/医疗/银行关键业务",
+      "x": 0.83,
+      "y": 0.74,
+      "tone": "blue",
+      "icon": "server"
+    }
+  ],
+  "groups": [
+    {
+      "label": "云端内容校验与直推面（无灰度环）",
+      "members": ["def", "validator", "push"],
+      "tone": "amber"
+    },
+    {
+      "label": "Windows 宿主机 Ring 0 内核执行面",
+      "members": ["cpp", "ring0", "fleet"],
+      "tone": "red"
+    }
+  ],
+  "edges": [
+    {
+      "from": "def",
+      "to": "validator",
+      "label": "21 字段定义",
+      "tone": "amber"
+    },
+    {
+      "from": "validator",
+      "to": "push",
+      "label": "校验通过",
+      "tone": "red"
+    },
+    {
+      "from": "push",
+      "to": "fleet",
+      "label": "04:09 UTC 全球直推",
+      "tone": "red"
+    },
+    {
+      "from": "cpp",
+      "to": "ring0",
+      "label": "20 指针数组",
+      "tone": "purple"
+    },
+    {
+      "from": "def",
+      "to": "cpp",
+      "label": "编译期未校验一致",
+      "tone": "red",
+      "dashed": true
+    },
+    {
+      "from": "ring0",
+      "to": "fleet",
+      "label": "越界读即 BSOD",
+      "tone": "red"
+    }
+  ],
+  "side_notes": [
+    {
+      "title": "五个月静默潜伏",
+      "text": "2024-03/04 四批 291 实例第 21 槽均为通配符，测试未覆盖实值读取",
+      "tone": "amber"
+    },
+    {
+      "title": "控制面与数据面倒挂",
+      "text": "Rapid Response 绕过常规版本灰度，却直达比网络栈更早加载的内核驱动",
+      "tone": "red"
+    }
+  ],
+  "note": "依据 CrowdStrike 2024-07-24 Preliminary PIR 与 2024-08-06 External RCA、Microsoft 2024-07-20 官方博客绘制；macOS 与 Linux 不受此模板影响。"
+}

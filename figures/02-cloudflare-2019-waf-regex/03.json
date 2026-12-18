@@ -1,0 +1,118 @@
+{
+  "type": "state_machine",
+  "width": 1100,
+  "row_height": 168,
+  "title": "PCRE 贪婪回溯把单核事件循环钉死在 100%，同步锁死前端代理与止血入口",
+  "subtitle": "非抢占 LuaJIT/NGINX Worker 遭遇 .*(?:.*=.*) 立方级回溯时的跨层状态坍塌闭环",
+  "states": [
+    {
+      "id": "normal",
+      "label": "正常边缘服务",
+      "sub": "CPU ~40% · 单请求 1 ms",
+      "row": 0,
+      "col": 0,
+      "tone": "green",
+      "icon": "server"
+    },
+    {
+      "id": "prefix",
+      "label": "命中规则前缀",
+      "sub": "仅需 0.6%~5% HTTP 载荷",
+      "row": 0,
+      "col": 1,
+      "tone": "amber"
+    },
+    {
+      "id": "backtrack",
+      "label": "PCRE 立方回溯",
+      "sub": ".*(?:.*=.*) 独占核心秒级自旋",
+      "row": 0,
+      "col": 2,
+      "tone": "red",
+      "icon": "bolt"
+    },
+    {
+      "id": "sat",
+      "label": "全核 100% 饱和",
+      "sub": "排队无穷大 · 前端返 502",
+      "row": 1,
+      "col": 2,
+      "tone": "red",
+      "icon": "crash"
+    },
+    {
+      "id": "lockout",
+      "label": "控制面与认证自锁",
+      "sub": "Access/Jira/API 同步 502",
+      "row": 1,
+      "col": 1,
+      "tone": "purple",
+      "icon": "zzz"
+    },
+    {
+      "id": "killed",
+      "label": "WAF 全局停用",
+      "sub": "14:07 旁路执行 · 14:09 恢复",
+      "row": 1,
+      "col": 0,
+      "tone": "teal",
+      "icon": "crown"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "normal",
+      "to": "prefix",
+      "label": "Quicksilver 推送 simulate 规则",
+      "tone": "amber",
+      "curve": 0
+    },
+    {
+      "from": "prefix",
+      "to": "backtrack",
+      "label": "缺失 = 或尾部失配触发回溯",
+      "tone": "red",
+      "curve": 0
+    },
+    {
+      "from": "backtrack",
+      "to": "backtrack",
+      "label": "立方级路径试错自旋",
+      "tone": "red"
+    },
+    {
+      "from": "backtrack",
+      "to": "sat",
+      "label": "无 match_limit 耗尽 32 核",
+      "tone": "red",
+      "curve": 0
+    },
+    {
+      "from": "sat",
+      "to": "lockout",
+      "label": "内部工具狗粮同域连坐",
+      "tone": "purple",
+      "curve": 0
+    },
+    {
+      "from": "lockout",
+      "to": "killed",
+      "label": "冷门旁路触发 Global Terminate",
+      "tone": "teal",
+      "curve": 0
+    },
+    {
+      "from": "killed",
+      "to": "normal",
+      "label": "单城正反验证回滚后重开",
+      "tone": "green",
+      "curve": 0
+    }
+  ],
+  "guards": [
+    "引擎层硬不变量：用 RE2 / Rust DFA 保证任意非信任输入 O(m·n) 线性匹配，从根部消除回溯自旋",
+    "运行时兜底护栏：若仍含 PCRE，必须强设 match_limit / CPU 看门狗并用回归单测锁死防重构误删",
+    "止血通道不变量：Global Terminate 开关与身份认证必须脱离边缘数据面，且避免因久未登录自动吊销 SRE 凭据"
+  ],
+  "note": "单核 CPU 40% 与 0.6%~5% 触发临界比例来自 spec/calc/02.py 示意排队模型；100% CPU、502 错误、Access 自锁与 14:07/14:09 时间点均为一手复盘事实。"
+}

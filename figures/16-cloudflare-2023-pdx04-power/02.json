@@ -1,0 +1,192 @@
+{
+  "type": "spacetime",
+  "width": 1180,
+  "lane_height": 100,
+  "title": "从市电并网切柴发到十台柴发齐跳，四分钟击穿控制面而边缘零中断",
+  "subtitle": "2023-11-02 08:50 UTC 至 2023-11-04 04:25 UTC 全栈时间线（全部 UTC 时刻引自 Cloudflare 官方复盘）",
+  "badge": "全栈时序",
+  "nodes": [
+    {
+      "id": "pge",
+      "label": "PGE 供电网",
+      "role": "12,470V 市电",
+      "tone": "amber",
+      "icon": "bolt"
+    },
+    {
+      "id": "flex",
+      "label": "Flexential PDX-04",
+      "role": "10 柴发 / UPS / 门禁",
+      "tone": "red",
+      "icon": "clock"
+    },
+    {
+      "id": "net",
+      "label": "PDX-04 路由与分析",
+      "role": "双核路由 / OOB / Kafka",
+      "tone": "purple",
+      "icon": "server"
+    },
+    {
+      "id": "cp",
+      "label": "Cloudflare 控制面",
+      "role": "Dashboard / API / 运维",
+      "tone": "blue",
+      "icon": "crown"
+    },
+    {
+      "id": "edge",
+      "label": "全球边缘数据面",
+      "role": "代理 / 缓存 / DNS / WAF",
+      "tone": "green",
+      "icon": "bolt"
+    }
+  ],
+  "events": [
+    {
+      "node": "pge",
+      "t": 0.06,
+      "label": "08:50 馈线非计划维护断电",
+      "tone": "amber",
+      "pos": "above"
+    },
+    {
+      "node": "flex",
+      "t": 0.12,
+      "label": "启 10 柴发但保留市电并网（未通知）",
+      "tone": "amber",
+      "pos": "below"
+    },
+    {
+      "node": "pge",
+      "t": 0.28,
+      "label": "~11:40 变压器接地故障",
+      "tone": "red",
+      "kind": "crash",
+      "pos": "above"
+    },
+    {
+      "node": "flex",
+      "t": 0.34,
+      "label": "10 柴发齐跳，UPS 仅撑 ~4 min",
+      "tone": "red",
+      "pos": "below"
+    },
+    {
+      "node": "net",
+      "t": 0.42,
+      "label": "11:44 双路由+OOB 失联",
+      "tone": "red",
+      "kind": "crash",
+      "pos": "above"
+    },
+    {
+      "node": "flex",
+      "t": 0.54,
+      "label": "12:01 门禁自锁、UPS 耗尽全断",
+      "tone": "red",
+      "kind": "crash",
+      "pos": "below"
+    },
+    {
+      "node": "cp",
+      "t": 0.44,
+      "t2": 0.78,
+      "label": "控制面中断 6h13m（11:44→17:57）",
+      "tone": "red",
+      "kind": "gc_pause",
+      "pos": "below"
+    },
+    {
+      "node": "cp",
+      "t": 0.80,
+      "label": "17:57 容灾设施恢复主控 API",
+      "tone": "blue",
+      "pos": "above"
+    },
+    {
+      "node": "net",
+      "t": 0.93,
+      "label": "11-04 04:25 全量日志恢复（40h41m）",
+      "tone": "green",
+      "pos": "above"
+    },
+    {
+      "node": "edge",
+      "t": 0.58,
+      "label": "全程既有客户流量零中断",
+      "tone": "green",
+      "pos": "below"
+    }
+  ],
+  "messages": [
+    {
+      "from": "pge",
+      "to": "flex",
+      "t1": 0.07,
+      "t2": 0.11,
+      "label": "单路馈线失电",
+      "tone": "amber"
+    },
+    {
+      "from": "pge",
+      "to": "flex",
+      "t1": 0.29,
+      "t2": 0.33,
+      "label": "高压保护联跳",
+      "tone": "red"
+    },
+    {
+      "from": "flex",
+      "to": "net",
+      "t1": 0.37,
+      "t2": 0.41,
+      "label": "UPS 崩落",
+      "tone": "red"
+    },
+    {
+      "from": "net",
+      "to": "cp",
+      "t1": 0.43,
+      "t2": 0.46,
+      "label": "隐性依赖爆发",
+      "tone": "red"
+    },
+    {
+      "from": "flex",
+      "to": "cp",
+      "t1": 0.64,
+      "t2": 0.68,
+      "label": "12:28 才发首条通知（滞后 44m）",
+      "tone": "amber",
+      "dashed": true
+    },
+    {
+      "from": "cp",
+      "to": "edge",
+      "t1": 0.48,
+      "t2": 0.52,
+      "label": "配置推送暂停",
+      "tone": "slate",
+      "lost": true
+    }
+  ],
+  "partitions": [
+    {
+      "t1": 0.42,
+      "t2": 0.62,
+      "between": ["flex", "net"],
+      "label": "物理断电与门禁自锁"
+    }
+  ],
+  "callouts": [
+    {
+      "node": "edge",
+      "t": 0.85,
+      "text": "静态稳定胜利：控制面停摆 6h13m，边缘代理/WAF/DNS 稳如磐石",
+      "side": "bottom",
+      "tone": "green"
+    }
+  ],
+  "note": "时间轴为非均匀刻度，突出 11:40–12:28 UTC 黄金窗口；所有 UTC 时刻均严格来自 Cloudflare 2023-11-04 官方复盘。"
+}

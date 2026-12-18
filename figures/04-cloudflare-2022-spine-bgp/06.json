@@ -1,0 +1,71 @@
+{
+  "type": "decision_tree",
+  "width": 1140,
+  "title": "变更 BGP 策略与大规模边缘灰度前，按架构异构性与回滚自愈力分流防线",
+  "subtitle": "将 PM-04 暴露的四类根因映射为可执行准入门禁，并指向 12 本 SRE 正传对应章节",
+  "nodes": [
+    {
+      "id": "root",
+      "kind": "choice",
+      "label": "网络 / BGP 策略变更准入",
+      "detail": "含社区标签、聚合路由或 Clos Spine 策略调整",
+      "tone": "blue"
+    },
+    {
+      "id": "q1",
+      "kind": "question",
+      "label": "CI 是否完成路由仿真与前缀不变式校验？",
+      "tone": "amber"
+    },
+    {
+      "id": "anti1",
+      "kind": "anti_pattern",
+      "label": "高危反模式：仅靠人工看文本 diff",
+      "detail": "顺序敏感符号（如 Junos !）极易漏检 → 补建 Batfish 仿真（NET-07 / SRE-09）",
+      "tone": "red"
+    },
+    {
+      "id": "q2",
+      "kind": "question",
+      "label": "灰度首波是否覆盖全部异构架构且按流量封顶？",
+      "tone": "amber"
+    },
+    {
+      "id": "anti2",
+      "kind": "anti_pattern",
+      "label": "高危反模式：按机房数量均匀分波",
+      "detail": "帕累托头部集群滞留末波引发 50% 爆炸 → 改用分层流量灰度（CTL-14 / EDGE-01）",
+      "tone": "red"
+    },
+    {
+      "id": "q3",
+      "kind": "question",
+      "label": "设备端是否启用 commit confirmed 与排他幂等回滚？",
+      "tone": "amber"
+    },
+    {
+      "id": "anti3",
+      "kind": "anti_pattern",
+      "label": "高危反模式：断联后多人并发手工回退",
+      "detail": "非幂等回滚互相覆盖拉长 MTTR 4 倍+ → 配带外逃生舱与自动回滚（PLT-08 / NET-06）",
+      "tone": "red"
+    },
+    {
+      "id": "ok",
+      "kind": "choice",
+      "label": "准予受控渐进发布",
+      "detail": "最小 MCP 首波烘烤 → 外部拨测确认回源与 L4 均衡 → 自动放行下一波",
+      "tone": "green"
+    }
+  ],
+  "edges": [
+    {"from": "root", "to": "q1", "tone": "blue"},
+    {"from": "q1", "to": "anti1", "label": "否（仅语法检查）", "tone": "red"},
+    {"from": "q1", "to": "q2", "label": "是（通过仿真）", "tone": "green"},
+    {"from": "q2", "to": "anti2", "label": "否（漏核心架构）", "tone": "red"},
+    {"from": "q2", "to": "q3", "label": "是（全架构+控流）", "tone": "green"},
+    {"from": "q3", "to": "anti3", "label": "否（无自愈锁）", "tone": "red"},
+    {"from": "q3", "to": "ok", "label": "是（全链路闭环）", "tone": "green"}
+  ],
+  "note": "括号内章节代号对应第 5 章 SRE 正传精确回链：NET-06（Clos 拓扑）、NET-07（DC BGP/BFD）、EDGE-01（Anycast 接入）、CTL-14（渐进发布）、SRE-09（变更管理）、PLT-08（Break-Glass 应急）。"
+}

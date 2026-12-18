@@ -1,0 +1,46 @@
+{
+  "type": "evolution_chain",
+  "width": 1120,
+  "cols": 3,
+  "title": "三条隐性耦合叠加：重构删护栏、无界正则与秒级全局推送构成共因雷管",
+  "subtitle": "2019-07-02 事故触发前，Cloudflare 边缘 WAF 早已在代码、流程与控制面埋下三道失守缺口",
+  "steps": [
+    {
+      "era": "数周前 · 降耗重构",
+      "title": "误删单次正则 CPU 护栏",
+      "tone": "amber",
+      "problem": "边缘 Lua WAF 长期承压，团队发起代码重构以压低常规 CPU 消耗",
+      "breakthrough": "精简匹配封装与热路径调用栈，成功降低平时均值开销",
+      "new_pain": "无意中删掉了防范正则过度消耗 CPU 的保护逻辑，且测试未捕获回归"
+    },
+    {
+      "era": "常态 SOP · 极速响应",
+      "title": "规则直推绕过动物机房灰度",
+      "tone": "blue",
+      "problem": "零日漏洞 PoC 频发，60 天内需交付 476 次 WAF 规则变更（每 3 小时 1 次）",
+      "breakthrough": "依托 Quicksilver 分布式 KV，p99 仅 2.29 秒同步全球 180+ 城市",
+      "new_pain": "常规软件走 DOG→PIG→Canary，但非紧急 WAF 规则也获准一步全球直推"
+    },
+    {
+      "era": "核心底座 · 引擎与自依赖",
+      "title": "回溯 PCRE + 狗粮式控制面",
+      "tone": "red",
+      "problem": "LuaJIT 内嵌 PCRE 缺乏复杂度上界，CI 只验证拦截率与误报率",
+      "breakthrough": "Access、Jira 与客户控制台全面运行在自家边缘网络上享受加速",
+      "new_pain": "0.6% 流量触发回溯即可钉死全部 HTTP 核心，同步锁死应急止血入口"
+    }
+  ],
+  "sticky_notes": [
+    {
+      "title": "Simulate 模式的认知盲区",
+      "text": "涉事 XSS 规则虽处于 simulate（仅记录不拦截）模式，但每个请求仍须完整跑完正则表达式，照样吃光 100% CPU。",
+      "tone": "red"
+    },
+    {
+      "title": "六年平静的麻痹效应",
+      "text": "自 2013 年 Flowspec 事故后六年未发全球故障，团队对「CI 全绿即可秒级全球发布」的隐性风险缺乏演练。",
+      "tone": "amber"
+    }
+  ],
+  "note": "依据 Cloudflare 2019-07-12 官方详细复盘整理；60 天 476 次 CR、Quicksilver p99 2.29 s 及 180+ 城市均为一手公开口径。"
+}

@@ -1,0 +1,154 @@
+{
+  "type": "quorum_ring",
+  "mode": "gossip",
+  "title": "跨 VPC 共享单 TGW 枢纽把业务、供给与监控绑成共因单点",
+  "subtitle": "Slack 多账号隔离假设被同一条跨 VPC 转发面击穿：数据面、供给面、看板面同时失明",
+  "badge": "共因拓扑",
+  "width": 1160,
+  "body_height": 480,
+  "note": "基于 Slack Engineering 2021-01-04 官方复盘拓扑重构：多 VPC 隔离提升了安全边界，却在共享 AWS Transit Gateway 上形成隐藏耦合",
+  "nodes": [
+    {
+      "id": "tgw",
+      "label": "AWS TGW",
+      "tag": "单枢纽未扩容",
+      "angle": 0,
+      "r_scale": 0.0,
+      "tone": "red",
+      "icon": "bolt"
+    },
+    {
+      "id": "web",
+      "label": "Web VPC",
+      "tag": "Apache 线程池",
+      "angle": 210,
+      "r_scale": 0.92,
+      "tone": "blue",
+      "icon": "server"
+    },
+    {
+      "id": "backend",
+      "label": "Backend VPC",
+      "tag": "消息与存储",
+      "angle": 330,
+      "r_scale": 0.92,
+      "tone": "teal",
+      "icon": "server"
+    },
+    {
+      "id": "dash",
+      "label": "监控看板 VPC",
+      "tag": "Grafana/告警",
+      "angle": 150,
+      "r_scale": 0.92,
+      "tone": "amber",
+      "icon": "crash"
+    },
+    {
+      "id": "metrics",
+      "label": "指标库 VPC",
+      "tag": "后端仍存活",
+      "angle": 30,
+      "r_scale": 0.92,
+      "tone": "green",
+      "icon": "server"
+    },
+    {
+      "id": "prov",
+      "label": "供给服务 VPC",
+      "tag": "provision-service",
+      "angle": 90,
+      "r_scale": 0.92,
+      "tone": "purple",
+      "icon": "clock"
+    },
+    {
+      "id": "asg",
+      "label": "AWS EC2/ASG",
+      "tag": "API配额+上限",
+      "angle": 270,
+      "r_scale": 0.92,
+      "tone": "slate",
+      "icon": "crown"
+    }
+  ],
+  "groups": [
+    {
+      "label": "业务数据面（直接瘫痪）",
+      "members": ["web", "backend"],
+      "tone": "blue"
+    },
+    {
+      "label": "可观测面（跨 TGW 失明）",
+      "members": ["dash", "metrics"],
+      "tone": "amber"
+    }
+  ],
+  "edges": [
+    {
+      "from": "web",
+      "to": "tgw",
+      "label": "跨VPC请求",
+      "tone": "red",
+      "curve": 12
+    },
+    {
+      "from": "tgw",
+      "to": "backend",
+      "label": "PPS丢包",
+      "tone": "red",
+      "curve": 12
+    },
+    {
+      "from": "dash",
+      "to": "tgw",
+      "label": "看板查询断",
+      "tone": "amber",
+      "dashed": true,
+      "curve": -12
+    },
+    {
+      "from": "tgw",
+      "to": "metrics",
+      "label": "指标被隔绝",
+      "tone": "amber",
+      "dashed": true,
+      "curve": -12
+    },
+    {
+      "from": "prov",
+      "to": "tgw",
+      "label": "新机配置卡死",
+      "tone": "purple",
+      "dashed": true,
+      "curve": 10
+    },
+    {
+      "from": "web",
+      "to": "asg",
+      "label": "14m暴扩1200台",
+      "tone": "slate",
+      "curve": -18
+    },
+    {
+      "from": "asg",
+      "to": "tgw",
+      "label": "僵尸机占槽",
+      "tone": "red",
+      "dashed": true,
+      "curve": 10
+    }
+  ],
+  "side_notes": [
+    {
+      "title": "三条命运交汇",
+      "text": "1) 业务面过载丢包\n2) 看板与指标库分离导致盲飞\n3) 供给面同走 TGW 引发自锁",
+      "tone": "red"
+    },
+    {
+      "title": "事后整改根治",
+      "text": "将监控看板迁入指标库同 VPC\n彻底剥离对 TGW 的隐性依赖",
+      "tone": "green"
+    }
+  ]
+}

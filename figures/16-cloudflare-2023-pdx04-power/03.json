@@ -1,0 +1,109 @@
+{
+  "type": "state_machine",
+  "width": 1140,
+  "row_height": 175,
+  "title": "柴发并网共因保护叠加无 UPS 门禁自锁，把单点接地故障推入物理死锁",
+  "subtitle": "PDX-04 供电与现场恢复状态机：三条独立防线如何在同一张电气与组织耦合图上同时失守",
+  "badge": "设施死锁",
+  "states": [
+    {
+      "id": "s_norm",
+      "label": "双路市电正常态",
+      "sub": "Tier III 纸面 99.982%",
+      "row": 0,
+      "col": 0,
+      "tone": "green",
+      "icon": "bolt"
+    },
+    {
+      "id": "s_par",
+      "label": "柴发+市电并网降级态",
+      "sub": "08:50 启 10 柴发 / 未通知租户",
+      "row": 0,
+      "col": 1,
+      "tone": "amber",
+      "icon": "clock"
+    },
+    {
+      "id": "s_trip",
+      "label": "共因保护全跳态",
+      "sub": "11:40 12.47kV 接地故障",
+      "row": 0,
+      "col": 2,
+      "tone": "red",
+      "icon": "crash"
+    },
+    {
+      "id": "s_ups",
+      "label": "UPS 急速崩落态",
+      "sub": "标称 10m 实撑 ~4m（Peukert）",
+      "row": 1,
+      "col": 2,
+      "tone": "red",
+      "icon": "clock"
+    },
+    {
+      "id": "s_lock",
+      "label": "三重物理/组织死锁",
+      "sub": "手复位+门禁自锁+新人夜班",
+      "row": 1,
+      "col": 1,
+      "tone": "purple",
+      "icon": "crash"
+    },
+    {
+      "id": "s_black",
+      "label": "整机房全黑断电态",
+      "sub": "12:01 全租户失电 / OOB 断联",
+      "row": 1,
+      "col": 0,
+      "tone": "slate",
+      "icon": "server"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "s_norm",
+      "to": "s_par",
+      "label": "PGE 单馈线维护断电",
+      "tone": "amber"
+    },
+    {
+      "from": "s_par",
+      "to": "s_trip",
+      "label": "β_bus→1.0 联跳 10 柴发",
+      "tone": "red"
+    },
+    {
+      "from": "s_trip",
+      "to": "s_ups",
+      "label": "瞬切满载电池组",
+      "tone": "red"
+    },
+    {
+      "from": "s_ups",
+      "to": "s_lock",
+      "label": "11:44 路由先死",
+      "tone": "purple"
+    },
+    {
+      "from": "s_lock",
+      "to": "s_black",
+      "label": "复位窗口 15-30m > 4m",
+      "tone": "red"
+    },
+    {
+      "from": "s_lock",
+      "to": "s_lock",
+      "label": "无资深电工 / 门打不开",
+      "tone": "amber"
+    }
+  ],
+  "guards_title": "本应截断状态跃迁的三道护栏（事发时全部缺位）",
+  "guards": [
+    "电气隔离护栏：切入柴发时必须开路隔离市电，严禁把 10 台备用柴发并网挂在同一高压保护母线上",
+    "状态透明护栏：机房切入柴发降级态必须秒级通知关键租户，留出 2h50m 主动排空非冗余工作负载的窗口",
+    "黑启动可达护栏：门禁、照明与带外控制台必须接独立长时直流备电，且现场 7×24 配备可手复位柴发的资深电工"
+  ],
+  "note": "量化模型（spec/calc/16.py）：满载+老化下 UPS 仅余 3.98 min，较 15–30 min 人工复位窗口存在 11.0–26.0 min 生存缺口。"
+}

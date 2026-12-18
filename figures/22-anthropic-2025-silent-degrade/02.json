@@ -1,0 +1,185 @@
+{
+  "type": "spacetime",
+  "width": 1180,
+  "lane_height": 98,
+  "title": "六周三缺陷重叠交织：从 8 月 5 日微弱误路由到 9 月 18 日全平台收口",
+  "subtitle": "三个独立变更在 8 月下旬同时引爆，无 5xx 告警且修复相互掩盖，导致排障与全量清零跨越 44 天",
+  "badge": "全栈时间线",
+  "nodes": [
+    {
+      "id": "lb",
+      "label": "路由 / LB 层",
+      "role": "1M 上下文路由",
+      "tone": "amber",
+      "icon": "server"
+    },
+    {
+      "id": "tpu_rt",
+      "label": "1P TPU 运行时",
+      "role": "Token 采样配置",
+      "tone": "red",
+      "icon": "bolt"
+    },
+    {
+      "id": "xla",
+      "label": "XLA:TPU 编译器",
+      "role": "近似 Top-K 算子",
+      "tone": "purple",
+      "icon": "server"
+    },
+    {
+      "id": "mon",
+      "label": "监控与评测",
+      "role": "HTTP 200 绿灯",
+      "tone": "slate",
+      "icon": "clock"
+    },
+    {
+      "id": "ops",
+      "label": "用户与值班团队",
+      "role": "口碑撕裂→立项",
+      "tone": "blue",
+      "icon": "crown"
+    }
+  ],
+  "events": [
+    {
+      "node": "lb",
+      "t": 0.06,
+      "label": "8/05 误路由 0.8%",
+      "tone": "amber",
+      "kind": "dot"
+    },
+    {
+      "node": "lb",
+      "t": 0.22,
+      "label": "8/12 Bedrock 0.18%",
+      "tone": "amber",
+      "kind": "dot"
+    },
+    {
+      "node": "tpu_rt",
+      "t": 0.36,
+      "label": "8/25 乱码缺陷上线",
+      "tone": "red",
+      "kind": "dot"
+    },
+    {
+      "node": "xla",
+      "t": 0.36,
+      "label": "8/25 Top-K 误编译",
+      "tone": "purple",
+      "kind": "dot"
+    },
+    {
+      "node": "lb",
+      "t": 0.50,
+      "label": "8/29 LB 变更放大",
+      "tone": "red",
+      "kind": "dot"
+    },
+    {
+      "node": "lb",
+      "t": 0.60,
+      "label": "8/31 峰值 16%",
+      "tone": "red",
+      "kind": "crash"
+    },
+    {
+      "node": "tpu_rt",
+      "t": 0.68,
+      "label": "9/02 TPU 回滚",
+      "tone": "green",
+      "kind": "dot"
+    },
+    {
+      "node": "lb",
+      "t": 0.75,
+      "label": "9/04 路由修复",
+      "tone": "green",
+      "kind": "dot"
+    },
+    {
+      "node": "xla",
+      "t": 0.75,
+      "label": "9/04 Haiku 回滚",
+      "tone": "green",
+      "kind": "dot"
+    },
+    {
+      "node": "xla",
+      "t": 0.84,
+      "label": "9/12 Opus 3 回滚",
+      "tone": "green",
+      "kind": "dot"
+    },
+    {
+      "node": "lb",
+      "t": 0.94,
+      "label": "9/16-18 全量清零",
+      "tone": "green",
+      "kind": "dot"
+    },
+    {
+      "node": "mon",
+      "t": 0.08,
+      "t2": 0.62,
+      "label": "5xx=0% 且延迟正常（长达 26 天盲区）",
+      "tone": "red",
+      "kind": "gc_pause",
+      "pos": "above"
+    }
+  ],
+  "messages": [
+    {
+      "from": "lb",
+      "to": "ops",
+      "t1": 0.14,
+      "t2": 0.20,
+      "label": "零星差评难辨噪点",
+      "tone": "amber",
+      "dashed": true
+    },
+    {
+      "from": "tpu_rt",
+      "to": "ops",
+      "t1": 0.42,
+      "t2": 0.48,
+      "label": "英文夹杂泰语/乱码",
+      "tone": "red"
+    },
+    {
+      "from": "lb",
+      "to": "ops",
+      "t1": 0.60,
+      "t2": 0.66,
+      "label": "30% Claude Code 踩坑",
+      "tone": "red"
+    },
+    {
+      "from": "ops",
+      "to": "mon",
+      "t1": 0.78,
+      "t2": 0.88,
+      "label": "补异常字符+exact top-k",
+      "tone": "green"
+    }
+  ],
+  "callouts": [
+    {
+      "node": "ops",
+      "t": 0.53,
+      "text": "8 月下旬立项深查：三缺陷叠加制造「修不好」假象",
+      "side": "bottom",
+      "tone": "red"
+    },
+    {
+      "node": "tpu_rt",
+      "t": 0.46,
+      "text": "Opus 4/4.1 受影响至 8/28，Sonnet 4 至 9/02",
+      "side": "top",
+      "tone": "amber"
+    }
+  ],
+  "note": "所有日期严格取自 Anthropic 2025-09 官方复盘（未公布具体 UTC 时分）；横轴按事件密集度非等比排布以呈现三缺陷重叠区。"
+}

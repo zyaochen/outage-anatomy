@@ -1,0 +1,120 @@
+{
+  "type": "quorum_ring",
+  "mode": "quorum",
+  "title": "三栋独立建筑与 Spanner 2+1 副本错放把多数派变成单楼单点",
+  "subtitle": "europe-west9 本有三栋物理独立建筑，但区域 Spanner 将 2/3 投票副本放入同一栋楼，单楼全断电直接击穿多数派",
+  "badge": "物理-共识拓扑",
+  "width": 1140,
+  "body_height": 470,
+  "nodes": [
+    {
+      "id": "r1",
+      "label": "Spanner R1",
+      "tag": "投票副本 #1",
+      "angle": 195,
+      "r_scale": 0.92,
+      "tone": "red",
+      "icon": "crown"
+    },
+    {
+      "id": "r2",
+      "label": "Spanner R2",
+      "tag": "投票副本 #2",
+      "angle": 150,
+      "r_scale": 0.92,
+      "tone": "red",
+      "icon": "server"
+    },
+    {
+      "id": "ew9a",
+      "label": "ew9-a 计算/PD",
+      "tag": "58% VM + 55% PD",
+      "angle": 235,
+      "r_scale": 0.92,
+      "tone": "amber",
+      "icon": "crash"
+    },
+    {
+      "id": "r3",
+      "label": "Spanner R3",
+      "tag": "投票副本 #3",
+      "angle": 35,
+      "r_scale": 0.9,
+      "tone": "blue",
+      "icon": "server"
+    },
+    {
+      "id": "ew9b",
+      "label": "ew9-b 集群",
+      "tag": "物理供电正常",
+      "angle": 350,
+      "r_scale": 0.9,
+      "tone": "blue",
+      "icon": "server"
+    },
+    {
+      "id": "ew9c",
+      "label": "ew9-c 集群",
+      "tag": "0 个 Spanner 副本",
+      "angle": 300,
+      "r_scale": 0.9,
+      "tone": "green",
+      "icon": "server"
+    }
+  ],
+  "groups": [
+    {
+      "label": "建筑 1（受灾断电楼：2/3 副本）",
+      "members": ["r1", "r2", "ew9a"],
+      "tone": "red"
+    },
+    {
+      "label": "建筑 2（健康楼：仅 1/3 副本）",
+      "members": ["r3", "ew9b"],
+      "tone": "blue"
+    },
+    {
+      "label": "建筑 3（健康楼：空缺副本）",
+      "members": ["ew9c"],
+      "tone": "green"
+    }
+  ],
+  "edges": [
+    {
+      "from": "r1",
+      "to": "r2",
+      "label": "同楼共因：同时失电",
+      "tone": "red",
+      "curve": -25
+    },
+    {
+      "from": "r1",
+      "to": "r3",
+      "label": "跨楼 Paxos（仅剩 1/3）",
+      "tone": "amber",
+      "dashed": true,
+      "curve": 22
+    },
+    {
+      "from": "ew9c",
+      "to": "r3",
+      "label": "控制面全失活",
+      "tone": "slate",
+      "dashed": true,
+      "curve": -18
+    }
+  ],
+  "side_notes": [
+    {
+      "title": "数学退化（示意 p_b=1e-4）",
+      "text": "(1,1,1) 失多数派率 3.0e-8（7.52 个 9）；错放 (2,1,0) 退化为 1.0e-4（4.00 个 9），年不可用放大 3,334 倍。",
+      "tone": "amber"
+    },
+    {
+      "title": "盲区本质",
+      "text": "逻辑可用区校验通过，但物理建筑反亲和未进入调度硬约束，建筑 3 的独立供电被白白闲置。",
+      "tone": "red"
+    }
+  ],
+  "note": "依据 Google Cloud 官方事故报告 dS9ps52MUnxQfyDGPfkY：europe-west9 拥有 3 栋物理独立建筑，但区域 Spanner 的 2/3 多数派副本错放于同一建筑。"
+}

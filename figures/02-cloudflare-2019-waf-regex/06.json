@@ -1,0 +1,106 @@
+{
+  "type": "decision_tree",
+  "width": 1180,
+  "title": "边缘规则引擎与秒级推送防线选型：何时用线性自动机、何时强制分层灰度与带外开关",
+  "subtitle": "从 PM-02 抽离出的五步架构护栏决策流，覆盖正则引擎选型、推送分级与控制面解耦",
+  "nodes": [
+    {
+      "id": "q1",
+      "kind": "question",
+      "label": "规则是否跑在共享多租户边缘热路径？",
+      "tone": "amber"
+    },
+    {
+      "id": "offline",
+      "kind": "choice",
+      "label": "异步离线审计集群",
+      "detail": "可容忍慢规则，仅需任务超时与资源配额隔离",
+      "tone": "slate"
+    },
+    {
+      "id": "q2",
+      "kind": "question",
+      "label": "引擎能否保证线性时间 O(m·n)？",
+      "tone": "amber"
+    },
+    {
+      "id": "anti_bt",
+      "kind": "anti_pattern",
+      "label": "反模式：无界回溯 PCRE",
+      "detail": "禁止直入边缘；过渡期必须硬配 match_limit + 回归单测",
+      "tone": "red"
+    },
+    {
+      "id": "dfa",
+      "kind": "choice",
+      "label": "线性自动机引擎",
+      "detail": "RE2 / Rust regex / WireFilter + 共享缓存防内存暴涨",
+      "tone": "green"
+    },
+    {
+      "id": "q3",
+      "kind": "question",
+      "label": "是否为在野零日攻击紧急止血？",
+      "tone": "amber"
+    },
+    {
+      "id": "staged",
+      "kind": "choice",
+      "label": "强制动物机房分层灰度",
+      "detail": "CI CPU 剖析 → DOG → PIG → Canary → Global",
+      "tone": "blue"
+    },
+    {
+      "id": "emergency",
+      "kind": "choice",
+      "label": "受控紧急通道 + 带外熔断",
+      "detail": "双人审批 + 自动 CPU 熔断 + 脱离边缘的 OOB 开关与版本指针秒级回滚",
+      "tone": "purple"
+    }
+  ],
+  "edges": [
+    {
+      "from": "q1",
+      "to": "offline",
+      "label": "否（旁路分析）",
+      "tone": "slate"
+    },
+    {
+      "from": "q1",
+      "to": "q2",
+      "label": "是（含 simulate 模式）",
+      "tone": "red"
+    },
+    {
+      "from": "q2",
+      "to": "anti_bt",
+      "label": "否 · 回溯",
+      "tone": "red"
+    },
+    {
+      "from": "q2",
+      "to": "dfa",
+      "label": "是 · DFA/NFA",
+      "tone": "green"
+    },
+    {
+      "from": "dfa",
+      "to": "q3",
+      "label": "进入发布编排",
+      "tone": "blue"
+    },
+    {
+      "from": "q3",
+      "to": "staged",
+      "label": "否 · 日常变更",
+      "tone": "blue"
+    },
+    {
+      "from": "q3",
+      "to": "emergency",
+      "label": "是 · 零日急救",
+      "tone": "purple"
+    }
+  ],
+  "note": "注意：simulate（仅记录不拦截）模式同样在同步请求热路径上执行匹配计算，必须与 block 模式遵守完全一致的引擎复杂度与灰度门禁。"
+}

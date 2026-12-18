@@ -1,0 +1,114 @@
+{
+  "type": "state_machine",
+  "width": 1140,
+  "row_height": 178,
+  "badge": "亚稳态自锁",
+  "title": "遥测请求打死 API 后，卸载遥测的回滚指令也被同一通道锁死",
+  "subtitle": "控制面从稳态跌入过载自锁与 DNS 断崖后，常规 API 回滚完全失效，必须由带外三路并行破冰才能逃逸",
+  "states": [
+    {
+      "id": "s0",
+      "label": "S0 稳态运行",
+      "sub": "API 正常 · DNS 同步",
+      "row": 0,
+      "col": 0,
+      "tone": "green",
+      "icon": "server"
+    },
+    {
+      "id": "s1",
+      "label": "S1 隐性过载",
+      "sub": "API/etcd 打满 · 缓存遮蔽",
+      "row": 0,
+      "col": 1,
+      "tone": "amber",
+      "icon": "clock"
+    },
+    {
+      "id": "s2",
+      "label": "S2 断崖雪崩",
+      "sub": "20m 缓存到期 · 全网失联",
+      "row": 0,
+      "col": 2,
+      "tone": "red",
+      "icon": "crash"
+    },
+    {
+      "id": "s3",
+      "label": "S3 控制面自锁",
+      "sub": "重连风暴 · 回滚超时",
+      "row": 1,
+      "col": 2,
+      "tone": "red",
+      "icon": "bolt"
+    },
+    {
+      "id": "s4",
+      "label": "S4 三路带外破冰",
+      "sub": "缩节点 + 封流量 + 扩 API",
+      "row": 1,
+      "col": 1,
+      "tone": "purple",
+      "icon": "crown"
+    },
+    {
+      "id": "s5",
+      "label": "S5 逐集群复原",
+      "sub": "卸载遥测 · DNS 续约",
+      "row": 1,
+      "col": 0,
+      "tone": "teal",
+      "icon": "server"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "s0",
+      "to": "s1",
+      "label": "下发遥测配置",
+      "tone": "amber"
+    },
+    {
+      "from": "s1",
+      "to": "s2",
+      "label": "TTL 到期无刷新",
+      "tone": "red"
+    },
+    {
+      "from": "s2",
+      "to": "s3",
+      "label": "API 不可达",
+      "tone": "red"
+    },
+    {
+      "from": "s3",
+      "to": "s3",
+      "label": "退避重试 + OOM 重启死循环",
+      "tone": "red"
+    },
+    {
+      "from": "s3",
+      "to": "s4",
+      "label": "网络层/IaaS 带外介入",
+      "tone": "purple"
+    },
+    {
+      "from": "s4",
+      "to": "s5",
+      "label": "API 腾出管理席位",
+      "tone": "teal"
+    },
+    {
+      "from": "s5",
+      "to": "s0",
+      "label": "全集群验证回切",
+      "tone": "green"
+    }
+  ],
+  "guards_title": "逃逸亚稳态的必要条件（Breaking the Lockout）",
+  "guards": [
+    "仅靠向受损 API 发回滚请求无法逃逸 S3：12 步操作在 16x 过载下首轮全通概率约 10^-22（示意模型）",
+    "必须绕过控制面本身削峰（网络 ACL 阻断非管理流量 + 缩减业务节点）并同步扩容 API 吸收残余排队"
+  ],
+  "note": "亚稳态自锁机制参照 Bronson et al. (HotOS 2021) 与 OpenAI 官方三路恢复步骤提炼。"
+}

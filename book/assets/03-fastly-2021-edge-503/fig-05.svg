@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="604" viewBox="0 0 1180 604" role="img" aria-label="在发布门禁、隔离单元与自动切流四处布防，可将全域瘫痪压至局部可逆波动" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', -apple-system, BlinkMacSystemFont, sans-serif">
+<defs>
+<pattern id="dotgrid" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="11" cy="11" r="1.0" fill="#E7E1D3"/></pattern>
+<clipPath id="hc1"><rect x="30.0" y="100.0" width="1120.0" height="36.0" rx="8.0"/></clipPath>
+</defs>
+<rect x="0" y="0" width="1180" height="604" rx="12" fill="#FCFBF7" stroke="#DFD8C8" stroke-width="1.5"/>
+<rect x="10" y="10" width="1160" height="584" rx="8" fill="url(#dotgrid)" opacity="0.7"/>
+<path d="M 31.0 34.4 Q 458.8 32.1, 886.5 33.8" fill="none" stroke="#FFE66D" stroke-width="13.7" stroke-linecap="round" opacity="0.52"/>
+<text x="34.0" y="38.0" font-family="'HanziPen SC', 'Kaiti SC', 'STKaiti', 'LXGW WenKai', 'Comic Sans MS', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="20" font-weight="700" fill="#2B2D42">在发布门禁、隔离单元与自动切流四处布防，可将全域瘫痪压至局部可逆波动</text>
+<rect x="1034.3" y="18.0" width="111.7" height="26.0" rx="13.0" fill="#EDE9FE" fill-opacity="0.9"/><path d="M 1040.3 18.4 Q 1091.0 17.5, 1140.2 17.8 Q 1145.6 18.1, 1145.7 24.3 Q 1146.3 30.8, 1146.2 37.0 Q 1145.5 44.5, 1139.8 44.2 Q 1090.1 43.9, 1040.2 43.5 Q 1033.8 43.8, 1034.8 37.1 Q 1034.4 30.2, 1033.8 25.0 Q 1034.2 17.4, 1040.8 17.4" fill="none" stroke="#6D28D9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/><path d="M 1040.7 17.7 Q 1090.1 16.7, 1138.6 17.2 Q 1145.2 17.5, 1145.3 24.7 Q 1146.3 30.0, 1145.7 38.1 Q 1146.9 43.9, 1140.0 43.7 Q 1090.3 42.7, 1039.9 43.7 Q 1034.7 43.5, 1033.7 37.7 Q 1034.9 30.8, 1033.9 23.8 Q 1034.8 17.9, 1041.1 18.5" fill="none" stroke="#6D28D9" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>
+<text x="1090.1" y="35.5" text-anchor="middle" font-family="'HanziPen SC', 'Kaiti SC', 'STKaiti', 'LXGW WenKai', 'Comic Sans MS', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12" font-weight="700" fill="#4C1D95">企业魔改对照</text>
+<text x="34.0" y="62.0" font-size="13.5" fill="#5C6378">所有反事实结论均属基于机制与 spec/calc/03.py 的假设推演，同步给出工程代价与可能引入的新失效模式</text>
+<path d="M 34.4 81.8 C 401.0 83.1, 779.0 83.5, 1146.0 81.6" fill="none" stroke="#D4CBB8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<rect x="30.0" y="100.0" width="1120.0" height="36.0" rx="8.0" fill="#EDE9FE" fill-opacity="0.9"/><path d="M -6.6 136.0 L 25.2 100.0 M 3.0 136.0 L 33.2 100.0 M 11.7 136.0 L 41.5 100.0 M 20.2 136.0 L 51.3 100.0 M 30.4 136.0 L 59.9 100.0 M 38.6 136.0 L 68.4 100.0 M 48.0 136.0 L 77.3 100.0 M 56.8 136.0 L 86.1 100.0 M 65.4 136.0 L 95.3 100.0 M 72.5 136.0 L 104.8 100.0 M 83.4 136.0 L 112.7 100.0 M 92.6 136.0 L 122.5 100.0 M 100.6 136.0 L 132.6 100.0 M 110.2 136.0 L 142.5 100.0 M 118.8 136.0 L 151.0 100.0 M 128.5 136.0 L 160.8 100.0 M 137.8 136.0 L 169.7 100.0 M 146.6 136.0 L 178.1 100.0 M 154.7 136.0 L 186.4 100.0 M 164.8 136.0 L 195.5 100.0 M 174.7 136.0 L 203.9 100.0 M 184.3 136.0 L 213.5 100.0 M 192.1 136.0 L 224.4 100.0 M 202.4 136.0 L 231.9 100.0 M 210.2 136.0 L 240.6 100.0 M 219.5 136.0 L 249.4 100.0 M 228.8 136.0 L 259.3 100.0 M 237.4 136.0 L 269.7 100.0 M 245.8 136.0 L 278.0 100.0 M 255.0 136.0 L 286.3 100.0 M 264.0 136.0 L 296.0 100.0 M 274.0 136.0 L 303.7 100.0 M 284.2 136.0 L 313.1 100.0 M 291.9 136.0 L 324.0 100.0 M 301.9 136.0 L 332.0 100.0 M 311.8 136.0 L 341.0 100.0 M 320.3 136.0 L 350.2 100.0 M 330.4 136.0 L 359.2 100.0 M 337.2 136.0 L 369.5 100.0 M 347.6 136.0 L 377.3 100.0 M 356.9 136.0 L 386.2 100.0 M 365.0 136.0 L 395.5 100.0 M 374.5 136.0 L 404.9 100.0 M 382.5 136.0 L 413.7 100.0 M 392.1 136.0 L 422.6 100.0 M 401.6 136.0 L 431.6 100.0 M 409.5 136.0 L 440.2 100.0 M 418.3 136.0 L 450.2 100.0 M 429.2 136.0 L 458.7 100.0 M 437.8 136.0 L 469.4 100.0 M 447.9 136.0 L 478.5 100.0 M 457.3 136.0 L 487.1 100.0 M 466.3 136.0 L 496.2 100.0 M 474.8 136.0 L 504.4 100.0 M 483.2 136.0 L 515.5 100.0 M 493.4 136.0 L 524.8 100.0 M 502.1 136.0 L 533.1 100.0 M 510.9 136.0 L 541.5 100.0 M 518.8 136.0 L 550.9 100.0 M 528.2 136.0 L 560.2 100.0 M 537.9 136.0 L 569.4 100.0 M 546.9 136.0 L 577.9 100.0 M 556.0 136.0 L 588.0 100.0 M 566.0 136.0 L 597.2 100.0 M 574.8 136.0 L 604.8 100.0 M 583.9 136.0 L 613.4 100.0 M 593.0 136.0 L 623.2 100.0 M 601.5 136.0 L 632.3 100.0 M 610.6 136.0 L 641.4 100.0 M 620.3 136.0 L 649.2 100.0 M 627.2 136.0 L 659.1 100.0 M 637.6 136.0 L 666.4 100.0 M 644.6 136.0 L 676.4 100.0 M 655.2 136.0 L 684.7 100.0 M 663.5 136.0 L 693.0 100.0 M 673.2 136.0 L 702.7 100.0 M 680.6 136.0 L 711.7 100.0 M 689.1 136.0 L 721.3 100.0 M 698.8 136.0 L 730.6 100.0 M 708.3 136.0 L 740.3 100.0 M 716.9 136.0 L 749.2 100.0 M 727.7 136.0 L 756.9 100.0 M 736.0 136.0 L 767.6 100.0 M 745.3 136.0 L 774.7 100.0 M 754.2 136.0 L 784.9 100.0 M 764.1 136.0 L 793.3 100.0 M 772.4 136.0 L 804.1 100.0 M 783.0 136.0 L 811.9 100.0 M 791.9 136.0 L 822.2 100.0 M 802.2 136.0 L 831.1 100.0 M 810.1 136.0 L 840.2 100.0 M 819.0 136.0 L 849.8 100.0 M 828.8 136.0 L 857.8 100.0 M 838.0 136.0 L 867.9 100.0 M 848.0 136.0 L 877.4 100.0 M 857.0 136.0 L 887.1 100.0 M 865.5 136.0 L 897.0 100.0 M 875.7 136.0 L 906.1 100.0 M 885.0 136.0 L 914.7 100.0 M 893.7 136.0 L 923.4 100.0 M 902.0 136.0 L 933.5 100.0 M 911.2 136.0 L 942.7 100.0 M 920.3 136.0 L 950.8 100.0 M 929.1 136.0 L 961.4 100.0 M 939.9 136.0 L 969.3 100.0 M 948.3 136.0 L 978.9 100.0 M 957.8 136.0 L 987.2 100.0 M 966.7 136.0 L 996.5 100.0 M 974.1 136.0 L 1005.9 100.0 M 984.3 136.0 L 1014.0 100.0 M 992.0 136.0 L 1023.1 100.0 M 1002.3 136.0 L 1032.0 100.0 M 1010.3 136.0 L 1042.2 100.0 M 1019.9 136.0 L 1050.3 100.0 M 1029.4 136.0 L 1059.1 100.0 M 1038.0 136.0 L 1068.0 100.0 M 1046.3 136.0 L 1076.8 100.0 M 1054.7 136.0 L 1085.3 100.0 M 1063.7 136.0 L 1095.0 100.0 M 1074.1 136.0 L 1103.9 100.0 M 1082.2 136.0 L 1113.4 100.0 M 1091.6 136.0 L 1120.8 100.0 M 1100.3 136.0 L 1130.6 100.0 M 1108.2 136.0 L 1139.4 100.0 M 1117.6 136.0 L 1146.5 100.0 M 1125.3 136.0 L 1157.4 100.0 M 1136.0 136.0 L 1165.6 100.0 M 1145.1 136.0 L 1175.6 100.0 M 1152.9 136.0 L 1184.2 100.0 M 1162.3 136.0 L 1194.3 100.0 M 1172.2 136.0 L 1202.0 100.0 M 1179.8 136.0 L 1211.2 100.0" clip-path="url(#hc1)" fill="none" stroke="#2B2D42" stroke-width="1.2" stroke-linecap="round" opacity="0.22"/><path d="M 38.0 99.5 Q 589.0 99.5, 1141.9 99.4 Q 1149.6 99.8, 1150.6 107.9 Q 1150.6 117.0, 1150.6 127.9 Q 1150.1 136.2, 1141.5 135.6 Q 589.6 136.4, 37.5 135.8 Q 30.6 136.4, 29.6 127.4 Q 29.4 117.2, 30.0 108.4 Q 29.9 100.2, 38.1 100.7" fill="none" stroke="#2B2D42" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/><path d="M 38.6 99.8 Q 589.6 99.2, 1142.6 99.5 Q 1150.7 99.8, 1150.9 107.9 Q 1149.6 117.6, 1149.7 127.7 Q 1149.4 136.1, 1141.5 136.0 Q 589.2 136.5, 38.7 135.9 Q 30.6 136.7, 29.8 128.7 Q 28.9 118.0, 29.7 108.5 Q 29.6 100.8, 38.0 100.6" fill="none" stroke="#2B2D42" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>
+<text x="42.0" y="123.0" font-family="'HanziPen SC', 'Kaiti SC', 'STKaiti', 'LXGW WenKai', 'Comic Sans MS', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="13.5" font-weight="700" fill="#2B2D42">时间锚点与反事实改造</text>
+<path d="M 224.8 103.8 C 224.4 113.2, 225.5 122.8, 225.4 132.2" fill="none" stroke="#B4AEC8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="235.0" y="123.0" font-family="'HanziPen SC', 'Kaiti SC', 'STKaiti', 'LXGW WenKai', 'Comic Sans MS', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="13" font-weight="700" fill="#2B2D42">改造动作（What-If）</text>
+<path d="M 462.1 104.4 C 462.3 113.2, 461.9 122.8, 462.1 131.6" fill="none" stroke="#B4AEC8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="471.9" y="123.0" font-family="'HanziPen SC', 'Kaiti SC', 'STKaiti', 'LXGW WenKai', 'Comic Sans MS', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="13" font-weight="700" fill="#2B2D42">截断层级与预期结果（推演）</text>
+<path d="M 721.1 103.8 C 721.1 113.2, 721.2 122.8, 720.9 132.3" fill="none" stroke="#B4AEC8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="731.3" y="123.0" font-family="'HanziPen SC', 'Kaiti SC', 'STKaiti', 'LXGW WenKai', 'Comic Sans MS', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="13" font-weight="700" fill="#2B2D42">工程代价与维护成本</text>
+<path d="M 924.8 104.1 C 924.4 113.2, 924.5 122.8, 924.4 132.4" fill="none" stroke="#B4AEC8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="934.4" y="123.0" font-family="'HanziPen SC', 'Kaiti SC', 'STKaiti', 'LXGW WenKai', 'Comic Sans MS', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="13" font-weight="700" fill="#2B2D42">可能引入的新失效模式</text>
+<rect x="30.0" y="144.0" width="1120.0" height="92.0" rx="8.0" fill="#FFFFFF" fill-opacity="0.9"/><path d="M 37.5 143.4 Q 589.7 143.6, 1141.7 144.3 Q 1149.7 143.3, 1150.5 151.6 Q 1151.1 189.8, 1150.0 227.9 Q 1150.3 236.3, 1141.6 235.8 Q 590.8 236.1, 38.3 236.4 Q 29.6 235.6, 29.9 227.5 Q 30.0 190.4, 30.1 151.8 Q 29.4 144.4, 37.6 143.5" fill="none" stroke="#CFC7B6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/><path d="M 38.4 143.6 Q 588.3 143.0, 1141.2 144.6 Q 1149.1 143.5, 1150.6 151.8 Q 1150.4 188.8, 1150.3 228.6 Q 1149.4 236.8, 1142.5 236.8 Q 590.8 237.4, 38.2 235.1 Q 29.2 236.8, 30.3 227.8 Q 29.7 190.3, 29.4 151.5 Q 29.7 144.7, 37.4 144.5" fill="none" stroke="#CFC7B6" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>
+<rect x="32.0" y="146.0" width="6" height="88.0" rx="3" fill="#6D28D9" opacity="0.82"/>
+<text x="46.0" y="165.0" font-family="'HanziPen SC', 'Kaiti SC', 'STKaiti', 'LXGW WenKai', 'Comic Sans MS', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="13.5" font-weight="700" fill="#4C1D95">T-27d 软件发布门禁</text>
+<text x="46.0" y="184.0" font-size="11" fill="#5C6378">配置模糊测试 + 影子回放</text>
+<rect x="46.0" y="189.0" width="64.3" height="18" rx="9" fill="#EDE9FE" stroke="#6D28D9" stroke-width="1"/><text x="78.2" y="201.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#4C1D95">前置检出</text>
+<path d="M 225.0 150.4 C 225.2 176.4, 223.9 203.6, 225.1 229.8" fill="none" stroke="#E5DFD3" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="235.0" y="165.0" font-size="12.2" fill="#2B2D42">在 05-12 运行时发布前，对脱敏后</text>
+<text x="235.0" y="183.0" font-size="12.2" fill="#2B2D42">的海量真实客户 VCL 与随机组合</text>
+<text x="235.0" y="201.0" font-size="12.2" fill="#2B2D42">配置执行影子流量回放与编译器模</text>
+<text x="235.0" y="219.0" font-size="12.2" fill="#2B2D42">糊测试。</text>
+<path d="M 461.7 149.5 C 462.5 176.4, 461.3 203.6, 462.2 230.1" fill="none" stroke="#E5DFD3" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="471.9" y="165.0" font-size="12.2" fill="#2B2D42">突破 500 套常规用例仅 0.499% 检出</text>
+<text x="471.9" y="183.0" font-size="12.2" fill="#2B2D42">率的天花板，可在全网部署前将稀有</text>
+<text x="471.9" y="201.0" font-size="12.2" fill="#2B2D42">边界条件暴露在隔离环境内。</text>
+<path d="M 720.8 150.4 C 720.9 176.4, 721.9 203.6, 720.9 230.1" fill="none" stroke="#E5DFD3" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="731.3" y="165.0" font-size="12.2" fill="#2B2D42">构建并持续维护全量生产</text>
+<text x="731.3" y="183.0" font-size="12.2" fill="#2B2D42">VCL 脱敏语料库、影子集群</text>
+<text x="731.3" y="201.0" font-size="12.2" fill="#2B2D42">与高算力模糊测试流水线，显</text>
+<text x="731.3" y="219.0" font-size="12.2" fill="#2B2D42">著拉长发布前回归耗时。</text>
+<path d="M 924.2 150.4 C 925.2 176.4, 924.9 203.6, 924.0 229.9" fill="none" stroke="#E5DFD3" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="934.4" y="165.0" font-size="12.2" fill="#2B2D42">影子流量难以 100% 复刻真实客</text>
+<text x="934.4" y="183.0" font-size="12.2" fill="#2B2D42">户未来才推送的新组合配置，仍</text>
+<text x="934.4" y="201.0" font-size="12.2" fill="#2B2D42">可能存在未覆盖的零日边界态。</text>
+<rect x="30.0" y="244.0" width="1120.0" height="93.0" rx="8.0" fill="#FBF8F1" fill-opacity="0.9"/><path d="M 38.0 243.9 Q 590.2 244.4, 1141.3 243.8 Q 1150.2 243.3, 1150.4 251.9 Q 1149.0 289.8, 1149.5 328.5 Q 1150.2 337.1, 1142.5 337.6 Q 589.4 337.7, 37.4 336.5 Q 30.0 337.4, 29.3 328.3 Q 29.5 291.5, 30.7 252.3 Q 29.8 243.5, 38.3 244.6" fill="none" stroke="#CFC7B6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/><path d="M 37.7 243.3 Q 590.2 245.4, 1142.7 244.8 Q 1149.3 244.9, 1149.8 252.5 Q 1150.0 291.1, 1149.4 329.4 Q 1150.8 337.8, 1141.1 336.2 Q 591.7 335.9, 38.7 337.8 Q 29.7 337.6, 30.1 328.8 Q 29.8 290.8, 30.0 252.2 Q 29.5 244.1, 38.1 244.0" fill="none" stroke="#CFC7B6" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>
+<rect x="32.0" y="246.0" width="6" height="89.0" rx="3" fill="#15803D" opacity="0.82"/>
+<text x="46.0" y="265.0" font-family="'HanziPen SC', 'Kaiti SC', 'STKaiti', 'LXGW WenKai', 'Comic Sans MS', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="13.5" font-weight="700" fill="#14532D">T-0 边缘多租户隔离</text>
+<text x="46.0" y="284.0" font-size="11" fill="#5C6378">Shuffle Sharding + Wasm 沙</text>
+<text x="46.0" y="299.0" font-size="11" fill="#5C6378">箱</text>
+<rect x="46.0" y="304.0" width="90.5" height="18" rx="9" fill="#DCFCE7" stroke="#15803D" stroke-width="1"/><text x="91.3" y="316.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#14532D">封顶爆炸半径</text>
+<path d="M 225.0 250.0 C 225.5 276.7, 223.9 304.3, 224.5 331.1" fill="none" stroke="#E5DFD3" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="235.0" y="265.0" font-size="12.2" fill="#2B2D42">将全球边缘机队拆分为 32 个逻辑</text>
+<text x="235.0" y="283.0" font-size="12.2" fill="#2B2D42">细胞，每客户按 Shuffle</text>
+<text x="235.0" y="301.0" font-size="12.2" fill="#2B2D42">Sharding 绑定 2 单元，高危扩展</text>
+<text x="235.0" y="319.0" font-size="12.2" fill="#2B2D42">逻辑迁入请求级 Wasm 沙箱。</text>
+<path d="M 461.9 249.9 C 461.7 276.7, 462.8 304.3, 462.1 330.7" fill="none" stroke="#E5DFD3" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="471.9" y="265.0" font-size="12.2" fill="#2B2D42">即使 09:47 仍命中潜伏缺陷，单客户</text>
+<text x="471.9" y="283.0" font-size="12.2" fill="#2B2D42">爆炸半径由 85% 骤降至 6.25%（降幅</text>
+<text x="471.9" y="301.0" font-size="12.2" fill="#2B2D42">92.6%），与任意他客完全重叠仅</text>
+<text x="471.9" y="319.0" font-size="12.2" fill="#2B2D42">0.20%。</text>
+<path d="M 721.6 249.6 C 722.3 276.7, 720.9 304.3, 721.2 330.8" fill="none" stroke="#E5DFD3" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="731.3" y="265.0" font-size="12.2" fill="#2B2D42">跨细胞缓存碎片化降低全局长</text>
+<text x="731.3" y="283.0" font-size="12.2" fill="#2B2D42">尾命中率，多版本并存增加调</text>
+<text x="731.3" y="301.0" font-size="12.2" fill="#2B2D42">度复杂度；Wasm 迁移需重塑</text>
+<text x="731.3" y="319.0" font-size="12.2" fill="#2B2D42">客户既有 VCL 生态。</text>
+<path d="M 924.7 250.0 C 925.3 276.7, 924.7 304.3, 924.2 331.2" fill="none" stroke="#E5DFD3" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="934.4" y="265.0" font-size="12.2" fill="#2B2D42">细粒度分片后若单单元容量余量</text>
+<text x="934.4" y="283.0" font-size="12.2" fill="#2B2D42">不足，突发热点或局部故障可能</text>
+<text x="934.4" y="301.0" font-size="12.2" fill="#2B2D42">在该小细胞内更快触发过载。</text>
+<rect x="30.0" y="345.0" width="1120.0" height="92.0" rx="8.0" fill="#FFFFFF" fill-opacity="0.9"/><path d="M 37.7 344.5 Q 590.1 344.2, 1141.6 345.6 Q 1150.0 344.4, 1150.0 352.9 Q 1150.5 391.0, 1150.6 428.4 Q 1149.9 436.7, 1142.6 436.4 Q 591.1 437.1, 38.4 437.2 Q 30.6 436.4, 29.4 428.4 Q 29.7 392.1, 30.3 352.8 Q 29.9 344.5, 37.6 345.4" fill="none" stroke="#CFC7B6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/><path d="M 38.0 345.6 Q 590.8 346.1, 1142.6 345.1 Q 1150.8 345.0, 1150.2 353.1 Q 1148.6 392.3, 1150.0 428.8 Q 1150.7 436.4, 1141.2 436.4 Q 590.9 435.4, 37.4 436.2 Q 29.3 436.4, 30.6 429.1 Q 30.6 392.5, 29.5 352.9 Q 30.8 345.7, 38.0 345.0" fill="none" stroke="#CFC7B6" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>
+<rect x="32.0" y="347.0" width="6" height="88.0" rx="3" fill="#B45309" opacity="0.82"/>
+<text x="46.0" y="366.0" font-family="'HanziPen SC', 'Kaiti SC', 'STKaiti', 'LXGW WenKai', 'Comic Sans MS', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="13.5" font-weight="700" fill="#78350F">T+0 触发瞬间熔断</text>
+<text x="46.0" y="385.0" font-size="11" fill="#5C6378">配置分波推送 + 秒级自动回滚</text>
+<rect x="46.0" y="390.0" width="77.4" height="18" rx="9" fill="#FEF3C7" stroke="#B45309" stroke-width="1"/><text x="84.7" y="402.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#78350F">分钟级止血</text>
+<path d="M 224.6 350.7 C 223.9 377.4, 224.6 404.6, 225.3 431.2" fill="none" stroke="#E5DFD3" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="235.0" y="366.0" font-size="12.2" fill="#2B2D42">客户 VCL 激活改走金丝雀 POP（</text>
+<text x="235.0" y="384.0" font-size="12.2" fill="#2B2D42">1%-&gt;10%-&gt;100%）波次，5xx 异常</text>
+<text x="235.0" y="402.0" font-size="12.2" fill="#2B2D42">率突增即由控制面自动中止并回退</text>
+<text x="235.0" y="420.0" font-size="12.2" fill="#2B2D42">该版本。</text>
+<path d="M 462.2 351.0 C 460.9 377.4, 461.1 404.6, 462.3 430.9" fill="none" stroke="#E5DFD3" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="471.9" y="366.0" font-size="12.2" fill="#2B2D42">09:47 首批金丝雀 POP 报错即被 09:</text>
+<text x="471.9" y="384.0" font-size="12.2" fill="#2B2D42">48 监测拦截并自动回滚，跳过 40 min</text>
+<text x="471.9" y="402.0" font-size="12.2" fill="#2B2D42">人工排查，将全球事故压回秒级局部</text>
+<text x="471.9" y="420.0" font-size="12.2" fill="#2B2D42">抖动。</text>
+<path d="M 721.1 351.3 C 720.3 377.4, 721.2 404.6, 721.7 431.2" fill="none" stroke="#E5DFD3" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="731.3" y="366.0" font-size="12.2" fill="#2B2D42">牺牲「所有客户配置一律秒级</text>
+<text x="731.3" y="384.0" font-size="12.2" fill="#2B2D42">全球瞬间生效」的极致体验，</text>
+<text x="731.3" y="402.0" font-size="12.2" fill="#2B2D42">紧急安全封禁或即时清缓存路</text>
+<text x="731.3" y="420.0" font-size="12.2" fill="#2B2D42">径需设独立旁路通道。</text>
+<path d="M 924.3 351.2 C 923.6 377.4, 923.7 404.6, 924.1 430.7" fill="none" stroke="#E5DFD3" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="934.4" y="366.0" font-size="12.2" fill="#2B2D42">若自动回滚判据误把客户源站自</text>
+<text x="934.4" y="384.0" font-size="12.2" fill="#2B2D42">身 5xx 当作配置毒丸，可能反复</text>
+<text x="934.4" y="402.0" font-size="12.2" fill="#2B2D42">错误回退客户急需上线的防攻击</text>
+<text x="934.4" y="420.0" font-size="12.2" fill="#2B2D42">规则。</text>
+<rect x="30.0" y="445.0" width="1120.0" height="92.0" rx="8.0" fill="#FBF8F1" fill-opacity="0.9"/><path d="M 37.4 444.7 Q 589.1 445.2, 1141.8 445.2 Q 1149.6 445.4, 1150.1 453.6 Q 1149.9 489.8, 1149.3 528.4 Q 1149.6 537.1, 1142.4 536.7 Q 590.4 537.5, 38.4 536.5 Q 29.8 537.0, 29.4 529.6 Q 30.9 490.4, 30.3 452.4 Q 29.9 445.0, 38.1 444.6" fill="none" stroke="#CFC7B6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/><path d="M 38.0 445.2 Q 590.0 443.8, 1141.2 445.6 Q 1149.3 445.5, 1150.9 452.8 Q 1148.5 492.6, 1149.7 528.9 Q 1150.6 536.4, 1141.5 537.0 Q 591.4 535.6, 38.3 537.8 Q 29.5 536.2, 30.6 529.5 Q 29.9 489.7, 29.3 452.4 Q 29.8 445.9, 37.6 444.3" fill="none" stroke="#CFC7B6" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>
+<rect x="32.0" y="447.0" width="6" height="88.0" rx="3" fill="#0F766E" opacity="0.82"/>
+<text x="46.0" y="466.0" font-family="'HanziPen SC', 'Kaiti SC', 'STKaiti', 'LXGW WenKai', 'Comic Sans MS', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="13.5" font-weight="700" fill="#134E4A">T+4min 客户侧逃逸</text>
+<text x="46.0" y="485.0" font-size="11" fill="#5C6378">双活多 CDN + 温热护源</text>
+<rect x="46.0" y="490.0" width="77.4" height="18" rx="9" fill="#CCFBF1" stroke="#0F766E" stroke-width="1"/><text x="84.7" y="502.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#134E4A">客户侧自保</text>
+<path d="M 225.1 451.1 C 224.4 477.4, 225.7 504.6, 224.6 530.9" fill="none" stroke="#E5DFD3" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="235.0" y="466.0" font-size="12.2" fill="#2B2D42">客户采用 50/50 温热双活多 CDN、</text>
+<text x="235.0" y="484.0" font-size="12.2" fill="#2B2D42">TTL&lt;=60 s、合成探测自动摘流，</text>
+<text x="235.0" y="502.0" font-size="12.2" fill="#2B2D42">并在备 CDN 启用 Origin Shield</text>
+<text x="235.0" y="520.0" font-size="12.2" fill="#2B2D42">与 stale-if-error。</text>
+<path d="M 462.3 451.3 C 460.9 477.4, 461.0 504.6, 462.1 530.7" fill="none" stroke="#E5DFD3" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="471.9" y="466.0" font-size="12.2" fill="#2B2D42">49 min 中断窗等效全损由 41.65 min</text>
+<text x="471.9" y="484.0" font-size="12.2" fill="#2B2D42">降至 1.27 min（99.99% 年预算仅耗</text>
+<text x="471.9" y="502.0" font-size="12.2" fill="#2B2D42">2.4%），GOV.UK 级站点回源放大压</text>
+<text x="471.9" y="520.0" font-size="12.2" fill="#2B2D42">回 2.14x。</text>
+<path d="M 721.4 450.6 C 722.0 477.4, 722.2 504.6, 721.8 531.1" fill="none" stroke="#E5DFD3" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="731.3" y="466.0" font-size="12.2" fill="#2B2D42">双家 CDN 商业采购、配置抽</text>
+<text x="731.3" y="484.0" font-size="12.2" fill="#2B2D42">象层（Terraform/通用规则）</text>
+<text x="731.3" y="502.0" font-size="12.2" fill="#2B2D42">与常态双活流量演练带来持续</text>
+<text x="731.3" y="520.0" font-size="12.2" fill="#2B2D42">的成本与工程维护开销。</text>
+<path d="M 924.7 450.5 C 923.5 477.4, 923.5 504.6, 923.9 531.2" fill="none" stroke="#E5DFD3" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="934.4" y="466.0" font-size="12.2" fill="#2B2D42">不同 CDN 在缓存键、Vary 与重</text>
+<text x="934.4" y="484.0" font-size="12.2" fill="#2B2D42">写语义上存在细微差异，若未常</text>
+<text x="934.4" y="502.0" font-size="12.2" fill="#2B2D42">态跑真实流量，切流瞬间易暴露</text>
+<text x="934.4" y="520.0" font-size="12.2" fill="#2B2D42">配置漂移与缓存击穿。</text>
+<rect x="34.0" y="549.0" width="1112.0" height="34.5" rx="8.0" fill="#F7F3E8" fill-opacity="0.9"/><path d="M 42.5 549.6 Q 590.7 548.3, 1137.4 549.4 Q 1145.5 549.7, 1146.7 556.9 Q 1147.0 565.8, 1146.5 575.0 Q 1145.4 582.8, 1137.8 583.5 Q 590.1 584.6, 41.4 583.5 Q 34.5 583.4, 33.8 575.2 Q 33.7 565.8, 34.6 556.6 Q 34.4 548.4, 41.9 549.5" fill="none" stroke="#C7BEAA" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/><path d="M 42.1 548.8 Q 591.4 547.6, 1138.4 548.5 Q 1146.2 549.7, 1145.2 557.6 Q 1144.8 566.1, 1145.1 576.4 Q 1145.2 584.3, 1137.6 583.4 Q 589.9 583.3, 41.3 582.7 Q 34.7 584.1, 33.4 575.2 Q 34.2 566.0, 34.1 557.9 Q 33.9 548.9, 41.5 549.2" fill="none" stroke="#C7BEAA" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>
+<text x="46.0" y="569.0" font-size="12.5" fill="#5C6378">注：定量数据引自 spec/calc/03.py；四道防线分别落在 CDN 厂商 QA、厂商运行时隔离、厂商发布控制面与客户侧多活逃逸。</text>
+</svg>

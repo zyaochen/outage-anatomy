@@ -1,0 +1,128 @@
+{
+  "type": "quorum_ring",
+  "mode": "gossip",
+  "width": 1120,
+  "body_height": 470,
+  "title": "19 座 MCP 借 Clos Spine 与 site-local 前缀串联回源、Multimog 与运维直连",
+  "subtitle": "公共 Anycast 入口前缀与站点单播 site-local 前缀共居同一策略语句 AGGREGATES-OUT，后者撤回即触发三平面连坐",
+  "nodes": [
+    {
+      "id": "eyeball",
+      "label": "全球终端用户",
+      "tag": "Anycast 入口",
+      "x": 0.10,
+      "y": 0.18,
+      "tone": "blue"
+    },
+    {
+      "id": "border",
+      "label": "MCP 边界 / Spine",
+      "tag": "AGGREGATES-OUT",
+      "x": 0.34,
+      "y": 0.32,
+      "tone": "red",
+      "icon": "crown"
+    },
+    {
+      "id": "big_cluster",
+      "label": "大型计算集群",
+      "tag": "高容量节点",
+      "x": 0.16,
+      "y": 0.72,
+      "tone": "green",
+      "icon": "server"
+    },
+    {
+      "id": "small_cluster",
+      "label": "小型计算集群",
+      "tag": "Multimog 失能即过载",
+      "x": 0.44,
+      "y": 0.78,
+      "tone": "amber",
+      "icon": "server"
+    },
+    {
+      "id": "origin",
+      "label": "客户源站",
+      "tag": "回源单播回包",
+      "x": 0.56,
+      "y": 0.22,
+      "tone": "purple"
+    },
+    {
+      "id": "ops",
+      "label": "值班运维直连",
+      "tag": "主管理面中断",
+      "x": 0.56,
+      "y": 0.54,
+      "tone": "slate"
+    }
+  ],
+  "groups": [
+    {
+      "label": "Anycast 入口（仍在宣告，持续吸流）",
+      "members": ["eyeball", "border"],
+      "tone": "blue"
+    },
+    {
+      "label": "site-local 单播依赖域（一撤三断）",
+      "members": ["big_cluster", "small_cluster", "origin", "ops"],
+      "tone": "red",
+      "dashed": true
+    }
+  ],
+  "edges": [
+    {
+      "from": "eyeball",
+      "to": "border",
+      "label": "ADV-FREE..DNS 仍放行",
+      "tone": "blue"
+    },
+    {
+      "from": "border",
+      "to": "big_cluster",
+      "label": "入向转发",
+      "tone": "green"
+    },
+    {
+      "from": "border",
+      "to": "small_cluster",
+      "label": "均分流量",
+      "tone": "amber"
+    },
+    {
+      "from": "big_cluster",
+      "to": "small_cluster",
+      "label": "Multimog 跨集群失联",
+      "tone": "red",
+      "style": "dashed"
+    },
+    {
+      "from": "border",
+      "to": "origin",
+      "label": "单播源 IP 撤回",
+      "tone": "red",
+      "style": "dashed"
+    },
+    {
+      "from": "ops",
+      "to": "border",
+      "label": "直连断联",
+      "tone": "red",
+      "style": "dashed"
+    }
+  ],
+  "side_notes": [
+    {
+      "title": "为什么比全撤更糟？",
+      "text": "ADV-FREE/PRO/BIZ/ENT/DNS 仍在 REJECT-THE-REST 之上，19 座 MCP 入口未干净摘流，用户流量仍涌入失去回源能力的黑洞机房。",
+      "tone": "red"
+    },
+    {
+      "title": "4% 站点 = 50% 流量",
+      "text": "19 座 MCP 均值流量密度是非 MCP 站点的 24.0 倍。Clos Spine 原本为高可用而建，却因策略共因成为高密度故障放大器。",
+      "tone": "amber"
+    }
+  ],
+  "note": "依据 Cloudflare 2022-06-21 官方复盘还原 MCP 内部依赖关系：site-local 单播前缀同时支撑集群间 Multimog 负载均衡、边缘回源通信与工程师直连。"
+}

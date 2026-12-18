@@ -1,0 +1,189 @@
+{
+  "type": "spacetime",
+  "width": 1180,
+  "lane_height": 96,
+  "title": "17:37 参数笔误摘除双子系统后，冷重启与状态页失明将恢复拉长至 21:54",
+  "subtitle": "2017-02-28 全栈 UTC 时间线（PST+8h 换算；精确时刻引自 AWS 官方复盘与 The Register 存档的实时 SHD 通告）",
+  "nodes": [
+    {
+      "id": "ops",
+      "label": "S3 运维排障",
+      "role": "计费排障手册 CLI",
+      "tone": "amber",
+      "icon": "bolt"
+    },
+    {
+      "id": "index",
+      "label": "S3 索引子系统",
+      "role": "GET/LIST/DELETE/PUT",
+      "tone": "red",
+      "icon": "crown"
+    },
+    {
+      "id": "place",
+      "label": "S3 放置子系统",
+      "role": "新对象分配 (PUT)",
+      "tone": "blue",
+      "icon": "server"
+    },
+    {
+      "id": "shd",
+      "label": "SHD 与推特通告",
+      "role": "单区控制台 -> @AWSCloud",
+      "tone": "purple",
+      "icon": "clock"
+    },
+    {
+      "id": "down",
+      "label": "云服务与外部站点",
+      "role": "EC2/EBS/Lambda/SaaS",
+      "tone": "teal",
+      "icon": "server"
+    }
+  ],
+  "partitions": [
+    {
+      "t1": 0.9,
+      "t2": 4.7,
+      "after_row": 2,
+      "label": "SHD 单服务状态无法更新（17:37 至 19:37 UTC，共 2 h 00 min）"
+    }
+  ],
+  "messages": [
+    {
+      "from": "ops",
+      "to": "index",
+      "t1": 0.6,
+      "t2": 1.1,
+      "label": "笔误摘除超量节点",
+      "tone": "red",
+      "style": "solid",
+      "label_pos": 0.5
+    },
+    {
+      "from": "ops",
+      "to": "place",
+      "t1": 0.9,
+      "t2": 1.6,
+      "label": "同步误摘放置节点",
+      "tone": "amber",
+      "style": "solid",
+      "label_pos": 0.55
+    },
+    {
+      "from": "shd",
+      "to": "index",
+      "t1": 2.2,
+      "t2": 2.9,
+      "label": "控制台写状态失败",
+      "tone": "purple",
+      "style": "drop",
+      "label_pos": 0.45
+    },
+    {
+      "from": "index",
+      "to": "place",
+      "t1": 6.4,
+      "t2": 7.1,
+      "label": "索引可用解锁放置重启",
+      "tone": "green",
+      "style": "solid",
+      "label_pos": 0.5
+    },
+    {
+      "from": "place",
+      "to": "down",
+      "t1": 8.4,
+      "t2": 9.1,
+      "label": "S3 全 API 恢复并排空积压",
+      "tone": "teal",
+      "style": "dashed",
+      "label_pos": 0.5
+    }
+  ],
+  "events": [
+    {
+      "node": "ops",
+      "t": 0.5,
+      "label": "17:37 (09:37 PST) 执行命令",
+      "tone": "amber",
+      "kind": "crash",
+      "pos": "above"
+    },
+    {
+      "node": "index",
+      "t": 1.8,
+      "t2": 6.2,
+      "label": "索引全量冷重启与元数据完整性校验（221 min）",
+      "tone": "red",
+      "kind": "gc_pause",
+      "pos": "above"
+    },
+    {
+      "node": "index",
+      "t": 6.3,
+      "label": "20:26 部分恢复 / 21:18 索引全好",
+      "tone": "green",
+      "kind": "commit",
+      "pos": "below"
+    },
+    {
+      "node": "place",
+      "t": 7.0,
+      "t2": 8.3,
+      "label": "放置串行恢复（至 21:54）",
+      "tone": "blue",
+      "kind": "gc_pause",
+      "pos": "below"
+    },
+    {
+      "node": "shd",
+      "t": 2.7,
+      "label": "18:33 横幅与推特通告",
+      "tone": "purple",
+      "kind": "event",
+      "pos": "below"
+    },
+    {
+      "node": "shd",
+      "t": 4.8,
+      "label": "19:35-19:37 SHD 恢复更新",
+      "tone": "green",
+      "kind": "commit",
+      "pos": "above"
+    },
+    {
+      "node": "down",
+      "t": 2.0,
+      "label": "EC2 启动/EBS 快照/Lambda/外部站受损",
+      "tone": "red",
+      "kind": "crash",
+      "pos": "below"
+    },
+    {
+      "node": "down",
+      "t": 9.3,
+      "label": "21:54+ 下游队列长尾排空",
+      "tone": "teal",
+      "kind": "commit",
+      "pos": "above"
+    }
+  ],
+  "callouts": [
+    {
+      "node": "shd",
+      "t": 3.5,
+      "text": "前 120 min（占总中断 46.7%）状态页绿灯失真，AWS 改用横幅与 @AWSCloud 人工播报",
+      "side": "bottom",
+      "tone": "purple"
+    },
+    {
+      "node": "place",
+      "t": 8.3,
+      "text": "21:54 UTC（13:54 PST）放置恢复完成，S3 全量正常，核心中断 4 h 17 min（257 min）",
+      "side": "bottom",
+      "tone": "blue"
+    }
+  ],
+  "note": "官方复盘时间锚点：17:37 触发、19:37 SHD 恢复、20:26 索引开始服务 GET/LIST/DELETE、21:18 索引完全恢复、21:54 放置完全恢复（PUT 正常）；实时通告 18:33/19:35/20:52/21:12/22:08 引自 The Register 存档。"
+}

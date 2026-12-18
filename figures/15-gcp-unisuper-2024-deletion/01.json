@@ -1,0 +1,131 @@
+{
+  "type": "quorum_ring",
+  "mode": "gossip",
+  "width": 1120,
+  "body_height": 470,
+  "title": "双可用区看似物理隔离，实则共享同一 GCVE 控制面生命线",
+  "subtitle": "Zone A 与 Zone B 位于同一 Private Cloud 资源对象下，单次控制面删除即触发双区共毁；独立 GCS 与第三方备份位于控制面外得以幸存",
+  "badge": "故障域边界",
+  "nodes": [
+    {
+      "id": "tool",
+      "label": "内部例外工具",
+      "tag": "2023初留白开通",
+      "x": 0.14,
+      "y": 0.22,
+      "tone": "amber",
+      "icon": "clock"
+    },
+    {
+      "id": "cp",
+      "label": "GCVE 控制面",
+      "tag": "单 Private Cloud 对象",
+      "x": 0.38,
+      "y": 0.30,
+      "tone": "red",
+      "icon": "crown"
+    },
+    {
+      "id": "za",
+      "label": "Zone A",
+      "tag": "vSphere / vSAN",
+      "x": 0.23,
+      "y": 0.72,
+      "tone": "red",
+      "icon": "server"
+    },
+    {
+      "id": "zb",
+      "label": "Zone B",
+      "tag": "vSphere / vSAN",
+      "x": 0.50,
+      "y": 0.72,
+      "tone": "red",
+      "icon": "server"
+    },
+    {
+      "id": "gcs",
+      "label": "同区域 GCS",
+      "tag": "独立对象存储控制面",
+      "x": 0.76,
+      "y": 0.32,
+      "tone": "green",
+      "icon": "server"
+    },
+    {
+      "id": "ext",
+      "label": "第三方异云备份",
+      "tag": "跨提供商隔离金库",
+      "x": 0.84,
+      "y": 0.72,
+      "tone": "teal",
+      "icon": "server"
+    }
+  ],
+  "groups": [
+    {
+      "label": "共因删除域 (beta=1.0)",
+      "members": ["cp", "za", "zb"],
+      "tone": "red"
+    },
+    {
+      "label": "幸存备份域 (独立控制面)",
+      "members": ["gcs", "ext"],
+      "tone": "green"
+    }
+  ],
+  "edges": [
+    {
+      "from": "tool",
+      "to": "cp",
+      "label": "隐式 1 年 TTL",
+      "tone": "amber"
+    },
+    {
+      "from": "cp",
+      "to": "za",
+      "label": "同批硬删",
+      "tone": "red"
+    },
+    {
+      "from": "cp",
+      "to": "zb",
+      "label": "同批硬删",
+      "tone": "red"
+    },
+    {
+      "from": "za",
+      "to": "zb",
+      "label": "跨区复制",
+      "tone": "slate",
+      "dashed": true
+    },
+    {
+      "from": "zb",
+      "to": "gcs",
+      "label": "异步备份",
+      "tone": "green",
+      "dashed": true
+    },
+    {
+      "from": "gcs",
+      "to": "ext",
+      "label": "跨商留存",
+      "tone": "teal",
+      "dashed": true
+    }
+  ],
+  "side_notes": [
+    {
+      "title": "共因天花板",
+      "text": "物理双区共毁仅 1e-6/年，但共享控制面将风险钉死在 5e-4/年（放大 500 倍）。",
+      "tone": "red"
+    },
+    {
+      "title": "最小丢数防线",
+      "text": "GCS 与异云备份不隶属 GCVE 对象，使永久丢数概率压低近一万倍。",
+      "tone": "green"
+    }
+  ],
+  "note": "依据 Google Cloud 2024-05 复盘与 UniSuper 联合声明拓扑绘制；定量倍数来自 calc/15.py 示意模型。"
+}

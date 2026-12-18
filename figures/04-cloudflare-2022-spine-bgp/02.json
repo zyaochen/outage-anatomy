@@ -1,0 +1,195 @@
+{
+  "type": "spacetime",
+  "width": 1160,
+  "lane_height": 98,
+  "title": "03:56 至 06:17 灰度全命中旧架构，06:27 推 Spine 一举打断半数全球请求",
+  "subtitle": "2022-06-21 UTC 全栈时序：前期 2 h 31 min 灰度零异常形成虚假安全感，末波击中 19 座 MCP 后并发手工回滚再拖长 44 min",
+  "nodes": [
+    {
+      "id": "pipe",
+      "label": "变更流水线",
+      "role": "CR 评审与分波推送",
+      "tone": "slate",
+      "icon": "clock"
+    },
+    {
+      "id": "legacy",
+      "label": "旧架构站点",
+      "role": "约 96% 机房 / 50% 流量",
+      "tone": "green",
+      "icon": "server"
+    },
+    {
+      "id": "spine",
+      "label": "19 座 MCP Spine",
+      "role": "仅 4% 机房 / 50% 流量",
+      "tone": "red",
+      "icon": "crown"
+    },
+    {
+      "id": "data",
+      "label": "Multimog 与回源",
+      "role": "L4 均衡与源站连接",
+      "tone": "amber",
+      "icon": "server"
+    },
+    {
+      "id": "ops",
+      "label": "值班与带外恢复",
+      "role": "多人并行手工回滚",
+      "tone": "purple"
+    }
+  ],
+  "events": [
+    {
+      "node": "pipe",
+      "t": 0.6,
+      "label": "03:56 首波部署",
+      "tone": "slate",
+      "pos": "above"
+    },
+    {
+      "node": "legacy",
+      "t": 2.3,
+      "label": "06:17 高负载旧机房无异常",
+      "tone": "green",
+      "kind": "commit",
+      "pos": "above"
+    },
+    {
+      "node": "spine",
+      "t": 4.0,
+      "label": "06:27 site-local 撤回",
+      "tone": "red",
+      "kind": "crash",
+      "pos": "above"
+    },
+    {
+      "node": "data",
+      "t": 4.4,
+      "label": "06:29 全球流量跌 50%~52%",
+      "tone": "red",
+      "pos": "below"
+    },
+    {
+      "node": "ops",
+      "t": 5.2,
+      "label": "06:32 升级事故",
+      "tone": "purple",
+      "pos": "below"
+    },
+    {
+      "node": "spine",
+      "t": 6.6,
+      "label": "06:51 首台验证",
+      "tone": "amber",
+      "pos": "above"
+    },
+    {
+      "node": "spine",
+      "t": 7.5,
+      "label": "06:58 确认根因并启动回滚",
+      "tone": "green",
+      "kind": "commit",
+      "pos": "above"
+    },
+    {
+      "node": "ops",
+      "t": 8.2,
+      "t2": 10.6,
+      "label": "06:58~07:42 并发覆盖拉锯",
+      "tone": "purple",
+      "kind": "gc_pause",
+      "pos": "below"
+    },
+    {
+      "node": "spine",
+      "t": 10.8,
+      "label": "07:42 全数恢复",
+      "tone": "green",
+      "kind": "commit",
+      "pos": "above"
+    },
+    {
+      "node": "ops",
+      "t": 11.7,
+      "label": "08:00 关闭",
+      "tone": "slate",
+      "pos": "above"
+    }
+  ],
+  "messages": [
+    {
+      "from": "pipe",
+      "to": "legacy",
+      "t1": 0.7,
+      "t2": 1.6,
+      "label": "仅加社区标签（无害）",
+      "tone": "green",
+      "label_pos": 0.5
+    },
+    {
+      "from": "pipe",
+      "to": "spine",
+      "t1": 3.2,
+      "t2": 3.9,
+      "label": "末波齐发 19 站",
+      "tone": "red",
+      "label_pos": 0.45
+    },
+    {
+      "from": "spine",
+      "to": "data",
+      "t1": 4.1,
+      "t2": 4.8,
+      "label": "回源断+小集群过载",
+      "tone": "red",
+      "style": "drop"
+    },
+    {
+      "from": "ops",
+      "to": "spine",
+      "t1": 5.6,
+      "t2": 6.4,
+      "label": "经备用带外接管",
+      "tone": "purple",
+      "style": "dashed",
+      "label_pos": 0.5
+    },
+    {
+      "from": "ops",
+      "to": "spine",
+      "t1": 8.8,
+      "t2": 9.8,
+      "label": "回滚覆盖前次回滚",
+      "tone": "amber",
+      "style": "dashed",
+      "label_pos": 0.55
+    }
+  ],
+  "partitions": [
+    {
+      "t1": 4.1,
+      "t2": 7.4,
+      "after_row": 2,
+      "label": "主运维直连与回源通道双断（31 min 止血窗）"
+    }
+  ],
+  "callouts": [
+    {
+      "node": "legacy",
+      "t": 2.3,
+      "text": "2 小时 31 分钟零报错，但旧架构策略名与 MCP Spine 完全不同，灰度未检验真实风险代码。",
+      "tone": "amber",
+      "side": "bottom"
+    },
+    {
+      "node": "ops",
+      "t": 9.3,
+      "text": "06:58 已定位根因并启动回滚，却因缺锁与非幂等并发回滚，19 座机房又耗掉 44 min 才彻底收敛。",
+      "tone": "red",
+      "side": "bottom"
+    }
+  ],
+  "note": "精确 UTC 时刻全部取自 Cloudflare 官方复盘（03:56/06:17/06:27/06:32/06:51/06:58/07:42/08:00）与 Kentik NetFlow 遥测（06:29 跌 52%、07:01 回升）。"
+}

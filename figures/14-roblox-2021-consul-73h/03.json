@@ -1,0 +1,50 @@
+{
+  "type": "log_tape",
+  "title": "BoltDB 永不收缩导致 97.6 万空闲页每次提交重写 7.8 MB",
+  "subtitle": "Raft 快照删除旧日志页后文件不缩容，空闲页 ID 堆积使常规 16 KiB 提交放大近 500 倍",
+  "badge": "PM-14 · 存储写放大",
+  "width": 1140,
+  "panels": [
+    {
+      "label": "对比 A｜健康紧凑节点（~489 MiB 文件，微小 freelist，正常 16 KiB Raft 提交）",
+      "replicas": [
+        {
+          "label": "raft.db 页布局",
+          "role": "紧凑 B+Tree",
+          "icon": "server",
+          "tone": "green",
+          "commit_idx": 4,
+          "entries": [
+            { "idx": 1, "term": 42, "cmd": "Meta 页", "state": "committed" },
+            { "idx": 2, "term": 42, "cmd": "有效 WAL", "state": "committed" },
+            { "idx": 3, "term": 42, "cmd": "有效 WAL", "state": "committed" },
+            { "idx": 4, "term": 42, "cmd": "+16 KiB", "state": "committed" },
+            { "idx": 5, "term": 42, "cmd": "Freelist<8K", "state": "normal" }
+          ]
+        }
+      ],
+      "callout": "单次 fsync 仅写 ~16 KiB，NVMe 500 MB/s 下延迟 ~0.43 ms（理论上限 ~2,311 提交/秒）。"
+    },
+    {
+      "label": "对比 B｜膨胀故障节点（4.2 GiB 文件，88.6% 死页，975,821 个 uint64 pgid）",
+      "replicas": [
+        {
+          "label": "raft.db 页布局",
+          "role": "8.8x 空间膨胀",
+          "icon": "crash",
+          "tone": "red",
+          "commit_idx": 2,
+          "entries": [
+            { "idx": 1, "term": 42, "cmd": "有效489M", "state": "committed" },
+            { "idx": 2, "term": 42, "cmd": "+16 KiB", "state": "committed" },
+            { "idx": 3, "term": 42, "cmd": "空页 3.8G", "state": "ghost" },
+            { "idx": 4, "term": 42, "cmd": "重写7.8MB", "state": "conflict" },
+            { "idx": 5, "term": 42, "cmd": "fsync阻塞", "state": "conflict" }
+          ]
+        }
+      ],
+      "callout": "每次 Raft 提交全量重写 7.807 MB freelist（478x 写放大），200 提交/秒即吃掉 1.56 GB/s 同步带宽，延迟飙至数秒触发选主。"
+    }
+  ],
+  "note": "页大小 4 KiB，每条空闲页 ID 占 uint64（8 B）；数据来自 Roblox 官方复盘与 spec/calc/14.py 模型 1 复算。"
+}

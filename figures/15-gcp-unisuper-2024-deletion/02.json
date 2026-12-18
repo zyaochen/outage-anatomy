@@ -1,0 +1,146 @@
+{
+  "type": "spacetime",
+  "width": 1160,
+  "lane_height": 98,
+  "title": "从 2023 年初留白参数到 2024 年 5 月跨双区删毁的全栈时序",
+  "subtitle": "内部工具早已退役，但静默写入的 1 年定时器在无巡检、无预警、无软删状态下精准引爆，全量冷重建耗时 1 至 2 周",
+  "badge": "全栈时间线",
+  "nodes": [
+    {
+      "id": "tool",
+      "label": "内部例外工具",
+      "role": "容量放置",
+      "tone": "amber",
+      "icon": "clock"
+    },
+    {
+      "id": "cp",
+      "label": "GCVE 控制面",
+      "role": "定时与删除引擎",
+      "tone": "red",
+      "icon": "crown"
+    },
+    {
+      "id": "sddc",
+      "label": "双区私有云",
+      "role": "Zone A + Zone B",
+      "tone": "blue",
+      "icon": "server"
+    },
+    {
+      "id": "bak",
+      "label": "独立备份域",
+      "role": "GCS + 第三方",
+      "tone": "green",
+      "icon": "server"
+    },
+    {
+      "id": "uni",
+      "label": "UniSuper 业务",
+      "role": "62 万+会员",
+      "tone": "purple",
+      "icon": "bolt"
+    }
+  ],
+  "events": [
+    {
+      "node": "tool",
+      "t": 5,
+      "label": "2023初: 留白开通",
+      "tone": "amber",
+      "kind": "dot"
+    },
+    {
+      "node": "cp",
+      "t": 18,
+      "t2": 48,
+      "label": "365天静默TTL倒计时(无漂移巡检)",
+      "tone": "amber",
+      "kind": "gc_pause",
+      "pos": "above"
+    },
+    {
+      "node": "tool",
+      "t": 33,
+      "label": "2023 Q4: 工具退役",
+      "tone": "slate",
+      "kind": "crash"
+    },
+    {
+      "node": "sddc",
+      "t": 58,
+      "label": "2024-05初: 双区同毁",
+      "tone": "red",
+      "kind": "crash"
+    },
+    {
+      "node": "uni",
+      "t": 68,
+      "t2": 92,
+      "label": "网站/App停服约1~2周(分阶段恢复)",
+      "tone": "red",
+      "kind": "gc_pause",
+      "pos": "below"
+    }
+  ],
+  "messages": [
+    {
+      "from": "tool",
+      "to": "cp",
+      "t1": 8,
+      "t2": 15,
+      "label": "空白期限->默认1年",
+      "tone": "amber"
+    },
+    {
+      "from": "cp",
+      "to": "sddc",
+      "t1": 50,
+      "t2": 56,
+      "label": "绕过软删直接硬删",
+      "tone": "red"
+    },
+    {
+      "from": "sddc",
+      "to": "uni",
+      "t1": 60,
+      "t2": 65,
+      "label": "会员入口全面中断",
+      "tone": "red"
+    },
+    {
+      "from": "uni",
+      "to": "bak",
+      "t1": 70,
+      "t2": 75,
+      "label": "确认GCS与异云完好",
+      "tone": "green"
+    },
+    {
+      "from": "bak",
+      "to": "sddc",
+      "t1": 79,
+      "t2": 87,
+      "label": "重建SDDC与全量回灌",
+      "tone": "teal"
+    },
+    {
+      "from": "sddc",
+      "to": "uni",
+      "t1": 90,
+      "t2": 96,
+      "label": "账务核对后分批上线",
+      "tone": "green"
+    }
+  ],
+  "callouts": [
+    {
+      "node": "cp",
+      "t": 50,
+      "text": "非客户删除路径，未触发通知与宽限期",
+      "side": "top",
+      "tone": "red"
+    }
+  ],
+  "note": "官方复盘未公布精确分钟时刻，横轴采用官方披露的相对阶段锚点（2023 初、2023 Q4、2024-05 初及 1 至 2 周重建期）。"
+}

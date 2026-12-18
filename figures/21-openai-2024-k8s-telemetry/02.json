@@ -1,0 +1,183 @@
+{
+  "type": "spacetime",
+  "width": 1180,
+  "lane_height": 102,
+  "badge": "UTC 全栈时序",
+  "title": "20 分钟 DNS 缓存遮蔽了 29 分钟全量推送，使回滚窗口被彻底错失",
+  "subtitle": "2024-12-11 22:23 UTC 至 2024-12-12 03:38 UTC（核心影响 4 h 22 min），按官方 PST 时间线精确换算（UTC = PST + 8 h）",
+  "nodes": [
+    {
+      "id": "deploy",
+      "label": "发布流水线",
+      "role": "全球数百集群",
+      "tone": "blue",
+      "icon": "bolt"
+    },
+    {
+      "id": "cp",
+      "label": "K8s API / etcd",
+      "role": "大型集群控制面",
+      "tone": "red",
+      "icon": "crown"
+    },
+    {
+      "id": "dns",
+      "label": "集群 DNS / 节点缓存",
+      "role": "约 20 min 缓存窗",
+      "tone": "amber",
+      "icon": "clock"
+    },
+    {
+      "id": "svc",
+      "label": "ChatGPT / API / Sora",
+      "role": "业务数据面",
+      "tone": "green",
+      "icon": "server"
+    },
+    {
+      "id": "ops",
+      "label": "值班与破冰团队",
+      "role": "切流 + 三路止血",
+      "tone": "purple",
+      "icon": "server"
+    }
+  ],
+  "events": [
+    {
+      "node": "deploy",
+      "t": 5,
+      "label": "22:23 变更合入",
+      "tone": "blue",
+      "pos": "above"
+    },
+    {
+      "node": "deploy",
+      "t": 18,
+      "t2": 36,
+      "label": "22:51-23:20 全量推送",
+      "tone": "red",
+      "kind": "gc_pause",
+      "pos": "above"
+    },
+    {
+      "node": "cp",
+      "t": 33,
+      "label": "23:12 主推送致 API 过载",
+      "tone": "red",
+      "kind": "crash",
+      "pos": "below"
+    },
+    {
+      "node": "dns",
+      "t": 20,
+      "t2": 38,
+      "label": "20m 缓存命中遮蔽期",
+      "tone": "amber",
+      "kind": "gc_pause",
+      "pos": "below"
+    },
+    {
+      "node": "svc",
+      "t": 40,
+      "label": "23:16 初始客户影响",
+      "tone": "amber",
+      "pos": "above"
+    },
+    {
+      "node": "svc",
+      "t": 55,
+      "label": "23:40 缓存到期峰值雪崩",
+      "tone": "red",
+      "kind": "crash",
+      "pos": "below"
+    },
+    {
+      "node": "ops",
+      "t": 35,
+      "label": "23:13 告警触发",
+      "tone": "purple",
+      "pos": "below"
+    },
+    {
+      "node": "ops",
+      "t": 47,
+      "label": "23:27 迁离受损集群",
+      "tone": "blue",
+      "pos": "above"
+    },
+    {
+      "node": "cp",
+      "t": 68,
+      "label": "00:36 首集群恢复",
+      "tone": "green",
+      "pos": "above"
+    },
+    {
+      "node": "svc",
+      "t": 80,
+      "label": "01:36/01:45 实质恢复",
+      "tone": "teal",
+      "pos": "above"
+    },
+    {
+      "node": "svc",
+      "t": 95,
+      "label": "03:01/03:38 全面恢复",
+      "tone": "green",
+      "pos": "below"
+    }
+  ],
+  "messages": [
+    {
+      "from": "deploy",
+      "to": "cp",
+      "t1": 22,
+      "t2": 29,
+      "label": "遥测下发",
+      "tone": "red"
+    },
+    {
+      "from": "cp",
+      "to": "dns",
+      "t1": 34,
+      "t2": 39,
+      "label": "Watch 断链",
+      "tone": "red",
+      "lost": true
+    },
+    {
+      "from": "dns",
+      "to": "svc",
+      "t1": 48,
+      "t2": 53,
+      "label": "解析集中失效",
+      "tone": "red"
+    },
+    {
+      "from": "ops",
+      "to": "cp",
+      "t1": 56,
+      "t2": 63,
+      "label": "三路并行破冰",
+      "tone": "purple"
+    },
+    {
+      "from": "cp",
+      "to": "dns",
+      "t1": 70,
+      "t2": 75,
+      "label": "控制面重建",
+      "tone": "green"
+    }
+  ],
+  "callouts": [
+    {
+      "node": "ops",
+      "t": 62,
+      "text": "缩容节点 + 封堵非管理流量 + 扩容 API Server",
+      "side": "bottom",
+      "tone": "purple"
+    }
+  ],
+  "note": "时间轴为非线性事件序（突出 22:51-23:40 高密阶段）；全部时刻源自 OpenAI 官方复盘 PST 记录换算 UTC。"
+}

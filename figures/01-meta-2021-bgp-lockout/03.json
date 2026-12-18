@@ -1,0 +1,119 @@
+{
+  "type": "state_machine",
+  "width": 1160,
+  "row_height": 200,
+  "title": "局部自保健康检查遇上全域骨干断链，触发 BGP 撤回与远程运维自锁闭环",
+  "subtitle": "状态机揭示为何「服务本身没宕机」，整个自治系统却陷入无法远程解套的死锁态",
+  "states": [
+    {
+      "id": "normal",
+      "label": "S0 正常全域互联",
+      "sub": "骨干互通 / BGP 正常宣告",
+      "row": 0,
+      "col": 0,
+      "tone": "green",
+      "icon": "server"
+    },
+    {
+      "id": "bb_down",
+      "label": "S1 骨干全域断链",
+      "sub": "评估命令绕过审计下发",
+      "row": 0,
+      "col": 1,
+      "tone": "amber",
+      "icon": "bolt"
+    },
+    {
+      "id": "bgp_out",
+      "label": "S2 权威 DNS 全撤",
+      "sub": "边缘健康检查判失联并撤路由",
+      "row": 0,
+      "col": 2,
+      "tone": "red",
+      "icon": "crash"
+    },
+    {
+      "id": "lockout",
+      "label": "S3 远程运维自锁",
+      "sub": "主网/带外断 + 内部工具失明",
+      "row": 1,
+      "col": 2,
+      "tone": "red",
+      "icon": "crash"
+    },
+    {
+      "id": "physical",
+      "label": "S4 现场物理破冰",
+      "sub": "派遣工程师 + 安全门禁与本地串口",
+      "row": 1,
+      "col": 1,
+      "tone": "purple",
+      "icon": "clock"
+    },
+    {
+      "id": "ramp",
+      "label": "S5 分波放量爬坡",
+      "sub": "骨干复通 -> 5 波渐进恢复流量与功率",
+      "row": 1,
+      "col": 0,
+      "tone": "teal",
+      "icon": "server"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "normal",
+      "to": "bb_down",
+      "label": "误下发命令+审计漏拦",
+      "tone": "amber",
+      "curve": -16
+    },
+    {
+      "from": "bb_down",
+      "to": "bgp_out",
+      "label": "边缘探活核心 DC 失败",
+      "tone": "red",
+      "curve": -16
+    },
+    {
+      "from": "bgp_out",
+      "to": "lockout",
+      "label": "DNS 消失致工具瘫痪",
+      "tone": "red",
+      "curve": 180
+    },
+    {
+      "from": "lockout",
+      "to": "lockout",
+      "label": "远程回滚需骨干与 DNS",
+      "tone": "red"
+    },
+    {
+      "from": "lockout",
+      "to": "physical",
+      "label": "启动紧急现场接入协议",
+      "tone": "purple",
+      "curve": 18
+    },
+    {
+      "from": "physical",
+      "to": "ramp",
+      "label": "本地回滚配置复通骨干",
+      "tone": "teal",
+      "curve": 18
+    },
+    {
+      "from": "ramp",
+      "to": "normal",
+      "label": "冷缓存预热与功耗企稳",
+      "tone": "green",
+      "curve": -28
+    }
+  ],
+  "guards": [
+    "防线 A（变更前）：多平面隔离 + 路由侧全局最大撤回比例熔断（禁止单次变更清零核心骨干）",
+    "防线 B（DNS 层）：权威 DNS 撤回设全局最低存活阈值，并保留跨 ASN/外部独立次级权威解析",
+    "防线 C（逃生舱）：带外管理网络与应急认证使用独立运营商链路及静态 IP，绝不回环依赖生产 DNS"
+  ],
+  "note": "S3 的顶部自环代表典型的控制面循环依赖：修复网络需要工具与凭证，而工具与凭证的解析和传输又反过来依赖已宕机的网络。"
+}

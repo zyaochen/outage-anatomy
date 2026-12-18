@@ -1,0 +1,139 @@
+{
+  "type": "quorum_ring",
+  "mode": "gossip",
+  "width": 1140,
+  "body_height": 480,
+  "title": "主网、DNS、监控、带外与云 API 共享同一故障域，是 13 起事故排障失明与自锁的共同根源",
+  "subtitle": "跨 PM-01/02/06/08/13/14/20/21 提炼的「六角自依赖死环」与异域 Break-Glass 破环拓扑",
+  "nodes": [
+    {
+      "id": "dp",
+      "label": "核心数据面与网络",
+      "tag": "骨干 / TGW / CNI / 边缘代理",
+      "x": 0.30,
+      "y": 0.20,
+      "tone": "blue",
+      "icon": "server"
+    },
+    {
+      "id": "cp",
+      "label": "调度与变更控制面",
+      "tag": "K8s API / Consul / 部署平台",
+      "x": 0.56,
+      "y": 0.34,
+      "tone": "red",
+      "icon": "bolt"
+    },
+    {
+      "id": "dns",
+      "label": "权威 DNS 与服务发现",
+      "tag": "BGP Anycast / Route 53 / CoreDNS",
+      "x": 0.56,
+      "y": 0.72,
+      "tone": "amber",
+      "icon": "server"
+    },
+    {
+      "id": "obs",
+      "label": "监控告警与状态页",
+      "tag": "OBS-05 被 13 篇事故回链",
+      "x": 0.30,
+      "y": 0.84,
+      "tone": "purple",
+      "icon": "clock"
+    },
+    {
+      "id": "oob",
+      "label": "身份认证与带外通道",
+      "tag": "Access / SSH / 堡垒机 / 门禁",
+      "x": 0.08,
+      "y": 0.64,
+      "tone": "red",
+      "icon": "crash"
+    },
+    {
+      "id": "bg",
+      "label": "独立 Break-Glass 平面",
+      "tag": "异云/异运营商 + 静态 IP + 离线脚本",
+      "x": 0.08,
+      "y": 0.24,
+      "tone": "green",
+      "icon": "server"
+    }
+  ],
+  "groups": [
+    {
+      "label": "高危共因死环（13 起事故命中）",
+      "members": ["dp", "cp", "dns", "obs", "oob"],
+      "tone": "red",
+      "dashed": true
+    }
+  ],
+  "edges": [
+    {
+      "from": "cp",
+      "to": "dp",
+      "label": "下发路由/配置",
+      "tone": "red"
+    },
+    {
+      "from": "dp",
+      "to": "dns",
+      "label": "失联撤路由/断解析",
+      "tone": "amber"
+    },
+    {
+      "from": "dns",
+      "to": "obs",
+      "label": "域名消失致看板失明",
+      "tone": "purple",
+      "style": "dashed"
+    },
+    {
+      "from": "obs",
+      "to": "oob",
+      "label": "误判/失明阻断止血",
+      "tone": "red",
+      "style": "dashed"
+    },
+    {
+      "from": "oob",
+      "to": "cp",
+      "label": "认证/回滚需经受损控制面",
+      "tone": "red",
+      "curve": 28
+    },
+    {
+      "from": "bg",
+      "to": "cp",
+      "label": "静态 IP 旁路强杀与离线回滚",
+      "tone": "green",
+      "curve": -34
+    },
+    {
+      "from": "bg",
+      "to": "obs",
+      "label": "外部合成拨测与心跳",
+      "tone": "green",
+      "curve": -26
+    }
+  ],
+  "side_notes": [
+    {
+      "title": "高频共因 #1：监控与状态页自依赖",
+      "text": "PM-06 S3 停服致 SHD 绿灯 2 h；PM-14 遥测绑死 Consul 致 47 h 盲查；PM-20 Datadog 监控托管受灾区失明。",
+      "tone": "purple"
+    },
+    {
+      "title": "高频共因 #2：回滚通道死锁受损控制面",
+      "text": "PM-01 主网与带外共域；PM-02 Access 随边缘宕机；PM-21 回滚依赖已瘫痪的 K8s API，被迫绕行降载。",
+      "tone": "red"
+    },
+    {
+      "title": "唯一解法：异故障域静态旁路",
+      "text": "把外部拨测、状态页、身份认证与紧急 Kill Switch 彻底迁出生产域，并按季度演练断网接管（OBS-05 / PLT-08）。",
+      "tone": "green"
+    }
+  ],
+  "note": "依据本书 184 条 SRE 正传回链统计：OBS-05（观测系统自身独立故障域）被 13 篇独立事故直接回链，居全部 93 个单篇之首。"
+}

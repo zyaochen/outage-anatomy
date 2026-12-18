@@ -1,0 +1,58 @@
+{
+  "type": "evolution_chain",
+  "title": "五道备份防线的静默崩塌：缺乏恢复演练如何把多重冗余归零",
+  "subtitle": "每一道机制都默认另一道会兜底，但各自在版本漂移、告警黑洞、配置遗漏与危机耦合下同步失灵",
+  "badge": "防线失灵链",
+  "width": 1160,
+  "cols": 3,
+  "steps": [
+    {
+      "era": "防线 1 · 实时热备",
+      "title": "db2 流复制备库",
+      "problem": "高负载引发复制滞后超 WAL 保留窗，流复制断裂。",
+      "breakthrough": "未启 WAL 归档，被迫手工清空 db2 目录重跑 pg_basebackup。",
+      "new_pain": "主库被误删瞬间，热备早已为空，条件可用率 0%。",
+      "tone": "red"
+    },
+    {
+      "era": "防线 2 · 逻辑转储",
+      "title": "每日 pg_dump 传 S3",
+      "problem": "cron 跑在无 PG 数据目录的应用机，Omnibus 回落到 pg_dump 9.2。",
+      "breakthrough": "低版本工具拒连 PG 9.6 服务端，每次执行直接报错退出。",
+      "new_pain": "报错邮件缺 DMARC 被收件方静默拒收，S3 桶长期完全为空。",
+      "tone": "red"
+    },
+    {
+      "era": "防线 3 · 云盘快照",
+      "title": "Azure 每日磁盘快照",
+      "problem": "团队误以为其他备份已充分覆盖数据库节点。",
+      "breakthrough": "快照策略仅开启在存 Git 数据的 NFS 服务器，DB 从未启用。",
+      "new_pain": "且历史跨 30 TB Storage Account 恢复耗时曾达一周。",
+      "tone": "amber"
+    },
+    {
+      "era": "防线 4 · 定时快照",
+      "title": "每日 01:00 UTC LVM",
+      "problem": "固定 24 小时拍一次，且无持续 WAL 日志衔接至事发点。",
+      "breakthrough": "文件可读，是四道既定设计中唯一未完全失灵的介质。",
+      "new_pain": "距 ±23:30 UTC 已滞后近 23 小时，启用将丢失近一整天数据。",
+      "tone": "slate"
+    },
+    {
+      "era": "防线 5 · 偶发救命",
+      "title": "17:20 手工 Staging 快照",
+      "problem": "不在正式容灾设计内，仅因工程师测读写分离随手拍摄。",
+      "breakthrough": "把永久数据丢失窗口从 23 小时压回约 6 小时。",
+      "new_pain": "Staging 脱敏脚本已抹除 webhooks，须另起实例单独抢救。",
+      "tone": "blue"
+    }
+  ],
+  "sticky_notes": [
+    {
+      "title": "铁律",
+      "text": "既定 4 道防线在 <24h RPO 口径下存活 0/3；未做自动化恢复演练的备份只是心理安慰。",
+      "tone": "amber"
+    }
+  ],
+  "note": "对比五道防线可见：真正致死的不是单点硬件故障，而是跨层共因失效（无演练 + 无死人开关告警）。"
+}

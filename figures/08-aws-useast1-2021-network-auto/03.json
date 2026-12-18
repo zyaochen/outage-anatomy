@@ -1,0 +1,119 @@
+{
+  "type": "state_machine",
+  "width": 1160,
+  "row_height": 200,
+  "title": "多年潜伏的客户端退避缺陷把桥接推入拥塞亚稳态，仅停扩缩无法自行解套",
+  "subtitle": "对照 HotOS '21 与 OSDI '22 亚稳态模型拆解 2021-12-07 桥接连接风暴：触发源移除后，重试维持环路继续锁死有效吞吐",
+  "states": [
+    {
+      "id": "stable",
+      "label": "S0 稳态低水位",
+      "sub": "10,000 conn/s（示意 8.3% 容量）",
+      "row": 0,
+      "col": 0,
+      "tone": "green",
+      "icon": "server"
+    },
+    {
+      "id": "vuln",
+      "label": "S1 潜伏脆弱态",
+      "sub": "多年冷路径退避失效未曾触发",
+      "row": 0,
+      "col": 1,
+      "tone": "amber",
+      "icon": "clock"
+    },
+    {
+      "id": "surge",
+      "label": "S2 扩缩诱发风暴",
+      "sub": "250,000 conn/s（25x）与 75x 包速率",
+      "row": 0,
+      "col": 2,
+      "tone": "red",
+      "icon": "bolt"
+    },
+    {
+      "id": "meta",
+      "label": "S3 拥塞亚稳态",
+      "sub": "NAT 表 3.75x 越界 / 88% 建连失败",
+      "row": 1,
+      "col": 2,
+      "tone": "red",
+      "icon": "crash"
+    },
+    {
+      "id": "shed",
+      "label": "S4 强力卸载隔离",
+      "sub": "迁 DNS + 停 EB + 专用设备隔离",
+      "row": 1,
+      "col": 1,
+      "tone": "purple",
+      "icon": "server"
+    },
+    {
+      "id": "drain",
+      "label": "S5 队列与积压排空",
+      "sub": "21:34 缓解 -> 22:22 复原 -> 02:40 清积压",
+      "row": 1,
+      "col": 0,
+      "tone": "teal",
+      "icon": "server"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "stable",
+      "to": "vuln",
+      "label": "机队增长与共享桥接耦合",
+      "tone": "amber",
+      "curve": -16
+    },
+    {
+      "from": "vuln",
+      "to": "surge",
+      "label": "15:30 自动扩缩激活冷路径",
+      "tone": "red",
+      "curve": -16
+    },
+    {
+      "from": "surge",
+      "to": "meta",
+      "label": "建连请求越过 120k/s 容量线",
+      "tone": "red",
+      "curve": 180
+    },
+    {
+      "from": "meta",
+      "to": "meta",
+      "label": "超时报错 -> 220k/s 无退避重连维持环",
+      "tone": "red"
+    },
+    {
+      "from": "meta",
+      "to": "shed",
+      "label": "人工削减重流与扩容拉低供给",
+      "tone": "purple",
+      "curve": 18
+    },
+    {
+      "from": "shed",
+      "to": "drain",
+      "label": "供给跌破桥接恢复门槛",
+      "tone": "teal",
+      "curve": 18
+    },
+    {
+      "from": "drain",
+      "to": "stable",
+      "label": "EC2 回收与 EB 积压归零",
+      "tone": "green",
+      "curve": -28
+    }
+  ],
+  "guards": [
+    "护栏 A（客户端）：指数退避 + Full Jitter 叠加 10% 令牌桶重试预算，把 30 s 总尝试压低 5.19x 并防二次拥塞",
+    "护栏 B（桥接侧）：按服务配额限流与洗牌分片隔离，阻断单一扩缩源打满全区共享 NAT 状态表",
+    "护栏 C（可观测）：遥测与内部部署走物理/逻辑独立的带外通道，确保拥塞发生时监控与发版不随生产同盲"
+  ],
+  "note": "节点数值（10k/120k/250k conn/s、3.75x NAT 越界、88% 失败率）来自 spec/calc/08.py 模型 1 示意推演；时刻引自 AWS 官方复盘。"
+}

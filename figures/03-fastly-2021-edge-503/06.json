@@ -1,0 +1,106 @@
+{
+  "type": "decision_tree",
+  "width": 1140,
+  "title": "单 CDN 依赖度与源站抗冲击能力，决定多 CDN 逃逸与边缘隔离的工程优先级",
+  "subtitle": "从 PM-03 事故提炼的边缘容灾架构决策树与 12 本 SRE 正传对应工程落点",
+  "nodes": [
+    {
+      "id": "q1",
+      "kind": "question",
+      "label": "单家 CDN 中断 1 小时是否打穿全年 SLO 错误预算？",
+      "tone": "amber"
+    },
+    {
+      "id": "c_single",
+      "kind": "choice",
+      "label": "单 CDN + 规范化降级预案",
+      "detail": "落实状态页解耦、静态错误页与可控回切 -> 见 SRE-09 / EDGE-20",
+      "tone": "blue"
+    },
+    {
+      "id": "q2",
+      "kind": "question",
+      "label": "稳态缓存命中率是否高于 90%（冷切源站放大 >10x）？",
+      "tone": "amber"
+    },
+    {
+      "id": "c_auto_dns",
+      "kind": "choice",
+      "label": "主备多 CDN + 自动短 TTL 切流",
+      "detail": "TTL<=60 s + 探测自动摘流，总切换 <6 min -> 见 EDGE-03 / PLT-19",
+      "tone": "green"
+    },
+    {
+      "id": "q3",
+      "kind": "question",
+      "label": "能否承载 5%-50% 常态温热双活流量并启用护源折叠？",
+      "tone": "amber"
+    },
+    {
+      "id": "c_warm_aa",
+      "kind": "choice",
+      "label": "温热双活多 CDN + Origin Shield",
+      "detail": "结合 stale-if-error 将回源放大压至 2.1x-4.3x -> 见 EDGE-03 / EDGE-05 / EDGE-07",
+      "tone": "teal"
+    },
+    {
+      "id": "a_blind",
+      "kind": "anti_pattern",
+      "label": "禁止高命中站点盲切冷源站",
+      "detail": "93%-98% 命中率直切源站叠加重试放大 21x-75x，极易引发源站二级雪崩",
+      "tone": "red"
+    },
+    {
+      "id": "c_vendor",
+      "kind": "choice",
+      "label": "平台侧：渐进交付与多租户隔离",
+      "detail": "分波灰度 + 序贯检验 + Shuffle Sharding/Wasm -> 见 CTL-14 / CTL-15 / CTL-13",
+      "tone": "purple"
+    }
+  ],
+  "edges": [
+    {
+      "from": "q1",
+      "to": "c_single",
+      "label": "否（SLO <=99.9%）",
+      "tone": "blue"
+    },
+    {
+      "from": "q1",
+      "to": "q2",
+      "label": "是（SLO >=99.95%）",
+      "tone": "red"
+    },
+    {
+      "from": "q2",
+      "to": "c_auto_dns",
+      "label": "否（源站可直扛）",
+      "tone": "green"
+    },
+    {
+      "from": "q2",
+      "to": "q3",
+      "label": "是（高护源依赖）",
+      "tone": "amber"
+    },
+    {
+      "from": "q3",
+      "to": "c_warm_aa",
+      "label": "是（推荐稳态）",
+      "tone": "teal"
+    },
+    {
+      "from": "q3",
+      "to": "a_blind",
+      "label": "无温热与折叠直接切",
+      "tone": "red"
+    },
+    {
+      "from": "c_warm_aa",
+      "to": "c_vendor",
+      "label": "平台方同步加固",
+      "tone": "purple"
+    }
+  ],
+  "note": "本书聚焦事故因果与跨层决策；具体多 CDN 编排、POP 疏散演练与金丝雀序贯检验清单请按节点指引直查对应 SRE 正传。"
+}

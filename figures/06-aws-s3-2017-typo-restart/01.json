@@ -1,0 +1,117 @@
+{
+  "type": "quorum_ring",
+  "mode": "gossip",
+  "width": 1140,
+  "body_height": 480,
+  "title": "us-east-1 S3 索引层同时绑定放置、云服务与状态页，形成单区共因枢纽",
+  "subtitle": "2017-02-28 事发前拓扑逻辑：排障工具、核心存储、上层云服务与对外状态页在底层收敛至同一单区枢纽",
+  "nodes": [
+    {
+      "id": "index",
+      "label": "S3 索引子系统",
+      "tag": "全区对象元数据与定位",
+      "x": 0.31,
+      "y": 0.48,
+      "tone": "red",
+      "icon": "crown"
+    },
+    {
+      "id": "billing",
+      "label": "计费排障与运维 CLI",
+      "tag": "无速率/下限护栏",
+      "x": 0.12,
+      "y": 0.21,
+      "tone": "amber",
+      "icon": "bolt"
+    },
+    {
+      "id": "placement",
+      "label": "S3 放置子系统",
+      "tag": "新对象存储分配 (PUT)",
+      "x": 0.50,
+      "y": 0.21,
+      "tone": "blue",
+      "icon": "server"
+    },
+    {
+      "id": "aws_svc",
+      "label": "EC2 / EBS / Lambda",
+      "tag": "us-east-1 强依赖 S3",
+      "x": 0.12,
+      "y": 0.77,
+      "tone": "teal",
+      "icon": "server"
+    },
+    {
+      "id": "shd",
+      "label": "AWS SHD 状态页",
+      "tag": "管理控制台依赖 S3",
+      "x": 0.50,
+      "y": 0.77,
+      "tone": "purple",
+      "icon": "clock"
+    }
+  ],
+  "groups": [
+    {
+      "label": "us-east-1 共因故障域：索引停摆即全链路失能",
+      "members": ["index", "placement", "aws_svc", "shd"],
+      "tone": "red",
+      "dashed": true
+    }
+  ],
+  "edges": [
+    {
+      "from": "billing",
+      "to": "index",
+      "label": "参数笔误误摘节点",
+      "tone": "red"
+    },
+    {
+      "from": "billing",
+      "to": "placement",
+      "label": "同批次误摘容量",
+      "tone": "amber",
+      "curve": -22
+    },
+    {
+      "from": "placement",
+      "to": "index",
+      "label": "强依赖索引可用",
+      "tone": "blue"
+    },
+    {
+      "from": "aws_svc",
+      "to": "index",
+      "label": "镜像/快照/函数包",
+      "tone": "teal",
+      "style": "dashed"
+    },
+    {
+      "from": "shd",
+      "to": "index",
+      "label": "控制台自依赖 S3",
+      "tone": "purple",
+      "style": "dashed",
+      "curve": 24
+    }
+  ],
+  "side_notes": [
+    {
+      "title": "潜伏脆弱点 #1：运维 CLI 缺速率与下限锁",
+      "text": "例行排障手册里的节点摘除工具允许单次输入直接摘除超量服务器，既无速率节流，也没有阻止子系统跌破最小容量底线的硬熔断。",
+      "tone": "amber"
+    },
+    {
+      "title": "潜伏脆弱点 #2：巨石子系统多年未冷重启",
+      "text": "在大区域里索引与放置子系统多年未做全量冷重启；数年高速增长累积的元数据量，让冷重启与完整性校验耗时超出预期。",
+      "tone": "red"
+    },
+    {
+      "title": "潜伏脆弱点 #3：状态页控制面单区自依赖",
+      "text": "AWS Service Health Dashboard 管理控制台依赖 us-east-1 S3，导致故障前 2 小时单服务状态无法更新，状态灯长期停在绿色。",
+      "tone": "purple"
+    }
+  ],
+  "note": "依据 AWS 2017-03-02 官方复盘（aws.amazon.com/message/41926/）整理；虚线表示平时隐匿、故障时触发跨层连坐与信息失明的强依赖边。"
+}

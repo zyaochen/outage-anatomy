@@ -1,0 +1,138 @@
+{
+  "type": "state_machine",
+  "width": 1140,
+  "row_height": 175,
+  "title": "内部例外路径绕开软删除与人工复核，把单次留白变成硬删悬崖",
+  "subtitle": "上排为面向客户的受保护删除状态机，下排为事发实际触发的内部例外直通路径；同一销毁动作在两套路径上安全护栏完全不对等",
+  "badge": "生命周期状态机",
+  "states": [
+    {
+      "id": "active",
+      "label": "生产运行态",
+      "sub": "双区 Private Cloud 在线",
+      "row": 0,
+      "col": 0,
+      "tone": "blue",
+      "icon": "server"
+    },
+    {
+      "id": "notify",
+      "label": "提前通知态",
+      "sub": "T-30d / 7d / 1d 预警",
+      "row": 0,
+      "col": 1,
+      "tone": "amber",
+      "icon": "clock"
+    },
+    {
+      "id": "soft",
+      "label": "软删除宽限态",
+      "sub": "7~30 天可随时撤回",
+      "row": 0,
+      "col": 2,
+      "tone": "green",
+      "icon": "clock"
+    },
+    {
+      "id": "hitl",
+      "label": "人工双签闸门",
+      "sub": "大半径销毁强复核",
+      "row": 0,
+      "col": 3,
+      "tone": "teal",
+      "icon": "crown"
+    },
+    {
+      "id": "latent",
+      "label": "静默潜伏态",
+      "sub": "空白参数写入 1 年 TTL",
+      "row": 1,
+      "col": 0,
+      "tone": "amber",
+      "icon": "zzz"
+    },
+    {
+      "id": "hard",
+      "label": "不可逆硬删除",
+      "sub": "跨双区资源瞬间清空",
+      "row": 1,
+      "col": 2,
+      "tone": "red",
+      "icon": "crash"
+    },
+    {
+      "id": "rebuild",
+      "label": "洁净室冷重建",
+      "sub": "备份回灌与账务核验",
+      "row": 1,
+      "col": 3,
+      "tone": "purple",
+      "icon": "bolt"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "active",
+      "to": "notify",
+      "label": "客户删除申请",
+      "tone": "amber"
+    },
+    {
+      "from": "notify",
+      "to": "soft",
+      "label": "确认进入宽限",
+      "tone": "green"
+    },
+    {
+      "from": "soft",
+      "to": "active",
+      "label": "发现误删秒级撤回",
+      "tone": "green",
+      "curve": 78
+    },
+    {
+      "from": "soft",
+      "to": "hitl",
+      "label": "宽限期满",
+      "tone": "teal"
+    },
+    {
+      "from": "hitl",
+      "to": "hard",
+      "label": "双签放行",
+      "tone": "slate"
+    },
+    {
+      "from": "active",
+      "to": "latent",
+      "label": "内部工具留白开通",
+      "tone": "amber"
+    },
+    {
+      "from": "latent",
+      "to": "hard",
+      "label": "满365天旁路直删",
+      "tone": "red"
+    },
+    {
+      "from": "hard",
+      "to": "rebuild",
+      "label": "启用独立备份",
+      "tone": "purple"
+    },
+    {
+      "from": "rebuild",
+      "to": "active",
+      "label": "1~2周后分批恢复",
+      "tone": "teal",
+      "curve": -95
+    }
+  ],
+  "guards_title": "控制面销毁不变量（Safety Guards）",
+  "guards": [
+    "契约不变量：破坏性生命周期字段（TTL/Auto-Delete）严禁隐式默认，空白输入必须 Fail-Closed 拒绝",
+    "路径不变量：软删除宽限期与提前通知必须下沉至资源状态机底层，任何内部例外工具不得旁路",
+    "半径不变量：删除生产多区私有云或超阈值计算节点必须触发人工双签（HITL）与外部带外确认"
+  ],
+  "note": "依据 Google Cloud 复盘揭示的客户删除路径与内部到期删除路径护栏差异抽象绘制。"
+}

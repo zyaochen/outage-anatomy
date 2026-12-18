@@ -1,0 +1,121 @@
+{
+  "type": "state_machine",
+  "width": 1180,
+  "row_height": 172,
+  "title": "全互联线程越界后陷入残缺路由与冷启动争用陷阱，单纯缩容无法自愈",
+  "subtitle": "Kinesis 前端节点从健康高水位跨过 OS 线程悬崖、进入亚稳态故障并受控脱困的状态演化",
+  "states": [
+    {
+      "id": "ok",
+      "label": "高水位健康态",
+      "sub": "示意 7,850 台 / 32,196 线程 (98.25%)",
+      "row": 0,
+      "col": 0,
+      "tone": "green",
+      "icon": "server"
+    },
+    {
+      "id": "cliff",
+      "label": "线程撞墙 EAGAIN",
+      "sub": "扩容 +250 台 -> 33,196 线程 (101.31%)",
+      "row": 0,
+      "col": 1,
+      "tone": "amber",
+      "icon": "bolt"
+    },
+    {
+      "id": "broken",
+      "label": "shard-map 残缺态",
+      "sub": "缓存构造中断，全池节点无法路由至后端",
+      "row": 0,
+      "col": 2,
+      "tone": "red",
+      "icon": "crash"
+    },
+    {
+      "id": "trap",
+      "label": "过快重启反噬陷阱",
+      "sub": "缓存构建与业务争抢资源 -> 慢节点被摘除",
+      "row": 1,
+      "col": 2,
+      "tone": "red",
+      "icon": "zzz"
+    },
+    {
+      "id": "paced",
+      "label": "受控冷启动态",
+      "sub": "改直连权威源 + 数百台/小时分批上线",
+      "row": 1,
+      "col": 1,
+      "tone": "purple",
+      "icon": "clock"
+    },
+    {
+      "id": "healed",
+      "label": "稳态恢复与细胞化",
+      "sub": "06:23 UTC 复原；迁大机型并拆解细胞",
+      "row": 1,
+      "col": 0,
+      "tone": "teal",
+      "icon": "crown"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "ok",
+      "to": "cliff",
+      "label": "+3.18% 常规扩容",
+      "tone": "amber",
+      "curve": -16
+    },
+    {
+      "from": "cliff",
+      "to": "broken",
+      "label": "1 小时内全池发现新节点",
+      "tone": "red",
+      "curve": -16
+    },
+    {
+      "from": "broken",
+      "to": "broken",
+      "label": "仅摘除扩容节点无法修复已毁缓存",
+      "tone": "red"
+    },
+    {
+      "from": "broken",
+      "to": "trap",
+      "label": "过快批量重启",
+      "tone": "red",
+      "style": "dashed",
+      "curve": 185
+    },
+    {
+      "from": "trap",
+      "to": "broken",
+      "label": "健康检查踢出",
+      "tone": "red",
+      "style": "dashed",
+      "curve": 185
+    },
+    {
+      "from": "broken",
+      "to": "paced",
+      "label": "17:39 降容 + 权威源引导",
+      "tone": "purple",
+      "curve": -34
+    },
+    {
+      "from": "paced",
+      "to": "healed",
+      "label": "12 h 16 min 渐进放量",
+      "tone": "green",
+      "curve": 16
+    }
+  ],
+  "guards": [
+    "单机线程水位告警红线设为 OS 硬上限的 70%，禁止在未核验线程裕度下执行机队扩容",
+    "前端节点规模用细胞边界（固定最大台数）封顶，消除全互联 O(N) 线程随业务增长撞墙的数学前提",
+    "将 shard-map 缓存构建外置至独立缓存机队，冷启动路径彻底与在线请求转发资源解耦"
+  ],
+  "note": "节点台数与 32,768 上限为依据 Linux 经典 pid_max 与 AWS 复盘「数千台前端、小幅扩容」口径标定的示意算例（spec/calc/07.py）；状态转换机理完全忠实于 AWS 官方复盘。"
+}

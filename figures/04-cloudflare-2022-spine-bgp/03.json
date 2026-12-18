@@ -1,0 +1,62 @@
+{
+  "type": "log_tape",
+  "width": 1160,
+  "title": "AGGREGATES-OUT 项序微调把 SITE-LOCALS 推入 REJECT-THE-REST 之后即成死代码",
+  "subtitle": "Junos 策略按自上而下顺序求值直至首个终结动作；show | compare 仅以感叹号 ! 标注重排，令人工评审轻易漏检",
+  "panels": [
+    {
+      "label": "变更前（正常态）：4/6-ADV-SITE-LOCALS 位于顶部，先于 REJECT-THE-REST 匹配放行",
+      "replicas": [
+        {
+          "label": "AGGREGATES-OUT",
+          "role": "变更前项序",
+          "tone": "green",
+          "icon": "server",
+          "entries": [
+            {"idx": 1, "cmd": "6-DISABLED", "state": "empty"},
+            {"idx": 2, "cmd": "4-SITE-LOCAL", "state": "committed"},
+            {"idx": 3, "cmd": "6-SITE-LOCAL", "state": "committed"},
+            {"idx": 4, "cmd": "TRAFFIC-PRED", "state": "committed"},
+            {"idx": 5, "cmd": "ADV-FREE..ENT", "state": "committed"},
+            {"idx": 6, "cmd": "ADV-DNS", "state": "committed"},
+            {"idx": 7, "cmd": "REJECT-REST", "state": "empty"}
+          ]
+        }
+      ],
+      "callout": "site-local 单播前缀在 #2/#3 即命中 accept 宣告，REJECT-THE-REST 仅在队尾兜底拒绝未声明前缀。"
+    },
+    {
+      "label": "06:27 UTC 变更后（故障态）：! 重排把两项 site-local 移至队尾，被 #5 REJECT-THE-REST 提前拦截",
+      "replicas": [
+        {
+          "label": "AGGREGATES-OUT",
+          "role": "重排后项序",
+          "tone": "red",
+          "icon": "crash",
+          "entries": [
+            {"idx": 1, "cmd": "6-DISABLED", "state": "empty"},
+            {"idx": 2, "cmd": "TRAFFIC-PRED", "state": "committed"},
+            {"idx": 3, "cmd": "ADV-FREE..ENT", "state": "committed"},
+            {"idx": 4, "cmd": "ADV-DNS", "state": "committed"},
+            {"idx": 5, "cmd": "REJECT-REST", "state": "conflict"},
+            {"idx": 6, "cmd": "4-SITE-LOCAL", "state": "ghost"},
+            {"idx": 7, "cmd": "6-SITE-LOCAL", "state": "ghost"}
+          ]
+        },
+        {
+          "label": "旧机房策略",
+          "role": "独立 policy 无此坑",
+          "tone": "blue",
+          "icon": "server",
+          "entries": [
+            {"idx": 1, "cmd": "COGENT-OUT", "state": "committed"},
+            {"idx": 2, "cmd": "PEER-ANYCAST", "state": "committed"},
+            {"idx": 3, "cmd": "仅+community", "state": "committed"}
+          ]
+        }
+      ],
+      "callout": "#3/#4 Anycast 客户前缀继续宣告，#5 then reject 立即终结求值并撤回全部 site-local 前缀，#6/#7 永不执行。"
+    }
+  ],
+  "note": "直接对照 Cloudflare 复盘原文 Junos diff：term REJECT-THE-REST { then reject; } 提前截断了排在其后的 4-ADV-SITE-LOCALS 与 6-ADV-SITE-LOCALS。"
+}

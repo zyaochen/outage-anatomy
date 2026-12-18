@@ -1,0 +1,124 @@
+{
+  "type": "state_machine",
+  "title": "反向缩容、供给枯竭与僵尸占槽把集群锁死在资源供给亚稳态",
+  "subtitle": "即便触发高峰过去，缺乏外部人工干预与容量扩容时，三条控制回路仍会互相喂养维持瘫痪",
+  "badge": "亚稳态环",
+  "width": 1160,
+  "row_height": 175,
+  "note": "对应 HotOS 2021 / OSDI 2022 亚稳态故障三阶段：脆弱态（单 TGW+双信号）→ 触发器（节后冷缓存+整点 cron）→ 维持回路（三重自动化自锁）",
+  "states": [
+    {
+      "id": "s0",
+      "label": "稳态运行",
+      "sub": "成功率>99.999%\nCPU 60% / 线程47%",
+      "row": 0,
+      "col": 0,
+      "tone": "green",
+      "icon": "server"
+    },
+    {
+      "id": "s1",
+      "label": "TGW 丢包阻塞",
+      "sub": "线程满100%卡I/O\nCPU反降至14%",
+      "row": 0,
+      "col": 1,
+      "tone": "amber",
+      "icon": "clock"
+    },
+    {
+      "id": "s2",
+      "label": "反向缩容自残",
+      "sub": "CPU规则误杀Web\n连人带机踢掉SSH",
+      "row": 0,
+      "col": 2,
+      "tone": "red",
+      "icon": "crash"
+    },
+    {
+      "id": "s3",
+      "label": "暴扩撞穿供给面",
+      "sub": "14m扩1200台\nEMFILE+API限流",
+      "row": 1,
+      "col": 2,
+      "tone": "purple",
+      "icon": "bolt"
+    },
+    {
+      "id": "s4",
+      "label": "僵尸占满 ASG",
+      "sub": "未验收机锁死上限\n新Web/看板全被拒",
+      "row": 1,
+      "col": 1,
+      "tone": "red",
+      "icon": "zzz"
+    },
+    {
+      "id": "s5",
+      "label": "降级破局与解套",
+      "sub": "17:15 Panic兜底\n18:40 AWS扩TGW",
+      "row": 1,
+      "col": 0,
+      "tone": "teal",
+      "icon": "crown"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "s0",
+      "to": "s1",
+      "label": "节后洪峰+15:00 cron",
+      "tone": "amber"
+    },
+    {
+      "from": "s1",
+      "to": "s2",
+      "label": "CPU<30%误触发",
+      "tone": "red",
+      "curve": 55
+    },
+    {
+      "from": "s2",
+      "to": "s1",
+      "label": "节点减→丢包更重",
+      "tone": "red",
+      "curve": 55
+    },
+    {
+      "from": "s2",
+      "to": "s3",
+      "label": "线程>75%暴冲扩容",
+      "tone": "purple"
+    },
+    {
+      "from": "s3",
+      "to": "s4",
+      "label": "EC2开机但验收失败",
+      "tone": "red"
+    },
+    {
+      "from": "s4",
+      "to": "s4",
+      "label": "重试风暴维持亚稳态",
+      "tone": "red"
+    },
+    {
+      "from": "s4",
+      "to": "s5",
+      "label": "修供给+清僵尸+Panic",
+      "tone": "teal"
+    },
+    {
+      "from": "s5",
+      "to": "s0",
+      "label": "AWS全AZ调大TGW",
+      "tone": "green"
+    }
+  ],
+  "guards_title": "打破资源供给亚稳态的四条不变量（Safety Guards）",
+  "guards": [
+    "缩容门禁：任一饱和信号（线程/连接/错误率）超阈值时，绝对禁止低 CPU 触发缩容",
+    "供给限速与隔离：单轮扩容速率受控于供给面 FD 与云 API 令牌桶，且供给链路不共走业务瓶颈枢纽",
+    "僵尸回收：未在 SLA 内完成验收的 EC2 优先自动终止，绝不允许永久占用 ASG MaxSize 槽位",
+    "可观测独立：监控看板与指标存储同 VPC 部署，故障发生时确保第一视角不失明"
+  ]
+}

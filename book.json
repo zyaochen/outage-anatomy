@@ -1,0 +1,22 @@
+{
+  "title": "世界级生产事故解剖录",
+  "repo": "outage-anatomy",
+  "github_user": "zyaochen",
+  "author": "陈子瑶",
+  "description": "22 起世界级公开生产事故的全栈跨层解剖：逐分钟时间线、级联放大机理、反事实推演与 12 本 SRE 正传回链",
+  "prefix": "PM",
+  "stages": [
+    "控制面与全球路由",
+    "云底座与区域雪崩",
+    "数据面与亚稳态",
+    "设施内核与变更",
+    "云原生与AI时代"
+  ],
+  "min_chars": 20000,
+  "max_chars": 42000,
+  "min_figs": 6,
+  "min_refs": 12,
+  "min_runbook_items": 0,
+  "max_inline_bold": 4,
+  "max_contrast": 2
+}

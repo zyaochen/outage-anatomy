@@ -1,0 +1,97 @@
+{
+  "type": "decision_tree",
+  "title": "共享控制面与可观测性必须通过细胞化与带外通道切断共因",
+  "subtitle": "面向 SRE 架构评审的四步检查：先查遥测自依赖，再查存储放大与单集群爆炸半径",
+  "badge": "PM-14 · 防护决策树",
+  "width": 1160,
+  "nodes": [
+    {
+      "id": "q1",
+      "kind": "question",
+      "label": "监控/告警/排障工具是否强依赖主控制面？",
+      "detail": "例如指标采集或服务发现指向同一 Consul/etcd",
+      "tone": "blue"
+    },
+    {
+      "id": "ap1",
+      "kind": "antipattern",
+      "label": "高危反模式：遥测共因失明",
+      "detail": "先建带外独立监控与离线 pprof/OS 应急通道（OBS-05）",
+      "tone": "red"
+    },
+    {
+      "id": "q2",
+      "kind": "question",
+      "label": "单 Raft 集群是否承载全网万级容器或未监空间放大？",
+      "detail": "检查 file_size / live_data 与单 Leader 写上限",
+      "tone": "amber"
+    },
+    {
+      "id": "q3",
+      "kind": "question",
+      "label": "能否按细胞拆分并落地 BoltDB 自动压缩与压测？",
+      "detail": "评估多细胞隔离 + WAL 周期 compaction + NUMA 锁压测",
+      "tone": "purple"
+    },
+    {
+      "id": "rec1",
+      "kind": "recommend",
+      "label": "推荐落点：多细胞 + 自动压缩 + 静态稳定",
+      "detail": "单细胞爆炸半径 <= 12.5%，数据面缓存兜底（DATA-08 / PLT-20）",
+      "tone": "green"
+    },
+    {
+      "id": "ap2",
+      "kind": "antipattern",
+      "label": "潜伏亚稳态：100% 爆炸半径 + 500x 写放大",
+      "detail": "任何新特性或 Leader 切换都可能触发长尾雪崩",
+      "tone": "red"
+    },
+    {
+      "id": "rec2",
+      "kind": "recommend",
+      "label": "巩固防线：跨 NUMA 锁压测 + 特性熔断",
+      "detail": "新版本灰度前验证 USL 拐点并绑定 p99 写延迟自动回滚（RT-07 / SYS-06）",
+      "tone": "teal"
+    }
+  ],
+  "edges": [
+    {
+      "from": "q1",
+      "to": "ap1",
+      "label": "是（共享命运）",
+      "tone": "red"
+    },
+    {
+      "from": "q1",
+      "to": "q2",
+      "label": "否（已带外隔离）",
+      "tone": "green"
+    },
+    {
+      "from": "q2",
+      "to": "q3",
+      "label": "是（单点膨胀风险）",
+      "tone": "amber"
+    },
+    {
+      "from": "q2",
+      "to": "rec2",
+      "label": "否（已控规模与压缩）",
+      "tone": "teal"
+    },
+    {
+      "from": "q3",
+      "to": "rec1",
+      "label": "可以落地",
+      "tone": "green"
+    },
+    {
+      "from": "q3",
+      "to": "ap2",
+      "label": "暂无法拆分",
+      "tone": "red"
+    }
+  ],
+  "note": "括号内编号对应 SRE 正传回链章节：OBS-05、DATA-08、PLT-20、RT-07、SYS-06。"
+}

@@ -1,0 +1,200 @@
+{
+  "type": "spacetime",
+  "width": 1180,
+  "lane_height": 96,
+  "title": "11:05 权限变更经 5 分钟周期震荡误导排障，核心流量至 14:30 方止血",
+  "subtitle": "2025-11-18 全栈 UTC 时间线（全部精确时刻直接引自 Cloudflare 官方事故复盘，13:00 稳态平台据官方 5xx 曲线定位）",
+  "nodes": [
+    {
+      "id": "ch",
+      "label": "ClickHouse 集群",
+      "role": "r0 显式权限渐进滚动",
+      "tone": "blue",
+      "icon": "server"
+    },
+    {
+      "id": "gen",
+      "label": "5 min 特征管道",
+      "role": "生成 + 全局分发队列",
+      "tone": "amber",
+      "icon": "clock"
+    },
+    {
+      "id": "edge",
+      "label": "FL2 / FL1 代理",
+      "role": "全球边缘核心转发",
+      "tone": "red",
+      "icon": "bolt"
+    },
+    {
+      "id": "ctrl",
+      "label": "KV / Access / Dash",
+      "role": "依赖代理的内部平台",
+      "tone": "purple",
+      "icon": "server"
+    },
+    {
+      "id": "ops",
+      "label": "应急响应团队",
+      "role": "误判 DDoS -> 定位回滚",
+      "tone": "teal",
+      "icon": "clock"
+    }
+  ],
+  "messages": [
+    {
+      "from": "ch",
+      "to": "gen",
+      "t1": 0.9,
+      "t2": 1.5,
+      "label": "r0 重复列混入",
+      "tone": "blue",
+      "style": "solid",
+      "label_pos": 0.5
+    },
+    {
+      "from": "gen",
+      "to": "edge",
+      "t1": 1.6,
+      "t2": 2.2,
+      "label": "翻倍文件推送全网",
+      "tone": "red",
+      "style": "solid",
+      "label_pos": 0.5
+    },
+    {
+      "from": "edge",
+      "to": "ctrl",
+      "t1": 2.4,
+      "t2": 3.0,
+      "label": "KV/Access/Turnstile 5xx",
+      "tone": "purple",
+      "style": "solid",
+      "label_pos": 0.5
+    },
+    {
+      "from": "ops",
+      "to": "ctrl",
+      "t1": 4.9,
+      "t2": 5.5,
+      "label": "13:04-13:10 KV 绕行旧代理",
+      "tone": "teal",
+      "style": "dashed",
+      "label_pos": 0.5
+    },
+    {
+      "from": "ops",
+      "to": "gen",
+      "t1": 6.8,
+      "t2": 7.4,
+      "label": "14:24 停发并注入旧版好文件",
+      "tone": "green",
+      "style": "solid",
+      "label_pos": 0.5
+    },
+    {
+      "from": "gen",
+      "to": "edge",
+      "t1": 7.5,
+      "t2": 8.0,
+      "label": "14:30 重启代理恢复主流量",
+      "tone": "green",
+      "style": "solid",
+      "label_pos": 0.5
+    }
+  ],
+  "events": [
+    {
+      "node": "ch",
+      "t": 0.5,
+      "label": "11:05 部署 r0 显式授权",
+      "tone": "blue",
+      "kind": "event",
+      "pos": "above"
+    },
+    {
+      "node": "ch",
+      "t": 4.6,
+      "label": "~13:00 全节点完成更新",
+      "tone": "blue",
+      "kind": "event",
+      "pos": "above"
+    },
+    {
+      "node": "edge",
+      "t": 1.9,
+      "label": "11:20 故障始 / 11:28 客户 5xx",
+      "tone": "red",
+      "kind": "crash",
+      "pos": "above"
+    },
+    {
+      "node": "edge",
+      "t": 3.1,
+      "t2": 4.7,
+      "label": "5 轮锯齿震荡(峰~29M/s)",
+      "tone": "amber",
+      "kind": "gc_pause",
+      "pos": "below"
+    },
+    {
+      "node": "edge",
+      "t": 5.3,
+      "t2": 7.2,
+      "label": "稳态 5xx 平台(~25M/s)",
+      "tone": "red",
+      "kind": "gc_pause",
+      "pos": "above"
+    },
+    {
+      "node": "ctrl",
+      "t": 8.5,
+      "t2": 9.3,
+      "label": "14:40-15:30 登录积压二次降级",
+      "tone": "purple",
+      "kind": "gc_pause",
+      "pos": "below"
+    },
+    {
+      "node": "ops",
+      "t": 2.7,
+      "label": "11:31 告警 / 11:35 建战情室",
+      "tone": "teal",
+      "kind": "event",
+      "pos": "below"
+    },
+    {
+      "node": "ops",
+      "t": 6.0,
+      "label": "13:37 锁定特征文件并攻关回滚",
+      "tone": "green",
+      "kind": "event",
+      "pos": "above"
+    },
+    {
+      "node": "edge",
+      "t": 9.6,
+      "label": "17:06 长尾重启完毕全恢复",
+      "tone": "green",
+      "kind": "commit",
+      "pos": "above"
+    }
+  ],
+  "callouts": [
+    {
+      "node": "ops",
+      "t": 3.9,
+      "text": "11:32-13:05 间歇自愈+外部状态页巧合宕机+Aisuru 近期攻击，诱发超大规模 DDoS 误判",
+      "side": "bottom",
+      "tone": "amber"
+    },
+    {
+      "node": "ctrl",
+      "t": 8.9,
+      "text": "核心恢复后 3 小时被 Turnstile 挡住的登录请求集中回流，扩容控制面并发至 15:30 方稳住",
+      "side": "top",
+      "tone": "purple"
+    }
+  ],
+  "note": "精确 UTC 时刻全部取自 Cloudflare 2025-11-18 官方复盘正文与时间线表（11:05/11:20/11:28/11:31/11:32/11:35/13:04/13:05/13:10/13:37/14:24/14:30/14:40/15:30/17:06）。"
+}

@@ -1,0 +1,123 @@
+{
+  "type": "decision_tree",
+  "width": 1160,
+  "title": "企业级云上核心系统抗控制面删毁的隔离与容灾选型决策树",
+  "subtitle": "先识别多区是否落在同一删除域，再区分「防永久丢数」与「压低恢复时间 RTO」两类目标，避免花双活的钱却留下单点控制面",
+  "badge": "架构选型",
+  "nodes": [
+    {
+      "id": "q1",
+      "kind": "question",
+      "label": "多区部署是否共享单控制面删除域?",
+      "detail": "如单 GCVE Private Cloud 跨双区",
+      "tone": "blue"
+    },
+    {
+      "id": "r_sep",
+      "kind": "recommend",
+      "label": "独立控制面多区 + 统一软删护栏",
+      "detail": "隔离控制面共因，定期校验 IaC 与销毁审批",
+      "tone": "green"
+    },
+    {
+      "id": "q2",
+      "kind": "question",
+      "label": "有无异控制面不可变备份(WORM)?",
+      "detail": "如独立 GCS Bucket Lock + 异云金库",
+      "tone": "amber"
+    },
+    {
+      "id": "a_bad",
+      "kind": "antipattern",
+      "label": "高危裸奔: 单次误删即永久丢数",
+      "detail": "立刻补建独立账号/异云不可变备份并验证恢复",
+      "tone": "red"
+    },
+    {
+      "id": "q3",
+      "kind": "question",
+      "label": "业务能否容忍 1~2 周冷重建 RTO?",
+      "detail": "如非实时结算或可降级承接",
+      "tone": "blue"
+    },
+    {
+      "id": "r_cold",
+      "kind": "recommend",
+      "label": "独立对象锁 + 跨云冷金库",
+      "detail": "约 1.08x 成本；将丢数压至最小，定期演练冷建手册",
+      "tone": "teal"
+    },
+    {
+      "id": "q4",
+      "kind": "question",
+      "label": "是否要求 RTO < 1h 且承受 2.3x 成本?",
+      "detail": "核心实时清算/超强合规 SLA",
+      "tone": "purple"
+    },
+    {
+      "id": "r_pilot",
+      "kind": "recommend",
+      "label": "异控制面试点灯 + 不可变 IaC",
+      "detail": "约 1.35x 成本，RTO 压至 ~36h，性价比帕累托前沿",
+      "tone": "green"
+    },
+    {
+      "id": "r_active",
+      "kind": "recommend",
+      "label": "跨云双活独立控制面",
+      "detail": "约 2.30x 成本，分钟级切换，须配严格防脑裂仲裁",
+      "tone": "amber"
+    }
+  ],
+  "edges": [
+    {
+      "from": "q1",
+      "to": "r_sep",
+      "label": "否(已解耦)",
+      "tone": "green"
+    },
+    {
+      "from": "q1",
+      "to": "q2",
+      "label": "是(共享命运)",
+      "tone": "red"
+    },
+    {
+      "from": "q2",
+      "to": "a_bad",
+      "label": "无独立备份",
+      "tone": "red"
+    },
+    {
+      "from": "q2",
+      "to": "q3",
+      "label": "有不可变备份",
+      "tone": "green"
+    },
+    {
+      "from": "q3",
+      "to": "r_cold",
+      "label": "可容忍",
+      "tone": "teal"
+    },
+    {
+      "from": "q3",
+      "to": "q4",
+      "label": "不可容忍",
+      "tone": "amber"
+    },
+    {
+      "from": "q4",
+      "to": "r_pilot",
+      "label": "否(天级可接受)",
+      "tone": "green"
+    },
+    {
+      "from": "q4",
+      "to": "r_active",
+      "label": "是(分钟级硬SLA)",
+      "tone": "purple"
+    }
+  ],
+  "note": "成本倍数与 RTO 量级对应 calc/15.py 模型 3 示意测算，选型须结合监管合规与组织双栈运维成熟度。"
+}

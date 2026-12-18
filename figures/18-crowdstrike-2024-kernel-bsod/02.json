@@ -1,0 +1,150 @@
+{
+  "type": "spacetime",
+  "title": "78 分钟推送窗锁定 850 万台终端，但启动态蓝屏把远程回滚锁死在网络栈之前",
+  "subtitle": "从 2024-02 潜伏植入到 2024-07-19 04:09–05:27 UTC 引爆与数日现场人工恢复的全栈时空泳道",
+  "badge": "全栈时间线",
+  "width": 1180,
+  "lane_height": 98,
+  "nodes": [
+    {
+      "id": "cloud",
+      "label": "云端校验面",
+      "role": "Validator & 291 发布",
+      "tone": "amber",
+      "icon": "server"
+    },
+    {
+      "id": "push",
+      "label": "全球直推通道",
+      "role": "Rapid Response",
+      "tone": "blue",
+      "icon": "bolt"
+    },
+    {
+      "id": "kernel",
+      "label": "Ring 0 驱动",
+      "role": "csagent.sys",
+      "tone": "red",
+      "icon": "crash"
+    },
+    {
+      "id": "net",
+      "label": "OS 网络栈",
+      "role": "云回滚前置依赖",
+      "tone": "teal",
+      "icon": "server"
+    },
+    {
+      "id": "ops",
+      "label": "企业现场 IT",
+      "role": "Safe Mode / BitLocker",
+      "tone": "purple",
+      "icon": "clock"
+    }
+  ],
+  "events": [
+    {
+      "node": "cloud",
+      "t": 0.08,
+      "label": "2024-02: 7.11 植入 20 vs 21 失配",
+      "tone": "amber",
+      "kind": "dot",
+      "pos": "above"
+    },
+    {
+      "node": "cloud",
+      "t": 0.25,
+      "label": "03/04 月: 4 批通配符静默通过",
+      "tone": "slate",
+      "kind": "dot",
+      "pos": "below"
+    },
+    {
+      "node": "cloud",
+      "t": 0.68,
+      "label": "05:27 UTC 撤回缺陷 291",
+      "tone": "green",
+      "kind": "dot",
+      "pos": "above"
+    },
+    {
+      "node": "kernel",
+      "t": 0.48,
+      "label": "下标 20 越界读触发 BSOD",
+      "tone": "red",
+      "kind": "crash",
+      "pos": "above"
+    },
+    {
+      "node": "kernel",
+      "t": 0.56,
+      "t2": 0.80,
+      "label": "启动态蓝屏死循环（早于网络栈）",
+      "tone": "red",
+      "kind": "gc_pause",
+      "pos": "below"
+    },
+    {
+      "node": "ops",
+      "t": 0.84,
+      "t2": 0.97,
+      "label": "数天至一周人工进 WinRE 输密钥删文件",
+      "tone": "purple",
+      "kind": "gc_pause",
+      "pos": "above"
+    }
+  ],
+  "messages": [
+    {
+      "from": "cloud",
+      "to": "push",
+      "t1": 0.36,
+      "t2": 0.40,
+      "label": "04:09 UTC 放行非通配符 291",
+      "tone": "red"
+    },
+    {
+      "from": "push",
+      "to": "kernel",
+      "t1": 0.41,
+      "t2": 0.46,
+      "label": "全球直推落盘 291",
+      "tone": "red"
+    },
+    {
+      "from": "cloud",
+      "to": "net",
+      "t1": 0.70,
+      "t2": 0.75,
+      "label": "云端下发回滚（无法送达）",
+      "tone": "red",
+      "lost": true
+    },
+    {
+      "from": "ops",
+      "to": "kernel",
+      "t1": 0.86,
+      "t2": 0.91,
+      "label": "手工删 C-00000291*.sys",
+      "tone": "green"
+    }
+  ],
+  "partitions": [
+    {
+      "t1": 0.50,
+      "t2": 0.82,
+      "between": ["kernel", "net"],
+      "label": "启动次序阻断：驱动崩于网络栈就绪前"
+    }
+  ],
+  "callouts": [
+    {
+      "node": "push",
+      "t": 0.62,
+      "text": "78 分钟推送窗（04:09–05:27 UTC）",
+      "side": "top",
+      "tone": "amber"
+    }
+  ],
+  "note": "精确 UTC 时刻仅采用官方复盘公布节点（2024-02、03-05、04-08..24、07-19 04:09 UTC、05:27 UTC）；横向比例为事件阶段示意而非线性时钟。"
+}

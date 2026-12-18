@@ -1,0 +1,97 @@
+{
+  "type": "decision_tree",
+  "title": "云上控制面跨区拓扑与全局扇出 API 的容灾自检决策树",
+  "subtitle": "从物理建筑共因到全局控制面扇出退化，四步定位是否潜伏「巴黎模式」脆弱点",
+  "badge": "架构自检树",
+  "width": 1140,
+  "nodes": [
+    {
+      "id": "q1",
+      "kind": "question",
+      "label": "共识组副本是否按物理建筑 ID 硬反亲和？",
+      "detail": "核对真值：供电、制冷、消防独立建筑而非仅逻辑 Zone 名",
+      "tone": "blue"
+    },
+    {
+      "id": "a1",
+      "kind": "antipattern",
+      "label": "高危：单楼即失多数派",
+      "detail": "立即迁移超额副本，把物理建筑 ID 接入 CI/调度硬门禁（FAC-11 / DATA-06）",
+      "tone": "red"
+    },
+    {
+      "id": "q2",
+      "kind": "question",
+      "label": "全局控制台或 API 是否同步扇出所有区域？",
+      "detail": "检查列表聚合、配额查询、IAM 同步与计费元数据调用",
+      "tone": "purple"
+    },
+    {
+      "id": "r1",
+      "kind": "recommend",
+      "label": "区域隔离达标：演练单楼全断电",
+      "detail": "确认控制面零跨区耦合，定期做无预告单楼断电与 PD 校验压测",
+      "tone": "green"
+    },
+    {
+      "id": "q3",
+      "kind": "question",
+      "label": "扇出是否支持单区超时熔断与部分降级？",
+      "detail": "校验：单区黑洞 1s 截断、返回 partial + warning、具备一键摘区",
+      "tone": "amber"
+    },
+    {
+      "id": "a2",
+      "kind": "antipattern",
+      "label": "高危：单区故障放大成全球中断",
+      "detail": "改造协议支持 degraded_regions，隔离线程池并预置 Region Eviction 开关",
+      "tone": "red"
+    },
+    {
+      "id": "r2",
+      "kind": "recommend",
+      "label": "纵深防御闭环：补齐断电校验指标",
+      "detail": "持续监控物理拓扑漂移，核验断电后存储增量校验带宽与启动限流",
+      "tone": "green"
+    }
+  ],
+  "edges": [
+    {
+      "from": "q1",
+      "to": "a1",
+      "label": "否（存在 2+1 错放）",
+      "tone": "red"
+    },
+    {
+      "from": "q1",
+      "to": "q2",
+      "label": "是（严格 1+1+1）",
+      "tone": "green"
+    },
+    {
+      "from": "q2",
+      "to": "r1",
+      "label": "否（纯区域独立）",
+      "tone": "green"
+    },
+    {
+      "from": "q2",
+      "to": "q3",
+      "label": "是（存在全局聚合）",
+      "tone": "amber"
+    },
+    {
+      "from": "q3",
+      "to": "a2",
+      "label": "否（All-or-Nothing）",
+      "tone": "red"
+    },
+    {
+      "from": "q3",
+      "to": "r2",
+      "label": "是（可降级可摘区）",
+      "tone": "green"
+    }
+  ],
+  "note": "对应正传落点：FAC-09（消防）、FAC-11（物理故障域）、DATA-06（多数派）、DATA-12（分布式 SQL）、PLT-19（云厂商逃生）。"
+}

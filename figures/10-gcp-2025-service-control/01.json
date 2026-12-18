@@ -1,0 +1,124 @@
+{
+  "type": "quorum_ring",
+  "mode": "gossip",
+  "title": "全球 Spanner 复制环把四十个区域隔离域折叠成单一爆炸半径",
+  "subtitle": "代码虽按区域灰度部署，但配额元数据经共享 Spanner 秒级全球同步，导致畸形策略同时击穿所有区域",
+  "badge": "共因拓扑",
+  "width": 1120,
+  "body_height": 480,
+  "nodes": [
+    {
+      "id": "policy",
+      "label": "配额策略写入",
+      "tag": "含意外空白字段",
+      "angle": 270,
+      "r_scale": 0.92,
+      "tone": "amber",
+      "icon": "crown"
+    },
+    {
+      "id": "spanner",
+      "label": "全球 Spanner 表",
+      "tag": "秒级全球复制",
+      "angle": 330,
+      "r_scale": 0.42,
+      "tone": "red",
+      "icon": "server"
+    },
+    {
+      "id": "usc1",
+      "label": "us-central1",
+      "tag": "崩溃 + 惊群 3h",
+      "angle": 30,
+      "r_scale": 0.92,
+      "tone": "red",
+      "icon": "crash"
+    },
+    {
+      "id": "use1",
+      "label": "us-east1",
+      "tag": "503 崩溃 2h",
+      "angle": 90,
+      "r_scale": 0.92,
+      "tone": "red",
+      "icon": "crash"
+    },
+    {
+      "id": "euw1",
+      "label": "europe-west1",
+      "tag": "503 崩溃 2h",
+      "angle": 150,
+      "r_scale": 0.92,
+      "tone": "red",
+      "icon": "crash"
+    },
+    {
+      "id": "cf",
+      "label": "Cloudflare KV",
+      "tag": "跨云单点 90.22% 失败",
+      "angle": 210,
+      "r_scale": 0.95,
+      "tone": "purple",
+      "icon": "bolt"
+    }
+  ],
+  "groups": [
+    {
+      "label": "秒级毒丸同步区（76 项 GCP + 10 项 Workspace）",
+      "members": ["spanner", "usc1", "use1", "euw1"],
+      "tone": "red"
+    },
+    {
+      "label": "跨云隐性单点连坐",
+      "members": ["usc1", "cf"],
+      "tone": "purple"
+    }
+  ],
+  "edges": [
+    {
+      "from": "policy",
+      "to": "spanner",
+      "label": "17:45 UTC 写入",
+      "tone": "amber"
+    },
+    {
+      "from": "spanner",
+      "to": "usc1",
+      "label": "数秒同步",
+      "tone": "red"
+    },
+    {
+      "from": "spanner",
+      "to": "use1",
+      "label": "数秒同步",
+      "tone": "red"
+    },
+    {
+      "from": "spanner",
+      "to": "euw1",
+      "label": "数秒同步",
+      "tone": "red"
+    },
+    {
+      "from": "use1",
+      "to": "cf",
+      "label": "底层存储 503",
+      "tone": "purple",
+      "dashed": true,
+      "curve": -35
+    }
+  ],
+  "side_notes": [
+    {
+      "title": "隔离失衡",
+      "text": "代码按区域耗时数日灰度，数据面却经全球表在数秒内完成 100% 广播。",
+      "tone": "red"
+    },
+    {
+      "title": "跨云传导",
+      "text": "Cloudflare 迁往 R2 过渡期暂时单依赖 GCP，边缘 KV 冷读与写直接连坐。",
+      "tone": "purple"
+    }
+  ],
+  "note": "依据 Google Cloud Incident #25005 与 Cloudflare 2025-06-12 官方复盘绘制；区域节点为典型地理代表。"
+}

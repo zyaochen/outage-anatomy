@@ -1,0 +1,119 @@
+{
+  "type": "state_machine",
+  "width": 1160,
+  "row_height": 205,
+  "title": "DynamoDB 恢复触发全区租约重连惊群，FIFO 队列超时老化把 DWFM 锁死在零吞吐亚稳态",
+  "subtitle": "EC2 DropletWorkflow Manager (DWFM) 四小时故障演化状态机：撤销上游根因并不等于下游自动复原",
+  "states": [
+    {
+      "id": "s0",
+      "label": "S0 稳态租约巡检",
+      "sub": "每数分钟与宿主机完成状态核验",
+      "row": 0,
+      "col": 0,
+      "tone": "green",
+      "icon": "server"
+    },
+    {
+      "id": "s1",
+      "label": "S1 租约批量过期",
+      "sub": "06:48-09:24 UTC 依赖失败（156m）",
+      "row": 0,
+      "col": 1,
+      "tone": "amber",
+      "icon": "clock"
+    },
+    {
+      "id": "s2",
+      "label": "S2 拥塞崩塌亚稳态",
+      "sub": "09:25-11:14 UTC 零推进（109m）",
+      "row": 0,
+      "col": 2,
+      "tone": "red",
+      "icon": "crash"
+    },
+    {
+      "id": "s3",
+      "label": "S3 限流重启清队列",
+      "sub": "11:14 UTC 接入节流+选择性重启",
+      "row": 1,
+      "col": 2,
+      "tone": "purple",
+      "icon": "bolt"
+    },
+    {
+      "id": "s4",
+      "label": "S4 租约全区重建",
+      "sub": "12:28 UTC 完结（74m），转推 NM",
+      "row": 1,
+      "col": 1,
+      "tone": "teal",
+      "icon": "server"
+    },
+    {
+      "id": "s5",
+      "label": "S5 逐步放宽节流",
+      "sub": "18:23 松绑 -> 20:50 EC2 全恢复",
+      "row": 1,
+      "col": 0,
+      "tone": "blue",
+      "icon": "server"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "s0",
+      "to": "s1",
+      "label": "06:48 DynamoDB 不可达",
+      "tone": "amber",
+      "curve": -16
+    },
+    {
+      "from": "s1",
+      "to": "s2",
+      "label": "09:25 全区宿主机同时重建租约",
+      "tone": "red",
+      "curve": -16
+    },
+    {
+      "from": "s2",
+      "to": "s2",
+      "label": "排队>超时->重试入队（有效吞吐=0）",
+      "tone": "red"
+    },
+    {
+      "from": "s2",
+      "to": "s3",
+      "label": "人工限流+选择性重启清积压",
+      "tone": "purple",
+      "curve": 180
+    },
+    {
+      "from": "s3",
+      "to": "s4",
+      "label": "入队<能力（示意 165<180/min）",
+      "tone": "teal",
+      "curve": 18
+    },
+    {
+      "from": "s4",
+      "to": "s5",
+      "label": "17:36 NM 积压排空/启动恢复",
+      "tone": "blue",
+      "curve": 18
+    },
+    {
+      "from": "s5",
+      "to": "s0",
+      "label": "撤除节流恢复稳态",
+      "tone": "green",
+      "curve": -28
+    }
+  ],
+  "guards": [
+    "破环条件 #1（准入控制）：按等待队列长度反压上游入队速率，使稳态利用率严格维持在 rho < 0.90",
+    "破环条件 #2（丢弃过期工作）：队列头请求若已超客户端 deadline 或改用 LIFO/CoDel，立即丢弃避免空耗 CPU",
+    "破环条件 #3（常态规模演练）：将「全区租约同时失效后重建」纳入大规模回归测试，消除无预案盲区"
+  ],
+  "note": "依据 AWS 复盘（101925）与 spec/calc/09.py 模型 3：示意单分片 12,000 宿主机在 1,000 并发突发时 FIFO 等待 333.3 s >> 30 s 超时，陷入零推进死环。"
+}

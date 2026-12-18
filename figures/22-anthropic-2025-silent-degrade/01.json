@@ -1,0 +1,130 @@
+{
+  "type": "quorum_ring",
+  "mode": "gossip",
+  "width": 1140,
+  "body_height": 500,
+  "title": "三大异构算力与三条分发通道共享等价契约，三类静默缺陷藏身 HTTP 200",
+  "subtitle": "2025 年 8 月事发前 Claude 推理拓扑：1P API、Bedrock、Vertex 共享路由与异构后端，但池隔离与质量探针缺位",
+  "badge": "事发前拓扑",
+  "nodes": [
+    {
+      "id": "api1p",
+      "label": "第一方 API",
+      "tag": "Sonnet/Opus/Haiku",
+      "angle": -90,
+      "r_scale": 1.0,
+      "tone": "blue",
+      "icon": "crown"
+    },
+    {
+      "id": "bedrock",
+      "label": "AWS Bedrock",
+      "tag": "峰值 0.18%",
+      "angle": -30,
+      "r_scale": 1.0,
+      "tone": "teal",
+      "icon": "server"
+    },
+    {
+      "id": "vertex",
+      "label": "GCP Vertex AI",
+      "tag": "<0.0004%",
+      "angle": 30,
+      "r_scale": 1.0,
+      "tone": "teal",
+      "icon": "server"
+    },
+    {
+      "id": "tpu",
+      "label": "Google TPU 池",
+      "tag": "缺陷二 + 缺陷三",
+      "angle": 90,
+      "r_scale": 1.0,
+      "tone": "red",
+      "icon": "bolt"
+    },
+    {
+      "id": "ctx1m",
+      "label": "1M 上下文池",
+      "tag": "缺陷一误路由目标",
+      "angle": 150,
+      "r_scale": 1.0,
+      "tone": "amber",
+      "icon": "server"
+    },
+    {
+      "id": "gpu_trn",
+      "label": "GPU / Trainium",
+      "tag": "对照健康池",
+      "angle": 210,
+      "r_scale": 1.0,
+      "tone": "green",
+      "icon": "server"
+    }
+  ],
+  "groups": [
+    {
+      "label": "1P TPU 独占缺陷面（乱码 + XLA Top-K）",
+      "members": ["tpu"],
+      "tone": "red"
+    },
+    {
+      "label": "跨渠道 1M 池误路由面（粘性锁定）",
+      "members": ["api1p", "ctx1m"],
+      "tone": "amber"
+    }
+  ],
+  "edges": [
+    {
+      "from": "api1p",
+      "to": "ctx1m",
+      "label": "短上下文误入 0.8%→16%",
+      "tone": "red",
+      "curve": -35
+    },
+    {
+      "from": "api1p",
+      "to": "tpu",
+      "label": "运行时配置 + XLA 误编译",
+      "tone": "red",
+      "dashed": true,
+      "curve": 25
+    },
+    {
+      "from": "api1p",
+      "to": "gpu_trn",
+      "label": "等价标准输出",
+      "tone": "green",
+      "curve": 35
+    },
+    {
+      "from": "bedrock",
+      "to": "ctx1m",
+      "label": "8/12 起 0.18%",
+      "tone": "amber",
+      "dashed": true,
+      "curve": 20
+    },
+    {
+      "from": "vertex",
+      "to": "ctx1m",
+      "label": "极微量泄漏",
+      "tone": "slate",
+      "dashed": true,
+      "curve": -25
+    }
+  ],
+  "side_notes": [
+    {
+      "title": "反直觉脆弱点",
+      "text": "所有异常池均返回 HTTP 200 且延迟正常，传统 5xx/超时告警零触发。",
+      "tone": "red"
+    },
+    {
+      "title": "等价契约压力",
+      "text": "承诺跨 Trainium/GPU/TPU 严格等价且绝不降质，但三平台编译栈与运行时高度异构。",
+      "tone": "amber"
+    }
+  ],
+  "note": "依据 Anthropic 2025-09 官方复盘绘制；Bedrock 与 Vertex AI 未受 TPU 两项缺陷影响，仅受极低比例 1M 池误路由波及。"
+}

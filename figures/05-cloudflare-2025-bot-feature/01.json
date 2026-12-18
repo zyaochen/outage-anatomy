@@ -1,0 +1,108 @@
+{
+  "type": "quorum_ring",
+  "mode": "gossip",
+  "width": 1140,
+  "body_height": 470,
+  "title": "特征生成、秒级推送与核心代理共链耦合，埋下跨五层全局毒丸隐患",
+  "subtitle": "2025-11-18 事发前拓扑：ClickHouse 元数据、5 分钟定时任务、全局秒级分发与核心代理串联成无缓冲链条",
+  "nodes": [
+    {
+      "id": "ch",
+      "label": "ClickHouse 分片集群",
+      "tag": "default 分布式表 + r0 底层表",
+      "x": 0.12,
+      "y": 0.22,
+      "tone": "blue",
+      "icon": "server"
+    },
+    {
+      "id": "gen",
+      "label": "Bot 特征文件生成器",
+      "tag": "每 5 min 查 system.columns",
+      "x": 0.36,
+      "y": 0.22,
+      "tone": "amber",
+      "icon": "clock"
+    },
+    {
+      "id": "qs",
+      "label": "全局配置分发队列",
+      "tag": "无灰度校验 / 秒级覆盖全球",
+      "x": 0.56,
+      "y": 0.48,
+      "tone": "red",
+      "icon": "bolt"
+    },
+    {
+      "id": "fl2",
+      "label": "FL2 / FL1 核心边缘代理",
+      "tag": "Rust 200 槽预分配 + .unwrap()",
+      "x": 0.32,
+      "y": 0.76,
+      "tone": "red",
+      "icon": "server"
+    },
+    {
+      "id": "deps",
+      "label": "Workers KV / Access / Turnstile",
+      "tag": "串联 Dashboard 登录与控制面",
+      "x": 0.11,
+      "y": 0.76,
+      "tone": "purple",
+      "icon": "server"
+    }
+  ],
+  "groups": [
+    {
+      "label": "无校验毒丸传导域：上游元数据变化直击全球边缘",
+      "members": ["ch", "gen", "qs", "fl2"],
+      "tone": "red",
+      "dashed": true
+    }
+  ],
+  "edges": [
+    {
+      "from": "ch",
+      "to": "gen",
+      "label": "未滤库名查询",
+      "tone": "blue"
+    },
+    {
+      "from": "gen",
+      "to": "qs",
+      "label": "5 min 定时产出",
+      "tone": "amber"
+    },
+    {
+      "from": "qs",
+      "to": "fl2",
+      "label": "全网瞬发无灰度",
+      "tone": "red"
+    },
+    {
+      "from": "deps",
+      "to": "fl2",
+      "label": "前置网关强依赖",
+      "tone": "purple",
+      "style": "dashed"
+    }
+  ],
+  "side_notes": [
+    {
+      "title": "脆弱点 #1：SQL 隐式依赖权限边界",
+      "text": "查询 system.columns 未写 database = 'default'，长期依赖「用户看不见 r0 元数据」这一隐性前提。",
+      "tone": "blue"
+    },
+    {
+      "title": "脆弱点 #2：内部配置零缓冲全球瞬发",
+      "text": "特征文件被视为可信内部产物，缺少行数上限拦截与分阶段健康介导灰度，一旦翻倍瞬间覆盖全网。",
+      "tone": "amber"
+    },
+    {
+      "title": "脆弱点 #3：200 槽硬限遇上裸 .unwrap()",
+      "text": "FL2 在 fetch_features 已返回 Result 的前提下仍调用 .unwrap()，触发工作线程 panic 并连坐 KV/Access/Dashboard。",
+      "tone": "red"
+    }
+  ],
+  "note": "依据 Cloudflare 2025-11-18 官方事故复盘与 FL2/Quicksilver 公开架构整理；虚线表示核心代理向内部控制面服务的反向依赖。"
+}

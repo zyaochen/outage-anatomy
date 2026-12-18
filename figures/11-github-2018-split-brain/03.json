@@ -1,0 +1,76 @@
+{
+  "type": "log_tape",
+  "width": 1120,
+  "title": "异步复制残留的数秒孤儿事务令美东与美西 GTID 彻底分叉，双向回切均会丢数据",
+  "subtitle": "两侧主库均提交了对方日志中不存在的事务集合，MySQL GTID 包含关系断裂，无法直接 CHANGE MASTER 回切",
+  "badge": "日志分叉",
+  "panels": [
+    {
+      "label": "T = 22:52:00 UTC（43 秒光设备断联前夕：美东主库领先美西约 200ms 异步复制窗口）",
+      "replicas": [
+        {
+          "label": "美东原主库",
+          "role": "US-East Primary",
+          "icon": "crown",
+          "tone": "blue",
+          "commit_idx": 4,
+          "entries": [
+            {"idx": 98, "term": "E", "cmd": "push#98", "state": "committed"},
+            {"idx": 99, "term": "E", "cmd": "issue#99", "state": "committed"},
+            {"idx": 100, "term": "E", "cmd": "pr#100", "state": "committed"},
+            {"idx": 101, "term": "E", "cmd": "E-tx101", "state": "normal"},
+            {"idx": 102, "term": "E", "cmd": "E-tx102", "state": "normal"}
+          ]
+        },
+        {
+          "label": "美西异步副本",
+          "role": "US-West Replica",
+          "icon": "server",
+          "tone": "slate",
+          "commit_idx": 3,
+          "entries": [
+            {"idx": 98, "term": "E", "cmd": "push#98", "state": "committed"},
+            {"idx": 99, "term": "E", "cmd": "issue#99", "state": "committed"},
+            {"idx": 100, "term": "E", "cmd": "pr#100", "state": "committed"},
+            {"idx": 101, "term": "?", "cmd": "未达美西", "state": "ghost"},
+            {"idx": 102, "term": "?", "cmd": "链路已断", "state": "ghost"}
+          ]
+        }
+      ],
+      "callout": "断联瞬间美东本地已提交 E-tx101..102 尚未传到美西，形成非空差集 G_east \\ G_west"
+    },
+    {
+      "label": "T = 22:52:43 -> 23:32 UTC（网络恢复后应用写入美西新主库约 40 分钟，双向不可逆）",
+      "replicas": [
+        {
+          "label": "美东旧主库",
+          "role": "含孤儿事务",
+          "icon": "crash",
+          "tone": "red",
+          "entries": [
+            {"idx": 98, "term": "E", "cmd": "push#98", "state": "committed"},
+            {"idx": 99, "term": "E", "cmd": "issue#99", "state": "committed"},
+            {"idx": 100, "term": "E", "cmd": "pr#100", "state": "committed"},
+            {"idx": 101, "term": "E", "cmd": "E-tx101", "state": "conflict"},
+            {"idx": 102, "term": "E", "cmd": "E-tx102", "state": "conflict"}
+          ]
+        },
+        {
+          "label": "美西新主库",
+          "role": "已接 40m 新写入",
+          "icon": "crown",
+          "tone": "purple",
+          "entries": [
+            {"idx": 98, "term": "E", "cmd": "push#98", "state": "committed"},
+            {"idx": 99, "term": "E", "cmd": "issue#99", "state": "committed"},
+            {"idx": 100, "term": "E", "cmd": "pr#100", "state": "committed"},
+            {"idx": 101, "term": "W", "cmd": "W-tx101", "state": "conflict"},
+            {"idx": 102, "term": "W", "cmd": "W-tx1.2M", "state": "conflict"}
+          ]
+        }
+      ],
+      "callout": "丢美东需手工比对合并数秒冲突；丢美西则会永久损失约 40 分钟全站写入，被迫重装美东 5 TB 备份"
+    }
+  ],
+  "note": "事务编号 #98..#102 与 W-tx1.2M（按单分片 500 TPS 估算 40 分钟）为机制示意，用于展示 GTID 集合互不包含的拓扑僵局。"
+}

@@ -1,0 +1,205 @@
+{
+  "type": "spacetime",
+  "width": 1180,
+  "lane_height": 96,
+  "title": "15:39 骨干断链后 15 分钟内全球路由清零，物理抢修将恢复拖至 21:20 后",
+  "subtitle": "2021-10-04 全栈 UTC 时间线（精确分钟引自 Cloudflare / RIPE / Kentik 一手观测，内部抢修窗口按 Meta 复盘相对定位）",
+  "nodes": [
+    {
+      "id": "bb",
+      "label": "骨干控制面",
+      "role": "容量管理与路由",
+      "tone": "red",
+      "icon": "bolt"
+    },
+    {
+      "id": "edge",
+      "label": "边缘 DNS/BGP",
+      "role": "AS32934 权威 NS",
+      "tone": "amber",
+      "icon": "server"
+    },
+    {
+      "id": "pub",
+      "label": "公网递归解析",
+      "role": "1.1.1.1 / 全球 ISP",
+      "tone": "blue",
+      "icon": "server"
+    },
+    {
+      "id": "ops",
+      "label": "运维与现场抢修",
+      "role": "远程失联 -> 物理入场",
+      "tone": "purple",
+      "icon": "clock"
+    },
+    {
+      "id": "dc",
+      "label": "数据中心设施",
+      "role": "供电与冷缓存",
+      "tone": "teal",
+      "icon": "server"
+    }
+  ],
+  "partitions": [
+    {
+      "t1": 1.0,
+      "t2": 7.4,
+      "after_row": 0,
+      "label": "全球骨干互联断开（~15:39 至 ~21:00 UTC）"
+    }
+  ],
+  "messages": [
+    {
+      "from": "bb",
+      "to": "edge",
+      "t1": 0.9,
+      "t2": 1.5,
+      "label": "回源探活失败",
+      "tone": "red",
+      "style": "drop",
+      "label_pos": 0.5
+    },
+    {
+      "from": "edge",
+      "to": "pub",
+      "t1": 1.6,
+      "t2": 2.4,
+      "label": "BGP 撤回 DNS 前缀",
+      "tone": "amber",
+      "style": "solid",
+      "label_pos": 0.5
+    },
+    {
+      "from": "ops",
+      "to": "bb",
+      "t1": 2.8,
+      "t2": 3.8,
+      "label": "主网/带外登录受阻",
+      "tone": "purple",
+      "style": "drop",
+      "label_pos": 0.45
+    },
+    {
+      "from": "ops",
+      "to": "bb",
+      "t1": 6.2,
+      "t2": 6.9,
+      "label": "现场本地恢复骨干",
+      "tone": "green",
+      "style": "solid",
+      "label_pos": 0.48
+    },
+    {
+      "from": "edge",
+      "to": "pub",
+      "t1": 7.6,
+      "t2": 8.4,
+      "label": "21:00-21:17 BGP 重宣告",
+      "tone": "green",
+      "style": "solid",
+      "label_pos": 0.5
+    },
+    {
+      "from": "pub",
+      "to": "dc",
+      "t1": 8.7,
+      "t2": 9.5,
+      "label": "Storm 经验分波放量",
+      "tone": "teal",
+      "style": "dashed",
+      "label_pos": 0.5
+    }
+  ],
+  "events": [
+    {
+      "node": "bb",
+      "t": 0.6,
+      "label": "~15:39 评估命令断链",
+      "tone": "red",
+      "kind": "crash",
+      "pos": "above"
+    },
+    {
+      "node": "edge",
+      "t": 2.7,
+      "label": "15:53:47 RIPE 路由清零",
+      "tone": "red",
+      "kind": "crash",
+      "pos": "above"
+    },
+    {
+      "node": "pub",
+      "t": 2.5,
+      "label": "15:50 1.1.1.1 失效",
+      "tone": "blue",
+      "kind": "event",
+      "pos": "below"
+    },
+    {
+      "node": "pub",
+      "t": 4.9,
+      "label": "DNS 重试放大 30x",
+      "tone": "amber",
+      "kind": "event",
+      "pos": "above"
+    },
+    {
+      "node": "ops",
+      "t": 4.3,
+      "t2": 6.4,
+      "label": "派遣现场+破除物理/硬件加固",
+      "tone": "purple",
+      "kind": "gc_pause",
+      "pos": "below"
+    },
+    {
+      "node": "dc",
+      "t": 4.8,
+      "label": "单 DC 功耗骤降数十 MW",
+      "tone": "teal",
+      "kind": "event",
+      "pos": "below"
+    },
+    {
+      "node": "pub",
+      "t": 8.7,
+      "label": "21:20 DNS 恢复 / 21:28 连通",
+      "tone": "green",
+      "kind": "commit",
+      "pos": "above"
+    },
+    {
+      "node": "dc",
+      "t": 9.3,
+      "label": "21:30+ 路由趋稳/长尾恢复",
+      "tone": "green",
+      "kind": "commit",
+      "pos": "below"
+    }
+  ],
+  "callouts": [
+    {
+      "node": "edge",
+      "t": 2.7,
+      "text": "15:58 Cloudflare 确认 129.134.30.0/23 与 185.89.218.0/23 消失，聚合段 129.134.0.0/17 仍在表",
+      "side": "bottom",
+      "tone": "amber"
+    },
+    {
+      "node": "ops",
+      "t": 5.4,
+      "text": "安全加固的双刃剑：高强度物理门禁与硬件防篡改在非恶意自误事故中显著拉长了现场接入耗时",
+      "side": "bottom",
+      "tone": "purple"
+    },
+    {
+      "node": "dc",
+      "t": 9.2,
+      "text": "若 36 MW 级功率缺口 1 分钟内满载回弹，冷缓存与配电系统将面临二次崩塌风险",
+      "side": "bottom",
+      "tone": "teal"
+    }
+  ],
+  "note": "精确 UTC 时刻引自 Cloudflare (15:40/15:50/15:51/15:58/21:00/21:17/21:20/21:28)、RIPE Labs (15:53:47/21:11/21:30) 与 Kentik (15:39/21:00)；中间现场抢修区间为按 Meta 官方复盘叙述定位的相对窗口。"
+}

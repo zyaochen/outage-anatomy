@@ -1,0 +1,168 @@
+{
+  "type": "spacetime",
+  "width": 1160,
+  "lane_height": 98,
+  "title": "43 秒美东光缆闪断触发跨岸自动切主，经双主分叉演变为 24 小时 11 分钟全站降级",
+  "subtitle": "2018-10-21 22:52 UTC 至 2018-10-22 23:03 UTC 全栈时间线（横轴按关键阶段非线性展开）",
+  "badge": "全栈时序",
+  "nodes": [
+    {
+      "id": "net",
+      "label": "美东网络枢纽",
+      "role": "100G 光设备",
+      "tone": "slate",
+      "icon": "bolt"
+    },
+    {
+      "id": "orch",
+      "label": "Orchestrator",
+      "role": "Raft 控制面",
+      "tone": "amber",
+      "icon": "clock"
+    },
+    {
+      "id": "east",
+      "label": "美东主 DC",
+      "role": "原主库 + 应用层",
+      "tone": "red",
+      "icon": "server"
+    },
+    {
+      "id": "west",
+      "label": "美西 DC",
+      "role": "被提升的新主库",
+      "tone": "blue",
+      "icon": "crown"
+    },
+    {
+      "id": "ops",
+      "label": "SRE / 状态页",
+      "role": "人工止血与重建",
+      "tone": "green",
+      "icon": "server"
+    }
+  ],
+  "partitions": [
+    {
+      "t1": 0.06,
+      "t2": 0.16,
+      "between": ["east", "west"],
+      "label": "22:52 断联 43 秒"
+    }
+  ],
+  "events": [
+    {
+      "node": "net",
+      "t": 0.06,
+      "label": "22:52 更换光设备",
+      "tone": "red",
+      "kind": "crash"
+    },
+    {
+      "node": "orch",
+      "t": 0.13,
+      "label": "多数派切主美西",
+      "tone": "amber",
+      "kind": "dot"
+    },
+    {
+      "node": "east",
+      "t": 0.17,
+      "label": "含未同步写事务",
+      "tone": "red",
+      "kind": "dot"
+    },
+    {
+      "node": "west",
+      "t": 0.28,
+      "label": "持续写入 ~40 min",
+      "tone": "blue",
+      "kind": "dot"
+    },
+    {
+      "node": "ops",
+      "t": 0.24,
+      "label": "23:02 查拓扑仅美西",
+      "tone": "amber",
+      "kind": "dot"
+    },
+    {
+      "node": "ops",
+      "t": 0.36,
+      "label": "23:19 停 Webhook/Pages",
+      "tone": "red",
+      "kind": "dot"
+    },
+    {
+      "node": "ops",
+      "t": 0.49,
+      "label": "00:41 全集群云备份重建",
+      "tone": "amber",
+      "kind": "dot"
+    },
+    {
+      "node": "west",
+      "t": 0.65,
+      "label": "06:51 改美西直传快照",
+      "tone": "teal",
+      "kind": "dot"
+    },
+    {
+      "node": "east",
+      "t": 0.75,
+      "label": "11:12 主库全切回美东",
+      "tone": "green",
+      "kind": "dot"
+    },
+    {
+      "node": "east",
+      "t": 0.86,
+      "label": "16:24 副本追平切回",
+      "tone": "teal",
+      "kind": "dot"
+    },
+    {
+      "node": "ops",
+      "t": 0.94,
+      "label": "16:45→23:03 泄洪清零",
+      "tone": "green",
+      "kind": "dot"
+    }
+  ],
+  "messages": [
+    {
+      "from": "orch",
+      "to": "west",
+      "t1": 0.13,
+      "t2": 0.16,
+      "label": "Promote",
+      "tone": "amber"
+    },
+    {
+      "from": "east",
+      "to": "west",
+      "t1": 0.19,
+      "t2": 0.26,
+      "label": "跨岸写入 70ms RTT",
+      "tone": "blue"
+    },
+    {
+      "from": "west",
+      "to": "east",
+      "t1": 0.65,
+      "t2": 0.74,
+      "label": "直传快照 + 追平复制",
+      "tone": "teal"
+    }
+  ],
+  "callouts": [
+    {
+      "node": "ops",
+      "t": 0.71,
+      "text": "07:46 才发博客：因状态博客依赖已暂停的 GitHub Pages",
+      "side": "bottom",
+      "tone": "red"
+    }
+  ],
+  "note": "所有绝对 UTC 时刻（22:52、23:02、23:19、00:41、06:51、07:46、11:12、16:24、16:45、23:03）均直接取自 GitHub 2018-10-30 官方复盘。"
+}

@@ -1,0 +1,130 @@
+{
+  "type": "quorum_ring",
+  "mode": "gossip",
+  "width": 1120,
+  "body_height": 480,
+  "badge": "架构脆弱点",
+  "title": "控制面遥测、集群 DNS（如 CoreDNS）与数据面共用同一条隐性依赖链",
+  "subtitle": "正常态下节点本地 DNS 缓存掩盖了数据面对 K8s 控制面的强同步依赖，且观测组件与运维回滚共享同一 API 入口",
+  "nodes": [
+    {
+      "id": "telemetry",
+      "label": "遥测 DaemonSet",
+      "tag": "每节点运行",
+      "angle": 210,
+      "tone": "red",
+      "icon": "bolt"
+    },
+    {
+      "id": "apiserver",
+      "label": "K8s API Server",
+      "tag": "共享控制面入口",
+      "angle": 270,
+      "tone": "blue",
+      "icon": "crown"
+    },
+    {
+      "id": "etcd",
+      "label": "etcd 集群",
+      "tag": "状态存储",
+      "angle": 330,
+      "tone": "purple",
+      "icon": "server"
+    },
+    {
+      "id": "coredns",
+      "label": "集群 DNS（如 CoreDNS）",
+      "tag": "Watch Endpoints",
+      "angle": 30,
+      "tone": "amber",
+      "icon": "server"
+    },
+    {
+      "id": "nodelocal",
+      "label": "节点 DNS 缓存",
+      "tag": "约 20 min 遮蔽窗",
+      "angle": 90,
+      "tone": "teal",
+      "icon": "clock"
+    },
+    {
+      "id": "dataplane",
+      "label": "业务微服务数据面",
+      "tag": "ChatGPT/API/Sora",
+      "angle": 150,
+      "tone": "green",
+      "icon": "server"
+    }
+  ],
+  "groups": [
+    {
+      "label": "控制面共享瓶颈域",
+      "members": ["telemetry", "apiserver", "etcd"],
+      "tone": "red"
+    },
+    {
+      "label": "服务发现延迟传导域",
+      "members": ["coredns", "nodelocal", "dataplane"],
+      "tone": "amber"
+    }
+  ],
+  "edges": [
+    {
+      "from": "telemetry",
+      "to": "apiserver",
+      "label": "O(N^2) 全量查询",
+      "tone": "red",
+      "curve": -25
+    },
+    {
+      "from": "apiserver",
+      "to": "etcd",
+      "label": "读放大/序列化",
+      "tone": "purple",
+      "curve": -20
+    },
+    {
+      "from": "apiserver",
+      "to": "coredns",
+      "label": "Watch 同步中断",
+      "tone": "amber",
+      "dashed": true,
+      "curve": 25
+    },
+    {
+      "from": "coredns",
+      "to": "nodelocal",
+      "label": "上游刷新失败",
+      "tone": "amber",
+      "curve": -20
+    },
+    {
+      "from": "nodelocal",
+      "to": "dataplane",
+      "label": "20m 后缓存过期",
+      "tone": "teal",
+      "curve": -20
+    },
+    {
+      "from": "dataplane",
+      "to": "telemetry",
+      "label": "同宿节点规模耦合",
+      "tone": "slate",
+      "dashed": true,
+      "curve": -20
+    }
+  ],
+  "side_notes": [
+    {
+      "title": "潜伏脆弱点 1",
+      "text": "Staging 节点少，O(N^2) 查询放大在测试期完全隐形",
+      "tone": "amber"
+    },
+    {
+      "title": "潜伏脆弱点 2",
+      "text": "无独立 Break-Glass 通道，管理员回滚与风暴争抢同一 API",
+      "tone": "red"
+    }
+  ],
+  "note": "基于 OpenAI 2024-12-11 官方复盘（ctrsv3lwd797）架构依赖还原；内部集群拓扑细节为机制示意。"
+}

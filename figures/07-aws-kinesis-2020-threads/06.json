@@ -1,0 +1,93 @@
+{
+  "type": "decision_tree",
+  "width": 1140,
+  "title": "面对大规模全互联机队与跨服务监控失明，按线程裕度、缓存解耦与细胞边界分流治理",
+  "subtitle": "PM-07 事故暴露的四类跨层瓶颈与 12 本 SRE 正传对应排障/架构卷册的精确导航",
+  "nodes": [
+    {
+      "id": "root",
+      "kind": "question",
+      "label": "前端/路由机队节点间是否按 O(N) 建立全互联连接或 OS 线程？",
+      "tone": "amber"
+    },
+    {
+      "id": "q_cell",
+      "kind": "question",
+      "label": "单机线程或文件描述符是否已超 OS 硬上限 60%？",
+      "tone": "red"
+    },
+    {
+      "id": "q_dep",
+      "kind": "question",
+      "label": "旁路监控/日志/认证写流是否存在本地无界缓冲或同域自依赖？",
+      "tone": "blue"
+    },
+    {
+      "id": "act_sys",
+      "kind": "choice",
+      "label": "立即核查内核线程与容量红线",
+      "detail": "SYS-02 进程与调度 / PLT-13 容量建模 / SRE-10 过载保护：先升配并布设 70% 线程告警",
+      "tone": "red"
+    },
+    {
+      "id": "act_cell",
+      "kind": "choice",
+      "label": "推进前端细胞化与外置缓存池",
+      "detail": "SRE-12 多活与细胞化 / DATA-16 流式系统 / PLT-20 区域冷启动：单细胞封顶并解耦冷启动",
+      "tone": "green"
+    },
+    {
+      "id": "act_obs",
+      "kind": "choice",
+      "label": "解耦元监控、状态页与旁路缓冲",
+      "detail": "OBS-05 元监控平面 / RT-08 进程内背压 / SRE-15 依赖治理：有界丢弃 + 3h 本地指标库",
+      "tone": "teal"
+    },
+    {
+      "id": "anti",
+      "kind": "anti_pattern",
+      "label": "反模式：仅调大 pid_max 了事",
+      "detail": "放宽上限却不拆细胞，只把悬崖推后到下一次翻倍，并留下更长的冷重启爆炸半径",
+      "tone": "red"
+    }
+  ],
+  "edges": [
+    {
+      "from": "root",
+      "to": "q_cell",
+      "label": "是：O(N) 耦合",
+      "tone": "red"
+    },
+    {
+      "from": "root",
+      "to": "q_dep",
+      "label": "否：审下游依赖",
+      "tone": "blue"
+    },
+    {
+      "from": "q_cell",
+      "to": "act_sys",
+      "label": "是：逼近红线",
+      "tone": "red"
+    },
+    {
+      "from": "q_cell",
+      "to": "act_cell",
+      "label": "否：尚有窗口",
+      "tone": "green"
+    },
+    {
+      "from": "q_dep",
+      "to": "act_obs",
+      "label": "是：存在连坐",
+      "tone": "teal"
+    },
+    {
+      "from": "q_dep",
+      "to": "anti",
+      "label": "忽视边界",
+      "tone": "red"
+    }
+  ],
+  "note": "各卷册在线入口均托管于 https://zyaochen.github.io/，详见第 5 章对照表与完整超链接。"
+}
