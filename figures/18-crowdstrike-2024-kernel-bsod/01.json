@@ -11,7 +11,7 @@
       "id": "def",
       "label": "Template Definition",
       "tag": "声称 21 个输入字段",
-      "x": 0.17,
+      "x": 0.12,
       "y": 0.24,
       "tone": "amber",
       "icon": "clock"
@@ -20,7 +20,7 @@
       "id": "validator",
       "label": "Content Validator",
       "tag": "按 21 字段放行 291",
-      "x": 0.44,
+      "x": 0.34,
       "y": 0.22,
       "tone": "red",
       "icon": "bolt"
@@ -29,7 +29,7 @@
       "id": "push",
       "label": "云端直推通道",
       "tag": "无分环直推 100% 终端",
-      "x": 0.72,
+      "x": 0.56,
       "y": 0.24,
       "tone": "red",
       "icon": "server"
@@ -38,7 +38,7 @@
       "id": "cpp",
       "label": "Sensor 7.11 C++ 代码",
       "tag": "仅传 20 个指针",
-      "x": 0.2,
+      "x": 0.12,
       "y": 0.74,
       "tone": "purple",
       "icon": "server"
@@ -47,7 +47,7 @@
       "id": "ring0",
       "label": "Ring 0 csagent.sys",
       "tag": "boot-start 早于网络栈",
-      "x": 0.52,
+      "x": 0.34,
       "y": 0.74,
       "tone": "red",
       "icon": "crash"
@@ -56,7 +56,7 @@
       "id": "fleet",
       "label": "850 万 Windows 终端",
       "tag": "航空/医疗/银行关键业务",
-      "x": 0.83,
+      "x": 0.56,
       "y": 0.74,
       "tone": "blue",
       "icon": "server"
