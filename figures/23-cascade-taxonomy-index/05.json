@@ -50,7 +50,7 @@
       "cells": [
         "SRE-Data 20 条（11 章）；SRE-Edge 14 条（9 章）；SRE-Network 10 条（7 章）。",
         "DATA-06 多数派共识（3 次）、DATA-08 元数据控制面（3 次）、EDGE-02 全球 DNS（3 次）、EDGE-20 边缘逃逸（3 次）、NET-03/10/11（各 2 次）。",
-        "跨洋自动切主缺 Fencing 致脑裂；DNS 负缓存与 BGP Anycast 吸流成倍放大恢复延迟。",
+        "跨区自动切主缺 Fencing 致脑裂；DNS 负缓存与 BGP Anycast 吸流成倍放大恢复延迟。",
         "共识切主绑定单调 Fencing Token；验证端到端 PITR 备份恢复；BGP 撤路由设存活底线。"
       ]
     },

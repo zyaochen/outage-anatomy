@@ -88,7 +88,7 @@
 <text x="467.2" y="439.0" font-size="12.2" fill="#2B2D42">20 边缘逃逸（3 次）、NET-03/10/11</text>
 <text x="467.2" y="457.0" font-size="12.2" fill="#2B2D42">（各 2 次）。</text>
 <path d="M 716.1 369.5 C 715.8 403.0, 715.9 437.0, 715.3 469.7" fill="none" stroke="#E5DFD3" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
-<text x="725.7" y="385.0" font-size="12.2" fill="#2B2D42">跨洋自动切主缺 Fencing 致</text>
+<text x="725.7" y="385.0" font-size="12.2" fill="#2B2D42">跨区自动切主缺 Fencing 致</text>
 <text x="725.7" y="403.0" font-size="12.2" fill="#2B2D42">脑裂；DNS 负缓存与 BGP</text>
 <text x="725.7" y="421.0" font-size="12.2" fill="#2B2D42">Anycast 吸流成倍放大恢复延</text>
 <text x="725.7" y="439.0" font-size="12.2" fill="#2B2D42">迟。</text>
