@@ -94,7 +94,10 @@ mkdocs serve
   [SRE-Edge](https://zyaochen.github.io/sre-edge/)
 - **编外体系**：
   [分布式算法演进录](https://zyaochen.github.io/distributed-algorithms/)（算法演进与企业源码分叉） ·
-  **世界级生产事故解剖录**（本仓：跨层生产事故解剖与正传反查）
+  **世界级生产事故解剖录**（本仓：跨层生产事故解剖与正传反查） ·
+  [SRE 架构评审与故障推演](https://zyaochen.github.io/sre-review-drills/)（50 题开放推演与标尺） ·
+  [可靠性形式化验证与故障仿真](https://zyaochen.github.io/reliability-verification/)（9 套 TLA+ × 10 个 DES 仿真） ·
+  [生产故障现场取证与排障实录](https://zyaochen.github.io/sre-debugging-labs/)（18 案现场取证与 `tools/forensics.py`）
 
 ## 限制
 
