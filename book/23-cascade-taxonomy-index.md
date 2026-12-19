@@ -29,7 +29,7 @@
 
 ## 第 1 章 · 22 起世界级生产事故全栈档案总表
 
-将 22 起事故按五阶段顺序并排建档，一条核心规律格外醒目：事故时长并不与起火错误的显眼程度成正比，而取决于受损状态是否锁死了诊断与恢复路径。PM-02 中一条回溯正则虽瞬间把全球边缘 CPU 钉死在 100%，但团队借助全局停用开关在 27 分钟内完成止血 [[2]](https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/)；相反，PM-11 仅源于 43 秒光设备闪断，却因跨洋自动切主撞上异步复制滞后酿成双主脑裂，把恢复拉长至 24 小时 11 分钟 [[11]](https://github.blog/news-insights/company-news/oct21-post-incident-analysis/)；PM-14 更在零数据丢失的前提下，因遥测绑定故障 Consul 与双根因互掩被困 73 小时。
+将 22 起事故按五阶段顺序并排建档，一条核心规律格外醒目：事故时长并不与起火错误的显眼程度成正比，而取决于受损状态是否锁死了诊断与恢复路径。PM-02 中一条回溯正则虽瞬间把全球边缘 CPU 钉死在 100%，但团队借助全局停用开关在 27 分钟内完成止血 [[2]](https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/)；相反，PM-11 仅源于 43 秒光设备闪断，却因跨区自动切主撞上异步复制滞后酿成双主脑裂，把恢复拉长至 24 小时 11 分钟 [[11]](https://github.blog/news-insights/company-news/oct21-post-incident-analysis/)；PM-14 更在零数据丢失的前提下，因遥测绑定故障 Consul 与双根因互掩被困 73 小时。
 
 ### 1.1 五阶段 22 篇事故档案总表
 
@@ -45,7 +45,7 @@
 | [PM-08 AWS 2021](./08-aws-useast1-2021-network-auto.md) | 2021-12-07 | 核心 6 h 52 min（长尾 11 h 10 min） | Control / Network / Observability / Platform | 主 AWS 网络某服务的例行自动扩容活动 | 客户端退避缺陷触发重连风暴压垮桥接 NAT/路由池，锁入亚稳态 | 监控失明前 118 min 迁内部 DNS；API GW 回收依赖受损 EC2 | AWS [[8]](https://aws.amazon.com/message/12721/) |
 | [PM-09 AWS 2025](./09-aws-useast1-2025-dynamodb-dns.md) | 2025-10-20 | 主事件 14 h 32 min（Redshift 28 h 17 min） | Edge/DNS / Data / Control / Network / Platform/Security | 3-AZ DNS Enactor TOCTOU 竞态覆写并删空 DynamoDB 端点记录 | 15 min 负缓存 + DWFM 租约重连惊群 + NM 308 min 积压 + NLB 误切区 | DNS 无自愈；DWFM 崩塌无预案；NLB 振荡须人工关自动切区 | AWS [[9]](https://aws.amazon.com/message/101925/) |
 | [PM-10 GCP 2025](./10-gcp-2025-service-control.md) | 2025-06-12 | 多数区 2 h / us-central1 3 h（长尾 7.5 h） | Data / Control / Observability / Edge / Platform | 含空白字段策略命中两周前上线的无保护校验代码 | Spanner 数秒全球复制绕过灰度；Cloudflare 迁移过渡期单云连带受波及 | 停开关后 us-central1 无退避重启触发二次惊群压垮 Spanner 61 min | GCP [[10]](https://status.cloud.google.com/incidents/ow5i3PPK96RduMcb1SsW) |
-| [PM-11 GitHub 2018](./11-github-2018-split-brain.md) | 2018-10-21 | 24 h 11 min | Network / Control / Data / Observability | 更换 100G 光设备致美东枢纽与主 DC 断联 43 秒 | Orchestrator Raft 跨洋自动切主美西，缺 Fencing 与异步复制酿脑裂 | 5 TB 备份回灌带宽受限；副本追平 5 h 12 min，Webhook 泄洪 6 h 18 min | GitHub [[11]](https://github.blog/news-insights/company-news/oct21-post-incident-analysis/) |
+| [PM-11 GitHub 2018](./11-github-2018-split-brain.md) | 2018-10-21 | 24 h 11 min | Network / Control / Data / Observability | 更换 100G 光设备致美东枢纽与主 DC 断联 43 秒 | Orchestrator Raft 跨区自动切主美西，缺 Fencing 与异步复制酿脑裂 | 5 TB 备份回灌带宽受限；副本追平 5 h 12 min，Webhook 泄洪 6 h 18 min | GitHub [[11]](https://github.blog/news-insights/company-news/oct21-post-incident-analysis/) |
 | [PM-12 GitLab 2017](./12-gitlab-2017-db-backup-fail.md) | 2017-01-31 | 停服约 18 h（永丢 6 h 数据） | Data / System / Platform / Observability / Security | 重建断链备库时误在生产主库终端执行 `rm -rf` | 五道备份集体静默失效（备库空、版本错、缺 DMARC、漏快照、LVM 滞后） | 未启 WAL 归档；网络盘 60 Mbps 限速回拷 300 GB 耗约 18 h | GitLab [[12]](https://about.gitlab.com/blog/2017/02/10/postmortem-of-database-outage-of-january-31/) |
 | [PM-13 Slack 2021](./13-slack-2021-tgw-metastable.md) | 2021-01-04 | 3 h 43 min | Network / Runtime / Control / Platform / Observability | 节后冷缓存洪峰遇单个 AWS TGW 未能及时自动扩容丢包 | 看板跨 TGW 失明；低 CPU 反向缩容踢断 SSH；14 min 暴冲 1,200 台超出配额 | 修 `provision-service` 与清僵尸 EC2 耗 1 h；补容 1 h；等 AWS 扩 TGW | Slack（见 PM-13） |
 | [PM-14 Roblox 2021](./14-roblox-2021-consul-73h.md) | 2021-10-28 | 核心 72 h 10 min（官称 73 h） | System / Data / Runtime / Platform / Observability | 启用 Consul 1.10 Streaming 触发高并发 Go channel 锁竞争 | 升 128 核跨 NUMA 负扩展 + BoltDB 约 500 倍写放大 + 监控自依赖 | 遥测失明叠双根因耗 47 h 16 min 定因；17 万容器冷启动拉取耗时 24 h 54 min | Roblox（见 PM-14） |
@@ -90,7 +90,7 @@
 ### 2.3 模式 03：局部自保保护机制在全域故障下的共振
 
 - **命中事故**：PM-01、PM-04、PM-09、PM-11（4 起）。
-- **核心机理**：面向单点故障设计的自动自保（探活失败撤 BGP、健康抖动切 AZ、43 秒失联自动切主）在全域抖动时同时触发，合流为集体自毁。PM-01 边缘权威 DNS 集体撤回 BGP 令自治系统从公网消失 [[1]](https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/)；PM-04 19 座核心 MCP 撤回源前缀却未撤 Anycast 持续吸流黑洞 [[4]](https://blog.cloudflare.com/cloudflare-outage-on-june-21-2022/)；PM-09 半就绪实例引发 NLB 探活振荡误摘健康可用区 [[9]](https://aws.amazon.com/message/101925/)；PM-11 Orchestrator 跨洋自动切主撞上异步复制滞后造成 24 小时脑裂 [[11]](https://github.blog/news-insights/company-news/oct21-post-incident-analysis/)。
+- **核心机理**：面向单点故障设计的自动自保（探活失败撤 BGP、健康抖动切 AZ、43 秒失联自动切主）在全域抖动时同时触发，合流为集体自毁。PM-01 边缘权威 DNS 集体撤回 BGP 令自治系统从公网消失 [[1]](https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/)；PM-04 19 座核心 MCP 撤回源前缀却未撤 Anycast 持续吸流黑洞 [[4]](https://blog.cloudflare.com/cloudflare-outage-on-june-21-2022/)；PM-09 半就绪实例引发 NLB 探活振荡误摘健康可用区 [[9]](https://aws.amazon.com/message/101925/)；PM-11 Orchestrator 跨区自动切主撞上异步复制滞后造成 24 小时脑裂 [[11]](https://github.blog/news-insights/company-news/oct21-post-incident-analysis/)。
 - **共同破局原则**：凡具备撤路由、切区或切主能力的控制器，必须硬编码全局存活下限（Panic Threshold 与最大撤出比例熔断）、跨地域切主硬 Fencing 与静态稳定性备用保护 [[21]](https://builder.aws.com/content/3K9SiqiJ369TGkkGzqPM95BuYWI/static-stability-using-availability-zones)。
 
 ### 2.4 模式 04：无退避与无预算重试引发的亚稳态自维持
