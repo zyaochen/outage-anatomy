@@ -2,6 +2,7 @@
 
 - 在线阅读：<https://zyaochen.github.io/outage-anatomy/>
 - 目录入口：[`book/README.md`](./book/README.md)（`PM-00`）
+- 交互游乐场：<https://zyaochen.github.io/outage-anatomy/playground/>，8 起真实事故做成「原护栏 vs 拔护栏」双曲线反事实剪断剧场（Meta BGP 管理面、Cloudflare WAF、AWS S3 错字、Knight 45min、Kinesis 线程、Slack TGW、GitHub 脑裂、PDX04 双链），每起拖参对照事故被护栏救回与未救回两道曲线；外加 22 起事故总览剧场；零后端纯浏览器运行
 
 一本面向大规模基础设施工程师的公开生产事故跨层解剖笔记。全书收录 2012–2025 年间的 **22 起世界级公开生产事故** 与 **1 篇全景分类学总索引**（`PM-01` 至 `PM-23`，另加总览 `PM-00`，合计约 **72.2 万字**），配套 **138 张** 纯标准库生成的 Excalidraw 手绘风矢量图、**22 份** 可直接运行复算的纯 Python 定量模型（`calc/01.py`–`calc/22.py`）、**400 条次** 公开一手与经典文献引用，以及覆盖 12 本 SRE 正传 93 个唯一章节的 **184 条双向回链**。
 
