@@ -10,7 +10,7 @@
       "id": "bb",
       "label": "全球私有骨干网",
       "tag": "CBB / EBB 跨洲光纤",
-      "x": 0.30,
+      "x": 0.3,
       "y": 0.48,
       "tone": "red",
       "icon": "bolt"
@@ -28,7 +28,7 @@
       "id": "edge",
       "label": "边缘 POP 与权威 DNS",
       "tag": "AS32934 Anycast BGP",
-      "x": 0.50,
+      "x": 0.5,
       "y": 0.22,
       "tone": "teal",
       "icon": "server"
@@ -46,7 +46,7 @@
       "id": "tools",
       "label": "内部排障与协作工具",
       "tag": "依赖内部域名解析",
-      "x": 0.50,
+      "x": 0.5,
       "y": 0.76,
       "tone": "purple",
       "icon": "server"
@@ -55,7 +55,12 @@
   "groups": [
     {
       "label": "共因故障域：骨干断链即同步瘫痪",
-      "members": ["bb", "dc", "oob", "tools"],
+      "members": [
+        "bb",
+        "dc",
+        "oob",
+        "tools"
+      ],
       "tone": "red",
       "dashed": true
     }

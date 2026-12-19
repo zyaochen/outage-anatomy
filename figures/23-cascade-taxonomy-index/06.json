@@ -46,7 +46,7 @@
     {
       "id": "c_ai",
       "kind": "choice",
-      "label": "路线 D：多云底座与 AI 静默劣化",
+      "label": "路线 D：多云基础设施与 AI 静默劣化",
       "detail": "精读 PM-03 -> PM-10 -> PM-20 -> PM-21 -> PM-22，对照 AI-14/15/24、CTL-15 与 PLT-09/19",
       "tone": "green"
     }

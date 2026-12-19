@@ -1,10 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="614" viewBox="0 0 1160 614" role="img" aria-label="四个反事实锚点决定故障截断层级与引入的新权衡" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', -apple-system, BlinkMacSystemFont, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="630" viewBox="0 0 1160 630" role="img" aria-label="四个反事实锚点决定故障截断层级与引入的新权衡" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', -apple-system, BlinkMacSystemFont, sans-serif">
 <defs>
 <pattern id="dotgrid" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="11" cy="11" r="1.0" fill="#E7E1D3"/></pattern>
 <clipPath id="hc1"><rect x="30.0" y="100.0" width="1100.0" height="36.0" rx="8.0"/></clipPath>
 </defs>
-<rect x="0" y="0" width="1160" height="614" rx="12" fill="#FCFBF7" stroke="#DFD8C8" stroke-width="1.5"/>
-<rect x="10" y="10" width="1140" height="594" rx="8" fill="url(#dotgrid)" opacity="0.7"/>
+<rect x="0" y="0" width="1160" height="630" rx="12" fill="#FCFBF7" stroke="#DFD8C8" stroke-width="1.5"/>
+<rect x="10" y="10" width="1140" height="610" rx="8" fill="url(#dotgrid)" opacity="0.7"/>
 <path d="M 31.0 34.4 Q 309.2 30.6, 587.4 33.8" fill="none" stroke="#FFE66D" stroke-width="13.7" stroke-linecap="round" opacity="0.52"/>
 <text x="34.0" y="38.0" font-family="'HanziPen SC', 'Kaiti SC', 'STKaiti', 'LXGW WenKai', 'Comic Sans MS', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="20" font-weight="700" fill="#2B2D42">四个反事实锚点决定故障截断层级与引入的新权衡</text>
 <rect x="1014.3" y="18.0" width="111.7" height="26.0" rx="13.0" fill="#EDE9FE" fill-opacity="0.9"/><path d="M 1020.2 18.2 Q 1069.9 18.8, 1119.1 18.1 Q 1126.5 17.3, 1126.3 24.3 Q 1126.0 30.6, 1126.0 37.9 Q 1126.2 44.0, 1118.9 43.4 Q 1070.9 44.6, 1021.0 44.2 Q 1014.2 44.1, 1014.1 38.1 Q 1014.6 29.8, 1014.4 25.0 Q 1014.9 17.9, 1021.2 18.5" fill="none" stroke="#6D28D9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/><path d="M 1020.2 17.8 Q 1070.6 17.4, 1119.5 18.2 Q 1125.6 18.0, 1126.4 25.0 Q 1127.3 32.7, 1125.6 38.1 Q 1126.6 43.8, 1118.6 44.0 Q 1071.5 45.4, 1021.6 43.1 Q 1014.1 44.7, 1014.4 37.0 Q 1013.4 31.8, 1014.4 25.4 Q 1014.1 17.2, 1020.9 17.6" fill="none" stroke="#6D28D9" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>
@@ -24,7 +24,7 @@
 <rect x="30.0" y="144.0" width="1100.0" height="78.0" rx="8.0" fill="#FFFFFF" fill-opacity="0.9"/><path d="M 37.4 144.4 Q 581.0 144.6, 1122.4 143.4 Q 1129.8 143.4, 1130.5 151.8 Q 1130.8 184.1, 1130.2 214.5 Q 1129.9 222.1, 1121.6 222.7 Q 579.7 221.4, 37.3 221.8 Q 30.0 221.5, 29.8 213.8 Q 30.0 183.2, 30.1 151.4 Q 29.9 143.8, 38.4 143.4" fill="none" stroke="#CFC7B6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/><path d="M 37.1 143.6 Q 579.3 144.4, 1122.1 144.6 Q 1129.2 143.7, 1130.7 151.8 Q 1131.6 183.9, 1130.8 214.8 Q 1129.7 222.4, 1121.8 222.3 Q 579.4 222.8, 38.3 222.1 Q 30.4 222.0, 29.1 213.2 Q 28.6 183.7, 30.6 152.3 Q 30.1 143.2, 38.6 143.2" fill="none" stroke="#CFC7B6" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>
 <rect x="32.0" y="146.0" width="6" height="74.0" rx="3" fill="#DC2626" opacity="0.82"/>
 <text x="46.0" y="165.0" font-family="'HanziPen SC', 'Kaiti SC', 'STKaiti', 'LXGW WenKai', 'Comic Sans MS', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="13.5" font-weight="700" fill="#991B1B">真实基线（2023-03-08）</text>
-<text x="46.0" y="184.0" font-size="11" fill="#5C6378">同步自动更新 + 无护栏自愈</text>
+<text x="46.0" y="184.0" font-size="11" fill="#5C6378">同步自动更新 + 无保护机制自愈</text>
 <rect x="46.0" y="189.0" width="38.2" height="18" rx="9" fill="#FEE2E2" stroke="#DC2626" stroke-width="1"/><text x="65.1" y="201.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#991B1B">实发</text>
 <path d="M 234.9 150.1 C 234.3 171.8, 234.8 194.2, 235.3 216.5" fill="none" stroke="#E5DFD3" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
 <text x="245.0" y="165.0" font-size="12.2" fill="#2B2D42">未提前截断</text>
@@ -52,38 +52,39 @@
 <path d="M 877.5 235.7 C 878.0 269.0, 876.5 303.0, 877.1 335.8" fill="none" stroke="#E5DFD3" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
 <text x="887.1" y="251.0" font-size="12.2" fill="#2B2D42">安全 CVE 修复需依赖镜像重烤与节</text>
 <text x="887.1" y="269.0" font-size="12.2" fill="#2B2D42">点滚动速度</text>
-<rect x="30.0" y="350.0" width="1100.0" height="78.0" rx="8.0" fill="#FFFFFF" fill-opacity="0.9"/><path d="M 38.0 350.1 Q 579.0 350.4, 1121.9 349.7 Q 1130.7 349.9, 1130.0 357.4 Q 1129.2 388.9, 1130.1 419.4 Q 1130.0 427.6, 1122.3 427.9 Q 581.0 428.5, 38.5 428.4 Q 29.5 428.5, 30.0 420.4 Q 29.7 389.9, 29.4 357.9 Q 29.8 349.4, 38.4 350.6" fill="none" stroke="#CFC7B6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/><path d="M 38.0 350.5 Q 580.5 351.1, 1122.0 350.4 Q 1129.7 349.6, 1130.1 357.4 Q 1128.8 390.3, 1130.0 419.8 Q 1130.0 428.9, 1122.1 428.5 Q 581.5 429.1, 37.7 427.6 Q 30.2 428.8, 30.7 419.2 Q 30.0 389.6, 30.4 358.5 Q 30.9 350.1, 37.8 350.6" fill="none" stroke="#CFC7B6" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>
-<rect x="32.0" y="352.0" width="6" height="74.0" rx="3" fill="#2563EB" opacity="0.82"/>
+<rect x="30.0" y="350.0" width="1100.0" height="93.0" rx="8.0" fill="#FFFFFF" fill-opacity="0.9"/><path d="M 38.0 350.1 Q 579.0 350.4, 1121.9 349.7 Q 1130.7 349.9, 1130.0 357.4 Q 1129.2 396.4, 1130.1 434.4 Q 1130.0 442.6, 1122.3 442.9 Q 581.0 443.5, 38.5 443.4 Q 29.5 443.5, 30.0 435.4 Q 29.7 397.4, 29.4 357.9 Q 29.8 349.4, 38.4 350.6" fill="none" stroke="#CFC7B6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/><path d="M 38.0 350.5 Q 580.5 351.1, 1122.0 350.4 Q 1129.7 349.6, 1130.1 357.4 Q 1128.8 397.8, 1130.0 434.8 Q 1130.0 443.9, 1122.1 443.5 Q 581.5 444.1, 37.7 442.6 Q 30.2 443.8, 30.7 434.2 Q 30.0 397.1, 30.4 358.5 Q 30.9 350.1, 37.8 350.6" fill="none" stroke="#CFC7B6" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>
+<rect x="32.0" y="352.0" width="6" height="89.0" rx="3" fill="#2563EB" opacity="0.82"/>
 <text x="46.0" y="371.0" font-family="'HanziPen SC', 'Kaiti SC', 'STKaiti', 'LXGW WenKai', 'Comic Sans MS', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="13.5" font-weight="700" fill="#1E3A8A">24h 区域错峰蓝绿滚动</text>
-<text x="46.0" y="390.0" font-size="11" fill="#5C6378">1% 金丝雀 + 跨区 6h 隔离门禁</text>
-<rect x="46.0" y="395.0" width="34.6" height="18" rx="9" fill="#DBEAFE" stroke="#2563EB" stroke-width="1"/><text x="63.3" y="407.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1E3A8A">T+0</text>
-<path d="M 235.1 356.4 C 235.2 377.8, 234.3 400.2, 234.9 421.9" fill="none" stroke="#E5DFD3" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="46.0" y="390.0" font-size="11" fill="#5C6378">1% 金丝雀 + 跨区 6h 隔离校验</text>
+<text x="46.0" y="405.0" font-size="11" fill="#5C6378">机制</text>
+<rect x="46.0" y="410.0" width="34.6" height="18" rx="9" fill="#DBEAFE" stroke="#2563EB" stroke-width="1"/><text x="63.3" y="422.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1E3A8A">T+0</text>
+<path d="M 235.1 356.4 C 235.2 382.7, 234.3 410.3, 234.9 436.9" fill="none" stroke="#E5DFD3" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
 <text x="245.0" y="371.0" font-size="12.2" fill="#2B2D42">变更触发首个窗口</text>
-<path d="M 429.4 356.2 C 429.4 377.8, 430.2 400.2, 429.3 421.8" fill="none" stroke="#E5DFD3" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<path d="M 429.4 356.2 C 429.4 382.7, 430.3 410.3, 429.3 436.8" fill="none" stroke="#E5DFD3" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
 <text x="439.6" y="371.0" font-size="12.2" fill="#2B2D42">第 1–2 跳之间（锁死单区首波）</text>
-<path d="M 653.4 355.6 C 653.6 377.8, 653.5 400.2, 653.4 422.3" fill="none" stroke="#E5DFD3" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<path d="M 653.4 355.6 C 653.6 382.7, 653.5 410.3, 653.4 437.3" fill="none" stroke="#E5DFD3" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
 <text x="663.3" y="371.0" font-size="12.2" fill="#2B2D42">约 0.09%–0.90%（单一区域内）</text>
-<path d="M 877.1 355.7 C 876.9 377.8, 877.8 400.2, 877.5 422.1" fill="none" stroke="#E5DFD3" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<path d="M 877.1 355.7 C 876.9 382.7, 877.9 410.3, 877.5 437.1" fill="none" stroke="#E5DFD3" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
 <text x="887.1" y="371.0" font-size="12.2" fill="#2B2D42">紧急全网补丁铺开周期从 1h 延长至</text>
 <text x="887.1" y="389.0" font-size="12.2" fill="#2B2D42">24h</text>
-<rect x="30.0" y="436.0" width="1100.0" height="112.0" rx="8.0" fill="#FBF8F1" fill-opacity="0.9"/><path d="M 37.9 435.6 Q 580.9 435.3, 1122.6 435.8 Q 1129.6 435.7, 1129.9 443.9 Q 1129.0 492.8, 1129.4 540.5 Q 1129.5 548.2, 1121.8 547.6 Q 580.6 547.8, 37.8 548.1 Q 30.5 547.8, 29.7 540.1 Q 30.6 493.0, 30.6 444.5 Q 29.4 435.8, 37.6 436.0" fill="none" stroke="#CFC7B6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/><path d="M 37.1 435.4 Q 581.4 435.6, 1121.4 436.3 Q 1130.2 435.1, 1129.1 443.8 Q 1131.2 491.4, 1129.8 540.7 Q 1130.1 548.4, 1122.3 548.2 Q 581.1 549.0, 37.8 548.9 Q 30.5 548.0, 29.4 539.1 Q 29.0 493.2, 30.0 443.1 Q 29.5 436.5, 38.6 435.9" fill="none" stroke="#CFC7B6" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>
-<rect x="32.0" y="438.0" width="6" height="108.0" rx="3" fill="#0F766E" opacity="0.82"/>
-<text x="46.0" y="457.0" font-family="'HanziPen SC', 'Kaiti SC', 'STKaiti', 'LXGW WenKai', 'Comic Sans MS', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="13.5" font-weight="700" fill="#134E4A">独立带外 + 实时遥测优</text>
-<text x="46.0" y="476.0" font-family="'HanziPen SC', 'Kaiti SC', 'STKaiti', 'LXGW WenKai', 'Comic Sans MS', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="13.5" font-weight="700" fill="#134E4A">先</text>
-<text x="46.0" y="495.0" font-size="11" fill="#5C6378">限速原地重启 + 回补严格让路实</text>
-<text x="46.0" y="510.0" font-size="11" fill="#5C6378">时</text>
-<rect x="46.0" y="515.0" width="49.0" height="18" rx="9" fill="#CCFBF1" stroke="#0F766E" stroke-width="1"/><text x="70.5" y="527.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#134E4A">T+15m</text>
-<path d="M 235.3 442.1 C 234.4 475.0, 233.9 509.0, 234.8 542.0" fill="none" stroke="#E5DFD3" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
-<text x="245.0" y="457.0" font-size="12.2" fill="#2B2D42">事故爆发后恢复期</text>
-<path d="M 429.8 442.0 C 429.9 475.0, 430.4 509.0, 429.2 541.8" fill="none" stroke="#E5DFD3" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
-<text x="439.6" y="457.0" font-size="12.2" fill="#2B2D42">第 2–3 跳（避免 API 耗尽与滞</text>
-<text x="439.6" y="475.0" font-size="12.2" fill="#2B2D42">后）</text>
-<path d="M 653.2 442.0 C 652.5 475.0, 652.2 509.0, 653.7 541.8" fill="none" stroke="#E5DFD3" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
-<text x="663.3" y="457.0" font-size="12.2" fill="#2B2D42">受灾节点不变，实时失明压至分</text>
-<text x="663.3" y="475.0" font-size="12.2" fill="#2B2D42">钟级</text>
-<path d="M 877.2 442.2 C 878.0 475.0, 878.2 509.0, 876.7 542.2" fill="none" stroke="#E5DFD3" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
-<text x="887.1" y="457.0" font-size="12.2" fill="#2B2D42">需维护零共因带外系统与双通道摄取</text>
-<text x="887.1" y="475.0" font-size="12.2" fill="#2B2D42">隔离</text>
-<rect x="34.0" y="560.0" width="1092.0" height="34.5" rx="8.0" fill="#F7F3E8" fill-opacity="0.9"/><path d="M 42.3 560.7 Q 580.5 560.5, 1117.9 559.4 Q 1126.2 559.8, 1125.3 567.9 Q 1127.1 577.4, 1125.5 586.5 Q 1125.4 595.2, 1117.9 594.1 Q 580.4 593.8, 41.5 594.1 Q 34.4 594.8, 34.5 586.9 Q 34.2 577.8, 33.8 567.5 Q 33.7 560.5, 41.9 559.8" fill="none" stroke="#C7BEAA" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/><path d="M 42.2 560.8 Q 579.4 559.5, 1118.3 559.6 Q 1125.3 560.0, 1125.6 568.0 Q 1125.4 575.9, 1125.4 586.5 Q 1125.8 594.0, 1118.3 594.8 Q 578.9 595.1, 41.3 594.4 Q 34.1 595.1, 33.6 586.7 Q 32.6 578.3, 33.9 567.8 Q 33.7 559.4, 42.9 559.2" fill="none" stroke="#C7BEAA" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>
-<text x="46.0" y="580.0" font-size="12.5" fill="#5C6378">注：峰值爆炸半径百分比对照 spec/calc/20.py 示意模型复算；真实基线严格采信 Datadog 官方披露比例。</text>
+<rect x="30.0" y="451.0" width="1100.0" height="112.0" rx="8.0" fill="#FBF8F1" fill-opacity="0.9"/><path d="M 37.9 450.6 Q 580.9 450.3, 1122.6 450.8 Q 1129.6 450.7, 1129.9 458.9 Q 1129.0 507.8, 1129.4 555.5 Q 1129.5 563.2, 1121.8 562.6 Q 580.6 562.8, 37.8 563.1 Q 30.5 562.8, 29.7 555.1 Q 30.6 508.0, 30.6 459.5 Q 29.4 450.8, 37.6 451.0" fill="none" stroke="#CFC7B6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/><path d="M 37.1 450.4 Q 581.4 450.6, 1121.4 451.3 Q 1130.2 450.1, 1129.1 458.8 Q 1131.2 506.4, 1129.8 555.7 Q 1130.1 563.4, 1122.3 563.2 Q 581.1 564.0, 37.8 563.9 Q 30.5 563.0, 29.4 554.1 Q 29.0 508.2, 30.0 458.1 Q 29.5 451.5, 38.6 450.9" fill="none" stroke="#CFC7B6" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>
+<rect x="32.0" y="453.0" width="6" height="108.0" rx="3" fill="#0F766E" opacity="0.82"/>
+<text x="46.0" y="472.0" font-family="'HanziPen SC', 'Kaiti SC', 'STKaiti', 'LXGW WenKai', 'Comic Sans MS', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="13.5" font-weight="700" fill="#134E4A">独立带外 + 实时遥测优</text>
+<text x="46.0" y="491.0" font-family="'HanziPen SC', 'Kaiti SC', 'STKaiti', 'LXGW WenKai', 'Comic Sans MS', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="13.5" font-weight="700" fill="#134E4A">先</text>
+<text x="46.0" y="510.0" font-size="11" fill="#5C6378">限速原地重启 + 回补严格让路实</text>
+<text x="46.0" y="525.0" font-size="11" fill="#5C6378">时</text>
+<rect x="46.0" y="530.0" width="49.0" height="18" rx="9" fill="#CCFBF1" stroke="#0F766E" stroke-width="1"/><text x="70.5" y="542.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#134E4A">T+15m</text>
+<path d="M 235.3 457.1 C 234.4 490.0, 233.9 524.0, 234.8 557.0" fill="none" stroke="#E5DFD3" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="245.0" y="472.0" font-size="12.2" fill="#2B2D42">事故爆发后恢复期</text>
+<path d="M 429.8 457.0 C 429.9 490.0, 430.4 524.0, 429.2 556.8" fill="none" stroke="#E5DFD3" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="439.6" y="472.0" font-size="12.2" fill="#2B2D42">第 2–3 跳（避免 API 耗尽与滞</text>
+<text x="439.6" y="490.0" font-size="12.2" fill="#2B2D42">后）</text>
+<path d="M 653.2 457.0 C 652.5 490.0, 652.2 524.0, 653.7 556.8" fill="none" stroke="#E5DFD3" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="663.3" y="472.0" font-size="12.2" fill="#2B2D42">受灾节点不变，实时失明压至分</text>
+<text x="663.3" y="490.0" font-size="12.2" fill="#2B2D42">钟级</text>
+<path d="M 877.2 457.2 C 878.0 490.0, 878.2 524.0, 876.7 557.2" fill="none" stroke="#E5DFD3" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="887.1" y="472.0" font-size="12.2" fill="#2B2D42">需维护零共因带外系统与双通道摄取</text>
+<text x="887.1" y="490.0" font-size="12.2" fill="#2B2D42">隔离</text>
+<rect x="34.0" y="575.0" width="1092.0" height="34.5" rx="8.0" fill="#F7F3E8" fill-opacity="0.9"/><path d="M 42.3 575.7 Q 580.5 575.5, 1117.9 574.4 Q 1126.2 574.8, 1125.3 582.9 Q 1127.1 592.4, 1125.5 601.5 Q 1125.4 610.2, 1117.9 609.1 Q 580.4 608.8, 41.5 609.1 Q 34.4 609.8, 34.5 601.9 Q 34.2 592.8, 33.8 582.5 Q 33.7 575.5, 41.9 574.8" fill="none" stroke="#C7BEAA" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/><path d="M 42.2 575.8 Q 579.4 574.5, 1118.3 574.6 Q 1125.3 575.0, 1125.6 583.0 Q 1125.4 590.9, 1125.4 601.5 Q 1125.8 609.0, 1118.3 609.8 Q 578.9 610.1, 41.3 609.4 Q 34.1 610.1, 33.6 601.7 Q 32.6 593.3, 33.9 582.8 Q 33.7 574.4, 42.9 574.2" fill="none" stroke="#C7BEAA" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>
+<text x="46.0" y="595.0" font-size="12.5" fill="#5C6378">注：峰值爆炸半径百分比对照 calc/20.py 示意模型复算；真实基线严格采信 Datadog 官方披露比例。</text>
 </svg>

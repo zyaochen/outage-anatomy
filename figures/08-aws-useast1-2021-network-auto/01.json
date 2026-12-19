@@ -20,7 +20,7 @@
       "label": "主网客户与应用服务",
       "tag": "EC2/S3/DDB/Lambda/API GW",
       "x": 0.12,
-      "y": 0.20,
+      "y": 0.2,
       "tone": "blue",
       "icon": "server"
     },
@@ -38,7 +38,7 @@
       "label": "内部监控与内部 DNS",
       "tag": "实时遥测 / 解析 / 部署工具",
       "x": 0.54,
-      "y": 0.20,
+      "y": 0.2,
       "tone": "purple",
       "icon": "clock"
     },
@@ -55,7 +55,11 @@
   "groups": [
     {
       "label": "共因瓶颈：桥接饱和即同步致盲监控、部署与控制面",
-      "members": ["bridge", "mon_dns", "cp_auth"],
+      "members": [
+        "bridge",
+        "mon_dns",
+        "cp_auth"
+      ],
       "tone": "red",
       "dashed": true
     }
@@ -99,7 +103,7 @@
   "side_notes": [
     {
       "title": "潜伏耦合 #1：超额冗余不等于故障隔离",
-      "text": "桥接池虽跨物理位置冗余且平时容量充裕（示意水位 8.3%），但全服务共用路由与 NAT 状态表，单一客户端风暴即可打穿全局。",
+      "text": "桥接池虽跨物理位置冗余且平时容量充裕（示意水位 8.3%），但全服务共用路由与 NAT 状态表，单一客户端风暴即可压垮全局。",
       "tone": "red"
     },
     {
@@ -109,7 +113,7 @@
     },
     {
       "title": "潜伏耦合 #3：数据面藏着控制面隐性依赖",
-      "text": "存量 EC2/ELB/S3/DDB 虽在主网幸存，但 API Gateway 失联后须靠 EC2 控制面回收重建，进而连坐 Amazon Connect。",
+      "text": "存量 EC2/ELB/S3/DDB 虽在主网幸存，但 API Gateway 失联后须靠 EC2 控制面回收重建，进而连带受波及 Amazon Connect。",
       "tone": "amber"
     }
   ],

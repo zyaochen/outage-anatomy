@@ -7,7 +7,7 @@
     {
       "id": "q1",
       "kind": "question",
-      "label": "单家 CDN 中断 1 小时是否打穿全年 SLO 错误预算？",
+      "label": "单家 CDN 中断 1 小时是否压垮全年 SLO 错误预算？",
       "tone": "amber"
     },
     {

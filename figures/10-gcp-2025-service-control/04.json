@@ -27,11 +27,11 @@
       "title": "3. 止血开关撞上无抖动惊群",
       "problem": "40 分钟内推完 red-button kill switch 后，各区域任务需重启恢复配额检查。",
       "breakthrough": "除 us-central1 外所有区域在约 2 小时内顺利缓解。",
-      "new_pain": "us-central1 缺乏随机指数退避，同步重启打穿 Spanner，多拖延 61 分钟。",
+      "new_pain": "us-central1 缺乏随机指数退避，同步重启压垮 Spanner，多拖延 61 分钟。",
       "tone": "amber"
     },
     {
-      "era": "T+3m~159m · 跨云连坐",
+      "era": "T+3m~159m · 跨云连带受波及",
       "title": "4. 迁移低谷放大成边缘雪崩",
       "problem": "Cloudflare 迁往自有 R2 前已提前撤掉第二家第三方存储商。",
       "breakthrough": "过渡期消除多方一致性与驻留冲突，简化了迁移前链路。",
@@ -42,7 +42,7 @@
   "sticky_notes": [
     {
       "title": "结构教训一",
-      "text": "只要数据面可全局秒级推送，代码面的区域灰度就只是单向护栏，无法阻挡数据毒丸。",
+      "text": "只要数据面可全局秒级推送，代码面的区域灰度就只是单向保护机制，无法阻挡数据异常配置。",
       "tone": "red"
     },
     {

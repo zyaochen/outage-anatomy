@@ -7,18 +7,38 @@
   "panels": [
     {
       "label": "阶段一：2024-03/04 四批通道文件（第 21 槽为通配符，潜伏 5 个月）",
-      "callout": "通配符匹配跳过第 21 指针读取，自动化测试亦只测通配符，契约失配静默潜伏",
+      "callout": "通配符匹配跳过第 21 指针读取，自动化测试亦只测通配符，约定失配静默潜伏",
       "replicas": [
         {
           "label": "Sensor C++ 传入指针",
           "role": "实际仅 20 槽",
           "tone": "blue",
           "entries": [
-            {"idx": 0, "cmd": "ptr[0] 管道名", "state": "committed"},
-            {"idx": 1, "cmd": "ptr[1] 进程ID", "state": "committed"},
-            {"idx": 18, "cmd": "ptr[18] 会话", "state": "committed"},
-            {"idx": 19, "cmd": "ptr[19] 标志", "state": "committed"},
-            {"idx": 20, "cmd": "（未分配）", "state": "ghost"}
+            {
+              "idx": 0,
+              "cmd": "ptr[0] 管道名",
+              "state": "committed"
+            },
+            {
+              "idx": 1,
+              "cmd": "ptr[1] 进程ID",
+              "state": "committed"
+            },
+            {
+              "idx": 18,
+              "cmd": "ptr[18] 会话",
+              "state": "committed"
+            },
+            {
+              "idx": 19,
+              "cmd": "ptr[19] 标志",
+              "state": "committed"
+            },
+            {
+              "idx": 20,
+              "cmd": "（未分配）",
+              "state": "ghost"
+            }
           ]
         },
         {
@@ -26,11 +46,31 @@
           "role": "定义 21 字段",
           "tone": "green",
           "entries": [
-            {"idx": 0, "cmd": "匹配 0", "state": "normal"},
-            {"idx": 1, "cmd": "匹配 1", "state": "normal"},
-            {"idx": 18, "cmd": "匹配 18", "state": "normal"},
-            {"idx": 19, "cmd": "匹配 19", "state": "normal"},
-            {"idx": 20, "cmd": "通配符 *（跳过读）", "state": "committed"}
+            {
+              "idx": 0,
+              "cmd": "匹配 0",
+              "state": "normal"
+            },
+            {
+              "idx": 1,
+              "cmd": "匹配 1",
+              "state": "normal"
+            },
+            {
+              "idx": 18,
+              "cmd": "匹配 18",
+              "state": "normal"
+            },
+            {
+              "idx": 19,
+              "cmd": "匹配 19",
+              "state": "normal"
+            },
+            {
+              "idx": 20,
+              "cmd": "通配符 *（跳过读）",
+              "state": "committed"
+            }
           ]
         }
       ]
@@ -44,11 +84,31 @@
           "role": "仍仅 20 槽",
           "tone": "purple",
           "entries": [
-            {"idx": 0, "cmd": "ptr[0] 管道名", "state": "committed"},
-            {"idx": 1, "cmd": "ptr[1] 进程ID", "state": "committed"},
-            {"idx": 18, "cmd": "ptr[18] 会话", "state": "committed"},
-            {"idx": 19, "cmd": "ptr[19] 标志", "state": "committed"},
-            {"idx": 20, "cmd": "越界无效内存", "state": "conflict"}
+            {
+              "idx": 0,
+              "cmd": "ptr[0] 管道名",
+              "state": "committed"
+            },
+            {
+              "idx": 1,
+              "cmd": "ptr[1] 进程ID",
+              "state": "committed"
+            },
+            {
+              "idx": 18,
+              "cmd": "ptr[18] 会话",
+              "state": "committed"
+            },
+            {
+              "idx": 19,
+              "cmd": "ptr[19] 标志",
+              "state": "committed"
+            },
+            {
+              "idx": 20,
+              "cmd": "越界无效内存",
+              "state": "conflict"
+            }
           ]
         },
         {
@@ -56,11 +116,31 @@
           "role": "非通配符匹配",
           "tone": "red",
           "entries": [
-            {"idx": 0, "cmd": "匹配 0", "state": "normal"},
-            {"idx": 1, "cmd": "匹配 1", "state": "normal"},
-            {"idx": 18, "cmd": "匹配 18", "state": "normal"},
-            {"idx": 19, "cmd": "匹配 19", "state": "normal"},
-            {"idx": 20, "cmd": "实值匹配 -> BSOD", "state": "conflict"}
+            {
+              "idx": 0,
+              "cmd": "匹配 0",
+              "state": "normal"
+            },
+            {
+              "idx": 1,
+              "cmd": "匹配 1",
+              "state": "normal"
+            },
+            {
+              "idx": 18,
+              "cmd": "匹配 18",
+              "state": "normal"
+            },
+            {
+              "idx": 19,
+              "cmd": "匹配 19",
+              "state": "normal"
+            },
+            {
+              "idx": 20,
+              "cmd": "实值匹配 -> BSOD",
+              "state": "conflict"
+            }
           ]
         }
       ]
@@ -71,14 +151,34 @@
       "replicas": [
         {
           "label": "加固后 Content Interpreter",
-          "role": "带边界护栏",
+          "role": "带边界保护机制",
           "tone": "green",
           "entries": [
-            {"idx": 0, "cmd": "idx < 20 放行", "state": "committed"},
-            {"idx": 1, "cmd": "idx < 20 放行", "state": "committed"},
-            {"idx": 18, "cmd": "idx < 20 放行", "state": "committed"},
-            {"idx": 19, "cmd": "idx < 20 放行", "state": "committed"},
-            {"idx": 20, "cmd": "idx>=20 安全拒绝", "state": "committed"}
+            {
+              "idx": 0,
+              "cmd": "idx < 20 放行",
+              "state": "committed"
+            },
+            {
+              "idx": 1,
+              "cmd": "idx < 20 放行",
+              "state": "committed"
+            },
+            {
+              "idx": 18,
+              "cmd": "idx < 20 放行",
+              "state": "committed"
+            },
+            {
+              "idx": 19,
+              "cmd": "idx < 20 放行",
+              "state": "committed"
+            },
+            {
+              "idx": 20,
+              "cmd": "idx>=20 安全拒绝",
+              "state": "committed"
+            }
           ]
         }
       ]

@@ -33,7 +33,7 @@
     {
       "id": "q3",
       "kind": "question",
-      "label": "数据面能否接受短时静态兜底或只读降级（读缓存/CDN 过期续命）？",
+      "label": "数据面能否接受短时静态备用保护或只读降级（读缓存/CDN 过期续命）？",
       "tone": "amber"
     },
     {
@@ -52,14 +52,14 @@
     {
       "id": "c_multi",
       "kind": "choice",
-      "label": "双区主动容灾 + 自动化防误删护栏",
+      "label": "双区主动容灾 + 自动化防误删保护机制",
       "detail": "跨区复制切流并锁定变更 CLI 速率与容量底线 -> 见 PLT-19 / CTL-12",
       "tone": "blue"
     },
     {
       "id": "a_single",
       "kind": "anti_pattern",
-      "label": "伪多活单区陪葬陷阱",
+      "label": "伪多活单区同步中断陷阱",
       "detail": "表面多服务冗余却共用单区 S3，单次 4h 中断即击穿全年四个九预算 -> 见 SRE-15",
       "tone": "red"
     }
@@ -92,7 +92,7 @@
     {
       "from": "q3",
       "to": "c_static",
-      "label": "可只读/静态兜底",
+      "label": "可只读/静态备用保护",
       "tone": "teal"
     },
     {
@@ -104,7 +104,7 @@
     {
       "from": "q4",
       "to": "c_multi",
-      "label": "具备跨区切流与护栏",
+      "label": "具备跨区切流与保护机制",
       "tone": "blue"
     },
     {

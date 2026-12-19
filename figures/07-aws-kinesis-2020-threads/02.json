@@ -2,7 +2,7 @@
   "type": "spacetime",
   "width": 1200,
   "lane_height": 106,
-  "title": "10:44 常规扩容触发 17 小时 8 分钟跨服务连坐，冷重启吞掉超七成恢复窗口",
+  "title": "10:44 常规扩容触发 17 小时 8 分钟跨服务连带受波及，冷重启吞掉超七成恢复窗口",
   "subtitle": "2020-11-25 至 11-26 全栈 UTC 时间线（全部精确分钟由 AWS 官方复盘 PST/UTC-8 严格换算）",
   "nodes": [
     {
@@ -88,7 +88,7 @@
       "label": "18:07 分批冷重启",
       "tone": "green",
       "style": "solid",
-      "label_pos": 0.10
+      "label_pos": 0.1
     },
     {
       "from": "fe",
@@ -120,7 +120,7 @@
     },
     {
       "node": "ops",
-      "t": 4.70,
+      "t": 4.7,
       "label": "15:51 锁定需全量重启",
       "tone": "purple",
       "kind": "event",

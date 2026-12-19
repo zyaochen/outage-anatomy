@@ -62,13 +62,30 @@ TONE_ERRORS = [
     r"第[一二三四五六七八九十\d]+幕",
     r"小结[：:]",
     r"本章将",
-    r"下面我们来看",
+    r"下面我们",
     r"业界领先",
     r"遥遥领先",
     r"十有八九",
     r"死活",
     r"抽丝剥茧",
+    r"spec/calc/",
+    r"共震",
+    r"狗粮",
+    r"死人开关",
+    r"猎雷",
+    r"渡劫",
+    r"陪葬",
+    r"拍死",
+    r"碾碎",
+    r"穿帮",
+    r"绝命",
+    r"活体沙盘",
+    r"活体卫士",
+    r"样板章",
 ]
+NUMERIC_CODE_SPAN = re.compile(
+    r"`([~<>≤≥±+-]?\d[\d.,–—\-]*(?:\s?(?:%|ms|s|min|h|d|GB|GiB|MB|MiB|KB|KiB|TB|PB|Mbps|Gbps|Tbps|req/s|ops/min|QPS|TPS|RPS|x|×|UTC|PDT|PST))?)`"
+)
 TONE_WARNS = [r"赋能", r"抓手", r"闭环打通", r"降本增效", r"颠覆"]
 # Inline bold is kept for list-item leads, whole-line labels and the opening callouts; elsewhere
 # the prose stays plain. Exclamation marks and absolute home paths never belong in the book.
@@ -308,10 +325,18 @@ def word_checks(prose, warns):
         errors.append(
             f"{inline} inline bold spans in prose, keep at most {LIMITS['max_inline_bold']}"
         )
-    contrast = len(re.findall(r"不是[^。！？\n]{0,40}而是", prose))
+    contrast = len(
+        re.findall(r"(?:不是|并非|从未是|从不是)[^。！？\n]{0,40}而是", prose)
+    )
     if contrast > LIMITS["max_contrast"]:
         errors.append(
-            f"{contrast} 不是…而是 sentences, keep at most {LIMITS['max_contrast']}"
+            f"{contrast} 不是/并非…而是 sentences, keep at most {LIMITS['max_contrast']}"
+        )
+    no_math = re.sub(r"\$`[^`\n]+`\$", "", prose)
+    num_code = len(NUMERIC_CODE_SPAN.findall(no_math))
+    if num_code > 15:
+        errors.append(
+            f"{num_code} numeric/time inline code spans in prose, keep at most 15"
         )
     return errors
 

@@ -55,7 +55,11 @@
   "groups": [
     {
       "label": "共因故障域：85% 边缘节点同步暴露于同一潜伏运行时",
-      "members": ["ctrl", "rel", "pop"],
+      "members": [
+        "ctrl",
+        "rel",
+        "pop"
+      ],
       "tone": "red",
       "dashed": true
     }

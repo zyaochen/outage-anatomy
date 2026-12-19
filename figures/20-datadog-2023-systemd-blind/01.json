@@ -59,7 +59,13 @@
   "groups": [
     {
       "label": "06:00-07:00 UTC 自动更新共因域（>60% 节点失联）",
-      "members": ["us1", "eu1", "us3", "us4", "us5"],
+      "members": [
+        "us1",
+        "eu1",
+        "us3",
+        "us4",
+        "us5"
+      ],
       "tone": "red"
     }
   ],

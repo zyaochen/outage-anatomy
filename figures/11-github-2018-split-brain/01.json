@@ -65,12 +65,19 @@
   "groups": [
     {
       "label": "失联少数派 (2/5)：美东主中心被光设备割断",
-      "members": ["e1", "e2"],
+      "members": [
+        "e1",
+        "e2"
+      ],
       "tone": "red"
     },
     {
       "label": "新 Raft 多数派 (3/5)：合法当选并触发跨岸切主",
-      "members": ["c1", "w1", "w2"],
+      "members": [
+        "c1",
+        "w1",
+        "w2"
+      ],
       "tone": "blue"
     }
   ],

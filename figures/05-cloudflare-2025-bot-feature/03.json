@@ -12,13 +12,48 @@
           "role": "仅返回 default 库",
           "icon": "server",
           "entries": [
-            {"idx": 1, "term": "def", "cmd": "col_001", "state": "committed"},
-            {"idx": 2, "term": "def", "cmd": "col_002", "state": "committed"},
-            {"idx": 3, "term": "def", "cmd": "col_003", "state": "committed"},
-            {"idx": 60, "term": "def", "cmd": "active~60", "state": "committed"},
-            {"idx": 105, "term": "def", "cmd": "cand_end", "state": "committed"},
-            {"idx": 150, "term": "-", "cmd": "free", "state": "empty"},
-            {"idx": 200, "term": "CAP", "cmd": "slot_200", "state": "empty"}
+            {
+              "idx": 1,
+              "term": "def",
+              "cmd": "col_001",
+              "state": "committed"
+            },
+            {
+              "idx": 2,
+              "term": "def",
+              "cmd": "col_002",
+              "state": "committed"
+            },
+            {
+              "idx": 3,
+              "term": "def",
+              "cmd": "col_003",
+              "state": "committed"
+            },
+            {
+              "idx": 60,
+              "term": "def",
+              "cmd": "active~60",
+              "state": "committed"
+            },
+            {
+              "idx": 105,
+              "term": "def",
+              "cmd": "cand_end",
+              "state": "committed"
+            },
+            {
+              "idx": 150,
+              "term": "-",
+              "cmd": "free",
+              "state": "empty"
+            },
+            {
+              "idx": 200,
+              "term": "CAP",
+              "cmd": "slot_200",
+              "state": "empty"
+            }
           ]
         },
         {
@@ -26,13 +61,48 @@
           "role": "Ok(feature_values)",
           "icon": "bolt",
           "entries": [
-            {"idx": 1, "term": "OK", "cmd": "f[0]", "state": "committed"},
-            {"idx": 2, "term": "OK", "cmd": "f[1]", "state": "committed"},
-            {"idx": 3, "term": "OK", "cmd": "f[2]", "state": "committed"},
-            {"idx": 60, "term": "OK", "cmd": "f[59]", "state": "committed"},
-            {"idx": 105, "term": "OK", "cmd": "f[104]", "state": "committed"},
-            {"idx": 150, "term": "free", "cmd": "余量充足", "state": "empty"},
-            {"idx": 200, "term": "200", "cmd": "硬上限", "state": "empty"}
+            {
+              "idx": 1,
+              "term": "OK",
+              "cmd": "f[0]",
+              "state": "committed"
+            },
+            {
+              "idx": 2,
+              "term": "OK",
+              "cmd": "f[1]",
+              "state": "committed"
+            },
+            {
+              "idx": 3,
+              "term": "OK",
+              "cmd": "f[2]",
+              "state": "committed"
+            },
+            {
+              "idx": 60,
+              "term": "OK",
+              "cmd": "f[59]",
+              "state": "committed"
+            },
+            {
+              "idx": 105,
+              "term": "OK",
+              "cmd": "f[104]",
+              "state": "committed"
+            },
+            {
+              "idx": 150,
+              "term": "free",
+              "cmd": "余量充足",
+              "state": "empty"
+            },
+            {
+              "idx": 200,
+              "term": "200",
+              "cmd": "硬上限",
+              "state": "empty"
+            }
           ]
         }
       ],
@@ -46,13 +116,48 @@
           "role": "default + r0 重复",
           "icon": "server",
           "entries": [
-            {"idx": 1, "term": "def", "cmd": "col_001", "state": "uncommitted"},
-            {"idx": 2, "term": "r0", "cmd": "col_001*", "state": "ghost"},
-            {"idx": 3, "term": "def", "cmd": "col_002", "state": "uncommitted"},
-            {"idx": 4, "term": "r0", "cmd": "col_002*", "state": "ghost"},
-            {"idx": 200, "term": "r0", "cmd": "slot_200", "state": "uncommitted"},
-            {"idx": 201, "term": "OVF", "cmd": "越界行!", "state": "conflict"},
-            {"idx": 210, "term": "OVF", "cmd": "行翻倍", "state": "conflict"}
+            {
+              "idx": 1,
+              "term": "def",
+              "cmd": "col_001",
+              "state": "uncommitted"
+            },
+            {
+              "idx": 2,
+              "term": "r0",
+              "cmd": "col_001*",
+              "state": "ghost"
+            },
+            {
+              "idx": 3,
+              "term": "def",
+              "cmd": "col_002",
+              "state": "uncommitted"
+            },
+            {
+              "idx": 4,
+              "term": "r0",
+              "cmd": "col_002*",
+              "state": "ghost"
+            },
+            {
+              "idx": 200,
+              "term": "r0",
+              "cmd": "slot_200",
+              "state": "uncommitted"
+            },
+            {
+              "idx": 201,
+              "term": "OVF",
+              "cmd": "越界行!",
+              "state": "conflict"
+            },
+            {
+              "idx": 210,
+              "term": "OVF",
+              "cmd": "行翻倍",
+              "state": "conflict"
+            }
           ]
         },
         {
@@ -60,13 +165,48 @@
           "role": "Panic vs Score=0",
           "icon": "crash",
           "entries": [
-            {"idx": 1, "term": "L78", "cmd": "checksum", "state": "uncommitted"},
-            {"idx": 2, "term": "L81", "cmd": "append()", "state": "uncommitted"},
-            {"idx": 3, "term": "ERR", "cmd": ">200 Err", "state": "conflict"},
-            {"idx": 4, "term": "L82", "cmd": ".unwrap()", "state": "conflict"},
-            {"idx": 5, "term": "FL2", "cmd": "5xx Panic", "state": "conflict"},
-            {"idx": 6, "term": "FL1", "cmd": "Score=0", "state": "ghost"},
-            {"idx": 7, "term": "OBS", "cmd": "调试耗CPU", "state": "conflict"}
+            {
+              "idx": 1,
+              "term": "L78",
+              "cmd": "checksum",
+              "state": "uncommitted"
+            },
+            {
+              "idx": 2,
+              "term": "L81",
+              "cmd": "append()",
+              "state": "uncommitted"
+            },
+            {
+              "idx": 3,
+              "term": "ERR",
+              "cmd": ">200 Err",
+              "state": "conflict"
+            },
+            {
+              "idx": 4,
+              "term": "L82",
+              "cmd": ".unwrap()",
+              "state": "conflict"
+            },
+            {
+              "idx": 5,
+              "term": "FL2",
+              "cmd": "5xx Panic",
+              "state": "conflict"
+            },
+            {
+              "idx": 6,
+              "term": "FL1",
+              "cmd": "Score=0",
+              "state": "ghost"
+            },
+            {
+              "idx": 7,
+              "term": "OBS",
+              "cmd": "调试耗CPU",
+              "state": "conflict"
+            }
           ]
         }
       ],

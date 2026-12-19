@@ -50,5 +50,5 @@
       "tone": "red"
     }
   ],
-  "note": "定量指标由 spec/calc/04.py 实跑核算，一手事件事实锚定 Cloudflare 2022-06-21 官方复盘与 Kentik 遥测。"
+  "note": "定量指标由 calc/04.py 实跑核算，一手事件事实锚定 Cloudflare 2022-06-21 官方复盘与 Kentik 遥测。"
 }

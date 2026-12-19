@@ -78,7 +78,7 @@ extra:
   # One entry per stage in book.json, in reading order: "stage: section title in the nav".
   nav_stages:
     控制面与全球路由: 一、控制面与全球路由
-    云底座与区域雪崩: 二、云底座与区域雪崩
+    云基础设施与区域雪崩: 二、云基础设施与区域雪崩
     数据面与亚稳态: 三、数据面与亚稳态
     设施内核与变更: 四、设施内核与变更
     云原生与AI时代: 五、云原生与 AI 时代

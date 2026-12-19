@@ -18,7 +18,7 @@
     {
       "id": "billing",
       "label": "计费排障与运维 CLI",
-      "tag": "无速率/下限护栏",
+      "tag": "无速率/下限保护机制",
       "x": 0.12,
       "y": 0.21,
       "tone": "amber",
@@ -28,7 +28,7 @@
       "id": "placement",
       "label": "S3 放置子系统",
       "tag": "新对象存储分配 (PUT)",
-      "x": 0.50,
+      "x": 0.5,
       "y": 0.21,
       "tone": "blue",
       "icon": "server"
@@ -46,7 +46,7 @@
       "id": "shd",
       "label": "AWS SHD 状态页",
       "tag": "管理控制台依赖 S3",
-      "x": 0.50,
+      "x": 0.5,
       "y": 0.77,
       "tone": "purple",
       "icon": "clock"
@@ -55,7 +55,12 @@
   "groups": [
     {
       "label": "us-east-1 共因故障域：索引停摆即全链路失能",
-      "members": ["index", "placement", "aws_svc", "shd"],
+      "members": [
+        "index",
+        "placement",
+        "aws_svc",
+        "shd"
+      ],
       "tone": "red",
       "dashed": true
     }
@@ -113,5 +118,5 @@
       "tone": "purple"
     }
   ],
-  "note": "依据 AWS 2017-03-02 官方复盘（aws.amazon.com/message/41926/）整理；虚线表示平时隐匿、故障时触发跨层连坐与信息失明的强依赖边。"
+  "note": "依据 AWS 2017-03-02 官方复盘（aws.amazon.com/message/41926/）整理；虚线表示平时隐匿、故障时触发跨层波及与信息失明的强依赖边。"
 }

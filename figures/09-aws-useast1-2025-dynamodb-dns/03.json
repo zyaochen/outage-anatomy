@@ -14,10 +14,30 @@
           "icon": "clock",
           "tone": "blue",
           "entries": [
-            {"idx": "g100", "term": "T0", "cmd": "IP 集合 v100", "state": "committed"},
-            {"idx": "g101", "term": "T0+1m", "cmd": "IP 集合 v101", "state": "normal"},
-            {"idx": "...", "term": "递增", "cmd": "多代连续演进", "state": "normal"},
-            {"idx": "g112", "term": "T0+12m", "cmd": "最新计划 v112", "state": "committed"}
+            {
+              "idx": "g100",
+              "term": "T0",
+              "cmd": "IP 集合 v100",
+              "state": "committed"
+            },
+            {
+              "idx": "g101",
+              "term": "T0+1m",
+              "cmd": "IP 集合 v101",
+              "state": "normal"
+            },
+            {
+              "idx": "...",
+              "term": "递增",
+              "cmd": "多代连续演进",
+              "state": "normal"
+            },
+            {
+              "idx": "g112",
+              "term": "T0+12m",
+              "cmd": "最新计划 v112",
+              "state": "committed"
+            }
           ]
         },
         {
@@ -26,9 +46,24 @@
           "icon": "zzz",
           "tone": "amber",
           "entries": [
-            {"idx": "check", "term": "一次性", "cmd": "g100 > g99 通过", "state": "committed"},
-            {"idx": "ep-1..k", "term": "重试", "cmd": "事务阻塞高延迟", "state": "conflict"},
-            {"idx": "regional", "term": "待写", "cmd": "持有过期 g100", "state": "ghost"}
+            {
+              "idx": "check",
+              "term": "一次性",
+              "cmd": "g100 > g99 通过",
+              "state": "committed"
+            },
+            {
+              "idx": "ep-1..k",
+              "term": "重试",
+              "cmd": "事务阻塞高延迟",
+              "state": "conflict"
+            },
+            {
+              "idx": "regional",
+              "term": "待写",
+              "cmd": "持有过期 g100",
+              "state": "ghost"
+            }
           ]
         },
         {
@@ -37,9 +72,24 @@
           "icon": "bolt",
           "tone": "green",
           "entries": [
-            {"idx": "check", "term": "一次性", "cmd": "g112 > g111 通过", "state": "committed"},
-            {"idx": "all-ep", "term": "原子写", "cmd": "全端点切至 g112", "state": "committed"},
-            {"idx": "cleanup", "term": "待触发", "cmd": "扫描 <= g102 旧代", "state": "normal"}
+            {
+              "idx": "check",
+              "term": "一次性",
+              "cmd": "g112 > g111 通过",
+              "state": "committed"
+            },
+            {
+              "idx": "all-ep",
+              "term": "原子写",
+              "cmd": "全端点切至 g112",
+              "state": "committed"
+            },
+            {
+              "idx": "cleanup",
+              "term": "待触发",
+              "cmd": "扫描 <= g102 旧代",
+              "state": "normal"
+            }
           ]
         }
       ]
@@ -54,8 +104,18 @@
           "icon": "crash",
           "tone": "red",
           "entries": [
-            {"idx": "regional", "term": "覆写!", "cmd": "旧计划 g100 覆盖 g112", "state": "conflict"},
-            {"idx": "guard", "term": "缺失", "cmd": "无提交期 CAS 拦截", "state": "ghost"}
+            {
+              "idx": "regional",
+              "term": "覆写!",
+              "cmd": "旧计划 g100 覆盖 g112",
+              "state": "conflict"
+            },
+            {
+              "idx": "guard",
+              "term": "缺失",
+              "cmd": "无提交期 CAS 拦截",
+              "state": "ghost"
+            }
           ]
         },
         {
@@ -64,8 +124,18 @@
           "icon": "bolt",
           "tone": "red",
           "entries": [
-            {"idx": "cleanup", "term": "判定", "cmd": "g100 远旧于 g112", "state": "conflict"},
-            {"idx": "delete", "term": "执行", "cmd": "删除 g100 全部 IP", "state": "conflict"}
+            {
+              "idx": "cleanup",
+              "term": "判定",
+              "cmd": "g100 远旧于 g112",
+              "state": "conflict"
+            },
+            {
+              "idx": "delete",
+              "term": "执行",
+              "cmd": "删除 g100 全部 IP",
+              "state": "conflict"
+            }
           ]
         },
         {
@@ -74,9 +144,24 @@
           "icon": "crash",
           "tone": "red",
           "entries": [
-            {"idx": "RRset", "term": "06:48", "cmd": "0 个 IP（NODATA）", "state": "conflict"},
-            {"idx": "state", "term": "不一致", "cmd": "后续 Enactor 均卡死", "state": "conflict"},
-            {"idx": "fix", "term": "09:25", "cmd": "仅能人工介入重写", "state": "committed"}
+            {
+              "idx": "RRset",
+              "term": "06:48",
+              "cmd": "0 个 IP（NODATA）",
+              "state": "conflict"
+            },
+            {
+              "idx": "state",
+              "term": "不一致",
+              "cmd": "后续 Enactor 均卡死",
+              "state": "conflict"
+            },
+            {
+              "idx": "fix",
+              "term": "09:25",
+              "cmd": "仅能人工介入重写",
+              "state": "committed"
+            }
           ]
         }
       ]

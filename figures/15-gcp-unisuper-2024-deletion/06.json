@@ -15,7 +15,7 @@
     {
       "id": "r_sep",
       "kind": "recommend",
-      "label": "独立控制面多区 + 统一软删护栏",
+      "label": "独立控制面多区 + 统一软删保护机制",
       "detail": "隔离控制面共因，定期校验 IaC 与销毁审批",
       "tone": "green"
     },

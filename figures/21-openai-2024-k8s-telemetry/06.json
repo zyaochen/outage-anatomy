@@ -2,7 +2,7 @@
   "type": "decision_tree",
   "width": 1160,
   "badge": "SRE 落点路由",
-  "title": "面向数百集群的 K8s 舰队应按静态稳定、APF 隔离与领先门禁三层设防",
+  "title": "面向数百集群的 K8s 舰队应按静态稳定、APF 隔离与领先校验机制三层设防",
   "subtitle": "把 OpenAI 2024 故障的架构改造拆解为可执行判定链，并精确映射回 SRE 正传对应章节",
   "nodes": [
     {
@@ -41,14 +41,14 @@
       "id": "a3",
       "kind": "antipattern",
       "label": "仅看业务滞后指标快推全网",
-      "detail": "缓存会遮蔽故障直至全舰队中毒；需分波金丝雀 + 领先门禁（PLT-09 / OBS-03）",
+      "detail": "缓存会遮蔽故障直至全舰队中毒；需分波金丝雀 + 领先校验机制（PLT-09 / OBS-03）",
       "tone": "amber"
     },
     {
       "id": "r1",
       "kind": "recommend",
-      "label": "三层纵深防御闭环达标",
-      "detail": "静态稳定兜底 + Break-Glass 秒级逃逸 + 生产尺度仿真门禁（AI-24）",
+      "label": "三层纵深防御完整链路达标",
+      "detail": "静态稳定备用保护 + Break-Glass 秒级逃逸 + 生产尺度仿真校验机制（AI-24）",
       "tone": "green"
     }
   ],

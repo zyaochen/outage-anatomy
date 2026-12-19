@@ -65,12 +65,18 @@
   "groups": [
     {
       "label": "生产库强耦合区（无 WAL 归档）",
-      "members": ["db1", "db2"],
+      "members": [
+        "db1",
+        "db2"
+      ],
       "tone": "red"
     },
     {
       "label": "未演练备份区（静默失效）",
-      "members": ["s3", "lvm"],
+      "members": [
+        "s3",
+        "lvm"
+      ],
       "tone": "amber"
     }
   ],

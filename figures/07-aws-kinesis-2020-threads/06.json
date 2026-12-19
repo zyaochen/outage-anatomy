@@ -79,7 +79,7 @@
     {
       "from": "q_dep",
       "to": "act_obs",
-      "label": "是：存在连坐",
+      "label": "是：存在连带受波及",
       "tone": "teal"
     },
     {

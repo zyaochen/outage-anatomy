@@ -46,7 +46,10 @@
     {
       "t1": 0.06,
       "t2": 0.16,
-      "between": ["east", "west"],
+      "between": [
+        "east",
+        "west"
+      ],
       "label": "22:52 断联 43 秒"
     }
   ],

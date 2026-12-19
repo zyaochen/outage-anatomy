@@ -64,7 +64,10 @@
   "groups": [
     {
       "label": "单一解析瓶颈：清空即阻断全区新建连接",
-      "members": ["enactors", "r53"],
+      "members": [
+        "enactors",
+        "r53"
+      ],
       "tone": "red",
       "dashed": true
     }

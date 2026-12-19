@@ -1,10 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="566" viewBox="0 0 1160 566" role="img" aria-label="四道反事实防线的截断层级、工程代价与新失效风险对照" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', -apple-system, BlinkMacSystemFont, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="584" viewBox="0 0 1160 584" role="img" aria-label="四道反事实防线的截断层级、工程代价与新失效风险对照" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', -apple-system, BlinkMacSystemFont, sans-serif">
 <defs>
 <pattern id="dotgrid" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="11" cy="11" r="1.0" fill="#E7E1D3"/></pattern>
 <clipPath id="hc1"><rect x="30.0" y="100.0" width="1100.0" height="36.0" rx="8.0"/></clipPath>
 </defs>
-<rect x="0" y="0" width="1160" height="566" rx="12" fill="#FCFBF7" stroke="#DFD8C8" stroke-width="1.5"/>
-<rect x="10" y="10" width="1140" height="546" rx="8" fill="url(#dotgrid)" opacity="0.7"/>
+<rect x="0" y="0" width="1160" height="584" rx="12" fill="#FCFBF7" stroke="#DFD8C8" stroke-width="1.5"/>
+<rect x="10" y="10" width="1140" height="564" rx="8" fill="url(#dotgrid)" opacity="0.7"/>
 <path d="M 31.0 34.4 Q 346.6 31.9, 662.2 33.8" fill="none" stroke="#FFE66D" stroke-width="13.7" stroke-linecap="round" opacity="0.52"/>
 <text x="34.0" y="38.0" font-family="'HanziPen SC', 'Kaiti SC', 'STKaiti', 'LXGW WenKai', 'Comic Sans MS', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="20" font-weight="700" fill="#2B2D42">四道反事实防线的截断层级、工程代价与新失效风险对照</text>
 <rect x="1014.3" y="18.0" width="111.7" height="26.0" rx="13.0" fill="#EDE9FE" fill-opacity="0.9"/><path d="M 1020.5 18.1 Q 1069.9 17.5, 1119.8 17.9 Q 1126.5 18.3, 1125.4 24.3 Q 1125.6 30.6, 1125.6 37.9 Q 1125.7 44.1, 1119.8 44.3 Q 1069.4 44.2, 1020.8 44.1 Q 1014.2 44.6, 1014.8 38.2 Q 1015.1 32.0, 1014.2 25.0 Q 1014.1 18.1, 1020.3 18.7" fill="none" stroke="#6D28D9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/><path d="M 1020.7 18.5 Q 1070.9 18.1, 1120.4 17.9 Q 1125.6 18.2, 1125.2 25.0 Q 1124.8 31.9, 1125.3 38.2 Q 1125.8 44.2, 1119.0 43.5 Q 1070.2 42.5, 1020.7 44.4 Q 1013.3 43.5, 1014.2 37.5 Q 1014.6 30.3, 1015.0 24.8 Q 1014.8 17.4, 1020.7 18.2" fill="none" stroke="#6D28D9" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>
@@ -31,7 +31,7 @@
 <path d="M 438.6 150.5 C 437.4 171.8, 437.3 194.2, 438.5 216.0" fill="none" stroke="#E5DFD3" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
 <text x="448.3" y="165.0" font-size="12.2" fill="#2B2D42">0 / 40 区域 (0%)</text>
 <path d="M 641.8 150.4 C 641.6 171.8, 642.1 194.2, 641.8 215.8" fill="none" stroke="#E5DFD3" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
-<text x="651.7" y="165.0" font-size="12.2" fill="#2B2D42">维护策略版本契约与兼容矩阵</text>
+<text x="651.7" y="165.0" font-size="12.2" fill="#2B2D42">维护策略版本约定与兼容矩阵</text>
 <path d="M 875.4 149.9 C 875.0 171.8, 874.7 194.2, 876.1 216.4" fill="none" stroke="#E5DFD3" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
 <text x="885.7" y="165.0" font-size="12.2" fill="#2B2D42">过严校验可能在紧急变更时误拒合法</text>
 <text x="885.7" y="183.0" font-size="12.2" fill="#2B2D42">配额更新</text>
@@ -64,21 +64,22 @@
 <path d="M 876.0 340.5 C 874.7 362.8, 874.8 385.2, 876.1 406.6" fill="none" stroke="#E5DFD3" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
 <text x="885.7" y="356.0" font-size="12.2" fill="#2B2D42">抖动上限过大时，正常小规模重启恢</text>
 <text x="885.7" y="374.0" font-size="12.2" fill="#2B2D42">复变慢</text>
-<rect x="30.0" y="421.0" width="1100.0" height="78.0" rx="8.0" fill="#FBF8F1" fill-opacity="0.9"/><path d="M 38.3 421.6 Q 580.2 420.3, 1122.0 420.4 Q 1130.6 420.4, 1130.0 429.5 Q 1130.0 460.1, 1130.0 491.1 Q 1130.3 498.5, 1121.8 499.6 Q 580.3 499.5, 38.3 498.5 Q 30.7 498.8, 29.6 490.7 Q 29.2 460.1, 30.2 428.5 Q 29.3 420.7, 37.9 420.7" fill="none" stroke="#CFC7B6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/><path d="M 38.0 420.3 Q 580.1 420.9, 1121.3 420.4 Q 1129.5 421.2, 1129.5 429.3 Q 1130.2 458.8, 1130.4 490.7 Q 1130.1 499.4, 1121.9 499.3 Q 580.3 500.1, 38.2 499.8 Q 29.1 498.3, 29.1 490.8 Q 30.2 461.4, 29.7 428.1 Q 30.6 420.9, 38.8 420.4" fill="none" stroke="#CFC7B6" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>
-<rect x="32.0" y="423.0" width="6" height="74.0" rx="3" fill="#6D28D9" opacity="0.82"/>
-<text x="46.0" y="442.0" font-family="'HanziPen SC', 'Kaiti SC', 'STKaiti', 'LXGW WenKai', 'Comic Sans MS', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="13.5" font-weight="700" fill="#4C1D95">跨云双活重叠 + 边缘兜底</text>
-<text x="46.0" y="461.0" font-size="11" fill="#5C6378">M&gt;=2 迁完再退旧 + 读旧缓存</text>
-<rect x="46.0" y="466.0" width="51.3" height="18" rx="9" fill="#EDE9FE" stroke="#6D28D9" stroke-width="1"/><text x="71.6" y="478.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#4C1D95">跨云面</text>
-<path d="M 244.8 426.6 C 244.3 448.8, 245.5 471.2, 245.0 492.6" fill="none" stroke="#E5DFD3" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<rect x="30.0" y="421.0" width="1100.0" height="97.0" rx="8.0" fill="#FBF8F1" fill-opacity="0.9"/><path d="M 38.3 421.6 Q 580.2 420.3, 1122.0 420.4 Q 1130.6 420.4, 1130.0 429.5 Q 1130.0 469.6, 1130.0 510.1 Q 1130.3 517.5, 1121.8 518.6 Q 580.3 518.5, 38.3 517.5 Q 30.7 517.8, 29.6 509.7 Q 29.2 469.6, 30.2 428.5 Q 29.3 420.7, 37.9 420.7" fill="none" stroke="#CFC7B6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/><path d="M 38.0 420.3 Q 580.1 420.9, 1121.3 420.4 Q 1129.5 421.2, 1129.5 429.3 Q 1130.2 468.3, 1130.4 509.7 Q 1130.1 518.4, 1121.9 518.3 Q 580.3 519.1, 38.2 518.8 Q 29.1 517.3, 29.1 509.8 Q 30.2 470.9, 29.7 428.1 Q 30.6 420.9, 38.8 420.4" fill="none" stroke="#CFC7B6" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>
+<rect x="32.0" y="423.0" width="6" height="93.0" rx="3" fill="#6D28D9" opacity="0.82"/>
+<text x="46.0" y="442.0" font-family="'HanziPen SC', 'Kaiti SC', 'STKaiti', 'LXGW WenKai', 'Comic Sans MS', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="13.5" font-weight="700" fill="#4C1D95">跨云双活重叠 + 边缘备用</text>
+<text x="46.0" y="461.0" font-family="'HanziPen SC', 'Kaiti SC', 'STKaiti', 'LXGW WenKai', 'Comic Sans MS', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="13.5" font-weight="700" fill="#4C1D95">保护</text>
+<text x="46.0" y="480.0" font-size="11" fill="#5C6378">M&gt;=2 迁完再退旧 + 读旧缓存</text>
+<rect x="46.0" y="485.0" width="51.3" height="18" rx="9" fill="#EDE9FE" stroke="#6D28D9" stroke-width="1"/><text x="71.6" y="497.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#4C1D95">跨云面</text>
+<path d="M 244.8 426.6 C 244.3 455.1, 245.5 483.9, 245.0 511.6" fill="none" stroke="#E5DFD3" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
 <text x="255.0" y="442.0" font-size="12.2" fill="#2B2D42">下游迁移期与故障窗</text>
-<path d="M 438.5 427.5 C 439.1 448.8, 438.2 471.2, 438.2 492.8" fill="none" stroke="#E5DFD3" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<path d="M 438.5 427.5 C 439.1 455.1, 438.2 483.9, 438.2 511.8" fill="none" stroke="#E5DFD3" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
 <text x="448.3" y="442.0" font-size="12.2" fill="#2B2D42">KV 失败 90.22% -&gt; 1.23%</text>
-<path d="M 642.0 427.0 C 641.7 448.8, 642.2 471.2, 642.2 492.7" fill="none" stroke="#E5DFD3" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<path d="M 642.0 427.0 C 641.7 455.1, 642.2 483.9, 642.2 511.7" fill="none" stroke="#E5DFD3" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
 <text x="651.7" y="442.0" font-size="12.2" fill="#2B2D42">过渡期双写存储与跨云同步成本翻</text>
 <text x="651.7" y="460.0" font-size="12.2" fill="#2B2D42">倍</text>
-<path d="M 876.1 427.1 C 875.8 448.8, 875.9 471.2, 875.7 492.6" fill="none" stroke="#E5DFD3" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<path d="M 876.1 427.1 C 875.9 455.1, 875.9 483.9, 875.7 511.6" fill="none" stroke="#E5DFD3" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
 <text x="885.7" y="442.0" font-size="12.2" fill="#2B2D42">双写期间需治理跨云一致性冲突与数</text>
 <text x="885.7" y="460.0" font-size="12.2" fill="#2B2D42">据驻留边界</text>
-<rect x="34.0" y="511.0" width="1092.0" height="34.5" rx="8.0" fill="#F7F3E8" fill-opacity="0.9"/><path d="M 41.7 511.2 Q 580.8 510.5, 1118.1 510.5 Q 1126.5 510.6, 1125.4 518.7 Q 1126.5 527.1, 1125.4 537.1 Q 1126.6 545.7, 1117.4 546.2 Q 580.7 544.9, 42.6 545.4 Q 34.4 545.0, 33.8 537.5 Q 33.3 529.4, 34.0 518.7 Q 33.9 511.7, 42.7 510.8" fill="none" stroke="#C7BEAA" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/><path d="M 41.6 511.3 Q 581.6 509.5, 1117.9 510.5 Q 1125.5 511.6, 1125.4 519.6 Q 1124.9 527.8, 1125.5 537.1 Q 1125.7 544.9, 1118.3 545.0 Q 580.8 546.8, 42.3 546.0 Q 34.3 546.0, 33.3 538.3 Q 35.6 529.8, 33.6 518.6 Q 33.4 511.3, 42.2 510.6" fill="none" stroke="#C7BEAA" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>
-<text x="46.0" y="531.0" font-size="12.5" fill="#5C6378">注：量化对比口径来自 spec/calc/10.py 模型 1-3（40 区域与 1.23% 故障率为示意参数下的模型结果）。</text>
+<rect x="34.0" y="530.0" width="1092.0" height="34.5" rx="8.0" fill="#F7F3E8" fill-opacity="0.9"/><path d="M 41.7 530.2 Q 580.8 529.5, 1118.1 529.5 Q 1126.5 529.6, 1125.4 537.7 Q 1126.5 546.1, 1125.4 556.1 Q 1126.6 564.7, 1117.4 565.2 Q 580.7 563.9, 42.6 564.4 Q 34.4 564.0, 33.8 556.5 Q 33.3 548.4, 34.0 537.7 Q 33.9 530.7, 42.7 529.8" fill="none" stroke="#C7BEAA" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/><path d="M 41.6 530.3 Q 581.6 528.5, 1117.9 529.5 Q 1125.5 530.6, 1125.4 538.6 Q 1124.9 546.8, 1125.5 556.1 Q 1125.7 563.9, 1118.3 564.0 Q 580.8 565.8, 42.3 565.0 Q 34.3 565.0, 33.3 557.3 Q 35.6 548.8, 33.6 537.6 Q 33.4 530.3, 42.2 529.6" fill="none" stroke="#C7BEAA" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>
+<text x="46.0" y="550.0" font-size="12.5" fill="#5C6378">注：量化对比口径来自 calc/10.py 模型 1-3（40 区域与 1.23% 故障率为示意参数下的模型结果）。</text>
 </svg>

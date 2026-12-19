@@ -25,7 +25,7 @@
 <rect x="32.0" y="146.0" width="6" height="89.0" rx="3" fill="#15803D" opacity="0.82"/>
 <text x="46.0" y="165.0" font-family="'HanziPen SC', 'Kaiti SC', 'STKaiti', 'LXGW WenKai', 'Comic Sans MS', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="13.5" font-weight="700" fill="#14532D">T-180d 建区评审</text>
 <text x="46.0" y="184.0" font-size="11" fill="#5C6378">Spanner 副本绑定物理建筑 ID 反亲和</text>
-<text x="46.0" y="199.0" font-size="11" fill="#5C6378">门禁</text>
+<text x="46.0" y="199.0" font-size="11" fill="#5C6378">校验机制</text>
 <rect x="46.0" y="204.0" width="51.3" height="18" rx="9" fill="#DCFCE7" stroke="#15803D" stroke-width="1"/><text x="71.6" y="216.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#14532D">最根治</text>
 <path d="M 280.3 150.0 C 280.4 176.7, 279.7 204.3, 280.0 231.0" fill="none" stroke="#E5DFD3" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
 <text x="290.0" y="165.0" font-size="12.2" fill="#2B2D42">设施 → 区域控制面（第</text>
@@ -95,5 +95,5 @@
 <text x="913.9" y="468.0" font-size="12.2" fill="#2B2D42">误触发摘区开关可能把健康区域</text>
 <text x="913.9" y="486.0" font-size="12.2" fill="#2B2D42">藏掉，须双人复核</text>
 <rect x="34.0" y="552.0" width="1092.0" height="34.5" rx="8.0" fill="#F7F3E8" fill-opacity="0.9"/><path d="M 41.5 551.6 Q 579.1 552.7, 1117.6 551.9 Q 1125.7 552.3, 1125.3 559.5 Q 1126.1 570.3, 1125.9 579.1 Q 1126.3 587.1, 1117.7 586.8 Q 579.2 585.8, 41.8 586.4 Q 34.5 586.0, 33.9 578.5 Q 34.0 569.5, 33.7 560.3 Q 33.5 551.6, 41.6 551.8" fill="none" stroke="#C7BEAA" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/><path d="M 42.4 551.1 Q 581.7 550.7, 1118.9 551.8 Q 1125.8 552.8, 1126.8 559.6 Q 1127.2 570.4, 1126.1 578.9 Q 1125.8 586.7, 1118.8 585.8 Q 580.1 585.1, 42.3 587.4 Q 33.8 585.9, 33.5 578.0 Q 33.8 568.5, 34.4 560.9 Q 33.1 552.0, 42.2 551.8" fill="none" stroke="#C7BEAA" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>
-<text x="46.0" y="572.0" font-size="12.5" fill="#5C6378">注：对比结论基于 PM-17 官方事件链与 spec/calc/17.py 定量模型；多道防线需纵深叠加而非互斥替代。</text>
+<text x="46.0" y="572.0" font-size="12.5" fill="#5C6378">注：对比结论基于 PM-17 官方事件链与 calc/17.py 定量模型；多道防线需纵深叠加而非互斥替代。</text>
 </svg>

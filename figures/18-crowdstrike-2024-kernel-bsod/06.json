@@ -29,7 +29,7 @@
     {
       "id": "anti1",
       "kind": "antipattern",
-      "label": "高危反模式：无护栏 Ring 0 直推",
+      "label": "高危反模式：无保护机制 Ring 0 直推",
       "detail": "对应 PM-18 事发态，一次越界即全局自锁",
       "tone": "red"
     },
@@ -93,5 +93,5 @@
       "tone": "green"
     }
   ],
-  "note": "呼应 SRE 正传 SEC-12（eBPF 安全校验）、SYS-09（内核补丁与崩溃恢复）、CTL-13（配置毒丸）与 CTL-14（渐进交付）。"
+  "note": "呼应 SRE 正传 SEC-12（eBPF 安全校验）、SYS-09（内核补丁与崩溃恢复）、CTL-13（异常配置）与 CTL-14（渐进交付）。"
 }

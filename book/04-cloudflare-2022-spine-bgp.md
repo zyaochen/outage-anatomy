@@ -4,7 +4,7 @@
 
 ## 核心结论
 
-这起事故是「高可用架构升级反成高密度故障放大器」的典型样本。横向穿过控制面、网络层、边缘数据面与应急平台四层，五条核心判断值得沉淀进变更门禁基线：
+这起事故是「高可用架构升级反成高密度故障放大器」的典型样本。横向穿过控制面、网络层、边缘数据面与应急平台四层，五条核心判断值得沉淀进变更校验基线：
 
 - **直接触发源是一次仅增补元数据标签的 BGP 变更，致命根因是命令式路由策略的隐蔽项序重排**：Cloudflare 工程师为给站点本地（site-local）前缀附加 `STATIC-ROUTE`、`SITE-LOCAL-ROUTE` 及机房/区域信息社区 [[1]](https://blog.cloudflare.com/cloudflare-outage-on-june-21-2022/) [[11]](https://datatracker.ietf.org/doc/html/rfc1997)，在 MCP Clos Spine 路由器的 `AGGREGATES-OUT` 策略中触发重排，将 `4-ADV-SITE-LOCALS` 与 `6-ADV-SITE-LOCALS` 从顶部移至显式拒绝项 `term REJECT-THE-REST { then reject; }` 下方 [[1]](https://blog.cloudflare.com/cloudflare-outage-on-june-21-2022/)。顺序求值的路由器引擎随即把两条宣告规则变成永不执行的死代码。
 - **「按机房数量分波」在帕累托流量分布与新旧架构双轨并存下制造了彻底的灰度盲区**：发布从 03:56 UTC 推进到 06:17 UTC（至 06:27 UTC 触发 MCP 末波前连续 2 h 31 min 零报错），只因先期波次全部命中旧架构站点（其独立出口策略未受重排影响） [[1]](https://blog.cloudflare.com/cloudflare-outage-on-june-21-2022/)。直到 06:27 UTC 末波，变更才首次触达 MCP 架构并一次性齐推全部 19 座枢纽——它们仅占网络站点数约 4%，却承载全球 50% HTTP 请求（Kentik NetFlow 实测总流量下跌 52%） [[1]](https://blog.cloudflare.com/cloudflare-outage-on-june-21-2022/) [[2]](https://www.kentik.com/analysis/cloudflare-suffers-30-minute-outage/)，单站平均流量密度是其余站点的精确 24.0 倍。
@@ -46,13 +46,13 @@ Cloudflare 的边缘数据中心长期运行在「入向 Anycast、出向单播�
 
 ### 1.2 潜伏脆弱点一：新旧双轨架构共享按站点计数的灰度模板
 
-事发时 Cloudflare 正处于架构迁徙半程：约 96% 的站点仍运行旧架构，只有 19 座核心枢纽启用了 MCP [[1]](https://blog.cloudflare.com/cloudflare-outage-on-june-21-2022/)。两套架构在路由器 BGP 策略结构上截然分叉：旧架构按外部对等体拆分独立策略（如 `4-COGENT-TRANSIT-OUT`、`4-PUBLIC-PEER-ANYCAST-OUT`、`6-COGENT-TRANSIT-OUT`、`6-PUBLIC-PEER-ANYCAST-OUT`），在各自的 `term ADV-SITELOCAL` 内增补社区标签；而 19 座 MCP 在 Spine 路由器上运行集中聚合策略 `AGGREGATES-OUT`，将客户 Anycast 前缀、DNS、Traffic Predictor、兜底拒绝项 `REJECT-THE-REST` 以及 IPv4/IPv6 site-local 全部写进同一张顺序求值表 [[1]](https://blog.cloudflare.com/cloudflare-outage-on-june-21-2022/)。
+事发时 Cloudflare 正处于架构迁徙半程：约 96% 的站点仍运行旧架构，只有 19 座核心枢纽启用了 MCP [[1]](https://blog.cloudflare.com/cloudflare-outage-on-june-21-2022/)。两套架构在路由器 BGP 策略结构上截然分叉：旧架构按外部对等体拆分独立策略（如 `4-COGENT-TRANSIT-OUT`、`4-PUBLIC-PEER-ANYCAST-OUT`、`6-COGENT-TRANSIT-OUT`、`6-PUBLIC-PEER-ANYCAST-OUT`），在各自的 `term ADV-SITELOCAL` 内增补社区标签；而 19 座 MCP 在 Spine 路由器上运行集中聚合策略 `AGGREGATES-OUT`，将客户 Anycast 前缀、DNS、Traffic Predictor、备用保护拒绝项 `REJECT-THE-REST` 以及 IPv4/IPv6 site-local 全部写进同一张顺序求值表 [[1]](https://blog.cloudflare.com/cloudflare-outage-on-june-21-2022/)。
 
 依 Google SRE Workbook 第 16 章的金丝雀代表性原则，只要生产存在异构代码或配置路径，早期灰度就必须同时覆盖每个架构族群 [[18]](https://sre.google/workbook/canarying-releases/)。可 Cloudflare 当时的分波策略（Stagger Policy）将全部 19 座 MCP 统一排在最后一步 [[1]](https://blog.cloudflare.com/cloudflare-outage-on-june-21-2022/)。更危险的是重尾流量分布：这 19 座 MCP 仅占站点数的 4%，却承载 50% 的全球 HTTP 请求 [[1]](https://blog.cloudflare.com/cloudflare-outage-on-june-21-2022/)。前 96% 机房零报错的灰度进度条，在 06:27 UTC 之前对 `AGGREGATES-OUT` 的真实覆盖率其实是 0%，一旦跨入末波，爆炸半径直接从 0% 垂直跳升至 50% [[19]](https://builder.aws.com/content/3ErTKQOTKc5NIw031UePBPxTQ6I/automating-safe-hands-off-deployments)。
 
 ### 1.3 潜伏脆弱点二：顺序敏感的命令式路由策略与 `!` 文本 Diff 评审失明
 
-在遵循 RFC 4271 与 RFC 8212 显式策略规范的 Junos 路由器上 [[10]](https://datatracker.ietf.org/doc/html/rfc4271) [[14]](https://datatracker.ietf.org/doc/html/rfc8212)，一条 `policy-statement` 内的各个 `term` 严格按物理先后顺序自上而下求值；一旦路由命中终结动作 `accept` 或 `reject`，后续所有项即刻被跳过。`AGGREGATES-OUT` 尾部设置了一条无条件匹配的兜底拒绝规则 `term REJECT-THE-REST { then reject; }`，平时用于防范路由泄露（RFC 7454 [[15]](https://datatracker.ietf.org/doc/html/rfc7454)），可只要配置生成或合并逻辑将放行项重排到它之后，安全卫士就会瞬间变成路由绞肉机 [[1]](https://blog.cloudflare.com/cloudflare-outage-on-june-21-2022/)。
+在遵循 RFC 4271 与 RFC 8212 显式策略规范的 Junos 路由器上 [[10]](https://datatracker.ietf.org/doc/html/rfc4271) [[14]](https://datatracker.ietf.org/doc/html/rfc8212)，一条 `policy-statement` 内的各个 `term` 严格按物理先后顺序自上而下求值；一旦路由命中终结动作 `accept` 或 `reject`，后续所有项即刻被跳过。`AGGREGATES-OUT` 尾部设置了一条无条件匹配的备用保护拒绝规则 `term REJECT-THE-REST { then reject; }`，平时用于防范路由泄露（RFC 7454 [[15]](https://datatracker.ietf.org/doc/html/rfc7454)），可只要配置生成或合并逻辑将放行项重排到它之后，安全卫士就会瞬间变成路由绞肉机 [[1]](https://blog.cloudflare.com/cloudflare-outage-on-june-21-2022/)。
 
 更隐蔽的是 Junos `show | compare` 的文本呈现方式：增删属性行有醒目的 `+` 与 `-`，而仅仅重排折叠块顺序时只在行首标注单字符 `!` [[1]](https://blog.cloudflare.com/cloudflare-outage-on-june-21-2022/)。此次变更在上线前提交了完整 Change Request 工单、跑过 dry-run 并经多名工程师同行评审，但人眼自然被下方 `+ community add ...` 吸引，集体忽略了上方三行 `!` 背后潜藏的语义反转 [[1]](https://blog.cloudflare.com/cloudflare-outage-on-june-21-2022/)。缺乏 Batfish 这类静态控制面/数据面语义仿真工具校验变更前后宣告前缀集差集，等于用肉眼替编译器做可达性证明 [[17]](https://www.usenix.org/conference/nsdi15/technical-sessions/presentation/fogel)。
 
@@ -96,22 +96,22 @@ Juniper Junos OS 原生提供 `commit confirmed [minutes]`（默认 10 分钟，
 
 | UTC 时刻 | 相对 T0 | 一手来源 | 发生层 | 核心事件与遥测证据 |
 |---|---|---|---|---|
-| `03:56` | `T-151m` | Cloudflare 官方复盘 | Control / Network | 变更推送至首座旧架构站点，仅加社区标签，零异常 |
-| `06:17` | `T-10m` | Cloudflare 官方复盘 | Control / Network | 推至最繁忙的非 MCP 旧机房，仍全绿，未触及 MCP |
-| `06:27` | `T+0m` | Cloudflare 官方复盘 | Network / Edge | 末波齐推 19 座 MCP Spine，`AGGREGATES-OUT` 撤回全部 site-local |
-| `06:29` | `T+2m` | Kentik 独立遥测 | Edge / 公网遥测 | NetFlow 实测总流量骤降 52%，日本 PoP 接近归零 |
-| `06:32` | `T+5m` | Cloudflare 官方复盘 | Platform / Ops | 升级内部重大事故；直连断开迫使启用备用带外流程 |
-| `06:51` | `T+24m` | Cloudflare 官方复盘 | Network / Ops | 经备用路径在首台路由器试改，验证策略顺序根因 |
-| `06:58` | `T+31m` | Cloudflare 官方复盘 | Network / Edge | 根因确认并理解，启动 19 座 MCP 全量回滚 |
-| `07:01` | `T+34m` | Kentik 独立遥测 | Edge / 公网遥测 | 聚合 NetFlow 流量开始止跌回升 |
-| `07:42` | `T+75m` | Cloudflare 官方复盘 | Platform / Network | 克服多人并发覆盖拉锯后，19 座 MCP 全数收敛稳定 |
-| `08:00` | `T+93m` | Cloudflare 官方复盘 | Ops | 观察 18 min 无复发，事故关闭 |
+| 03:56 | `T-151m` | Cloudflare 官方复盘 | Control / Network | 变更推送至首座旧架构站点，仅加社区标签，零异常 |
+| 06:17 | `T-10m` | Cloudflare 官方复盘 | Control / Network | 推至最繁忙的非 MCP 旧机房，仍全绿，未触及 MCP |
+| 06:27 | `T+0m` | Cloudflare 官方复盘 | Network / Edge | 末波齐推 19 座 MCP Spine，`AGGREGATES-OUT` 撤回全部 site-local |
+| 06:29 | `T+2m` | Kentik 独立遥测 | Edge / 公网遥测 | NetFlow 实测总流量骤降 52%，日本 PoP 接近归零 |
+| 06:32 | `T+5m` | Cloudflare 官方复盘 | Platform / Ops | 升级内部重大事故；直连断开迫使启用备用带外流程 |
+| 06:51 | `T+24m` | Cloudflare 官方复盘 | Network / Ops | 经备用路径在首台路由器试改，验证策略顺序根因 |
+| 06:58 | `T+31m` | Cloudflare 官方复盘 | Network / Edge | 根因确认并理解，启动 19 座 MCP 全量回滚 |
+| 07:01 | `T+34m` | Kentik 独立遥测 | Edge / 公网遥测 | 聚合 NetFlow 流量开始止跌回升 |
+| 07:42 | `T+75m` | Cloudflare 官方复盘 | Platform / Network | 克服多人并发覆盖拉锯后，19 座 MCP 全数收敛稳定 |
+| 08:00 | `T+93m` | Cloudflare 官方复盘 | Ops | 观察 18 min 无复发，事故关闭 |
 
 ---
 
 ## 第 3 章 · 跨层级联放大与止血受阻机理
 
-一个本意只在 4 行信息标签上的小改动，之所以能先后穿透评审、灰度、负载均衡与多人抢修，源于四套跨越不同基础设施层的放大器接力叠加。本章全部定量推演均由配套脚本 `spec/calc/04.py`（纯 Python 3 标准库）实跑验证，一手锚定值与示意输入均逐项标明。
+一个本意只在 4 行信息标签上的小改动，之所以能先后穿透评审、灰度、负载均衡与多人抢修，源于四套跨越不同基础设施层的放大器接力叠加。本章全部定量推演均由配套脚本 `calc/04.py`（纯 Python 3 标准库）实跑验证，一手锚定值与示意输入均逐项标明。
 
 ### 3.1 机理一：Junos 策略顺序截断与「半撤回」Anycast 黑洞
 
@@ -168,42 +168,42 @@ community delete NO-EXPORT { ... }
 
 $$R_{\mathrm{density}} = \frac{p_{\mathrm{traffic}} / p_{\mathrm{site}}}{(1 - p_{\mathrm{traffic}}) / (1 - p_{\mathrm{site}})} = \frac{0.50 / 0.04}{0.50 / 0.96} = 24.0$$
 
-经 `spec/calc/04.py` 模型 1 核算，平均每座 MCP 承载 `2.632%` 全球 HTTP 请求，而每座旧机房均值仅 `0.110%`，前者是后者的精确 24.0 倍。若进一步以离散 Zipf 秩分布 $`w_k \propto k^{-s}`$（$`k = 1, \dots, 475`$，示意拟合）刻画枢纽间重尾梯度，并标定前 19 名之和精确等于 `50.0%`，解得幂律指数 $`s = 0.9686`$、基尼系数 `0.683`：
+经 `calc/04.py` 模型 1 核算，平均每座 MCP 承载 2.632% 全球 HTTP 请求，而每座旧机房均值仅 0.110%，前者是后者的精确 24.0 倍。若进一步以离散 Zipf 秩分布 $`w_k \propto k^{-s}`$（$`k = 1, \dots, 475`$，示意拟合）刻画枢纽间重尾梯度，并标定前 19 名之和精确等于 50.0%，解得幂律指数 $`s = 0.9686`$、基尼系数 0.683：
 
 | 帕累托流量浓度指标（模型 1，`calc/04.py` 实跑） | 数值 | 口径说明 |
 |---|---|---|
-| MCP 均值单站全球占比（19 座均摊） | `2.632%` | 一手比例直接推导（`50% / 19`） |
-| 非 MCP 均值单站全球占比（456 座均摊） | `0.110%` | 示意等效总数 `475` 下推导 |
-| MCP vs 非 MCP 平均流量密度倍比 | `24.0x` | 精确解析值（`0.96 / 0.04`） |
+| MCP 均值单站全球占比（19 座均摊） | 2.632% | 一手比例直接推导（`50% / 19`） |
+| 非 MCP 均值单站全球占比（456 座均摊） | 0.110% | 示意等效总数 475 下推导 |
+| MCP vs 非 MCP 平均流量密度倍比 | 24.0x | 精确解析值（`0.96 / 0.04`） |
 | 标定 Zipf 指数 $`s`$ / 基尼系数 $`G`$ | `s = 0.9686` / `G = 0.683` | 示意拟合（Top-19 合计精确 50.0%） |
-| Top-1 / Top-5 MCP 全球占比 | `13.56%` / `31.55%` | 示意拟合值 |
-| 最小 MCP（Rank-19）全球占比 | `0.78%` | 示意拟合值（理想首波金丝雀） |
-| 中位旧架构站点（Rank-247）占比与头部倍比 | `0.065%`（Top-1 为其 `208.5x`） | 示意拟合值 |
+| Top-1 / Top-5 MCP 全球占比 | 13.56% / 31.55% | 示意拟合值 |
+| 最小 MCP（Rank-19）全球占比 | 0.78% | 示意拟合值（理想首波金丝雀） |
+| 中位旧架构站点（Rank-247）占比与头部倍比 | 0.065%（Top-1 为其 208.5x） | 示意拟合值 |
 
 在此之上叠加的是 MCP 内部 Multimog 失能引发的二级过载。官方复盘披露，site-local 撤回令 Multimog 无法在 MCP 服务器间转发请求，导致小型计算集群收到与最大集群等量的流量而过载 [[1]](https://blog.cloudflare.com/cloudflare-outage-on-june-21-2022/) [[3]](https://blog.cloudflare.com/unimog-cloudflares-edge-load-balancer/)。设一座 MCP 内有 $`M = 4`$ 个异构集群（示意容量配比 `[40%, 30%, 15%, 15%]`），平均负载为 $`\bar{U}`$。正常时 Multimog 按算力动态均衡，4 个集群利用率均等于 $`\bar{U}`$；Multimog 失效后流量按 $`1/M`$ 均摊，第 $`i`$ 个集群利用率变为 $`U_i^{\text{unbalanced}} = (\bar{U} / M) / c_i`$：
 
-- **常态 65.0% 均载（示意）**：最大集群（40% 容量）跌至 `40.62%`，次大集群（30%）降至 `54.17%`，而两座小型集群（各 15%）骤升至 `108.33%`，双双突破 100% 饱和红线，排队发散并触发丢包。
-- **高峰 80.0% 均载（示意）**：最大集群仅用到 `50.00%`，两座小型集群冲上 `133.33%`，连本无需回源的边缘缓存命中请求也在小集群窒息中一并失效。
+- **常态 65.0% 均载（示意）**：最大集群（40% 容量）跌至 40.62%，次大集群（30%）降至 54.17%，而两座小型集群（各 15%）骤升至 108.33%，双双突破 100% 饱和红线，排队发散并触发丢包。
+- **高峰 80.0% 均载（示意）**：最大集群仅用到 50.00%，两座小型集群冲上 133.33%，连本无需回源的边缘缓存命中请求也在小集群窒息中一并失效。
 
 ### 3.3 机理三：按机房数分波 vs 架构分层流量波次的风险暴露对比
 
-为了定量拆解灰度盲区，`spec/calc/04.py` 模型 2 对比了三种分波编排面对「仅影响 MCP Clos Spine 的缺陷」时的风险暴露：
+为了定量拆解灰度盲区，`calc/04.py` 模型 2 对比了三种分波编排面对「仅影响 MCP Clos Spine 的缺陷」时的风险暴露：
 
-- **策略 A（实际路径——旧架构先行、MCP 末波齐发）**：前 2 h 31 min 覆盖 0 座 MCP，末波一次性击中 19 座，首击半径 `50.0%`。按一手窗口（31 min 全量 50% 受损 + 44 min 颠簸回滚按线性均值 0.5 保守折算），累计等效全球流量分钟损失估算为 `26.50`（1.0 代表全球 100% HTTP 流量中断 1 min）。
+- **策略 A（实际路径——旧架构先行、MCP 末波齐发）**：前 2 h 31 min 覆盖 0 座 MCP，末波一次性击中 19 座，首击半径 50.0%。按一手窗口（31 min 全量 50% 受损 + 44 min 颠簸回滚按线性均值 0.5 保守折算），累计等效全球流量分钟损失估算为 26.50（1.0 代表全球 100% HTTP 流量中断 1 min）。
 - **策略 B（无分层随机按站点比例分波：1% → 5% → 20% → 100%，示意）**：在 456 座旧机房与 19 座 MCP 混抽时，超几何分布给出首波 1%（5 站）零命中 MCP 的概率高达：
 
 $$P(\text{Wave 1 零 MCP}) = \frac{\binom{456}{5}}{\binom{475}{5}} = 81.47\%$$
 
-即便扩至累计 5%（24 站），仍有 `36.61%` 的概率漏过全部 19 座 MCP，把缺陷放进 20% 波次（期望同时击中 `3.80` 座 MCP，单波暴露 `10.0%` 全球流量）。可见在 4% 节点承载 50% 流量的重尾拓扑下，随机按站点比例抽样同样存在显著盲区。
+即便扩至累计 5%（24 站），仍有 36.61% 的概率漏过全部 19 座 MCP，把缺陷放进 20% 波次（期望同时击中 3.80 座 MCP，单波暴露 10.0% 全球流量）。可见在 4% 节点承载 50% 流量的重尾拓扑下，随机按站点比例抽样同样存在显著盲区。
 
-- **策略 C（架构分层 × 流量权重波次，示意）**：按配置模板将全网划为 Legacy 与 MCP 两个互斥族群，强制 Wave 1 覆盖最小 1 座 MCP（Rank-19，示意占比 `0.78%`；即便按 19 座均值计也仅 `2.63%`）加 1 座旧站，后续按 2 站（`1.70%`）→ 6 站（`6.64%`）→ 5 站（`9.33%`）→ Top-5（`31.55%`）递增推进 [[18]](https://sre.google/workbook/canarying-releases/) [[19]](https://builder.aws.com/content/3ErTKQOTKc5NIw031UePBPxTQ6I/automating-safe-hands-off-deployments)。
+- **策略 C（架构分层 × 流量权重波次，示意）**：按配置模板将全网划为 Legacy 与 MCP 两个互斥族群，强制 Wave 1 覆盖最小 1 座 MCP（Rank-19，示意占比 0.78%；即便按 19 座均值计也仅 2.63%）加 1 座旧站，后续按 2 站（1.70%）→ 6 站（6.64%）→ 5 站（9.33%）→ Top-5（31.55%）递增推进 [[18]](https://sre.google/workbook/canarying-releases/) [[19]](https://builder.aws.com/content/3ErTKQOTKc5NIw031UePBPxTQ6I/automating-safe-hands-off-deployments)。
 
 | 分波策略对比（模型 2，`calc/04.py` 实跑） | 首击 MCP 数 | 首击流量半径 | 相对策略 A 缩减 | 预计流量分钟损失 |
 |---|---|---|---|---|
-| 策略 A：实际路径（MCP 末波齐发） | `19` 座 | `50.00%` | `1.0x`（基线） | `26.50`（75 min） |
-| 策略 B：无分层随机按站点比例（1% / 5% / 20%） | 1% 波 81.47% 漏检；20% 波期望 `3.80` 座 | `10.00%`（20% 波期望） | `5.0x`（36.6% 穿透 5% 波） | 取决于回滚耗时 |
-| 策略 C1：架构分层 + 最小 MCP 首波 + 10 min 人工回滚 | `1` 座 | `0.78%`（均值 `2.63%`） | `63.89x`（均值 `19.0x`） | `0.078`（降 `339x`） |
-| 策略 C2：架构分层 + 最小 MCP 首波 + 5 min 自动回滚 | `1` 座 | `0.78%`（均值 `2.63%`） | `63.89x`（均值 `19.0x`） | `0.0391`（降 `677.2x`） |
+| 策略 A：实际路径（MCP 末波齐发） | 19 座 | 50.00% | 1.0x（基线） | 26.50（75 min） |
+| 策略 B：无分层随机按站点比例（1% / 5% / 20%） | 1% 波 81.47% 漏检；20% 波期望 3.80 座 | 10.00%（20% 波期望） | 5.0x（36.6% 穿透 5% 波） | 取决于回滚耗时 |
+| 策略 C1：架构分层 + 最小 MCP 首波 + 10 min 人工回滚 | 1 座 | 0.78%（均值 2.63%） | 63.89x（均值 19.0x） | 0.078（降 339x） |
+| 策略 C2：架构分层 + 最小 MCP 首波 + 5 min 自动回滚 | 1 座 | 0.78%（均值 2.63%） | 63.89x（均值 19.0x） | 0.0391（降 677.2x） |
 
 当新架构只占 4% 站点却承载半数流量时，将最小 1 座新架构站点前置进 Wave 1 即可把首击半径压缩 19 倍至 64 倍；再叠加 5 min `commit confirmed`，全局流量分钟损失更骤降 677.2 倍。
 
@@ -211,7 +211,7 @@ $$P(\text{Wave 1 零 MCP}) = \frac{\binom{456}{5}}{\binom{475}{5}} = 81.47\%$$
 
 06:58 UTC 根因已明并启动全量回滚，为何 19 座机房仍耗时 44 min 才彻底收敛至 07:42 UTC？官方复盘点明原因：多名工程师并行手工回滚时互相覆盖，「把之前的回滚又回滚了回去」，导致故障零星复发 [[1]](https://blog.cloudflare.com/cloudflare-outage-on-june-21-2022/)。其底层动力学来自三项共振：主直连断开迫走带外造成全局状态视野滞后；缺少 `configure exclusive` 排他锁与分片派单；相对回滚命令（如 Junos `rollback 1`）具有非幂等翻转特性——对已修复路由器再次执行 `rollback 1` 会把它翻回故障配置。
 
-`spec/calc/04.py` 模型 3 用精确一维生灭吸收马尔可夫链（状态 $`b \in \{0, 1, \dots, 19\}`$ 为当前故障站点数，$`b = 0`$ 为吸收态）刻画该过程。设 $`k = 4`$ 名工程师并行通过带外操作，每人干净修复 1 站耗时 `2.0 min`（示意，即全队平均 `0.5 min` 完成 1 次站点提交）；设已修复站点因视野滞后被误选触发非幂等翻转的相对混淆权重为 $`w \ge 0`$（故障站点权重为 `1.0`），则在状态 $`b`$（$`1 \le b \le 19`$）下：
+`calc/04.py` 模型 3 用精确一维生灭吸收马尔可夫链（状态 $`b \in \{0, 1, \dots, 19\}`$ 为当前故障站点数，$`b = 0`$ 为吸收态）刻画该过程。设 $`k = 4`$ 名工程师并行通过带外操作，每人干净修复 1 站耗时 2.0 min（示意，即全队平均 0.5 min 完成 1 次站点提交）；设已修复站点因视野滞后被误选触发非幂等翻转的相对混淆权重为 $`w \ge 0`$（故障站点权重为 1.0），则在状态 $`b`$（$`1 \le b \le 19`$）下：
 
 $$p_{\mathrm{down}}(b) = \frac{b}{b + w(N - b)}, \qquad p_{\mathrm{up}}(b) = \frac{w(N - b)}{b + w(N - b)}$$
 
@@ -221,16 +221,16 @@ $$d_b = \frac{1 + p_{\mathrm{up}}(b)\, d_{b+1}}{p_{\mathrm{down}}(b)}, \qquad E[
 
 | 恢复模式（模型 3，基准检测定位 31.0 min，19 座 MCP） | 回滚耗时 | 预计总 MTTR | 相对实际 75 min 变化 | 期望复发翻转 | 末 3 站占比 |
 |---|---|---|---|---|---|
-| 实际发生（06:27 → 06:58 → 07:42 UTC 一手锚定） | `44.0 min` | `75.0 min` | 基线 | 零星复发（未披露次） | 尾部长拖 |
-| 模式 1A：设备端 `commit confirmed 5` 自动自愈 | `0`（设备自治） | `5.0 min` | `-93.3%` | `0` | — |
-| 模式 1B：设备端 `commit confirmed 10`（Junos 默认） | `0`（设备自治） | `10.0 min` | `-86.7%` | `0` | — |
-| 模式 2：单工程师串行手工回滚（无并发、无撞车） | `38.0 min` | `69.0 min` | `-8.0%` | `0` | `15.8%` |
-| 模式 3：4 人单指挥分片 + 排他锁 + 幂等回滚（$`w = 0`$） | `10.0 min` | `41.0 min` | `-45.3%`（省 34 min） | `0` | `~20%` |
-| 模式 4A：无锁并发手工回滚（低混淆 $`w = 0.10`$，示意） | `18.4 min` | `49.4 min` | `-34.1%`（慢 `1.84x`） | `8.87` 次 | `45.7%` |
-| 模式 4B：无锁并发手工回滚（标定 $`w = 0.19`$，示意） | `43.7 min` | `74.7 min` | 贴合 75 min（慢 `4.37x`） | `34.17` 次 | `71.3%` |
-| 模式 4C：无锁并发手工回滚（高混淆 $`w = 0.22`$，示意） | `60.9 min` | `91.9 min` | `+22.5%`（慢 `6.09x`） | `51.43` 次 | `77.7%` |
+| 实际发生（06:27 → 06:58 → 07:42 UTC 一手锚定） | 44.0 min | 75.0 min | 基线 | 零星复发（未披露次） | 尾部长拖 |
+| 模式 1A：设备端 `commit confirmed 5` 自动自愈 | 0（设备自治） | 5.0 min | -93.3% | 0 | — |
+| 模式 1B：设备端 `commit confirmed 10`（Junos 默认） | 0（设备自治） | 10.0 min | -86.7% | 0 | — |
+| 模式 2：单工程师串行手工回滚（无并发、无撞车） | 38.0 min | 69.0 min | -8.0% | 0 | 15.8% |
+| 模式 3：4 人单指挥分片 + 排他锁 + 幂等回滚（$`w = 0`$） | 10.0 min | 41.0 min | -45.3%（省 34 min） | 0 | ~20% |
+| 模式 4A：无锁并发手工回滚（低混淆 $`w = 0.10`$，示意） | 18.4 min | 49.4 min | -34.1%（慢 1.84x） | 8.87 次 | 45.7% |
+| 模式 4B：无锁并发手工回滚（标定 $`w = 0.19`$，示意） | 43.7 min | 74.7 min | 贴合 75 min（慢 4.37x） | 34.17 次 | 71.3% |
+| 模式 4C：无锁并发手工回滚（高混淆 $`w = 0.22`$，示意） | 60.9 min | 91.9 min | +22.5%（慢 6.09x） | 51.43 次 | 77.7% |
 
-这组算例揭示了两条反直觉规律：第一，在 $`w = 0.19`$ 标定工况下，4 人无锁并发（`43.7 min`，较加锁分片慢 4.37 倍）甚至慢于只派 1 人串行逐站回滚（`38.0 min`），无序并行的内耗彻底吞噬了并行红利；第二，前期 19 站全坏时随手修复飞快（呼应 Kentik 在 07:01 UTC 迅速测到流量反弹 [[2]](https://www.kentik.com/analysis/cloudflare-suffers-30-minute-outage/)），但进入只剩最后 3 座机房的收尾期时，16 座已修站点构成了巨大的误触雷区，导致最后 3 站独占整个回滚窗口的 `71.3%`（$`w = 0.22`$ 时达 `77.7%`）。边界上，真实抢修中团队在察觉反复踩踏后会经语音桥收权止损，不会无限发散，但这段组织收敛延迟本身就消耗了宝贵的半小时。
+这组算例揭示了两条反直觉规律：第一，在 $`w = 0.19`$ 标定工况下，4 人无锁并发（43.7 min，较加锁分片慢 4.37 倍）甚至慢于只派 1 人串行逐站回滚（38.0 min），无序并行的内耗彻底吞噬了并行红利；第二，前期 19 站全坏时随手修复飞快（呼应 Kentik 在 07:01 UTC 迅速测到流量反弹 [[2]](https://www.kentik.com/analysis/cloudflare-suffers-30-minute-outage/)），但进入只剩最后 3 座机房的收尾期时，16 座已修站点构成了巨大的误触雷区，导致最后 3 站独占整个回滚窗口的 71.3%（$`w = 0.22`$ 时达 77.7%）。边界上，真实抢修中团队在察觉反复踩踏后会经语音桥收权止损，不会无限发散，但这段组织收敛延迟本身就消耗了宝贵的半小时。
 
 ---
 
@@ -242,26 +242,26 @@ $$d_b = \frac{1 + p_{\mathrm{up}}(b)\, d_{b+1}}{p_{\mathrm{down}}(b)}, \qquad E[
 
 ### 4.1 锚点一（T-1d CI 与策略重构）：语义路由仿真与不可变策略链
 
-- **假设改造**：在变更工单进入人工评审前，于 CI 流水线接入两道硬门禁：（1）静态语义路由分析引擎（以 USENIX NSDI 2015 Batfish 为代表 [[17]](https://www.usenix.org/conference/nsdi15/technical-sessions/presentation/fogel)），将变更前后配置与拓扑编译为控制面模型，断言「纯 BGP Community 标准化变更严禁改变任何已宣告 IPv4/IPv6 前缀集合（`delta_prefixes == empty`）」；（2）呼应 Cloudflare 事后提出的架构改造 [[1]](https://blog.cloudflare.com/cloudflare-outage-on-june-21-2022/)，重构 `AGGREGATES-OUT`，把兜底拒绝项从业务放行语句中物理拆离，改用策略链 `export [ ADV-SITE-LOCALS ADV-CUSTOMER-ANYCAST EXPLICIT-REJECT-ALL ]`，使属性模板生成从语法结构上不可能把放行项排到拒绝项之后。
-- **截断层级与定量效果**：在 Platform / Control 层（T-1d）事前阻断。Batfish 秒级检出 `4/6-ADV-SITE-LOCALS` 沦为死代码并红灯拦截，线上爆炸半径为 `0%`，MTTR 为 `0 min`。
-- **工程代价与新失效模式**：需持续维护覆盖多厂商 NOS 版本与新语法的解析模型；若前缀零变动规则写得过于僵硬，可能误拦合法的机房退服或前缀下线操作，迫使运维频繁申请绕过门禁而诱发警报疲劳。须按变更意图分级（纯属性变更严禁前缀差集，摘流类变更须显式声明白名单前缀与双人审批）。
+- **假设改造**：在变更工单进入人工评审前，于 CI 流水线接入两道硬校验机制：（1）静态语义路由分析引擎（以 USENIX NSDI 2015 Batfish 为代表 [[17]](https://www.usenix.org/conference/nsdi15/technical-sessions/presentation/fogel)），将变更前后配置与拓扑编译为控制面模型，断言「纯 BGP Community 标准化变更严禁改变任何已宣告 IPv4/IPv6 前缀集合（`delta_prefixes == empty`）」；（2）呼应 Cloudflare 事后提出的架构改造 [[1]](https://blog.cloudflare.com/cloudflare-outage-on-june-21-2022/)，重构 `AGGREGATES-OUT`，把备用保护拒绝项从业务放行语句中物理拆离，改用策略链 `export [ ADV-SITE-LOCALS ADV-CUSTOMER-ANYCAST EXPLICIT-REJECT-ALL ]`，使属性模板生成从语法结构上不可能把放行项排到拒绝项之后。
+- **截断层级与定量效果**：在 Platform / Control 层（T-1d）事前阻断。Batfish 秒级检出 `4/6-ADV-SITE-LOCALS` 沦为死代码并红灯拦截，线上爆炸半径为 0%，MTTR 为 0 min。
+- **工程代价与新失效模式**：需持续维护覆盖多厂商 NOS 版本与新语法的解析模型；若前缀零变动规则写得过于僵硬，可能误拦合法的机房退服或前缀下线操作，迫使运维频繁申请绕过校验机制而诱发警报疲劳。须按变更意图分级（纯属性变更严禁前缀差集，摘流类变更须显式声明白名单前缀与双人审批）。
 
 ### 4.2 锚点二（T-2h 灰度波次编排）：强制按「架构族群 × 流量权重」首波分层
 
 - **假设改造**：废除把核心新架构压轴到最后一步的分波模板，改为由发布控制器按配置模板指纹（如 `has(AGGREGATES-OUT)` 与 `is_mcp`）自动聚类，强制 Wave 1 同时包含每个受影响架构族群中流量权重最小的 1 座机房（如最小 1 座 MCP 加 1 座旧站），单波流量封顶递增，波间自动校验外部回源拨测与 Multimog 负载方差 [[18]](https://sre.google/workbook/canarying-releases/) [[19]](https://builder.aws.com/content/3ErTKQOTKc5NIw031UePBPxTQ6I/automating-safe-hands-off-deployments)。
-- **截断层级与定量效果**：即便锚点一漏检，级联也会在 Control / Edge 灰度门禁层（03:56 UTC 首波）截断。按 `spec/calc/04.py` 模型 2，首击流量半径从 `50.0%` 压至示意最小 MCP 的 `0.78%`（缩减 `63.89 倍`；按 19 座均值计仅 `2.63%`，缩减 `19.0 倍`），其余 18 座核心 MCP 零受损；即便按单站 10 min 人工回滚算，全球流量分钟损失也从 `26.50` 降至 `0.078`（降 339 倍）。
+- **截断层级与定量效果**：即便锚点一漏检，级联也会在 Control / Edge 灰度校验层（03:56 UTC 首波）截断。按 `calc/04.py` 模型 2，首击流量半径从 50.0% 压至示意最小 MCP 的 0.78%（缩减 63.89 倍；按 19 座均值计仅 2.63%，缩减 19.0 倍），其余 18 座核心 MCP 零受损；即便按单站 10 min 人工回滚算，全球流量分钟损失也从 26.50 降至 0.078（降 339 倍）。
 - **工程代价与新失效模式**：细颗粒分层分波会拉长全网日常网络变更的交付周期；此外，永远以最小流量 MCP 做首波可能漏检只在超高 PPS/并发下才暴露的硬件微突发或 TCAM 边界缺陷，需在 Wave 2–3 覆盖中高负载代表站点并配自动停波熔断。
 
-### 4.3 锚点三（T+0 路由器提交瞬间）：强制 `commit confirmed` 与外部确认闭环
+### 4.3 锚点三（T+0 路由器提交瞬间）：强制 `commit confirmed` 与外部确认完整链路
 
 - **假设改造**：将 Junos `commit confirmed 5`（5 分钟超时未确认自动回退 [[8]](https://networkingdocs.hpe.com/documentation/us/en/software/junos/cli/topics/topic-map/junos-configuration-commit.html)）设为所有生产 BGP 策略推送的强制默认模式，仅当独立于受损机房的外部控制器同时确认「主管理通道可达、外部路由采集器可见 site-local 前缀、回源拨测与 Multimog 均衡正常」后，才发出二次 `commit` 确认。
-- **截断层级与定量效果**：在 Network 设备自治层（T+5 min）自愈，无需人工走带外摸黑排查。按 `spec/calc/04.py` 模型 3，即便 19 座全中，总 MTTR 仍从 `75.0 min` 压至 `5.0 min`（缩减 `93.3%`；默认 10 min 计时器下为 `10.0 min`，缩减 `86.7%`）；若与锚点二组合，全球流量分钟损失仅 `0.0391`（缩减 `677.2 倍`）。
+- **截断层级与定量效果**：在 Network 设备自治层（T+5 min）自愈，无需人工走带外摸黑排查。按 `calc/04.py` 模型 3，即便 19 座全中，总 MTTR 仍从 75.0 min 压至 5.0 min（缩减 93.3%；默认 10 min 计时器下为 10.0 min，缩减 86.7%）；若与锚点二组合，全球流量分钟损失仅 0.0391（缩减 677.2 倍）。
 - **工程代价与新失效模式**：若负责二次确认的外部探针或控制器自身网络抖动，可能误判正常变更超时而触发批量假回滚，诱发公网 BGP 路由翻动（Flap）甚至路由震荡惩罚；同一 MCP 内多台 Spine 倒计时到期错峰数秒也会造成短暂内部 ECMP 不对称。应按单波规模设定 5–10 min 合理窗口、部署确认控制器多活冗余，并限制自动回滚后的自动重试次数。
 
 ### 4.4 锚点四（T+31m 止血执行期）：单指挥分片、排他锁与幂等目标态回滚
 
 - **假设改造**：若前三道防线全穿、事故已推进至 06:58 UTC 根因确认时刻，立刻在指挥频道落实三条硬纪律：（1）唯一指挥官把 19 座 MCP 划分为互斥分片清单（4 人分领 `[5, 5, 5, 4]` 站）并冻结自动巡检流水线；（2）全员使用 Junos `configure exclusive` 排他锁阻止同设备并发编辑；（3）严禁使用非幂等相对命令 `rollback 1`，一律改用基于事故前已知健康配置版本 SHA 的幂等声明式全量对齐覆盖。
-- **截断层级与定量效果**：截断 Platform / Ops 恢复协同层的二次内耗。按 `spec/calc/04.py` 模型 3，消除误触混淆（$`w \to 0`$）后，回滚阶段从 `44.0 min` 压至 `10.0 min`，总 MTTR 降至 `41.0 min`（节省 `34.0 min`，缩减 `45.3%`），彻底消除零星复发抖动。
+- **截断层级与定量效果**：截断 Platform / Ops 恢复协同层的二次内耗。按 `calc/04.py` 模型 3，消除误触混淆（$`w \to 0`$）后，回滚阶段从 44.0 min 压至 10.0 min，总 MTTR 降至 41.0 min（节省 34.0 min，缩减 45.3%），彻底消除零星复发抖动。
 - **工程代价与新失效模式**：严格排他锁在带外链路抖动导致操作者会话僵死时，可能引发「僵死锁」反向阻塞接棒人员。必须为排他锁配置短空闲租约超时与指挥官强制接管预案，并在独立带外跳板机本地常态缓存最近一份黄金配置快照，避免断网时依赖中心 Git 平台拉取。
 
 ---
@@ -276,7 +276,7 @@ $$d_b = \frac{1 + p_{\mathrm{up}}(b)\, d_{b+1}}{p_{\mathrm{down}}(b)}, \qquad E[
 
 - **Clos Spine-Leaf 拓扑与维护隔离边界**：参见 `NET-06` [Clos 拓扑与数据中心交换架构](https://zyaochen.github.io/sre-network/06-clos-topology/)，拆解多级 Clos Spine 网格的故障域隔离与异构计算集群上联容量配比。
 - **数据中心 BGP 策略安全与 BFD 快速联动**：参见 `NET-07` [数据中心 BGP 与 BFD 协议实战](https://zyaochen.github.io/sre-network/07-dc-bgp-bfd/)，对照 RFC 7938 [[9]](https://datatracker.ietf.org/doc/html/rfc7938)、RFC 8212 [[14]](https://datatracker.ietf.org/doc/html/rfc8212) 与 RFC 8326 优雅关闭 [[16]](https://datatracker.ietf.org/doc/html/rfc8326)，提供拆分式路由策略链写法、Batfish 仿真接入与 Junos `commit confirmed` 自动化封装。
-- **公网 BGP 运营安全与前缀骤缩熔断**：参见 `NET-11` [公网 BGP 与 Anycast 接入](https://zyaochen.github.io/sre-network/11-internet-bgp-anycast/)，落脚 RFC 7454 [[15]](https://datatracker.ietf.org/doc/html/rfc7454)，说明如何在边界与外部采集端配置前缀集异常收缩告警与误撤熔断门禁。
+- **公网 BGP 运营安全与前缀骤缩熔断**：参见 `NET-11` [公网 BGP 与 Anycast 接入](https://zyaochen.github.io/sre-network/11-internet-bgp-anycast/)，落脚 RFC 7454 [[15]](https://datatracker.ietf.org/doc/html/rfc7454)，说明如何在边界与外部采集端配置前缀集异常收缩告警与误撤熔断校验机制。
 
 ### 5.2 边缘接入与流量调度层：杜绝「入向吸流、出向黑洞」与 L4 失衡
 
@@ -287,12 +287,12 @@ $$d_b = \frac{1 + p_{\mathrm{up}}(b)\, d_{b+1}}{p_{\mathrm{down}}(b)}, \qquad E[
 
 - **渐进发布控制器与架构分层流量灰度**：参见 `CTL-14` [渐进发布控制器与分波调度](https://zyaochen.github.io/sre-control/14-progressive-delivery-controllers/)，针对帕累托重尾拓扑提供「架构族群 × 流量权重」波次编排与自动停波回退控制回路。
 - **金丝雀统计检验与分层抽样**：参见 `CTL-15` [金丝雀序贯检验与灰度判定](https://zyaochen.github.io/sre-control/15-canary-sequential-testing/)，应对模型 2 揭示的 81.47% 随机漏检风险，给出异构集群分层抽样与低噪指标置信判定规范。
-- **配置毒丸拦截与变更管理门禁**：参见 `CTL-13` [配置推送毒丸与变更炸弹防护](https://zyaochen.github.io/sre-control/13-config-push-poison-pill/) 与 `SRE-09` [变更管理与安全发布](https://zyaochen.github.io/sre-runbook/09-change-management/)，将人工文本 diff 评审升级为机器可验证的语义不变式门禁。
+- **异常配置拦截与变更管理校验机制**：参见 `CTL-13` [配置推送异常配置与变更炸弹防护](https://zyaochen.github.io/sre-control/13-config-push-poison-pill/) 与 `SRE-09` [变更管理与安全发布](https://zyaochen.github.io/sre-runbook/09-change-management/)，将人工文本 diff 评审升级为机器可验证的语义不变式校验机制。
 - **独立带外通道与幂等应急逃生舱**：参见 `PLT-08` [Break-Glass 应急交付与逃生通道](https://zyaochen.github.io/sre-platform/08-break-glass-emergency-delivery/)，落实与生产前缀隔离的带外管理域、离线黄金配置快照、排他锁租约及幂等目标态回滚工具链。
 
 | 事故暴露的脆弱环节 | 所属基础设施层 | 精确回链 SRE 正传章节 | 核心工程手段 |
 |---|---|---|---|
-| `AGGREGATES-OUT` 项序重排与 `!` diff 评审失明 | Network / Control | `NET-07` / `CTL-13` / `SRE-09` | 策略链硬隔离拒绝项、Batfish 路由仿真、前缀集零变动门禁 |
+| `AGGREGATES-OUT` 项序重排与 `!` diff 评审失明 | Network / Control | `NET-07` / `CTL-13` / `SRE-09` | 策略链硬隔离拒绝项、Batfish 路由仿真、前缀集零变动校验机制 |
 | 19 座 MCP（4% 站点 = 50% 流量）滞留末波引发盲区 | Control / Edge | `CTL-14` / `CTL-15` | 按「架构族群 × 流量权重」强制首波覆盖最小 MCP 并自动停波 |
 | 只撤 site-local 保留 Anycast 入口导致半盲黑洞 | Edge / Network | `EDGE-01` / `NET-11` | 入向 Anycast 与出向回源/L4 健康联动自动摘流、前缀收缩熔断 |
 | Multimog 跨集群转发中断压垮小计算集群 | Edge / Network | `NET-06` / `EDGE-20` | 内部转发控制面与外宣前缀解耦、异构均衡降级与常态 PoP 排空 |

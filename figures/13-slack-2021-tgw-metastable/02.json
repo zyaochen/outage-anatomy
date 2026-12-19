@@ -47,7 +47,10 @@
     {
       "t1": 8,
       "t2": 90,
-      "between": ["lb_web", "tgw"],
+      "between": [
+        "lb_web",
+        "tgw"
+      ],
       "label": "TGW 突增 PPS 持续丢包"
     }
   ],
@@ -64,7 +67,7 @@
       "node": "ops",
       "t": 10,
       "t2": 48,
-      "label": "看板跨TGW不可用（盲飞）",
+      "label": "看板跨TGW不可用（缺少监控信号）",
       "tone": "amber",
       "kind": "gc_pause",
       "pos": "below"
@@ -81,7 +84,7 @@
       "node": "prov",
       "t": 34,
       "t2": 58,
-      "label": "15:01-15:15 撞穿NOFILE+僵尸占满ASG",
+      "label": "15:01-15:15 超出NOFILE+僵尸占满ASG",
       "tone": "purple",
       "kind": "gc_pause",
       "pos": "below"
@@ -167,7 +170,7 @@
       "to": "lb_web",
       "t1": 79,
       "t2": 84,
-      "label": "客户端重试+兜底",
+      "label": "客户端重试+备用保护",
       "tone": "teal"
     },
     {
