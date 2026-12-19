@@ -15,11 +15,36 @@
           "tone": "green",
           "commit_idx": 4,
           "entries": [
-            { "idx": 1, "term": 42, "cmd": "Meta 页", "state": "committed" },
-            { "idx": 2, "term": 42, "cmd": "有效 WAL", "state": "committed" },
-            { "idx": 3, "term": 42, "cmd": "有效 WAL", "state": "committed" },
-            { "idx": 4, "term": 42, "cmd": "+16 KiB", "state": "committed" },
-            { "idx": 5, "term": 42, "cmd": "Freelist<8K", "state": "normal" }
+            {
+              "idx": 1,
+              "term": 42,
+              "cmd": "Meta 页",
+              "state": "committed"
+            },
+            {
+              "idx": 2,
+              "term": 42,
+              "cmd": "有效 WAL",
+              "state": "committed"
+            },
+            {
+              "idx": 3,
+              "term": 42,
+              "cmd": "有效 WAL",
+              "state": "committed"
+            },
+            {
+              "idx": 4,
+              "term": 42,
+              "cmd": "+16 KiB",
+              "state": "committed"
+            },
+            {
+              "idx": 5,
+              "term": 42,
+              "cmd": "Freelist<8K",
+              "state": "normal"
+            }
           ]
         }
       ],
@@ -35,16 +60,41 @@
           "tone": "red",
           "commit_idx": 2,
           "entries": [
-            { "idx": 1, "term": 42, "cmd": "有效489M", "state": "committed" },
-            { "idx": 2, "term": 42, "cmd": "+16 KiB", "state": "committed" },
-            { "idx": 3, "term": 42, "cmd": "空页 3.8G", "state": "ghost" },
-            { "idx": 4, "term": 42, "cmd": "重写7.8MB", "state": "conflict" },
-            { "idx": 5, "term": 42, "cmd": "fsync阻塞", "state": "conflict" }
+            {
+              "idx": 1,
+              "term": 42,
+              "cmd": "有效489M",
+              "state": "committed"
+            },
+            {
+              "idx": 2,
+              "term": 42,
+              "cmd": "+16 KiB",
+              "state": "committed"
+            },
+            {
+              "idx": 3,
+              "term": 42,
+              "cmd": "空页 3.8G",
+              "state": "ghost"
+            },
+            {
+              "idx": 4,
+              "term": 42,
+              "cmd": "重写7.8MB",
+              "state": "conflict"
+            },
+            {
+              "idx": 5,
+              "term": 42,
+              "cmd": "fsync阻塞",
+              "state": "conflict"
+            }
           ]
         }
       ],
       "callout": "每次 Raft 提交全量重写 7.807 MB freelist（478x 写放大），200 提交/秒即吃掉 1.56 GB/s 同步带宽，延迟飙至数秒触发选主。"
     }
   ],
-  "note": "页大小 4 KiB，每条空闲页 ID 占 uint64（8 B）；数据来自 Roblox 官方复盘与 spec/calc/14.py 模型 1 复算。"
+  "note": "页大小 4 KiB，每条空闲页 ID 占 uint64（8 B）；数据来自 Roblox 官方复盘与 calc/14.py 模型 1 复算。"
 }

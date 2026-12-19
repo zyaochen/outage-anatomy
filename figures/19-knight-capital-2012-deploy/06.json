@@ -5,25 +5,119 @@
   "title": "发布后出现失控输出时先切流再查版本，盲目回滚比不作为更危险",
   "subtitle": "面向交易路由、计费与控制面集群的发布异常应急止血路径（对比 Knight 2012 反向回滚教训）",
   "nodes": [
-    {"id": "q1", "kind": "question", "label": "检测到异常输出或越界速率？", "detail": "如子单>父单、敞口飙升或错误率突变", "tone": "blue"},
-    {"id": "q2", "kind": "question", "label": "能否毫秒级触发硬熔断 / 摘流？", "detail": "独立的 Kill Switch 或网关限流开关", "tone": "amber"},
-    {"id": "a_no_ks", "kind": "antipattern", "label": "禁止在实盘流量下盲目回滚", "detail": "未知版本漂移时回滚可能把 1/8 缺陷扩成 8/8 雪崩", "tone": "red"},
-    {"id": "r_cut", "kind": "recommend", "label": "第一步：立即断流止血", "detail": "先切断外部订单入口或触发资金/数量硬熔断", "tone": "green"},
-    {"id": "q3", "kind": "question", "label": "全集群二进制哈希是否一致？", "detail": "核验每台宿主机的 SHA-256 与配置版本", "tone": "blue"},
-    {"id": "r_isolate", "kind": "recommend", "label": "隔离漂移节点并重推不可变镜像", "detail": "仅摘除脏节点，保留 7 台健康节点，绝不反向卸载", "tone": "green"},
-    {"id": "q4", "kind": "question", "label": "新旧版本是否存在协议/标志位冲突？", "detail": "检查 Feature Flag 复用与状态兼容矩阵", "tone": "amber"},
-    {"id": "r_safe_rb", "kind": "recommend", "label": "灰度验证后再执行版本回退", "detail": "确认旧版本无休眠坏逻辑且标志位向后兼容", "tone": "teal"},
-    {"id": "r_forward", "kind": "recommend", "label": "保持断流并执行向前修复（Roll Forward）", "detail": "用新不可变镜像关闭冲突标志并经仿真回归后复流", "tone": "purple"}
+    {
+      "id": "q1",
+      "kind": "question",
+      "label": "检测到异常输出或越界速率？",
+      "detail": "如子单>父单、敞口飙升或错误率突变",
+      "tone": "blue"
+    },
+    {
+      "id": "q2",
+      "kind": "question",
+      "label": "能否毫秒级触发硬熔断 / 摘流？",
+      "detail": "独立的 Kill Switch 或网关限流开关",
+      "tone": "amber"
+    },
+    {
+      "id": "a_no_ks",
+      "kind": "antipattern",
+      "label": "禁止在实盘流量下盲目回滚",
+      "detail": "未知版本漂移时回滚可能把 1/8 缺陷扩成 8/8 雪崩",
+      "tone": "red"
+    },
+    {
+      "id": "r_cut",
+      "kind": "recommend",
+      "label": "第一步：立即断流止血",
+      "detail": "先切断外部订单入口或触发资金/数量硬熔断",
+      "tone": "green"
+    },
+    {
+      "id": "q3",
+      "kind": "question",
+      "label": "全集群二进制哈希是否一致？",
+      "detail": "核验每台宿主机的 SHA-256 与配置版本",
+      "tone": "blue"
+    },
+    {
+      "id": "r_isolate",
+      "kind": "recommend",
+      "label": "隔离漂移节点并重推不可变镜像",
+      "detail": "仅摘除脏节点，保留 7 台健康节点，绝不反向卸载",
+      "tone": "green"
+    },
+    {
+      "id": "q4",
+      "kind": "question",
+      "label": "新旧版本是否存在协议/标志位冲突？",
+      "detail": "检查 Feature Flag 复用与状态兼容矩阵",
+      "tone": "amber"
+    },
+    {
+      "id": "r_safe_rb",
+      "kind": "recommend",
+      "label": "灰度验证后再执行版本回退",
+      "detail": "确认旧版本无休眠坏逻辑且标志位向后兼容",
+      "tone": "teal"
+    },
+    {
+      "id": "r_forward",
+      "kind": "recommend",
+      "label": "保持断流并执行向前修复（Roll Forward）",
+      "detail": "用新不可变镜像关闭冲突标志并经仿真回归后复流",
+      "tone": "purple"
+    }
   ],
   "edges": [
-    {"from": "q1", "to": "q2", "label": "是", "tone": "blue"},
-    {"from": "q2", "to": "r_cut", "label": "有硬开关", "tone": "green"},
-    {"from": "q2", "to": "a_no_ks", "label": "无开关且盲查", "tone": "red"},
-    {"from": "r_cut", "to": "q3", "label": "流血已止", "tone": "blue"},
-    {"from": "q3", "to": "r_isolate", "label": "发现漏发/混布", "tone": "green"},
-    {"from": "q3", "to": "q4", "label": "全集群一致", "tone": "amber"},
-    {"from": "q4", "to": "r_safe_rb", "label": "无标志冲突", "tone": "teal"},
-    {"from": "q4", "to": "r_forward", "label": "存在旧标志冲突", "tone": "purple"}
+    {
+      "from": "q1",
+      "to": "q2",
+      "label": "是",
+      "tone": "blue"
+    },
+    {
+      "from": "q2",
+      "to": "r_cut",
+      "label": "有硬开关",
+      "tone": "green"
+    },
+    {
+      "from": "q2",
+      "to": "a_no_ks",
+      "label": "无开关且盲查",
+      "tone": "red"
+    },
+    {
+      "from": "r_cut",
+      "to": "q3",
+      "label": "流血已止",
+      "tone": "blue"
+    },
+    {
+      "from": "q3",
+      "to": "r_isolate",
+      "label": "发现漏发/混布",
+      "tone": "green"
+    },
+    {
+      "from": "q3",
+      "to": "q4",
+      "label": "全集群一致",
+      "tone": "amber"
+    },
+    {
+      "from": "q4",
+      "to": "r_safe_rb",
+      "label": "无标志冲突",
+      "tone": "teal"
+    },
+    {
+      "from": "q4",
+      "to": "r_forward",
+      "label": "存在旧标志冲突",
+      "tone": "purple"
+    }
   ],
   "note": "对应 Google SRE Managing Incidents（先止血后定位）与 Rule 15c3-5 交易前自动断路原则。"
 }

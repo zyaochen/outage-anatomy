@@ -55,7 +55,7 @@
 <text x="479.2" y="287.0" font-size="12.2" fill="#2B2D42">平台雪崩</text>
 <path d="M 718.2 236.2 C 718.4 257.8, 718.4 280.2, 718.8 301.6" fill="none" stroke="#E5DFD3" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
 <text x="728.3" y="251.0" font-size="12.2" fill="#2B2D42">需要高保真生产写并发压测环</text>
-<text x="728.3" y="269.0" font-size="12.2" fill="#2B2D42">境与自动门禁脚本维护</text>
+<text x="728.3" y="269.0" font-size="12.2" fill="#2B2D42">境与自动校验脚本维护</text>
 <path d="M 924.4 236.0 C 924.8 257.8, 924.4 280.2, 924.5 302.4" fill="none" stroke="#E5DFD3" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
 <text x="934.2" y="251.0" font-size="12.2" fill="#2B2D42">低比例灰度可能未触及锁竞争</text>
 <text x="934.2" y="269.0" font-size="12.2" fill="#2B2D42">拐点，仍需注入合成高并发读</text>

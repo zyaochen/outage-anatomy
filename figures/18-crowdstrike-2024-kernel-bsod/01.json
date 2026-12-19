@@ -2,7 +2,7 @@
   "type": "quorum_ring",
   "mode": "gossip",
   "title": "无灰度全球直推把单处 20 与 21 字段失配直接注入 850 万台宿主机的 Ring 0 启动态",
-  "subtitle": "事发前 Falcon 7.11 架构拓扑：云端 Rapid Response 通道无分环直连全球终端，宿主机内契约裂口在内核态潜伏 5 个月",
+  "subtitle": "事发前 Falcon 7.11 架构拓扑：云端 Rapid Response 通道无分环直连全球终端，宿主机内约定裂口在内核态潜伏 5 个月",
   "badge": "架构与潜伏面",
   "width": 1140,
   "body_height": 480,
@@ -38,7 +38,7 @@
       "id": "cpp",
       "label": "Sensor 7.11 C++ 代码",
       "tag": "仅传 20 个指针",
-      "x": 0.20,
+      "x": 0.2,
       "y": 0.74,
       "tone": "purple",
       "icon": "server"
@@ -65,12 +65,20 @@
   "groups": [
     {
       "label": "云端内容校验与直推面（无灰度环）",
-      "members": ["def", "validator", "push"],
+      "members": [
+        "def",
+        "validator",
+        "push"
+      ],
       "tone": "amber"
     },
     {
       "label": "Windows 宿主机 Ring 0 内核执行面",
-      "members": ["cpp", "ring0", "fleet"],
+      "members": [
+        "cpp",
+        "ring0",
+        "fleet"
+      ],
       "tone": "red"
     }
   ],

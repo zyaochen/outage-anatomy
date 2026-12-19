@@ -37,7 +37,7 @@
     {
       "id": "ops",
       "label": "值班与带外指挥",
-      "role": "盲飞排障面",
+      "role": "缺少监控信号排障面",
       "tone": "green",
       "icon": "crown"
     }
@@ -188,7 +188,10 @@
     {
       "t1": 1.3,
       "t2": 3.0,
-      "between": ["net", "ops"],
+      "between": [
+        "net",
+        "ops"
+      ],
       "label": "监控自盲期"
     }
   ],

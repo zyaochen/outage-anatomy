@@ -83,12 +83,22 @@
   "groups": [
     {
       "label": "单共享 Consul Raft 集群（5 Voter）",
-      "members": ["leader", "v2", "v3", "v4", "v5"],
+      "members": [
+        "leader",
+        "v2",
+        "v3",
+        "v4",
+        "v5"
+      ],
       "tone": "blue"
     },
     {
       "label": "命运绑定平面（业务 + 排障眼睛）",
-      "members": ["nomad", "vault", "obs"],
+      "members": [
+        "nomad",
+        "vault",
+        "obs"
+      ],
       "tone": "red"
     }
   ],

@@ -65,17 +65,26 @@
   "groups": [
     {
       "label": "建筑 1（受灾断电楼：2/3 副本）",
-      "members": ["r1", "r2", "ew9a"],
+      "members": [
+        "r1",
+        "r2",
+        "ew9a"
+      ],
       "tone": "red"
     },
     {
       "label": "建筑 2（健康楼：仅 1/3 副本）",
-      "members": ["r3", "ew9b"],
+      "members": [
+        "r3",
+        "ew9b"
+      ],
       "tone": "blue"
     },
     {
       "label": "建筑 3（健康楼：空缺副本）",
-      "members": ["ew9c"],
+      "members": [
+        "ew9c"
+      ],
       "tone": "green"
     }
   ],

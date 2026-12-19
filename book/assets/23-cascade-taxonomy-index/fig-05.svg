@@ -1,12 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="662" viewBox="0 0 1180 662" role="img" aria-label="184 条跨书回链指向四大最高频工程短板：控制论护栏与平台解耦合计占去一半以上" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', -apple-system, BlinkMacSystemFont, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="662" viewBox="0 0 1180 662" role="img" aria-label="184 条跨书回链指向四大最高频工程短板：控制论保护机制与平台解耦合计占去一半以上" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', -apple-system, BlinkMacSystemFont, sans-serif">
 <defs>
 <pattern id="dotgrid" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="11" cy="11" r="1.0" fill="#E7E1D3"/></pattern>
 <clipPath id="hc1"><rect x="30.0" y="100.0" width="1120.0" height="54.0" rx="8.0"/></clipPath>
 </defs>
 <rect x="0" y="0" width="1180" height="662" rx="12" fill="#FCFBF7" stroke="#DFD8C8" stroke-width="1.5"/>
 <rect x="10" y="10" width="1160" height="642" rx="8" fill="url(#dotgrid)" opacity="0.7"/>
-<path d="M 31.0 34.4 Q 493.3 30.0, 955.5 33.8" fill="none" stroke="#FFE66D" stroke-width="13.7" stroke-linecap="round" opacity="0.52"/>
-<text x="34.0" y="38.0" font-family="'HanziPen SC', 'Kaiti SC', 'STKaiti', 'LXGW WenKai', 'Comic Sans MS', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="20" font-weight="700" fill="#2B2D42">184 条跨书回链指向四大最高频工程短板：控制论护栏与平台解耦合计占去一半以上</text>
+<path d="M 31.0 34.4 Q 518.2 30.0, 1005.4 33.8" fill="none" stroke="#FFE66D" stroke-width="13.7" stroke-linecap="round" opacity="0.52"/>
+<text x="34.0" y="38.0" font-family="'HanziPen SC', 'Kaiti SC', 'STKaiti', 'LXGW WenKai', 'Comic Sans MS', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="20" font-weight="700" fill="#2B2D42">184 条跨书回链指向四大最高频工程短板：控制论保护机制与平台解耦合计占去一半以上</text>
 <rect x="1034.3" y="18.0" width="111.7" height="26.0" rx="13.0" fill="#EDE9FE" fill-opacity="0.9"/><path d="M 1041.4 18.0 Q 1090.4 18.2, 1140.2 18.2 Q 1146.4 17.9, 1145.3 23.9 Q 1146.2 31.7, 1145.6 37.0 Q 1146.3 44.1, 1139.7 44.6 Q 1089.9 44.4, 1040.6 43.8 Q 1034.0 43.9, 1034.1 36.9 Q 1033.7 32.2, 1033.8 24.6 Q 1034.0 18.2, 1041.5 17.4" fill="none" stroke="#6D28D9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/><path d="M 1040.1 17.9 Q 1089.0 18.1, 1139.5 18.4 Q 1145.7 18.8, 1146.2 24.2 Q 1145.1 31.5, 1146.2 37.9 Q 1146.8 44.4, 1140.2 44.2 Q 1091.6 44.8, 1041.3 44.3 Q 1034.8 44.4, 1035.2 37.3 Q 1035.5 31.5, 1035.0 24.4 Q 1035.1 18.3, 1041.4 18.9" fill="none" stroke="#6D28D9" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>
 <text x="1090.1" y="35.5" text-anchor="middle" font-family="'HanziPen SC', 'Kaiti SC', 'STKaiti', 'LXGW WenKai', 'Comic Sans MS', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12" font-weight="700" fill="#4C1D95">企业魔改对照</text>
 <text x="34.0" y="62.0" font-size="13.5" fill="#5C6378">统计 PM-01..22 全部 184 条 SRE 正传章节回链（覆盖全部 12 本书、93 个唯一正传章节），揭示真实事故的工程补课重心</text>
@@ -35,13 +35,13 @@
 <text x="250.0" y="237.0" font-size="12.2" fill="#2B2D42">事故命中）。</text>
 <path d="M 457.1 167.9 C 457.9 194.7, 457.0 222.3, 457.5 248.5" fill="none" stroke="#E5DFD3" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
 <text x="467.2" y="183.0" font-size="12.2" fill="#2B2D42">SRE-09 变更管理（7 次）、CTL-13</text>
-<text x="467.2" y="201.0" font-size="12.2" fill="#2B2D42">配置毒丸（6 次）、CTL-12 协调爆炸</text>
+<text x="467.2" y="201.0" font-size="12.2" fill="#2B2D42">异常配置（6 次）、CTL-12 协调爆炸</text>
 <text x="467.2" y="219.0" font-size="12.2" fill="#2B2D42">半径（5 次）、CTL-14 渐进发布（5</text>
 <text x="467.2" y="237.0" font-size="12.2" fill="#2B2D42">次）、CTL-03 亚稳态（4 次）。</text>
 <path d="M 715.7 168.0 C 716.2 194.7, 716.6 222.3, 715.5 249.4" fill="none" stroke="#E5DFD3" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
 <text x="725.7" y="183.0" font-size="12.2" fill="#2B2D42">代码灰度严谨但数据/配置秒</text>
-<text x="725.7" y="201.0" font-size="12.2" fill="#2B2D42">推无护栏；重试与自动扩缩缺</text>
-<text x="725.7" y="219.0" font-size="12.2" fill="#2B2D42">负反馈封顶。</text>
+<text x="725.7" y="201.0" font-size="12.2" fill="#2B2D42">推无保护机制；重试与自动扩</text>
+<text x="725.7" y="219.0" font-size="12.2" fill="#2B2D42">缩缺负反馈封顶。</text>
 <path d="M 922.5 167.7 C 922.3 194.7, 922.2 222.3, 922.6 248.6" fill="none" stroke="#E5DFD3" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
 <text x="932.5" y="183.0" font-size="12.2" fill="#2B2D42">将所有配置、特征文件与安全规</text>
 <text x="932.5" y="201.0" font-size="12.2" fill="#2B2D42">则纳入分环发布与自动熔断，确</text>
@@ -60,8 +60,8 @@
 <path d="M 457.4 269.5 C 458.1 295.7, 456.8 323.3, 457.4 350.0" fill="none" stroke="#E5DFD3" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
 <text x="467.2" y="284.0" font-size="12.2" fill="#2B2D42">OBS-05 独立观测平面（13 次，全书</text>
 <text x="467.2" y="302.0" font-size="12.2" fill="#2B2D42">第一）、PLT-08 应急通道（6 次）、</text>
-<text x="467.2" y="320.0" font-size="12.2" fill="#2B2D42">PLT-19 云区逃生（6 次）、PLT-20</text>
-<text x="467.2" y="338.0" font-size="12.2" fill="#2B2D42">区域冷启动（5 次）。</text>
+<text x="467.2" y="320.0" font-size="12.2" fill="#2B2D42">PLT-19 云区域切换逃生（6 次）、</text>
+<text x="467.2" y="338.0" font-size="12.2" fill="#2B2D42">PLT-20 区域冷启动（5 次）。</text>
 <path d="M 715.6 269.2 C 715.0 295.7, 716.6 323.3, 716.2 350.1" fill="none" stroke="#E5DFD3" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
 <text x="725.7" y="284.0" font-size="12.2" fill="#2B2D42">监控、状态页与发布回滚通道</text>
 <text x="725.7" y="302.0" font-size="12.2" fill="#2B2D42">和生产控制面同生共死；从未</text>
@@ -88,7 +88,7 @@
 <text x="467.2" y="439.0" font-size="12.2" fill="#2B2D42">20 边缘逃逸（3 次）、NET-03/10/11</text>
 <text x="467.2" y="457.0" font-size="12.2" fill="#2B2D42">（各 2 次）。</text>
 <path d="M 716.1 369.5 C 715.8 403.0, 715.9 437.0, 715.3 469.7" fill="none" stroke="#E5DFD3" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
-<text x="725.7" y="385.0" font-size="12.2" fill="#2B2D42">跨洋自动切主缺 Fencing 致</text>
+<text x="725.7" y="385.0" font-size="12.2" fill="#2B2D42">跨区自动切主缺 Fencing 致</text>
 <text x="725.7" y="403.0" font-size="12.2" fill="#2B2D42">脑裂；DNS 负缓存与 BGP</text>
 <text x="725.7" y="421.0" font-size="12.2" fill="#2B2D42">Anycast 吸流成倍放大恢复延</text>
 <text x="725.7" y="439.0" font-size="12.2" fill="#2B2D42">迟。</text>
@@ -111,9 +111,9 @@
 <path d="M 457.1 489.9 C 457.7 523.0, 457.2 557.0, 456.9 589.9" fill="none" stroke="#E5DFD3" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
 <text x="467.2" y="505.0" font-size="12.2" fill="#2B2D42">FAC-11 物理故障域、SYS-09 启动与</text>
 <text x="467.2" y="523.0" font-size="12.2" fill="#2B2D42">内核韧性、RT-18 热配置加载、SEC-</text>
-<text x="467.2" y="541.0" font-size="12.2" fill="#2B2D42">17 WAF/Bot 护栏、SEC-23 洁净室恢</text>
-<text x="467.2" y="559.0" font-size="12.2" fill="#2B2D42">复、AI-14/24 模型网关与观测（各 2</text>
-<text x="467.2" y="577.0" font-size="12.2" fill="#2B2D42">次）。</text>
+<text x="467.2" y="541.0" font-size="12.2" fill="#2B2D42">17 WAF/Bot 保护机制、SEC-23 洁净</text>
+<text x="467.2" y="559.0" font-size="12.2" fill="#2B2D42">室恢复、AI-14/24 模型网关与观测（</text>
+<text x="467.2" y="577.0" font-size="12.2" fill="#2B2D42">各 2 次）。</text>
 <path d="M 715.6 490.4 C 715.8 523.0, 714.7 557.0, 715.6 589.6" fill="none" stroke="#E5DFD3" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
 <text x="725.7" y="505.0" font-size="12.2" fill="#2B2D42">逻辑多活被单楼供电/水冷击</text>
 <text x="725.7" y="523.0" font-size="12.2" fill="#2B2D42">穿；Ring 0/NUMA/正则回溯</text>

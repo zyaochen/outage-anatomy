@@ -3,7 +3,7 @@
   "mode": "gossip",
   "width": 1140,
   "body_height": 500,
-  "title": "三大异构算力与三条分发通道共享等价契约，三类静默缺陷藏身 HTTP 200",
+  "title": "三大异构算力与三条分发通道共享等价约定，三类静默缺陷藏身 HTTP 200",
   "subtitle": "2025 年 8 月事发前 Claude 推理拓扑：1P API、Bedrock、Vertex 共享路由与异构后端，但池隔离与质量探针缺位",
   "badge": "事发前拓扑",
   "nodes": [
@@ -65,12 +65,17 @@
   "groups": [
     {
       "label": "1P TPU 独占缺陷面（乱码 + XLA Top-K）",
-      "members": ["tpu"],
+      "members": [
+        "tpu"
+      ],
       "tone": "red"
     },
     {
       "label": "跨渠道 1M 池误路由面（粘性锁定）",
-      "members": ["api1p", "ctx1m"],
+      "members": [
+        "api1p",
+        "ctx1m"
+      ],
       "tone": "amber"
     }
   ],
@@ -121,7 +126,7 @@
       "tone": "red"
     },
     {
-      "title": "等价契约压力",
+      "title": "等价约定压力",
       "text": "承诺跨 Trainium/GPU/TPU 严格等价且绝不降质，但三平台编译栈与运行时高度异构。",
       "tone": "amber"
     }

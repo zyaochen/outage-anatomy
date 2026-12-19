@@ -31,7 +31,7 @@
       "id": "r_anti_scale",
       "kind": "antipattern",
       "label": "立即冻结自动缩容与无上限暴扩",
-      "detail": "严禁低CPU砍节点，防踢SSH与打穿供给\n正传：CTL-09 / RT-05",
+      "detail": "严禁低CPU砍节点，防踢SSH与压垮供给\n正传：CTL-09 / RT-05",
       "tone": "red"
     },
     {

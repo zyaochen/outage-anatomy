@@ -1,12 +1,12 @@
 # PM-05｜控制面与全球路由｜Cloudflare 2025 特征文件翻倍：权限变更、代理恐慌与误判 DDoS
 
-> 2025 年 11 月 18 日，Cloudflare 遭遇自 2019 年以来最严重的全球核心流量中断，历时 5 h 46 min，边缘 HTTP 5xx 峰值逼近每秒 2,900 万次。引爆事故的既非外部攻击，也非路由配置错误，而是一次旨在提升隔离性的 ClickHouse 权限收口变更：它让一条未限定库名的元数据查询返回重复列，令 Bot Management 特征文件翻倍撞穿 Rust 代理 200 槽硬上限，并在 5 分钟锯齿震荡与状态页巧合离线掩护下将排障团队引入 DDoS 误区。
+> 2025 年 11 月 18 日，Cloudflare 遭遇自 2019 年以来最严重的全球核心流量中断，历时 5 h 46 min，边缘 HTTP 5xx 峰值逼近每秒 2,900 万次。引爆事故的既非外部攻击，也非路由配置错误，而是一次旨在提升隔离性的 ClickHouse 权限收口变更：它让一条未限定库名的元数据查询返回重复列，令 Bot Management 特征文件翻倍超出 Rust 代理 200 槽硬上限，并在 5 分钟锯齿震荡与状态页巧合离线掩护下将排障团队引入 DDoS 误区。
 
 ## 核心结论
 
 这起事故完整展现了现代边缘平台从数据库权限治理到全球数据面崩溃的五层穿透链条。跨越数据存储、控制面、运行时、边缘代理与可观测五个平面，五条核心判断值得固化为架构评审红线：
 
-- **数据库权限显式化属于高敏感行为契约变更**：11:05 UTC 滚动部署 ClickHouse `r0` 底层表显式权限，本意是让分布式子查询按初始用户身份运行以收紧资源隔离，却改变了 `system.columns` 的行可见性 [[1]](https://blog.cloudflare.com/18-november-2025-outage/) [[16]](https://clickhouse.com/docs/concepts/features/security/access-rights)。下游生成特征文件的 SQL 未写明 `database = 'default'`，随即同时吐出 `default` 与 `r0` 两份列元数据，令特征文件行数翻倍 [[14]](https://clickhouse.com/docs/reference/system-tables/columns)。
+- **数据库权限显式化属于高敏感接口行为约定变更**：11:05 UTC 滚动部署 ClickHouse `r0` 底层表显式权限，本意是让分布式子查询按初始用户身份运行以收紧资源隔离，却改变了 `system.columns` 的行可见性 [[1]](https://blog.cloudflare.com/18-november-2025-outage/) [[16]](https://clickhouse.com/docs/concepts/features/security/access-rights)。下游生成特征文件的 SQL 未写明 `database = 'default'`，随即同时吐出 `default` 与 `r0` 两份列元数据，令特征文件行数翻倍 [[14]](https://clickhouse.com/docs/reference/system-tables/columns)。
 - **内存安全语言无法阻止生产路径上的裸 `.unwrap()` 将配置异常升格为全局崩溃**：Rust 新一代核心代理 FL2 为优化性能，对 Bot Management 运行时特征缓冲区硬编码了 200 槽预分配上限（常态仅活跃使用约 60 项特征） [[1]](https://blog.cloudflare.com/18-november-2025-outage/) [[2]](https://blog.cloudflare.com/20-percent-internet-upgrade/)。官方公开的 `fetch_features` 已声明返回 `Result<(), (ErrorFlags, i32)>`，却在第 82 行调用 `.unwrap()`，越界即触发工作线程 panic 与全局 5xx [[17]](https://doc.rust-lang.org/std/result/enum.Result.html)；旧版 FL1 代理未报 5xx，却把全流量 `bot score` 置零引发客户规则大面积误杀 [[1]](https://blog.cloudflare.com/18-november-2025-outage/)。
 - **上游渐进滚动撞上高频周期瞬发，会把确定性内部缺陷伪装成脉冲攻击**：ClickHouse 权限按节点滚动推进期间，每 5 分钟运行的特征生成任务随机落在新旧节点上，好坏文件交替覆盖全球边缘，在 11:28–13:00 UTC 制造出多轮锯齿震荡与间歇自愈 [[1]](https://blog.cloudflare.com/18-november-2025-outage/)。叠加独立托管的外部状态页巧合离线及 Aisuru 僵尸网络 29.7 Tbps 级攻击先验，团队花费近两小时按超大规模 DDoS 与 KV 流量异常排障 [[12]](https://blog.cloudflare.com/ddos-threat-report-2025-q3/)。
 - **未限流调试增强与控制面反向依赖，衍生出全站延迟飙升与双波次控制台失联**：调试与可观测系统自动为未捕获 panic 补充诊断上下文，消耗大量边缘 CPU 推高健康 CDN 响应延迟；Workers KV、Access 与 Turnstile 共享核心代理故障域，令 Dashboard 在 11:30–13:10 UTC（KV 受阻）与 14:40–15:30 UTC（恢复后登录积压）两度降级 [[1]](https://blog.cloudflare.com/18-november-2025-outage/)。
@@ -15,7 +15,7 @@
 | 档案维度 | 核心事实与一手口径 |
 |---|---|
 | 发生日期与 UTC 窗口 | 2025-11-18 11:05 UTC 权限变更部署，11:20 UTC 故障始（时间线表首笔客户 HTTP 错误 11:28 UTC），14:30 UTC 核心流量恢复（核心中断 3 h 10 min），17:06 UTC 长尾全量恢复（总窗口 5 h 46 min） [[1]](https://blog.cloudflare.com/18-november-2025-outage/) |
-| 影响范围 | 全球核心 CDN 与安全代理（FL2 返回 HTTP 5xx，官方曲线峰约 29M req/s；FL1 输出 `bot score = 0` 致误杀）、Workers KV、Access、Turnstile、Dashboard 两段降级（11:30–13:10 与 14:40–15:30 UTC）及 Email Security 部分 IP 信誉与 Auto Move 异常 [[1]](https://blog.cloudflare.com/18-november-2025-outage/) |
+| 影响范围 | 全球核心 CDN 与安全代理（FL2 返回 HTTP 5xx，官方博文 5xx 曲线图峰值约 29M req/s；FL1 输出 `bot score = 0` 致误杀）、Workers KV、Access、Turnstile、Dashboard 两段降级（11:30–13:10 与 14:40–15:30 UTC）及 Email Security 部分 IP 信誉与 Auto Move 异常 [[1]](https://blog.cloudflare.com/18-november-2025-outage/) |
 | 跨越基础设施层 | Data（ClickHouse `default`/`r0` RBAC 与 `system.columns`） → Control（5 min 生成器与全局秒级推送） → Runtime（FL2 Rust 200 槽与 `.unwrap()` / FL1 静默零分） → Edge（核心代理与 KV/Access/Turnstile 扇出） → Observability（调试 CPU 溢出与状态页巧合误导） |
 | 直接触发源 | 11:05 UTC 渐进授予 ClickHouse `r0` 显式权限，使未过滤 `database` 的 `system.columns` 查询返回重复列，特征文件翻倍突破 200 槽硬上限 [[1]](https://blog.cloudflare.com/18-november-2025-outage/) |
 | 核心放大器 | 5 min 周期生成遇上渐进更新制造锯齿震荡 + 内部配置无校验无灰度全球瞬发 + 未采样错误调试增强吞噬边缘 CPU [[1]](https://blog.cloudflare.com/18-november-2025-outage/) |
@@ -28,7 +28,7 @@
 
 把这场事故简化为一行 `.unwrap()` 或少写一个 SQL 条件，会遗漏真正的系统性根源。ClickHouse 权限细化、5 分钟特征刷新、全球秒级配置分发、Rust 内存预分配与自动错误调试增强，单独看都是教科书级优化，却在跨层接缝处拼出了一条无校验、无灰度、无降级的刚性链条。
 
-### 1.1 请求主干（HTTP/TLS → FL → Pingora）与 Bot 特征闭环
+### 1.1 请求主干（HTTP/TLS → FL → Pingora）与 Bot 特征完整链路
 
 依据 Cloudflare 2025 年 9 月 26 日的 FL2 架构深潜与 11 月 18 日复盘，每一笔进入边缘网络的请求都沿三段流水线穿行 [[1]](https://blog.cloudflare.com/18-november-2025-outage/) [[2]](https://blog.cloudflare.com/20-percent-internet-upgrade/)：
 
@@ -38,9 +38,9 @@
 
 Bot Management 模块运行在线机器学习模型，从每笔请求提取特征并给出 `bot score` 供客户防火墙规则消费。为紧跟僵尸网络策略演变，后台每 5 分钟在 ClickHouse 上重新生成一份特征配置文件（feature file），经全局配置分发管道在秒级推送至全网每一台边缘机器 [[1]](https://blog.cloudflare.com/18-november-2025-outage/) [[7]](https://blog.cloudflare.com/introducing-quicksilver-configuration-distribution-at-internet-scale/) [[8]](https://blog.cloudflare.com/quicksilver-v2-evolution-of-a-globally-distributed-key-value-store-part-1/)。
 
-![特征生成、秒级推送与核心代理共链耦合，埋下跨五层全局毒丸隐患](assets/05-cloudflare-2025-bot-feature/fig-01.svg)
+![特征生成、秒级推送与核心代理共链耦合，埋下跨五层全局异常配置隐患](assets/05-cloudflare-2025-bot-feature/fig-01.svg)
 
-如上图所示，常态下这条闭环响应迅捷，但四个接口之间已潜伏三条隐性耦合。
+如上图所示，常态下这条完整链路响应迅捷，但四个接口之间已潜伏三条隐性耦合。
 
 ### 1.2 潜伏脆弱点一：ClickHouse 元数据权限演进与未限定库名的 SQL
 
@@ -70,7 +70,7 @@ order by name;
 
 边缘运行时与平台依赖侧同时存在三处隐患：
 
-1. **硬编码容量与无兜底 panic**：FL2 Bot Management 为避免热路径动态分配与内存失控，硬编码了 200 项特征的预分配上限（常态活跃约 60 项） [[1]](https://blog.cloudflare.com/18-november-2025-outage/)。超限时本应返回错误并保旧，代码却调用 `.unwrap()` 直接令工作线程崩溃返回 5xx [[17]](https://doc.rust-lang.org/std/result/enum.Result.html)。
+1. **硬编码容量与无备用保护 panic**：FL2 Bot Management 为避免热路径动态分配与内存失控，硬编码了 200 项特征的预分配上限（常态活跃约 60 项） [[1]](https://blog.cloudflare.com/18-november-2025-outage/)。超限时本应返回错误并保旧，代码却调用 `.unwrap()` 直接令工作线程崩溃返回 5xx [[17]](https://doc.rust-lang.org/std/result/enum.Result.html)。
 2. **双代代理失效语义分裂**：面对同一份翻倍文件，FL2 显式 panic 返回 5xx，而旧版 FL1 不报错却把所有流量 `bot score` 置零——配了拦截低分规则的客户遭遇大面积误杀，未用 `bot score` 的客户则毫无察觉，增加了早期定位影响面的干扰 [[1]](https://blog.cloudflare.com/18-november-2025-outage/)。
 3. **控制面服务反向依赖核心代理**：Workers KV 前端网关、Cloudflare Access 与 Turnstile 均依赖核心代理；Dashboard 既在内部调用 Workers KV，又在登录页嵌入 Turnstile [[1]](https://blog.cloudflare.com/18-november-2025-outage/) [[10]](https://blog.cloudflare.com/cloudflare-service-outage-june-12-2025/) [[11]](https://blog.cloudflare.com/post-mortem-on-cloudflare-control-plane-and-analytics-outage/)。一旦核心代理全网 5xx，控制台可用性与客户登录便同步跌落。
 
@@ -78,7 +78,7 @@ order by name;
 
 ## 第 2 章 · 逐分钟全栈时间线
 
-以下时间线严格遵守一手取证口径：所有精确到分钟的 UTC 时刻均直接取自 Cloudflare 2025 年 11 月 18 日官方复盘正文及文末时间线表 [[1]](https://blog.cloudflare.com/18-november-2025-outage/)；约 `~13:00 UTC` 震荡转稳态平台、尖峰约 29M req/s、平台约 25M–26.5M req/s 与长尾约 2M req/s 等形态特征，直接对照官方复盘内嵌的 5xx 请求量图与内部 API 可用性图定位，不杜撰未公开的内部精确分钟。
+以下时间线严格遵守一手取证口径：所有精确到分钟的 UTC 时刻均直接取自 Cloudflare 2025 年 11 月 18 日官方复盘正文及文末时间线表 [[1]](https://blog.cloudflare.com/18-november-2025-outage/)；约 ~13:00 UTC 震荡转稳态平台、尖峰约 29M req/s、平台约 25M–26.5M req/s 与长尾约 2M req/s 等形态特征，直接对照官方复盘内嵌的 5xx 请求量图与内部 API 可用性图定位，不杜撰未公开的内部精确分钟。
 
 ![11:05 权限变更经 5 分钟周期震荡误导排障，核心流量至 14:30 方止血](assets/05-cloudflare-2025-bot-feature/fig-02.svg)
 
@@ -87,12 +87,12 @@ order by name;
 - **11:05 UTC（一手官方记录）**：ClickHouse 集群开始渐进部署访问控制变更，将用户对底层库 `r0` 的隐式访问调整为显式授权 [[1]](https://blog.cloudflare.com/18-november-2025-outage/)。
 - **11:20 UTC（一手官方记录）**：Cloudflare 全球网络开始出现显著核心流量投递失败，向访问客户网站的终端用户展示网络内部错误 5xx 页面 [[1]](https://blog.cloudflare.com/18-november-2025-outage/)。此时 5 分钟周期任务首次在已更新权限的节点上查出 `default` + `r0` 重复列，翻倍文件突破 200 槽上限并扩散全网。
 - **11:28 UTC（一手官方记录）**：官方时间线表标注影响正式触达广泛客户环境，观测到首批客户 HTTP 5xx 错误；官方 5xx 曲线自近零基线瞬间拔起冲破 20M req/s [[1]](https://blog.cloudflare.com/18-november-2025-outage/)。
-- **11:30 UTC（一手官方记录）**：Cloudflare Dashboard 进入第一段可用性下降期（至 13:10 UTC）。Workers KV 前端受核心代理 5xx 连坐波及控制面功能，同时 Turnstile 加载失败使无活跃会话的用户无法登录 [[1]](https://blog.cloudflare.com/18-november-2025-outage/)。
+- **11:30 UTC（一手官方记录）**：Cloudflare Dashboard 进入第一段可用性下降期（至 13:10 UTC）。Workers KV 前端受核心代理 5xx 连带受波及波及控制面功能，同时 Turnstile 加载失败使无活跃会话的用户无法登录 [[1]](https://blog.cloudflare.com/18-november-2025-outage/)。
 - **11:31–11:35 UTC（一手官方记录）**：11:31 UTC 首个自动化拨测告警触发；11:32 UTC 人工介入调查；11:35 UTC 建立应急事故通话室 [[1]](https://blog.cloudflare.com/18-november-2025-outage/)。
 
 ### 2.2 第二阶段：锯齿震荡、误判 DDoS 与稳态 5xx 平台（11:35–13:37 UTC）
 
-- **11:32–13:05 UTC（一手官方记录与官方曲线对照）**：早期最显眼的症状是 Workers KV 出现异常高负载与报错并连坐下游服务 [[1]](https://blog.cloudflare.com/18-november-2025-outage/)。官方 5xx 曲线在 11:28 至约 13:00 UTC 间连续出现 5 轮剧烈锯齿：前两峰约 20M–21M req/s，12:00 UTC 前后冲至全天最高峰约 29M req/s，随后在 12:15–12:20 UTC 附近几乎归零，12:25 与 12:45 UTC 再分别冲上约 20M 与 26.5M req/s 后短暂回落；Dashboard 内部 API 可用性曲线同步倒置震荡，最低下探约 20%（~12:18）与 23%（~12:55），中间在 12:30 与 12:48 附近短暂弹回 100% [[1]](https://blog.cloudflare.com/18-november-2025-outage/)。
+- **11:32–13:05 UTC（一手官方记录与官方曲线对照）**：早期最显眼的症状是 Workers KV 出现异常高负载与报错并连带受波及下游服务 [[1]](https://blog.cloudflare.com/18-november-2025-outage/)。官方 5xx 曲线在 11:28 至约 13:00 UTC 间连续出现 5 轮剧烈锯齿：前两峰约 20M–21M req/s，12:00 UTC 前后冲至全天最高峰约 29M req/s，随后在 12:15–12:20 UTC 附近几乎归零，12:25 与 12:45 UTC 再分别冲上约 20M 与 26.5M req/s 后短暂回落；Dashboard 内部 API 可用性曲线同步倒置震荡，最低下探约 20%（~12:18）与 23%（~12:55），中间在 12:30 与 12:48 附近短暂弹回 100% [[1]](https://blog.cloudflare.com/18-november-2025-outage/)。
 - **三重巧合诱发 DDoS 误判（11:35–13:00 UTC 相对窗口，一手官方事实）**：无人工干预却反复自愈的波形极不符合常规内部缺陷直觉；恰逢完全独立托管在自家网络之外的 Cloudflare 状态页在同一时段巧合宕机，叠加 2025 年秋季 Aisuru 僵尸网络屡创 29.7 Tbps / 14.1 Bpps 及 7.3 Tbps 超大容量攻击纪录 [[1]](https://blog.cloudflare.com/18-november-2025-outage/) [[12]](https://blog.cloudflare.com/ddos-threat-report-2025-q3/) [[13]](https://blog.cloudflare.com/defending-the-internet-how-cloudflare-blocked-a-monumental-7-3-tbps-ddos/)。战情室一度怀疑遭遇针对核心网与状态页的协同 Aisuru 攻击，并在 Workers KV 侧尝试流量调控与账户限流，未能切中根因 [[1]](https://blog.cloudflare.com/18-november-2025-outage/)。
 - **~13:00 UTC（官方 5xx 曲线与复盘机制）**：全部 ClickHouse 节点完成权限更新，每一轮 5 分钟任务稳定产出坏文件，全网 5xx 曲线彻底停止自愈，锁死在约 25M–26.5M req/s 的持续平台直至 14:30 UTC [[1]](https://blog.cloudflare.com/18-november-2025-outage/)。
 - **13:04–13:10 UTC（一手官方记录）**：13:04 UTC 上线补丁令 Workers KV 绕行当前核心代理；13:05 UTC Workers KV 与 Cloudflare Access 通过内部旁路回退至旧版核心代理（FL1），因 FL1 不触发 5xx panic，KV、Access 认证（原仅已有会话不受影响）及下游报错迅速缓解；13:10 UTC Dashboard 结束第一段降级、回弹至近 100% [[1]](https://blog.cloudflare.com/18-november-2025-outage/)。
@@ -109,9 +109,9 @@ order by name;
 
 ## 第 3 章 · 跨层级联放大与止血受阻机理
 
-一条权限 SQL 为何能演变为近 6 小时全球事故？根源在于数据层、运行时与观测层三组放大器依次接力。下文所有算例均由独立复算脚本 `spec/calc/05.py`（纯 Python 3 标准库）实跑得出，官方未公开的内部参数一律明标「示意」。
+一条权限 SQL 为何能演变为近 6 小时全球事故？根源在于数据层、运行时与观测层三组放大器依次接力。下文所有算例均由独立复算脚本 `calc/05.py`（纯 Python 3 标准库）实跑得出，官方未公开的内部参数一律明标「示意」。
 
-### 3.1 机理一：RBAC 显式授权触发列翻倍，撞穿 200 槽硬上限与 Rust `.unwrap()`
+### 3.1 机理一：RBAC 显式授权触发列翻倍，超出 200 槽硬上限与 Rust `.unwrap()`
 
 在 ClickHouse 架构中，`Distributed` 表只负责路由，真实数据存于各分片 `r0` 底层表 [[15]](https://clickhouse.com/docs/reference/engines/table-engines/special/distributed)。从「共享系统账户隐式代理」改为「初始用户显式获得 `r0` 权限」，从业务数据访问集合上看并未越权，却经由 `system.columns` 的权限行过滤规则改写了系统元数据查询的返回基数，使未过滤 `database` 的特征生成 SQL 同时拉回 `default` 与 `r0` 两份列结构 [[1]](https://blog.cloudflare.com/18-november-2025-outage/) [[14]](https://clickhouse.com/docs/reference/system-tables/columns) [[16]](https://clickhouse.com/docs/concepts/features/security/access-rights)。
 
@@ -145,7 +145,7 @@ pub fn fetch_features(
 
 $$N_{\text{after}} = k \cdot N_0 > 200 \iff N_0 \ge \left\lfloor \frac{200}{k} \right\rfloor + 1$$
 
-`spec/calc/05.py` 模型 1 扫描边界并测算预分配内存（示意参数：每槽 64 B、单边缘机 64 工作线程）：
+`calc/05.py` 模型 1 扫描边界并测算预分配内存（示意参数：每槽 64 B、单边缘机 64 工作线程）：
 
 | 场景（明标示意基线与倍率） | 变更前 $`N_0`$ | 倍率 $`k`$ | 名义余量 $`200/N_0`$ | 变更后 $`N_{\text{after}}`$ | 相对 200 差值 | 运行时结果 |
 |---|---|---|---|---|---|---|
@@ -171,7 +171,7 @@ $$N_{\text{after}} = k \cdot N_0 > 200 \iff N_0 \ge \left\lfloor \frac{200}{k} \
 
 $$P_{\text{flip}}(t_{i-1} \to t_i) = p(t_{i-1})\bigl(1 - p(t_i)\bigr) + \bigl(1 - p(t_{i-1})\bigr)p(t_i)$$
 
-在 $`p = 50\%`$ 时单步翻转率达到峰值 50.0%，而连续 3 轮（15 分钟）均为坏文件的概率仅 12.5%，直到 $`p = 90\%`$ 才升至 72.9%。运行 `spec/calc/05.py` 模型 2 对 11:25–13:00 UTC 共 20 个活跃 5 分钟周期复算如下：
+在 $`p = 50\%`$ 时单步翻转率达到峰值 50.0%，而连续 3 轮（15 分钟）均为坏文件的概率仅 12.5%，直到 $`p = 90\%`$ 才升至 72.9%。运行 `calc/05.py` 模型 2 对 11:25–13:00 UTC 共 20 个活跃 5 分钟周期复算如下：
 
 | 指标项 | 计算公式 / 示意口径 | `calc/05.py` 实跑结果 |
 |---|---|---|
@@ -193,7 +193,7 @@ $$P_{\text{flip}}(t_{i-1} \to t_i) = p(t_{i-1})\bigl(1 - p(t_i)\bigr) + \bigl(1 
 
 #### 定量复算 C：未采样调试 CPU 溢出（M/M/16 排队）与登录积压排空（`calc/05.py` 模型 3）
 
-在 `spec/calc/05.py` 模型 3 中构建 16 核边缘工作池切片的 $`M/M/16`$ 示意排队模型：设常态 CPU 利用率 $`\rho_0 = 45\%`$，健康单请求 CPU 耗时 0.20 ms，未捕获 panic 叠加完整调试增强耗时 2.00 ms（放大系数 $`\alpha = 10\times`$，示意）。当 panic 请求占比为 $`e`$ 时，有效 CPU 利用率为：
+在 `calc/05.py` 模型 3 中构建 16 核边缘工作池切片的 $`M/M/16`$ 示意排队模型：设常态 CPU 利用率 $`\rho_0 = 45\%`$，健康单请求 CPU 耗时 0.20 ms，未捕获 panic 叠加完整调试增强耗时 2.00 ms（放大系数 $`\alpha = 10\times`$，示意）。当 panic 请求占比为 $`e`$ 时，有效 CPU 利用率为：
 
 $$\rho(e) = \rho_0\bigl(1 + e(\alpha - 1)\bigr), \qquad e_{\text{sat}} = \frac{1/\rho_0 - 1}{\alpha - 1} = 13.58\%$$
 
@@ -216,19 +216,19 @@ $$\rho(e) = \rho_0\bigl(1 + e(\alpha - 1)\bigr), \qquad e_{\text{sat}} = \frac{1
 
 ## 第 4 章 · 反事实推演
 
-选取四个关键时间锚点，逐一检验提前布设独立护栏的截断层级、长期工程代价及可能引入的新失效模式，并对照 Cloudflare 在 2025 年 12 月启动、2026 年 5 月完工的「Code Orange: Fail Small」实际落地方向 [[3]](https://blog.cloudflare.com/fail-small-resilience-plan/) [[4]](https://blog.cloudflare.com/code-orange-fail-small-complete/)。
+选取四个关键时间锚点，逐一检验提前布设独立保护机制的截断层级、长期工程代价及可能引入的新失效模式，并对照 Cloudflare 在 2025 年 12 月启动、2026 年 5 月完工的「Code Orange: Fail Small」实际落地方向 [[3]](https://blog.cloudflare.com/fail-small-resilience-plan/) [[4]](https://blog.cloudflare.com/code-orange-fail-small-complete/)。
 
-![四个时间锚点布防独立护栏，可将近 6 小时全球 5xx 压至零中断或单波次熔断](assets/05-cloudflare-2025-bot-feature/fig-05.svg)
+![四个时间锚点布防独立保护机制，可将近 6 小时全球 5xx 压至零中断或单波次熔断](assets/05-cloudflare-2025-bot-feature/fig-05.svg)
 
 ### 4.1 锚点一（T-7d 研发评审）：SQL 显式库名 + Clippy 禁 `unwrap` 与静态稳定 `fail stale`
 
-- **改造与截断（推演）**：数据侧经静态 SQL 门禁强制所有 `system.*` 查询写明 `database = '...'` [[14]](https://clickhouse.com/docs/reference/system-tables/columns)；运行时侧在 Rust 核心代理启用 `#[deny(clippy::unwrap_used, clippy::expect_used)]`，迫使 `fetch_features` 将越界错误交由 `Result` 处理，并按静态稳定性原则对异常配置执行 `fail stale`（拒收新文件、继续沿用内存旧版好文件）或受控 `fail open` [[17]](https://doc.rust-lang.org/std/result/enum.Result.html) [[18]](https://clippy.rust-lang.org/master/index.html) [[20]](https://builder.aws.com/content/3K9SiqiJ369TGkkGzqPM95BuYWI/static-stability-using-availability-zones)。任一道生效即可在 Data 或 Runtime 层将全球 5xx 压至 0 笔。这与 2026 年 5 月 Cloudflare 完工交付的 `fail stale` / `fail open` 及自动化审查强制执行的内部 Codex 完全一致 [[4]](https://blog.cloudflare.com/code-orange-fail-small-complete/)。
+- **改造与截断（推演）**：数据侧经静态 SQL 校验机制强制所有 `system.*` 查询写明 `database = '...'` [[14]](https://clickhouse.com/docs/reference/system-tables/columns)；运行时侧在 Rust 核心代理启用 `#[deny(clippy::unwrap_used, clippy::expect_used)]`，迫使 `fetch_features` 将越界错误交由 `Result` 处理，并按静态稳定性原则对异常配置执行 `fail stale`（拒收新文件、继续沿用内存旧版好文件）或受控 `fail open` [[17]](https://doc.rust-lang.org/std/result/enum.Result.html) [[18]](https://clippy.rust-lang.org/master/index.html) [[20]](https://builder.aws.com/content/3K9SiqiJ369TGkkGzqPM95BuYWI/static-stability-using-availability-zones)。任一道生效即可在 Data 或 Runtime 层将全球 5xx 压至 0 笔。这与 2026 年 5 月 Cloudflare 完工交付的 `fail stale` / `fail open` 及自动化审查强制执行的内部 Codex 完全一致 [[4]](https://blog.cloudflare.com/code-orange-fail-small-complete/)。
 - **代价与新失效模式**：清理百万行存量 Rust 代理中的历史 `.unwrap()` 耗时数周；若只做静默 `fail stale` 而漏配「配置最大陈旧时长告警」，特征文件可能长期停留在过期版本导致 Bot 识别率暗中退化。
 
-### 4.2 锚点二（T+0 11:05 UTC 权限变更）：RBAC 影子比对 + 生成器出库契约闸口
+### 4.2 锚点二（T+0 11:05 UTC 权限变更）：RBAC 影子比对 + 生成器出库约定闸口
 
 - **改造与截断（推演）**：ClickHouse RBAC 变更前先对非交互服务账户的高频 `system.*` 查询做影子回放比对行数变化 [[16]](https://clickhouse.com/docs/concepts/features/security/access-rights)；特征生成器出口按不可信外部输入执行四道硬校验——模式合法性、列名唯一去重、绝对行数硬顶（如 160 告警、180 硬拦）与相邻版本行数波动低于 20% [[19]](https://sre.google/workbook/configuration-design/)。11:20 UTC 首份翻倍文件在 Control 层出库即被熔断，直接告警指向权限变更，彻底避免全球震荡与 DDoS 误判。
-- **代价与新失效模式**：数据与代理团队需共享机器可读的容量契约；若波动阈值设得过死，面对新型僵尸网络急需一次性大改特征集时可能误拦紧急发布，须配套双人审批豁免令牌。
+- **代价与新失效模式**：数据与代理团队需共享机器可读的容量约定；若波动阈值设得过死，面对新型僵尸网络急需一次性大改特征集时可能误拦紧急发布，须配套双人审批豁免令牌。
 
 ### 4.3 锚点三（T+15min 11:20 UTC 推送窗）：Snapstone / HMD 健康介导渐进发布
 
@@ -248,9 +248,9 @@ $$\rho(e) = \rho_0\bigl(1 + e(\alpha - 1)\bigr), \qquad e_{\text{sat}} = \frac{1
 
 ![面对全球边缘周期性 5xx 震荡，按变更关联与代理失效模式分流止血并回查正传](assets/05-cloudflare-2025-bot-feature/fig-06.svg)
 
-### 5.1 控制面与变更层：配置毒丸拦截、健康介导灰度与全局熔断
+### 5.1 控制面与变更层：异常配置拦截、健康介导灰度与全局熔断
 
-- **配置秒级推送与毒丸防护**：[CTL-13｜配置秒级推送与毒丸防护](https://zyaochen.github.io/sre-control/13-config-push-poison-pill/) 详述出库四道契约（模式、去重、硬顶、波动率）、消费端 LKG 本地持久化与防止定时任务覆盖回滚的冻结锁。
+- **配置秒级推送与异常配置防护**：[CTL-13｜配置秒级推送与异常配置防护](https://zyaochen.github.io/sre-control/13-config-push-poison-pill/) 详述出库四道约定（模式、去重、硬顶、波动率）、消费端 LKG 本地持久化与防止定时任务覆盖回滚的冻结锁。
 - **渐进发布控制器**：[CTL-14｜渐进发布控制器](https://zyaochen.github.io/sre-control/14-progressive-delivery-controllers/) 给出配置包健康介导发布（HMD / Snapstone 范式）的队列切片、观测窗口与自动回滚判据。
 - **功能开关与熔断开关**：[CTL-16｜功能开关与熔断开关](https://zyaochen.github.io/sre-control/16-feature-flags-kill-switch/) 覆盖无需重启代理进程即可毫秒级旁路异常安全模块的独立 Kill Switch 设计。
 
@@ -268,7 +268,7 @@ $$\rho(e) = \rho_0\bigl(1 + e(\alpha - 1)\bigr), \qquad e_{\text{sat}} = \frac{1
 
 | 暴露层级 | PM-05 关键病灶 | 对应 SRE 正传章节 | 重点查阅内容 |
 |---|---|---|---|
-| Control（推送） | 内部特征文件零校验、无灰度秒级推送全网 | [CTL-13](https://zyaochen.github.io/sre-control/13-config-push-poison-pill/) / [CTL-14](https://zyaochen.github.io/sre-control/14-progressive-delivery-controllers/) | 出库契约、LKG 冻结锁、HMD 渐进发布 |
+| Control（推送） | 内部特征文件零校验、无灰度秒级推送全网 | [CTL-13](https://zyaochen.github.io/sre-control/13-config-push-poison-pill/) / [CTL-14](https://zyaochen.github.io/sre-control/14-progressive-delivery-controllers/) | 出库约定、LKG 冻结锁、HMD 渐进发布 |
 | Control（熔断） | 缺一键模块熔断，被迫强制重启代理与人工绕行 | [CTL-16](https://zyaochen.github.io/sre-control/16-feature-flags-kill-switch/) | 独立 Kill Switch 一致性与毫秒级旁路 |
 | Runtime（代理） | 200 槽预分配遇裸 `.unwrap()` + 调试增强抢 CPU | [RT-18](https://zyaochen.github.io/sre-runtime/18-runtime-config-reload-sdk-bloat/) | 热配置 `fail stale`、错误栈采样限流 |
 | Edge / Security | FL2 5xx 与 FL1 `bot score = 0` 失效语义分裂 | [EDGE-11](https://zyaochen.github.io/sre-edge/11-edge-waf-bot-ddos-mitigation/) / [SEC-17](https://zyaochen.github.io/sre-security/17-waf-bot-edge-guardrails/) | Bot 评分降级矩阵与规则离线沙箱回放 |

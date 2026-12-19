@@ -20,7 +20,7 @@
       "label": "后端细胞集群",
       "tag": "已隔离的 Shard 处理单元",
       "x": 0.11,
-      "y": 0.80,
+      "y": 0.8,
       "tone": "green",
       "icon": "server"
     },
@@ -29,7 +29,7 @@
       "label": "成员服务与 DynamoDB",
       "tag": "shard-map 元数据权威源",
       "x": 0.51,
-      "y": 0.80,
+      "y": 0.8,
       "tone": "slate",
       "icon": "server"
     },
@@ -64,7 +64,12 @@
   "groups": [
     {
       "label": "未隔离的前端单点：O(N^2) 全互联共因故障域",
-      "members": ["fe", "cw", "cog", "eb"],
+      "members": [
+        "fe",
+        "cw",
+        "cog",
+        "eb"
+      ],
       "tone": "red",
       "dashed": true
     }

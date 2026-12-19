@@ -73,14 +73,14 @@
     },
     {
       "node": "lb",
-      "t": 0.50,
+      "t": 0.5,
       "label": "8/29 LB 变更放大",
       "tone": "red",
       "kind": "dot"
     },
     {
       "node": "lb",
-      "t": 0.60,
+      "t": 0.6,
       "label": "8/31 峰值 16%",
       "tone": "red",
       "kind": "crash"
@@ -135,7 +135,7 @@
       "from": "lb",
       "to": "ops",
       "t1": 0.14,
-      "t2": 0.20,
+      "t2": 0.2,
       "label": "零星差评难辨噪点",
       "tone": "amber",
       "dashed": true
@@ -151,7 +151,7 @@
     {
       "from": "lb",
       "to": "ops",
-      "t1": 0.60,
+      "t1": 0.6,
       "t2": 0.66,
       "label": "30% Claude Code 踩坑",
       "tone": "red"

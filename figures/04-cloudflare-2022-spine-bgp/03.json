@@ -13,17 +13,45 @@
           "tone": "green",
           "icon": "server",
           "entries": [
-            {"idx": 1, "cmd": "6-DISABLED", "state": "empty"},
-            {"idx": 2, "cmd": "4-SITE-LOCAL", "state": "committed"},
-            {"idx": 3, "cmd": "6-SITE-LOCAL", "state": "committed"},
-            {"idx": 4, "cmd": "TRAFFIC-PRED", "state": "committed"},
-            {"idx": 5, "cmd": "ADV-FREE..ENT", "state": "committed"},
-            {"idx": 6, "cmd": "ADV-DNS", "state": "committed"},
-            {"idx": 7, "cmd": "REJECT-REST", "state": "empty"}
+            {
+              "idx": 1,
+              "cmd": "6-DISABLED",
+              "state": "empty"
+            },
+            {
+              "idx": 2,
+              "cmd": "4-SITE-LOCAL",
+              "state": "committed"
+            },
+            {
+              "idx": 3,
+              "cmd": "6-SITE-LOCAL",
+              "state": "committed"
+            },
+            {
+              "idx": 4,
+              "cmd": "TRAFFIC-PRED",
+              "state": "committed"
+            },
+            {
+              "idx": 5,
+              "cmd": "ADV-FREE..ENT",
+              "state": "committed"
+            },
+            {
+              "idx": 6,
+              "cmd": "ADV-DNS",
+              "state": "committed"
+            },
+            {
+              "idx": 7,
+              "cmd": "REJECT-REST",
+              "state": "empty"
+            }
           ]
         }
       ],
-      "callout": "site-local 单播前缀在 #2/#3 即命中 accept 宣告，REJECT-THE-REST 仅在队尾兜底拒绝未声明前缀。"
+      "callout": "site-local 单播前缀在 #2/#3 即命中 accept 宣告，REJECT-THE-REST 仅在队尾备用保护拒绝未声明前缀。"
     },
     {
       "label": "06:27 UTC 变更后（故障态）：! 重排把两项 site-local 移至队尾，被 #5 REJECT-THE-REST 提前拦截",
@@ -34,13 +62,41 @@
           "tone": "red",
           "icon": "crash",
           "entries": [
-            {"idx": 1, "cmd": "6-DISABLED", "state": "empty"},
-            {"idx": 2, "cmd": "TRAFFIC-PRED", "state": "committed"},
-            {"idx": 3, "cmd": "ADV-FREE..ENT", "state": "committed"},
-            {"idx": 4, "cmd": "ADV-DNS", "state": "committed"},
-            {"idx": 5, "cmd": "REJECT-REST", "state": "conflict"},
-            {"idx": 6, "cmd": "4-SITE-LOCAL", "state": "ghost"},
-            {"idx": 7, "cmd": "6-SITE-LOCAL", "state": "ghost"}
+            {
+              "idx": 1,
+              "cmd": "6-DISABLED",
+              "state": "empty"
+            },
+            {
+              "idx": 2,
+              "cmd": "TRAFFIC-PRED",
+              "state": "committed"
+            },
+            {
+              "idx": 3,
+              "cmd": "ADV-FREE..ENT",
+              "state": "committed"
+            },
+            {
+              "idx": 4,
+              "cmd": "ADV-DNS",
+              "state": "committed"
+            },
+            {
+              "idx": 5,
+              "cmd": "REJECT-REST",
+              "state": "conflict"
+            },
+            {
+              "idx": 6,
+              "cmd": "4-SITE-LOCAL",
+              "state": "ghost"
+            },
+            {
+              "idx": 7,
+              "cmd": "6-SITE-LOCAL",
+              "state": "ghost"
+            }
           ]
         },
         {
@@ -49,9 +105,21 @@
           "tone": "blue",
           "icon": "server",
           "entries": [
-            {"idx": 1, "cmd": "COGENT-OUT", "state": "committed"},
-            {"idx": 2, "cmd": "PEER-ANYCAST", "state": "committed"},
-            {"idx": 3, "cmd": "仅+community", "state": "committed"}
+            {
+              "idx": 1,
+              "cmd": "COGENT-OUT",
+              "state": "committed"
+            },
+            {
+              "idx": 2,
+              "cmd": "PEER-ANYCAST",
+              "state": "committed"
+            },
+            {
+              "idx": 3,
+              "cmd": "仅+community",
+              "state": "committed"
+            }
           ]
         }
       ],

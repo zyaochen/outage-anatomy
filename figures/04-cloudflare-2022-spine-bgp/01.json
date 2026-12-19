@@ -4,13 +4,13 @@
   "width": 1120,
   "body_height": 470,
   "title": "19 座 MCP 借 Clos Spine 与 site-local 前缀串联回源、Multimog 与运维直连",
-  "subtitle": "公共 Anycast 入口前缀与站点单播 site-local 前缀共居同一策略语句 AGGREGATES-OUT，后者撤回即触发三平面连坐",
+  "subtitle": "公共 Anycast 入口前缀与站点单播 site-local 前缀共居同一策略语句 AGGREGATES-OUT，后者撤回即触发三平面连带受波及",
   "nodes": [
     {
       "id": "eyeball",
       "label": "全球终端用户",
       "tag": "Anycast 入口",
-      "x": 0.10,
+      "x": 0.1,
       "y": 0.18,
       "tone": "blue"
     },
@@ -61,12 +61,20 @@
   "groups": [
     {
       "label": "Anycast 入口（仍在宣告，持续吸流）",
-      "members": ["eyeball", "border"],
+      "members": [
+        "eyeball",
+        "border"
+      ],
       "tone": "blue"
     },
     {
       "label": "site-local 单播依赖域（一撤三断）",
-      "members": ["big_cluster", "small_cluster", "origin", "ops"],
+      "members": [
+        "big_cluster",
+        "small_cluster",
+        "origin",
+        "ops"
+      ],
       "tone": "red",
       "dashed": true
     }

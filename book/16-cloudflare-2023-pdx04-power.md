@@ -5,7 +5,7 @@
 ## 核心结论
 
 - **并网运行的共因保护瞬间抹平了十台柴发的全部物理冗余**：2023 年 11 月 2 日 08:50 UTC，电力公司 Portland General Electric（PGE）对进入 Flexential PDX-04 机房的一路市电馈线执行非计划维护致其断电；运营方启动 10 台柴油发电机补电，却反常地保留了另一路市电并网运行，且全程未通知租户 [[1]](https://blog.cloudflare.com/post-mortem-on-cloudflare-control-plane-and-analytics-outage/)。约 11:40 UTC，一台 12,470 V 降压变压器突发接地故障，高压保护将剩余市电与全部 10 台柴发一次性跳停 [[1]](https://blog.cloudflare.com/post-mortem-on-cloudflare-control-plane-and-analytics-outage/)。在 IEC 61508 共因失效模型下，10 台发电机独立同失概率从 $`1.024 \times 10^{-17}`$ 坍塌至近似确定性失效，Tier III 纸面 99.982% 认证形同虚设 [[2]](https://uptimeinstitute.com/tiers)。
-- **标称 10 分钟的 UPS 实际 4 分钟开始失效，叠加无备电门禁与夜班人力缺口酿成物理死锁**：在满载切换、VRLA 电池老化、内阻压降与短板电芯提前截止的 Peukert 效应叠加下，UPS 在跳闸后约 4 分钟即开始失效，11:44 UTC 连接机房的两台核心路由器与带外管理（OOB）双双失联 [[1]](https://blog.cloudflare.com/post-mortem-on-cloudflare-control-plane-and-analytics-outage/)。接地故障跳闸需现场物理手工复位柴发，但电子门禁未接 UPS 停电自锁，夜班又无资深电气工程师值守（仅保安与入职一周的新人技术员），15 至 30 分钟的人工复位窗口远超约 4 分钟电池续航，12:01 UTC 全机房黑灯断电 [[1]](https://blog.cloudflare.com/post-mortem-on-cloudflare-control-plane-and-analytics-outage/)。
+- **标称 10 分钟的 UPS 实际 4 分钟开始失效，叠加无备电校验机制与夜班人力缺口酿成物理死锁**：在满载切换、VRLA 电池老化、内阻压降与短板电芯提前截止的 Peukert 效应叠加下，UPS 在跳闸后约 4 分钟即开始失效，11:44 UTC 连接机房的两台核心路由器与带外管理（OOB）双双失联 [[1]](https://blog.cloudflare.com/post-mortem-on-cloudflare-control-plane-and-analytics-outage/)。接地故障跳闸需现场物理手工复位柴发，但电子门禁未接 UPS 停电自锁，夜班又无资深电气工程师值守（仅保安与入职一周的新人技术员），15 至 30 分钟的人工复位窗口远超约 4 分钟电池续航，12:01 UTC 全机房黑灯断电 [[1]](https://blog.cloudflare.com/post-mortem-on-cloudflare-control-plane-and-analytics-outage/)。
 - **跨平面隐性硬依赖与局部演练盲区，将三机房多活控制面拖回单机房单点**：Cloudflare 在俄勒冈州 Hillsboro 周边三座独立机房部署了 active-active 控制面，但将最大的日志分析集群（Kafka 与 ClickHouse）及尚未入 HA 的新产品集中放在 PDX-04 [[1]](https://blog.cloudflare.com/post-mortem-on-cloudflare-control-plane-and-analytics-outage/)。多项三机房 HA 服务暗中硬依赖 PDX-04 单机房 Kafka 与 ClickHouse；而过去仅演练过拉黑另两座机房或仅切掉 PDX-04 的 HA 分区，从未将整座 PDX-04 物理全断，导致跨平面耦合在真实停电瞬间集中引爆 [[1]](https://blog.cloudflare.com/post-mortem-on-cloudflare-control-plane-and-analytics-outage/)[[6]](https://sre.google/sre-book/testing-reliability/)。
 - **边缘数据面静态稳定经受住了极限考验，但队列缓冲扛不住跨日级日志中断**：控制面停摆 6 小时 13 分钟期间，全球边缘 PoP 依靠本地不可变快照持续承载所有既有代理、缓存、DNS 与 WAF 流量，零流量中断 [[1]](https://blog.cloudflare.com/post-mortem-on-cloudflare-control-plane-and-analytics-outage/)[[3]](https://builder.aws.com/content/3K9SiqiJ369TGkkGzqPM95BuYWI/static-stability-using-availability-zones)。反之，原始日志管线历经 40 小时 41 分钟才彻底恢复；以 20 GB/s 示意全球日志流速计，500 GB/PoP 本地缓冲仅 2.08 小时即满槽，边缘排队无法充当跨日级单机房容灾底座 [[8]](https://sre.google/sre-book/handling-overload/)。
 - **治理多机房与托管底座的试金石是整域拉黑演练与跨平面硬解耦**：租户绝不能把 Tier III 认证当作可用性数学输入，必须将供电降级态实时告警、开路隔离核验、控制面软失败断路器，以及包含非 HA 资产在内的整机房物理拉黑演练固化为常态化工程红线 [[4]](https://builder.aws.com/content/3Ev2H7t3l2eZa9xBXiZcAjz12JK/minimizing-correlated-failures-in-distributed-systems)[[5]](https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/control-planes-and-data-planes.html)。
@@ -14,9 +14,9 @@
 |---|---|
 | 发生日期与 UTC 窗口 | 2023-11-02 08:50 UTC 馈线维护切柴发；~11:40 UTC 接地故障联跳；11:44 UTC 双路由与控制面失联；17:57 UTC 控制面恢复（中断 6 h 13 min）；2023-11-04 04:25 UTC 全量服务与原始日志恢复（总历时 40 h 41 min） [[1]](https://blog.cloudflare.com/post-mortem-on-cloudflare-control-plane-and-analytics-outage/) |
 | 影响范围 | Cloudflare 控制面（官网、Dashboard、API、未入 HA 新产品）与原始日志分析管线；全球边缘代理、缓存、DNS、WAF 既有流量零中断 [[1]](https://blog.cloudflare.com/post-mortem-on-cloudflare-control-plane-and-analytics-outage/) |
-| 跨越基础设施层 | 高压配电网（12,470 V） → 托管机房柴发/UPS/门禁 → 核心路由与 OOB → 单机房 Kafka/ClickHouse 分析面 → 三机房多活控制面 → 全球边缘数据面（成功拦截） |
+| 跨越基础设施层 | 高压配电网（12,470 V） → 托管机房柴发/UPS/校验机制 → 核心路由与 OOB → 单机房 Kafka/ClickHouse 分析面 → 三机房多活控制面 → 全球边缘数据面（成功拦截） |
 | 直接触发源 | PGE 12,470 V 降压变压器在单路馈线维护并网切柴发期间发生接地故障，联跳剩余市电与全部 10 台柴发 [[1]](https://blog.cloudflare.com/post-mortem-on-cloudflare-control-plane-and-analytics-outage/) |
-| 核心放大器 | 柴发并网共因保护、标称 10 min UPS 实撑 ~4 min、门禁无 UPS 自锁与夜班新人值守、首报迟滞 44 min、三机房 HA 隐性硬依赖单机房 Kafka/ClickHouse [[1]](https://blog.cloudflare.com/post-mortem-on-cloudflare-control-plane-and-analytics-outage/) |
+| 核心放大器 | 柴发并网共因保护、标称 10 min UPS 实际仅撑 ~4 min、门禁无 UPS 自锁与夜班新人值守、首报迟滞 44 min、三机房 HA 隐性硬依赖单机房 Kafka/ClickHouse [[1]](https://blog.cloudflare.com/post-mortem-on-cloudflare-control-plane-and-analytics-outage/) |
 | 恢复瓶颈 | 12:48 UTC 复电遭遇冗余回路断路器大面积故障且缺备件，13:40/13:43 UTC 切向欧洲 DR 设施时又遭失败 API 请求积压惊群需限流至 17:57 UTC；22:48 UTC 洁净供电恢复后团队夜间休整，11 月 3 日清晨耗时 3 h 重建配置管理服务并按依赖序冷自举数千台服务器，至 11-04 04:25 UTC 全量恢复 [[1]](https://blog.cloudflare.com/post-mortem-on-cloudflare-control-plane-and-analytics-outage/) |
 | 一手复盘来源 | Cloudflare 官方博客 2023-11-04 深度复盘（Post mortem on the Cloudflare Control Plane and Analytics Outage） [[1]](https://blog.cloudflare.com/post-mortem-on-cloudflare-control-plane-and-analytics-outage/) |
 
@@ -42,7 +42,7 @@ Cloudflare 的核心控制面（官网、Dashboard、API 及配置编排）与�
 
 Uptime Institute 将数据中心的设计文件认证（TCDD）与运营可持续性认证（TCOS）严格区分 [[2]](https://uptimeinstitute.com/tiers)。投产前的 Tier III 铭牌只验证设计图纸满足并发可维护，并不保证多年后的电池健康度、夜班电工配置，以及托管商与电力公司签署的商业并网协议同样无共因陷阱。
 
-常规双路市电冗余机房在一路市电失电、启动柴油发电机接管负载时，应通过自动转换开关（ATS）或并联开关柜执行开路隔离（Open-Transition），将柴油发电机母线与外部扰动电网物理脱开，进入孤岛供电态。但在北美，部分数据中心参与地方电力公司的分布式备用发电（Distributed Standby Generation, DSG）等并网调峰项目，允许柴发与外部市电同步并网（Closed-Transition / Parallel Operation）以换取电费或维护补贴。Cloudflare 官方复盘推测，Flexential 在 08:50 UTC 启动 10 台柴发时反常地保留另一路市电并网运行，极可能与 PGE 的 DSG 并网协议有关 [[1]](https://blog.cloudflare.com/post-mortem-on-cloudflare-control-plane-and-analytics-outage/)。
+常规双路市电冗余机房在一路市电失电、启动柴油发电机接管负载时，应通过自动转换开关（ATS）或并联开关柜执行开路隔离（Open-Transition），将柴油发电机母线与外部扰动电网物理脱开，进入孤岛供电态。但在北美，部分数据中心参与地方电力公司的分布式备用发电（Distributed Standby Generation, DSG）等并网调峰项目，允许柴发与外部市电同步并网（Closed-Transition / Parallel Operation）以换取电费或维护补贴。Cloudflare 官方复盘推测，Flexential 在 08:50 UTC 启动柴油发电机（设施共 10 台含冗余）时反常地保留另一路市电并网运行，极可能与 PGE 的 DSG 并网协议有关 [[1]](https://blog.cloudflare.com/post-mortem-on-cloudflare-control-plane-and-analytics-outage/)。
 
 这种并网结构在继电保护上构成了典型的共因失效（Common-Cause Failure, CCF） [[4]](https://builder.aws.com/content/3Ev2H7t3l2eZa9xBXiZcAjz12JK/minimizing-correlated-failures-in-distributed-systems)：当 10 台柴发与 12,470 V 高压降压变压器并联在同一电气网络时，为了防止变压器接地故障引发发电机向故障点倒灌大电流烧毁定子或电击户外抢修人员，防孤岛与接地故障保护继电器会发出单一总联跳指令，毫秒级同步切断市电与全部 10 台柴发，并锁定为必须现场人工复位。与此同时，租户对机房是否并网、何时切入柴发降级态完全缺乏实时遥测与强制秒级告警 [[1]](https://blog.cloudflare.com/post-mortem-on-cloudflare-control-plane-and-analytics-outage/)。
 
@@ -68,7 +68,7 @@ Uptime Institute 将数据中心的设计文件认证（TCDD）与运营可持�
 
 ### 2.1 潜伏降级窗：2023-11-02 08:50 UTC — ~11:40 UTC（约 2 小时 50 分钟）
 
-- **2023-11-02 08:50 UTC（01:50 PDT）**：区域电力公司 PGE 对进入 PDX-04 的一条独立市电馈线开展非计划维护导致断电 [[1]](https://blog.cloudflare.com/post-mortem-on-cloudflare-control-plane-and-analytics-outage/)。Flexential 随即启动 10 台柴油发电机补电，却反常地保留了另一路市电并网运行，且全程未通知包括 Cloudflare 在内的租户机房已进入柴发降级态 [[1]](https://blog.cloudflare.com/post-mortem-on-cloudflare-control-plane-and-analytics-outage/)。
+- **2023-11-02 08:50 UTC（01:50 PDT）**：区域电力公司 PGE 对进入 PDX-04 的一条独立市电馈线开展非计划维护导致断电 [[1]](https://blog.cloudflare.com/post-mortem-on-cloudflare-control-plane-and-analytics-outage/)。Flexential 随即启动柴油发电机补电（设施共配置含冗余在内的 10 台柴发），却反常地保留了另一路市电并网运行，且全程未通知包括 Cloudflare 在内的租户机房已进入柴发降级态 [[1]](https://blog.cloudflare.com/post-mortem-on-cloudflare-control-plane-and-analytics-outage/)。
 - **08:50–11:40 UTC（静默流逝的黄金逃生窗）**：在这 170 分钟里，PDX-04 机房 IT 指标一切正常。如果 Flexential 在 08:50 UTC 发出降级通知，Cloudflare 完全有近三小时充裕时间主动排空 PDX-04 流量并让值守团队就位 [[7]](https://sre.google/sre-book/managing-incidents/)；信息黑盒让这段逃生窗口白白流逝。
 
 ### 2.2 突发崩塌与物理死锁窗：2023-11-02 ~11:40 UTC — 12:28 UTC（历时 48 分钟）
@@ -86,10 +86,10 @@ Uptime Institute 将数据中心的设计文件认证（TCDD）与运营可持�
 
 | UTC 时刻 | 相对偏移（11:44 为 T+0） | 所属层 | 关键事件与状态跃迁 | 来源 |
 |---|---|---|---|---|
-| 2023-11-02 08:50 | T-2h54m | 电网 / 供电 | PGE 单馈线维护断电；Flexential 启 10 柴发并保留另路市电并网，未通知租户 | [[1]](https://blog.cloudflare.com/post-mortem-on-cloudflare-control-plane-and-analytics-outage/) |
+| 2023-11-02 08:50 | T-2h54m | 电网 / 供电 | PGE 单馈线维护断电；Flexential 启动柴油发电机并保留另路市电并网，未通知租户 | [[1]](https://blog.cloudflare.com/post-mortem-on-cloudflare-control-plane-and-analytics-outage/) |
 | 2023-11-02 ~11:40 | T-4m | 电网 / 柴发 | PGE 12,470 V 变压器接地故障，高压保护联跳剩余市电与全部 10 台柴发 | [[1]](https://blog.cloudflare.com/post-mortem-on-cloudflare-control-plane-and-analytics-outage/) |
 | 2023-11-02 11:43–11:44 | T-1m 至 T+0 | UPS / 路由 / 控制面 | 标称 10 min UPS 约 4 min 失稳；11:44 双核路由与 OOB 失联，控制面中断爆发 | [[1]](https://blog.cloudflare.com/post-mortem-on-cloudflare-control-plane-and-analytics-outage/) |
-| 2023-11-02 11:44–12:01 | T+0 至 T+17m | 门禁 / 现场运维 | 手复位+门禁无 UPS 自锁+夜班仅保安与新人；12:01 UPS 耗尽全站黑灯 | [[1]](https://blog.cloudflare.com/post-mortem-on-cloudflare-control-plane-and-analytics-outage/) |
+| 2023-11-02 11:44–12:01 | T+0 至 T+17m | 校验机制 / 现场运维 | 手复位+门禁无 UPS 自锁+夜班仅保安与新人；12:01 UPS 耗尽全站黑灯 | [[1]](https://blog.cloudflare.com/post-mortem-on-cloudflare-control-plane-and-analytics-outage/) |
 | 2023-11-02 12:28 | T+44m | 供应商协同 | Flexential 发出首条通知（滞后 44 min），起始时间误写为 ~05:00 PT（12:00 UTC） | [[1]](https://blog.cloudflare.com/post-mortem-on-cloudflare-control-plane-and-analytics-outage/) |
 | 2023-11-02 12:48 | T+1h04m | 机房配电 | Flexential 重启柴发尝试复电时发现 Cloudflare 冗余供电回路断路器大面积故障且缺备件，无法给出复电 ETA | [[1]](https://blog.cloudflare.com/post-mortem-on-cloudflare-control-plane-and-analytics-outage/) |
 | 2023-11-02 13:40–13:43 | T+1h56m | 欧洲 DR 切换 | 13:40 拍板切向欧洲容灾设施，13:43 拉起首批服务，随即遭遇失败 API 积压引发的惊群并通过限流逐步稳住 | [[1]](https://blog.cloudflare.com/post-mortem-on-cloudflare-control-plane-and-analytics-outage/) |
@@ -101,7 +101,7 @@ Uptime Institute 将数据中心的设计文件认证（TCDD）与运营可持�
 
 ## 第 3 章 · 跨层级联放大与止血受阻机理
 
-本章依托配套复算脚本 `spec/calc/16.py`，用三个可验证的数学物理模型拆解 PDX-04 事故从 12,470 V 接地故障一路放大至 6 小时 13 分钟控制面中断与 40 小时 41 分钟日志断流的底层机理。所有无法从官方复盘直接读出的硬件参数均明标「示意」并声明边界。
+本章依托配套复算脚本 `calc/16.py`，用三个可验证的数学物理模型拆解 PDX-04 事故从 12,470 V 接地故障一路放大至 6 小时 13 分钟控制面中断与 40 小时 41 分钟日志断流的底层机理。所有无法从官方复盘直接读出的硬件参数均明标「示意」并声明边界。
 
 ### 3.1 机理一：Peukert 高倍率恒功率放电、VRLA 老化与三重物理死锁
 
@@ -111,7 +111,7 @@ Uptime Institute 将数据中心的设计文件认证（TCDD）与运营可持�
 
 依据 Peukert 定律，铅酸电池在高倍率放电时，电解液离子扩散速率落后于极板反应，表面迅速硫酸盐化，有效释放容量随电流呈幂次衰减。更严峻的是，服务器电源属于恒功率负载（$`P`$ 恒定）：随着电池老化内阻 $`R_{\text{int}}`$ 升高导致直流端电压 $`V_{\text{dc}}`$ 下跌，逆变器被迫抽取更大电流 $`I = P / V_{\text{dc}}`$，进一步放大内阻压降与 Peukert 损耗；同时，由数十至上百节单体串联而成的电池串严格服从木桶效应，个别劣化电芯一旦率先跌破逆变器低压关断阈值（典型约 1.67 V/cell），整串电池即提前脱网。
 
-我们在 `spec/calc/16.py` Model 1 中构建如下示意恒功率 Peukert 衰减模型：
+我们在 `calc/16.py` Model 1 中构建如下示意恒功率 Peukert 衰减模型：
 
 $$
 t_{\text{hold}} = t_{\text{nom}} \cdot \text{SoH} \cdot \eta_{\text{jar}} \cdot \left(\frac{L_{\text{nom}} \cdot v_{\text{drop}}}{L_{\text{actual}}}\right)^{k}
@@ -126,7 +126,7 @@ $$
 | S3 老化+满载+压降+短板（贴近实测） | 1.00 | 0.80 | 0.93 | 0.85 | 3.98 min | 39.8% | -11.02 / -17.02 / -26.02 min |
 | S4 极端降级（105% 负载 + SoH 75%） | 1.05 | 0.75 | 0.91 | 0.82 | 3.29 min | 32.9% | -11.71 / -17.71 / -26.71 min |
 
-这组量化结果刺破了两层幻觉：第一，哪怕是全新电池（S2），一旦被迫 100% 满载接管，Peukert 效应就将续航直接砍至 6.24 分钟；进入服役末期常见老化态（S3）后，续航精准跌至 3.98 分钟（标称值的 39.8%），高度贴合 11:40 UTC 跳闸、11:44 UTC 双核路由器率先掉电的现场观测 [[1]](https://blog.cloudflare.com/post-mortem-on-cloudflare-control-plane-and-analytics-outage/)。第二，自动启机只需 60 秒，但高压接地故障触发的人工现场复位至少需要 15 至 30 分钟（现场至 21 分钟耗尽仍未成功），S3 下存在 -11.02 至 -26.02 分钟的绝对生存缺口；若想单靠电池硬撑 15 或 30 分钟人工窗口，按 39.8% 保留率反推，标称 UPS 容量必须高达 37.7 分钟乃至 75.4 分钟。再叠加无备电门禁自锁与凌晨仅有保安加一周新人值守，物理死锁彻底闭环。
+这组量化结果刺破了两层幻觉：第一，哪怕是全新电池（S2），一旦被迫 100% 满载接管，Peukert 效应就将续航直接砍至 6.24 分钟；进入服役末期常见老化态（S3）后，续航精准跌至 3.98 分钟（标称值的 39.8%），高度贴合 11:40 UTC 跳闸、11:44 UTC 双核路由器率先掉电的现场观测 [[1]](https://blog.cloudflare.com/post-mortem-on-cloudflare-control-plane-and-analytics-outage/)。第二，自动启机只需 60 秒，但高压接地故障触发的人工现场复位至少需要 15 至 30 分钟（现场至 21 分钟耗尽仍未成功），S3 下存在 -11.02 至 -26.02 分钟的绝对生存缺口；若想单靠电池硬撑 15 或 30 分钟人工窗口，按 39.8% 保留率反推，标称 UPS 容量必须高达 37.7 分钟乃至 75.4 分钟。再叠加无备电门禁自锁与凌晨仅有保安加一周新人值守，物理死锁彻底完整链路。
 
 ### 3.2 机理二：Tier III 纸面 99.982% 在并网共因（$`\beta`$ 因子）下的可用性坍塌
 
@@ -142,7 +142,7 @@ $$
 P_{\text{demand\_fail}}(\beta_{\text{bus}}) = (1 - \beta_{\text{bus}}) \cdot P_{\text{ind}}(\ge 3 \text{ fail}) + \beta_{\text{bus}}
 $$
 
-取区域高压严重扰动年到达率示意值 $`\lambda_u = 0.5\text{ /yr}`$，分别代入本次实测恢复耗时 $`\text{MTTR}_{\text{CP}} = 6.22\text{ h}`$ 与 $`\text{MTTR}_{\text{Full}} = 40.68\text{ h}`$，对照 Uptime Institute Tier III 基准可用性 99.982%（年均非计划停机上限 1.577 h / 94.6 min） [[2]](https://uptimeinstitute.com/tiers)，`spec/calc/16.py` Model 2 扫描结果如下：
+取区域高压严重扰动年到达率示意值 $`\lambda_u = 0.5\text{ /yr}`$，分别代入本次实测恢复耗时 $`\text{MTTR}_{\text{CP}} = 6.22\text{ h}`$ 与 $`\text{MTTR}_{\text{Full}} = 40.68\text{ h}`$，对照 Uptime Institute Tier III 基准可用性 99.982%（年均非计划停机上限 1.577 h / 94.6 min） [[2]](https://uptimeinstitute.com/tiers)，`calc/16.py` Model 2 扫描结果如下：
 
 | 并网联跳系数 $`\beta_{\text{bus}}`$ | 单次扰动全站失电概率 | 相对独立 $`N+2`$ 放大倍数 | 控制面年停机（h/yr） | 控制面有效可用性 | 达标 Tier III（控制面） | 全量分析年停机（h/yr） | 全量分析有效可用性 | 达标 Tier III（分析面） |
 |---|---|---|---|---|---|---|---|---|
@@ -162,7 +162,7 @@ $$
 
 ![一条接地故障穿越设施、路由与控制面三层放大，唯独在边缘静态稳定处刹停](assets/16-cloudflare-2023-pdx04-power/fig-04.svg)
 
-在 `spec/calc/16.py` Model 3 中，设单座俄勒冈数据中心示意年可用性为 $`A_{\text{DC}} = 99.95\%`$（不可用度 $`U_{\text{DC}} = 5 \times 10^{-4}`$，年停机 4.38 小时）。设计态 2-of-3 法定人数多活控制面的不可用度为：
+在 `calc/16.py` Model 3 中，设单座俄勒冈数据中心示意年可用性为 $`A_{\text{DC}} = 99.95\%`$（不可用度 $`U_{\text{DC}} = 5 \times 10^{-4}`$，年停机 4.38 小时）。设计态 2-of-3 法定人数多活控制面的不可用度为：
 
 $$
 U_{\text{HA, 2-of-3}} = 3 U_{\text{DC}}^2 (1 - U_{\text{DC}}) + U_{\text{DC}}^3 \approx 7.50 \times 10^{-7}
@@ -176,11 +176,11 @@ $$
 
 预期年停机时间从 23.6 秒瞬间退化至 4.39 小时，不可用度恶化 667.9 倍。微观机理上，PDX-04 断电后双核路由器静默黑洞而非返回 TCP RST，导致另两座健康机房里的控制面服务在同步写 Kafka 审计主题 [[11]](https://kafka.apache.org/documentation/) 或同步查询 ClickHouse 聚合视图 [[12]](https://clickhouse.com/docs/reference/engines/table-engines/mergetree-family/replication) 时发生连接超时与线程池耗尽，对外大面积抛出 HTTP 500/503/504 [[9]](https://sre.google/sre-book/addressing-cascading-failures/)[[15]](https://datatracker.ietf.org/doc/html/rfc9110)；同时未入 HA 的新产品离线也连带拖垮同步调用它们的统一门户接口。
 
-相反，全球边缘数据面依靠本地不可变配置快照运行，控制面不可用度 $`U_{\text{CP}}`$ 根本不进入转发可用性方程 [[3]](https://builder.aws.com/content/3K9SiqiJ369TGkkGzqPM95BuYWI/static-stability-using-availability-zones)[[5]](https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/control-planes-and-data-planes.html)。在 99.99% 单 PoP 可用性与邻近 Anycast 双点兜底的示意口径下，边缘服务可用性仍稳居 99.999999%，6.22 小时内付出的唯一代价只是配置陈旧度窗口延长至 6.22 小时，既有流量零中断。
+相反，全球边缘数据面依靠本地不可变配置快照运行，控制面不可用度 $`U_{\text{CP}}`$ 根本不进入转发可用性方程 [[3]](https://builder.aws.com/content/3K9SiqiJ369TGkkGzqPM95BuYWI/static-stability-using-availability-zones)[[5]](https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/control-planes-and-data-planes.html)。在 99.99% 单 PoP 可用性与邻近 Anycast 双点备用保护的示意口径下，边缘服务可用性仍稳居 99.999999%，6.22 小时内付出的唯一代价只是配置陈旧度窗口延长至 6.22 小时，既有流量零中断。
 
 ### 3.4 机理四：边缘日志缓冲在 40 小时 41 分钟中断下的容量物理墙
 
-针对「分析集群放单机房、靠边缘排队扛中断」的早期假设 [[1]](https://blog.cloudflare.com/post-mortem-on-cloudflare-control-plane-and-analytics-outage/)，`spec/calc/16.py` Model 3 建立了一组示意边缘日志缓冲测算（设全球 300 座 PoP，每座分配 500 GB 本地 NVMe 环形缓冲，汇聚端具备 1.5 倍稳态摄入余量即 0.5 倍净追平带宽，均明标为示意工程参数）：
+针对「分析集群放单机房、靠边缘排队扛中断」的早期假设 [[1]](https://blog.cloudflare.com/post-mortem-on-cloudflare-control-plane-and-analytics-outage/)，`calc/16.py` Model 3 建立了一组示意边缘日志缓冲测算（设全球 300 座 PoP，每座分配 500 GB 本地 NVMe 环形缓冲，汇聚端具备 1.5 倍稳态摄入余量即 0.5 倍净追平带宽，均明标为示意工程参数）：
 
 | 示意全球日志流速 $`R_{\text{global}}`$ | 每小时全局产额 | 6h13m 控制面窗口积压 | 40h41m 完整窗口积压（全局 / 单 PoP） | 500 GB/PoP 满槽时间 | 40h41m 被迫丢弃比例 | 追平 500 GB 耗时 | 无界全存的追平耗时 |
 |---|---|---|---|---|---|---|---|
@@ -207,21 +207,21 @@ $$
 ### 4.2 锚点二（T-90d 混沌演练）：取消豁免条款，对整座 PDX-04 执行 30 分钟物理全拉黑演练
 
 - **改动与截断层级**：这是性价比最高的杠杆。废除「只切 PDX-04 内部 HA 分区、放过单机房分析集群」的局部演练豁免，严格按真实物理故障域在出口 BGP 层一次性黑洞化整座 PDX-04 持续 30 分钟 [[6]](https://sre.google/sre-book/testing-reliability/)。它无需改动机房高压配电，却在事前 90 天把全部暗绑在 HA 控制面与 PDX-04 Kafka/ClickHouse、未多活新产品及 OOB 之间的隐性依赖一次性暴露在白天可控窗口，事后从容解耦，提前消解 11 月 2 日的 6 小时 13 分钟管理面中断。
-- **代价与新失效模式**：需跨部门协调容忍 30 分钟可控分析降级，并研发位于独立故障域的一键回退通道。新风险是若演练控制平台或认证链路本身暗绑 PDX-04，拉黑瞬间会演变为真实自锁故障 [[4]](https://builder.aws.com/content/3Ev2H7t3l2eZa9xBXiZcAjz12JK/minimizing-correlated-failures-in-distributed-systems)，故必须在边界路由器上强制开启超时自动回退（Commit Confirmed）护栏。
+- **代价与新失效模式**：需跨部门协调容忍 30 分钟可控分析降级，并研发位于独立故障域的一键回退通道。新风险是若演练控制平台或认证链路本身暗绑 PDX-04，拉黑瞬间会演变为真实自锁故障 [[4]](https://builder.aws.com/content/3Ev2H7t3l2eZa9xBXiZcAjz12JK/minimizing-correlated-failures-in-distributed-systems)，故必须在边界路由器上强制开启超时自动回退（Commit Confirmed）保护机制。
 
 ### 4.3 锚点三（T-2h50m，08:50 UTC 馈线维护）：柴发开路隔离市电 + 降级态秒级通报
 
-- **改动与截断层级**：08:50 UTC 单路市电断电时，Flexential 启动 10 台柴发后严格执行开路隔离（令 $`\beta_{\text{bus}} = 0`$），断开与外部 12,470 V 市电的电气耦合，同时通过监控 API 在 08:51 UTC 向租户推送柴发降级告警 [[1]](https://blog.cloudflare.com/post-mortem-on-cloudflare-control-plane-and-analytics-outage/)[[7]](https://sre.google/sre-book/managing-incidents/)。级联在第 1 层彻底截断：11:40 UTC 变压器接地故障根本触碰不到孤岛运行的 10 台柴发，整场 40 小时 41 分钟事故直接归零；即便无法脱网，2 小时 50 分钟的提前预警也足以让 Cloudflare 从容排空 PDX-04 流量。
+- **改动与截断层级**：08:50 UTC 单路市电断电时，Flexential 启动柴油发电机（设施共 10 台含冗余）后严格执行开路隔离（令 $`\beta_{\text{bus}} = 0`$），断开与外部 12,470 V 市电的电气耦合，同时通过监控 API 在 08:51 UTC 向租户推送柴发降级告警 [[1]](https://blog.cloudflare.com/post-mortem-on-cloudflare-control-plane-and-analytics-outage/)[[7]](https://sre.google/sre-book/managing-incidents/)。级联在第 1 层彻底截断：11:40 UTC 变压器接地故障根本触碰不到孤岛运行的 10 台柴发，整场 40 小时 41 分钟事故直接归零；即便无法脱网，2 小时 50 分钟的提前预警也足以让 Cloudflare 从容排空 PDX-04 流量。
 - **代价与新失效模式**：托管商需放弃 DSG 并网补贴并承担切换损耗，租户需在合同中强制签入遥测推送 SLA。新风险在于开路切换（Open-Transition）瞬间全机房负载压向 UPS，若 ATS 机械卡滞或老化电池在切换瞬间触底，反而在 08:50 UTC 提前触发掉电，故必须配套常态化带载假负载测试与内阻巡检。
 
-### 4.4 锚点四（T+0，11:40 UTC 跳闸瞬间）：UPS 扩容至老化满载可撑 30 分钟 + 备电门禁 + 资深值守
+### 4.4 锚点四（T+0，11:40 UTC 跳闸瞬间）：UPS 扩容至老化满载可撑 30 分钟 + 备电校验机制 + 资深值守
 
 - **改动与截断层级**：UPS 按老化满载实撑 25 至 30 分钟标准将标称扩容至 40 分钟以上，电子门禁、照明与带外控制接入独立长时直流备电，7×24 配备资深高压电气工程师双人在岗 [[1]](https://blog.cloudflare.com/post-mortem-on-cloudflare-control-plane-and-analytics-outage/)。级联在第 2 层获得缓释：资深电工在 10 至 15 分钟内畅通进入开关柜室隔离故障市电并复位 10 台柴发，在电池耗尽前重获供电，避免硬件冷启损伤与 40 小时 41 分钟长尾重建。
 - **代价与新失效模式**：电池室占地、承重、散热与周期更换 CapEx 暴涨 3 至 4 倍，夜班高级电工 OpEx 剧增；超大规模 VRLA 阵列还抬升热失控火灾风险，且无法根治并网共因与软件隐性单点。
 
 ### 4.5 纵深防御优先级排序
 
-综合四锚点成本与杠杆：第一优先级是完全由租户自主掌控的「整座机房物理拉黑演练」与「控制面跨平面软失败断路器」；第二优先级是低成本高收益的托管契约红线——「禁止柴发并网共因、供电降级态秒级推送、门禁与 OOB 独立备电、7×24 资深电工资质审查」；第三优先级才是按业务真实 RTO 理性评估的 PB 级日志全双活与超长续航 UPS 重资产扩容。
+综合四锚点成本与杠杆：第一优先级是完全由租户自主掌控的「整座机房物理拉黑演练」与「控制面跨平面软失败断路器」；第二优先级是低成本高收益的托管约定红线——「禁止柴发并网共因、供电降级态秒级推送、校验机制与 OOB 独立备电、7×24 资深电工资质审查」；第三优先级才是按业务真实 RTO 理性评估的 PB 级日志全双活与超长续航 UPS 重资产扩容。
 
 ---
 
@@ -233,7 +233,7 @@ $$
 
 ### 5.1 物理设施与供电共因防线（SRE-Facility）
 
-- **UPS 放电物理、柴发开路隔离与黑启动可达性**：见 [FAC-02 · UPS 电池放电物理与柴油发电机黑启动工程](https://zyaochen.github.io/sre-facility/02-ups-generator/)，涵盖 VRLA/锂电 Peukert 衰减曲线、单节电芯内阻淘汰门槛、开路转移与并网联跳差异，以及门禁/照明/BMS 独立长时直流备电验收项。
+- **UPS 放电物理、柴发开路隔离与黑启动可达性**：见 [FAC-02 · UPS 电池放电物理与柴油发电机黑启动工程](https://zyaochen.github.io/sre-facility/02-ups-generator/)，涵盖 VRLA/锂电 Peukert 衰减曲线、单节电芯内阻淘汰门槛、开路转移与并网联跳差异，以及校验机制/照明/BMS 独立长时直流备电验收项。
 - **Tier 分级可用性数学与 $`\beta`$ 因子共因审查**：见 [FAC-04 · Tier 分级可用性数学与共因失效建模](https://zyaochen.github.io/sre-facility/04-tier-availability-math/)，以 IEC 61508 框架拆穿纸面 Tier III 99.982% 幻觉 [[2]](https://uptimeinstitute.com/tiers)，给出高压馈线、变压器、并机开关柜与夜班排班共因审计清单。
 - **物理故障域建模与带外遥测隔离**：见 [FAC-11 · 物理故障域建模与带外基础设施隔离](https://zyaochen.github.io/sre-facility/11-physical-fault-domains/)，针对双核路由与 OOB 同域失联、托管商滞后 44 分钟才发首报的教训，给出独立供电异构 OOB 拓扑与供电降级态秒级 Webhook 合同条款 [[7]](https://sre.google/sre-book/managing-incidents/)。
 
@@ -245,16 +245,16 @@ $$
 ### 5.3 边缘静态稳定与整域演练防线（SRE-Edge / SRE-Platform）
 
 - **边缘静态稳定与 PoP 断联自治演练**：见 [EDGE-20 · 边缘混沌工程与 PoP 排空孤岛演练](https://zyaochen.github.io/sre-edge/20-edge-chaos-pop-evacuation-drill/)，固化本地不可变配置快照与长周期无控制面自治验证，防范证书/租约过期误杀数据面 [[3]](https://builder.aws.com/content/3K9SiqiJ369TGkkGzqPM95BuYWI/static-stability-using-availability-zones)[[5]](https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/control-planes-and-data-planes.html)。
-- **跨平面隐性依赖测绘与持续门禁**：见 [PLT-18 · 分布式依赖测绘与隐性耦合持续治理](https://zyaochen.github.io/sre-platform/18-dependency-mapping-hidden-couplings/)，基于全流量观测自动绘制跨平面调用图，拦截高可用控制面对低可用分析面或未多活新产品的隐性同步耦合 [[4]](https://builder.aws.com/content/3Ev2H7t3l2eZa9xBXiZcAjz12JK/minimizing-correlated-failures-in-distributed-systems)。
-- **整物理故障域拉黑演练与整改闭环**：见 [PLT-17 · 混沌工程、整域拉黑演练与 Game Day 治理](https://zyaochen.github.io/sre-platform/17-chaos-engineering-game-days/)，强制按整座机房物理出口黑洞（含非 HA 分析集群与同域 OOB）执行季度演练，配套独立故障域自动回退闸门与复盘行动项复验闭环 [[6]](https://sre.google/sre-book/testing-reliability/)[[10]](https://sre.google/sre-book/postmortem-culture/)[[14]](https://sre.google/workbook/postmortem-culture/)。
+- **跨平面隐性依赖测绘与持续校验机制**：见 [PLT-18 · 分布式依赖测绘与隐性耦合持续治理](https://zyaochen.github.io/sre-platform/18-dependency-mapping-hidden-couplings/)，基于全流量观测自动绘制跨平面调用图，拦截高可用控制面对低可用分析面或未多活新产品的隐性同步耦合 [[4]](https://builder.aws.com/content/3Ev2H7t3l2eZa9xBXiZcAjz12JK/minimizing-correlated-failures-in-distributed-systems)。
+- **整物理故障域拉黑演练与整改完整链路**：见 [PLT-17 · 混沌工程、整域拉黑演练与 Game Day 治理](https://zyaochen.github.io/sre-platform/17-chaos-engineering-game-days/)，强制按整座机房物理出口黑洞（含非 HA 分析集群与同域 OOB）执行季度演练，配套独立故障域自动回退闸门与复盘行动项复验完整链路 [[6]](https://sre.google/sre-book/testing-reliability/)[[10]](https://sre.google/sre-book/postmortem-culture/)[[14]](https://sre.google/workbook/postmortem-culture/)。
 
 | 事故暴露的结构性缺口 | 对应 SRE 正传章节与链接 | 核心落地动作与验收门槛 |
 |---|---|---|
-| 标称 10 min UPS 4 min 失稳、并网柴发齐跳、门禁无备电自锁 | [FAC-02](https://zyaochen.github.io/sre-facility/02-ups-generator/) / [FAC-04](https://zyaochen.github.io/sre-facility/04-tier-availability-math/) | 核验托管商开路隔离（消除 $`\beta_{\text{bus}}`$ 共因）、季度电池内阻与短板筛查、门禁独立直流备电与 7×24 资深电工值守 |
+| 标称 10 min UPS 4 min 失稳、并网柴发齐跳、校验机制无备电自锁 | [FAC-02](https://zyaochen.github.io/sre-facility/02-ups-generator/) / [FAC-04](https://zyaochen.github.io/sre-facility/04-tier-availability-math/) | 核验托管商开路隔离（消除 $`\beta_{\text{bus}}`$ 共因）、季度电池内阻与短板筛查、校验机制独立直流备电与 7×24 资深电工值守 |
 | 双核路由与 OOB 同域失联、切柴发零通知且首报迟滞 44 min | [FAC-11](https://zyaochen.github.io/sre-facility/11-physical-fault-domains/) | 建设独立供电异构 OOB 通道，合同强制托管商秒级 API 推送市电/柴发/UPS 降级告警 |
 | 单机房 Kafka/ClickHouse 断流 40h41m，有限缓冲约 2 h 满槽 | [DATA-16](https://zyaochen.github.io/sre-data/16-kafka-pulsar-log-stream/) / [OBS-08](https://zyaochen.github.io/sre-observability/08-distributed-tsdb-ha/) | 按跨日级 RTO 评估多机房摄入，强制客户端非阻塞有界缓冲、软失败降级与灾后限速回放 |
 | 全球边缘数据面在控制面停摆 6h13m 期间零中断（正向标杆） | [EDGE-20](https://zyaochen.github.io/sre-edge/20-edge-chaos-pop-evacuation-drill/) | 固化本地不可变快照与长时无控制面自治演练，阻断控制面故障向数据面传播 |
-| 多活控制面暗绑单机房分析库、新产品未多活、未演练整座拉黑 | [PLT-18](https://zyaochen.github.io/sre-platform/18-dependency-mapping-hidden-couplings/) / [PLT-17](https://zyaochen.github.io/sre-platform/17-chaos-engineering-game-days/) | 部署全流量跨平面依赖红线拦截门禁，每季度对含非 HA 资产的整座机房执行物理黑洞演练 |
+| 多活控制面暗绑单机房分析库、新产品未多活、未演练整座拉黑 | [PLT-18](https://zyaochen.github.io/sre-platform/18-dependency-mapping-hidden-couplings/) / [PLT-17](https://zyaochen.github.io/sre-platform/17-chaos-engineering-game-days/) | 部署全流量跨平面依赖红线拦截校验机制，每季度对含非 HA 资产的整座机房执行物理黑洞演练 |
 
 纸面上的三机房多活与墙上的 Tier III 认证书本身从不生产可靠性；真正护送系统穿越 12,470 V 接地故障与四分钟蓄电池倒计时的，只有事前在代码层斩断跨平面同步耦合的静态稳定纪律，以及在演练层敢于连同非 HA 资产一起整座机房真拉黑的工程诚实。
 

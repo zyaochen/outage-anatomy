@@ -75,12 +75,18 @@
   "groups": [
     {
       "label": "业务数据面（直接瘫痪）",
-      "members": ["web", "backend"],
+      "members": [
+        "web",
+        "backend"
+      ],
       "tone": "blue"
     },
     {
       "label": "可观测面（跨 TGW 失明）",
-      "members": ["dash", "metrics"],
+      "members": [
+        "dash",
+        "metrics"
+      ],
       "tone": "amber"
     }
   ],
@@ -142,7 +148,7 @@
   "side_notes": [
     {
       "title": "三条命运交汇",
-      "text": "1) 业务面过载丢包\n2) 看板与指标库分离导致盲飞\n3) 供给面同走 TGW 引发自锁",
+      "text": "1) 业务面过载丢包\n2) 看板与指标库分离导致缺少监控信号\n3) 供给面同走 TGW 引发自锁",
       "tone": "red"
     },
     {

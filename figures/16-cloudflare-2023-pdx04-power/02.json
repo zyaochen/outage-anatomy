@@ -16,7 +16,7 @@
     {
       "id": "flex",
       "label": "Flexential PDX-04",
-      "role": "10 柴发 / UPS / 门禁",
+      "role": "10 柴发 / UPS / 校验机制",
       "tone": "red",
       "icon": "clock"
     },
@@ -99,7 +99,7 @@
     },
     {
       "node": "cp",
-      "t": 0.80,
+      "t": 0.8,
       "label": "17:57 容灾设施恢复主控 API",
       "tone": "blue",
       "pos": "above"
@@ -175,7 +175,10 @@
     {
       "t1": 0.42,
       "t2": 0.62,
-      "between": ["flex", "net"],
+      "between": [
+        "flex",
+        "net"
+      ],
       "label": "物理断电与门禁自锁"
     }
   ],

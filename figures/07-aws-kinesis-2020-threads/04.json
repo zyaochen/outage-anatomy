@@ -7,7 +7,7 @@
   "steps": [
     {
       "era": "第 1 跳 · System 层",
-      "title": "前端全互联线程撞穿 OS 上限",
+      "title": "前端全互联线程超出 OS 上限",
       "problem": "存量节点为每台对端维护独立 OS 线程，小幅扩容后全池同时越过系统线程上限。",
       "breakthrough": "clone()/pthread_create() 返回 EAGAIN，shard-map 缓存构建失败，前端丧失路由能力。",
       "new_pain": "错误分散在所有调用链路中，初期被误判为内存压力，拖慢定因至 4 h 24 min。",
@@ -50,5 +50,5 @@
       "tone": "red"
     }
   ],
-  "note": "所有受影响服务清单、机理与耗时均引自 AWS 官方复盘 aws.amazon.com/message/11201/；双倍重启耗时由 spec/calc/07.py 基于实测 736 min 冷重启窗口复算。"
+  "note": "所有受影响服务清单、机理与耗时均引自 AWS 官方复盘 aws.amazon.com/message/11201/；双倍重启耗时由 calc/07.py 基于实测 736 min 冷重启窗口复算。"
 }

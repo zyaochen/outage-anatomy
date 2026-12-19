@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="642" viewBox="0 0 1140 642" role="img" aria-label="从复制断链到误删主库：静默反馈与缺护栏把局部抖动放大成全局失血" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', -apple-system, BlinkMacSystemFont, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="1140" height="642" viewBox="0 0 1140 642" role="img" aria-label="从复制断链到误删主库：静默反馈与缺保护机制把局部抖动放大成全局失血" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', -apple-system, BlinkMacSystemFont, sans-serif">
 <defs>
 <pattern id="dotgrid" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="11" cy="11" r="1.0" fill="#E7E1D3"/></pattern>
 <clipPath id="hc1"><rect x="136.2" y="153.5" width="158.2" height="63.0" rx="22.0"/></clipPath>
@@ -10,8 +10,8 @@
 </defs>
 <rect x="0" y="0" width="1140" height="642" rx="12" fill="#FCFBF7" stroke="#DFD8C8" stroke-width="1.5"/>
 <rect x="10" y="10" width="1120" height="622" rx="8" fill="url(#dotgrid)" opacity="0.7"/>
-<path d="M 31.0 34.4 Q 421.4 32.6, 811.7 33.8" fill="none" stroke="#FFE66D" stroke-width="13.7" stroke-linecap="round" opacity="0.52"/>
-<text x="34.0" y="38.0" font-family="'HanziPen SC', 'Kaiti SC', 'STKaiti', 'LXGW WenKai', 'Comic Sans MS', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="20" font-weight="700" fill="#2B2D42">从复制断链到误删主库：静默反馈与缺护栏把局部抖动放大成全局失血</text>
+<path d="M 31.0 34.4 Q 446.3 32.6, 861.6 33.8" fill="none" stroke="#FFE66D" stroke-width="13.7" stroke-linecap="round" opacity="0.52"/>
+<text x="34.0" y="38.0" font-family="'HanziPen SC', 'Kaiti SC', 'STKaiti', 'LXGW WenKai', 'Comic Sans MS', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="20" font-weight="700" fill="#2B2D42">从复制断链到误删主库：静默反馈与缺保护机制把局部抖动放大成全局失血</text>
 <rect x="1009.2" y="18.0" width="96.8" height="26.0" rx="13.0" fill="#EDE9FE" fill-opacity="0.9"/><path d="M 1015.0 17.8 Q 1056.6 18.7, 1100.1 18.4 Q 1106.4 18.4, 1106.0 24.9 Q 1104.8 30.4, 1105.6 36.9 Q 1105.4 43.6, 1100.1 43.7 Q 1058.3 44.4, 1015.3 44.3 Q 1008.8 44.4, 1009.9 37.9 Q 1008.2 31.3, 1009.8 23.8 Q 1009.2 18.1, 1015.3 18.4" fill="none" stroke="#6D28D9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/><path d="M 1015.0 18.7 Q 1059.1 16.7, 1098.7 17.7 Q 1106.7 17.5, 1105.6 25.3 Q 1105.2 29.4, 1106.4 37.1 Q 1106.8 43.4, 1098.9 43.9 Q 1058.2 45.1, 1015.6 43.5 Q 1009.3 43.8, 1009.7 37.4 Q 1010.1 29.9, 1008.8 24.2 Q 1010.0 17.1, 1015.3 17.5" fill="none" stroke="#6D28D9" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>
 <text x="1057.6" y="35.5" text-anchor="middle" font-family="'HanziPen SC', 'Kaiti SC', 'STKaiti', 'LXGW WenKai', 'Comic Sans MS', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12" font-weight="700" fill="#4C1D95">状态机涂鸦</text>
 <text x="34.0" y="62.0" font-size="13.5" fill="#5C6378">每一次参数踩坑与无输出等待都推高运维认知负荷，最终在无主机隔离的终端里触发不可逆操作</text>
@@ -61,9 +61,9 @@
 <text x="215.3" y="368.5" text-anchor="middle" font-size="11.8" fill="#2B2D42">丢 6h 数据 / 停服 18h</text>
 <rect x="38.0" y="464.0" width="1064.0" height="100.0" rx="10.0" fill="#DCFCE7" fill-opacity="0.9"/><path d="M 47.5 464.0 Q 569.6 464.9, 1092.7 463.7 Q 1101.8 463.3, 1101.3 473.7 Q 1101.6 514.4, 1101.8 554.0 Q 1101.6 563.4, 1091.4 563.4 Q 571.3 563.5, 48.5 564.0 Q 38.1 564.3, 37.6 553.3 Q 37.2 514.2, 38.5 474.6 Q 38.2 463.8, 48.4 463.4" fill="none" stroke="#15803D" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/><path d="M 48.4 464.9 Q 571.6 463.3, 1091.1 464.5 Q 1102.4 463.7, 1102.5 473.4 Q 1101.5 515.7, 1102.2 553.2 Q 1102.5 563.3, 1092.7 563.6 Q 571.6 563.3, 48.9 564.3 Q 37.1 564.6, 37.5 554.3 Q 37.2 515.6, 38.2 473.9 Q 38.5 463.3, 48.9 464.1" fill="none" stroke="#15803D" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>
 <text x="52.0" y="485.0" font-family="'HanziPen SC', 'Kaiti SC', 'STKaiti', 'LXGW WenKai', 'Comic Sans MS', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="13.5" font-weight="700" fill="#14532D">核心不变量（Safety Guards）</text>
-<text x="54.0" y="506.0" font-size="12.5" fill="#14532D">✓ 数据面护栏：开启持续 WAL 归档 + replication slots + 延迟备库，杜绝备库断链后手工清库</text>
-<text x="54.0" y="528.0" font-size="12.5" fill="#14532D">✓ 运维面护栏：生产主库终端强提示色 + 禁用交互式 rm -rf，重建备库走显式进度条与自动化工具</text>
-<text x="54.0" y="550.0" font-size="12.5" fill="#14532D">✓ 验证面护栏：自动化恢复演练定期拉起快照校验并接入死人开关告警，绝不依赖未验证邮件</text>
+<text x="54.0" y="506.0" font-size="12.5" fill="#14532D">✓ 数据面保护机制：开启持续 WAL 归档 + replication slots + 延迟备库，杜绝备库断链后手工清库</text>
+<text x="54.0" y="528.0" font-size="12.5" fill="#14532D">✓ 运维面保护机制：生产主库终端强提示色 + 禁用交互式 rm -rf，重建备库走显式进度条与自动化工具</text>
+<text x="54.0" y="550.0" font-size="12.5" fill="#14532D">✓ 验证面保护机制：自动化恢复演练定期拉起快照校验并接入缺失心跳告警告警，绝不依赖未验证邮件</text>
 <rect x="34.0" y="578.0" width="1072.0" height="34.5" rx="8.0" fill="#F7F3E8" fill-opacity="0.9"/><path d="M 41.7 578.0 Q 570.5 576.9, 1097.7 578.1 Q 1105.5 577.7, 1105.4 585.8 Q 1106.3 594.2, 1106.4 603.8 Q 1106.4 612.4, 1097.5 612.4 Q 570.0 611.4, 41.9 613.0 Q 34.7 612.0, 33.6 604.8 Q 34.9 596.0, 34.6 586.5 Q 34.3 578.2, 41.3 577.3" fill="none" stroke="#C7BEAA" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/><path d="M 41.1 577.4 Q 569.5 579.1, 1097.3 578.6 Q 1105.3 577.2, 1105.7 586.0 Q 1107.3 594.5, 1106.7 604.1 Q 1105.9 611.7, 1097.4 612.0 Q 568.8 613.3, 41.3 611.8 Q 34.7 611.8, 34.2 604.5 Q 32.8 596.6, 34.0 586.6 Q 33.6 578.8, 42.6 578.8" fill="none" stroke="#C7BEAA" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>
 <text x="46.0" y="598.0" font-size="12.5" fill="#5C6378">注：pg_basebackup 默认等待检查点且无进度输出，叠加深夜疲劳与同构主机名（db1/db2.cluster），构成典型的认知陷阱。</text>
 </svg>

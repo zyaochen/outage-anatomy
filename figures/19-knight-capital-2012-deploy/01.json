@@ -7,22 +7,110 @@
   "title": "手工拷贝漏掉第 8 台 SMARS 服务器，反向回滚把单机缺陷扩成全集群 8 倍雪崩",
   "subtitle": "2012-07-27 至 2012-08-01 期间 8 台 SMARS 节点的版本漂移与 13:30–14:15 UTC 误操作回滚路径",
   "nodes": [
-    {"id": "s1", "label": "SMARS-1", "tag": "RLP→回滚", "angle": -90, "tone": "amber", "icon": "server"},
-    {"id": "s2", "label": "SMARS-2", "tag": "RLP→回滚", "angle": -45, "tone": "amber", "icon": "server"},
-    {"id": "s3", "label": "SMARS-3", "tag": "RLP→回滚", "angle": 0, "tone": "amber", "icon": "server"},
-    {"id": "s4", "label": "SMARS-4", "tag": "RLP→回滚", "angle": 45, "tone": "amber", "icon": "server"},
-    {"id": "s5", "label": "SMARS-5", "tag": "RLP→回滚", "angle": 90, "tone": "amber", "icon": "server"},
-    {"id": "s6", "label": "SMARS-6", "tag": "RLP→回滚", "angle": 135, "tone": "amber", "icon": "server"},
-    {"id": "s7", "label": "SMARS-7", "tag": "RLP→回滚", "angle": 180, "tone": "amber", "icon": "server"},
-    {"id": "s8", "label": "SMARS-8", "tag": "漏发·旧代码", "angle": -135, "tone": "red", "icon": "crash"}
+    {
+      "id": "s1",
+      "label": "SMARS-1",
+      "tag": "RLP→回滚",
+      "angle": -90,
+      "tone": "amber",
+      "icon": "server"
+    },
+    {
+      "id": "s2",
+      "label": "SMARS-2",
+      "tag": "RLP→回滚",
+      "angle": -45,
+      "tone": "amber",
+      "icon": "server"
+    },
+    {
+      "id": "s3",
+      "label": "SMARS-3",
+      "tag": "RLP→回滚",
+      "angle": 0,
+      "tone": "amber",
+      "icon": "server"
+    },
+    {
+      "id": "s4",
+      "label": "SMARS-4",
+      "tag": "RLP→回滚",
+      "angle": 45,
+      "tone": "amber",
+      "icon": "server"
+    },
+    {
+      "id": "s5",
+      "label": "SMARS-5",
+      "tag": "RLP→回滚",
+      "angle": 90,
+      "tone": "amber",
+      "icon": "server"
+    },
+    {
+      "id": "s6",
+      "label": "SMARS-6",
+      "tag": "RLP→回滚",
+      "angle": 135,
+      "tone": "amber",
+      "icon": "server"
+    },
+    {
+      "id": "s7",
+      "label": "SMARS-7",
+      "tag": "RLP→回滚",
+      "angle": 180,
+      "tone": "amber",
+      "icon": "server"
+    },
+    {
+      "id": "s8",
+      "label": "SMARS-8",
+      "tag": "漏发·旧代码",
+      "angle": -135,
+      "tone": "red",
+      "icon": "crash"
+    }
   ],
   "groups": [
-    {"label": "7 台已发新版 RLP（后被反向卸载）", "members": ["s1", "s2", "s3", "s4", "s5", "s6", "s7"], "tone": "amber"},
-    {"label": "第 8 台遗漏节点（2005 坏刹车）", "members": ["s8"], "tone": "red"}
+    {
+      "label": "7 台已发新版 RLP（后被反向卸载）",
+      "members": [
+        "s1",
+        "s2",
+        "s3",
+        "s4",
+        "s5",
+        "s6",
+        "s7"
+      ],
+      "tone": "amber"
+    },
+    {
+      "label": "第 8 台遗漏节点（2005 坏刹车）",
+      "members": [
+        "s8"
+      ],
+      "tone": "red"
+    }
   ],
   "edges": [
-    {"from": "s8", "to": "s1", "label": "盲目卸载新版", "tone": "red", "dashed": true, "curve": 28},
-    {"from": "s8", "to": "s7", "label": "全集群唤醒旧标志", "tone": "red", "dashed": true, "curve": -28}
+    {
+      "from": "s8",
+      "to": "s1",
+      "label": "盲目卸载新版",
+      "tone": "red",
+      "dashed": true,
+      "curve": 28
+    },
+    {
+      "from": "s8",
+      "to": "s7",
+      "label": "全集群唤醒旧标志",
+      "tone": "red",
+      "dashed": true,
+      "curve": -28
+    }
   ],
   "side_notes": [
     {

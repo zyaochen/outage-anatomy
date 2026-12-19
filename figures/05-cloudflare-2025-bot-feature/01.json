@@ -3,7 +3,7 @@
   "mode": "gossip",
   "width": 1140,
   "body_height": 470,
-  "title": "特征生成、秒级推送与核心代理共链耦合，埋下跨五层全局毒丸隐患",
+  "title": "特征生成、秒级推送与核心代理共链耦合，埋下跨五层全局异常配置隐患",
   "subtitle": "2025-11-18 事发前拓扑：ClickHouse 元数据、5 分钟定时任务、全局秒级分发与核心代理串联成无缓冲链条",
   "nodes": [
     {
@@ -54,8 +54,13 @@
   ],
   "groups": [
     {
-      "label": "无校验毒丸传导域：上游元数据变化直击全球边缘",
-      "members": ["ch", "gen", "qs", "fl2"],
+      "label": "无校验异常配置传导域：上游元数据变化直击全球边缘",
+      "members": [
+        "ch",
+        "gen",
+        "qs",
+        "fl2"
+      ],
       "tone": "red",
       "dashed": true
     }
@@ -100,7 +105,7 @@
     },
     {
       "title": "脆弱点 #3：200 槽硬限遇上裸 .unwrap()",
-      "text": "FL2 在 fetch_features 已返回 Result 的前提下仍调用 .unwrap()，触发工作线程 panic 并连坐 KV/Access/Dashboard。",
+      "text": "FL2 在 fetch_features 已返回 Result 的前提下仍调用 .unwrap()，触发工作线程 panic 并连带受波及 KV/Access/Dashboard。",
       "tone": "red"
     }
   ],

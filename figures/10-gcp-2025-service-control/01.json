@@ -64,13 +64,21 @@
   ],
   "groups": [
     {
-      "label": "秒级毒丸同步区（76 项 GCP + 10 项 Workspace）",
-      "members": ["spanner", "usc1", "use1", "euw1"],
+      "label": "秒级异常配置同步区（76 项 GCP + 10 项 Workspace）",
+      "members": [
+        "spanner",
+        "usc1",
+        "use1",
+        "euw1"
+      ],
       "tone": "red"
     },
     {
-      "label": "跨云隐性单点连坐",
-      "members": ["usc1", "cf"],
+      "label": "跨云隐性单点连带受波及",
+      "members": [
+        "usc1",
+        "cf"
+      ],
       "tone": "purple"
     }
   ],
@@ -116,7 +124,7 @@
     },
     {
       "title": "跨云传导",
-      "text": "Cloudflare 迁往 R2 过渡期暂时单依赖 GCP，边缘 KV 冷读与写直接连坐。",
+      "text": "Cloudflare 迁往 R2 过渡期暂时单依赖 GCP，边缘 KV 冷读与写直接连带受波及。",
       "tone": "purple"
     }
   ],

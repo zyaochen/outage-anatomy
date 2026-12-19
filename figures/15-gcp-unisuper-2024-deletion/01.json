@@ -21,7 +21,7 @@
       "label": "GCVE 控制面",
       "tag": "单 Private Cloud 对象",
       "x": 0.38,
-      "y": 0.30,
+      "y": 0.3,
       "tone": "red",
       "icon": "crown"
     },
@@ -38,7 +38,7 @@
       "id": "zb",
       "label": "Zone B",
       "tag": "vSphere / vSAN",
-      "x": 0.50,
+      "x": 0.5,
       "y": 0.72,
       "tone": "red",
       "icon": "server"
@@ -65,12 +65,19 @@
   "groups": [
     {
       "label": "共因删除域 (beta=1.0)",
-      "members": ["cp", "za", "zb"],
+      "members": [
+        "cp",
+        "za",
+        "zb"
+      ],
       "tone": "red"
     },
     {
       "label": "幸存备份域 (独立控制面)",
-      "members": ["gcs", "ext"],
+      "members": [
+        "gcs",
+        "ext"
+      ],
       "tone": "green"
     }
   ],

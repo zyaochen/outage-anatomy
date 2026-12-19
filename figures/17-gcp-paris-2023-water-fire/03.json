@@ -100,7 +100,7 @@
       "style": "dashed"
     }
   ],
-  "guards_title": "打破跨层自锁的三条硬护栏（Safety Guards）",
+  "guards_title": "打破跨层自锁的三条硬保护机制（Safety Guards）",
   "guards": [
     "物理建筑 ID 强反亲和：区域共识组任意单栋建筑不得承载 >= ceil((N+1)/2) 投票副本",
     "全局控制面零同步单点：所有全区域扇出接口强制单区超时预算 + 部分结果降级返回",

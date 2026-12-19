@@ -10,8 +10,8 @@
       "id": "dp",
       "label": "核心数据面与网络",
       "tag": "骨干 / TGW / CNI / 边缘代理",
-      "x": 0.30,
-      "y": 0.20,
+      "x": 0.3,
+      "y": 0.2,
       "tone": "blue",
       "icon": "server"
     },
@@ -37,7 +37,7 @@
       "id": "obs",
       "label": "监控告警与状态页",
       "tag": "OBS-05 被 13 篇事故回链",
-      "x": 0.30,
+      "x": 0.3,
       "y": 0.84,
       "tone": "purple",
       "icon": "clock"
@@ -45,7 +45,7 @@
     {
       "id": "oob",
       "label": "身份认证与带外通道",
-      "tag": "Access / SSH / 堡垒机 / 门禁",
+      "tag": "Access / SSH / 堡垒机 / 校验机制",
       "x": 0.08,
       "y": 0.64,
       "tone": "red",
@@ -64,7 +64,13 @@
   "groups": [
     {
       "label": "高危共因死环（13 起事故命中）",
-      "members": ["dp", "cp", "dns", "obs", "oob"],
+      "members": [
+        "dp",
+        "cp",
+        "dns",
+        "obs",
+        "oob"
+      ],
       "tone": "red",
       "dashed": true
     }

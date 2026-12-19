@@ -3,8 +3,8 @@
   "mode": "gossip",
   "width": 1120,
   "body_height": 470,
-  "title": "Quicksilver 2.29 秒同步半径覆盖 180+ 城市，令边缘静态自治在规则毒丸下失效",
-  "subtitle": "本地只读 KV 能抵御中心失联，却会把未经灰度的配置毒丸在 3 秒内同步引爆到全球节点与自托管控制面",
+  "title": "Quicksilver 2.29 秒同步半径覆盖 180+ 城市，令边缘静态自治在规则异常配置下失效",
+  "subtitle": "本地只读 KV 能抵御中心失联，却会把未经灰度的异常配置在 3 秒内同步引爆到全球节点与自托管控制面",
   "nodes": [
     {
       "id": "qs",
@@ -54,13 +54,20 @@
   ],
   "groups": [
     {
-      "label": "同步毒丸数据面（180+ 城 100% 命中）",
-      "members": ["na", "eu", "apac"],
+      "label": "同步异常配置数据面（180+ 城 100% 命中）",
+      "members": [
+        "na",
+        "eu",
+        "apac"
+      ],
       "tone": "red"
     },
     {
-      "label": "狗粮自依赖失明域",
-      "members": ["eu", "ctrl"],
+      "label": "内部复用生产环境自依赖失明域",
+      "members": [
+        "eu",
+        "ctrl"
+      ],
       "tone": "purple",
       "dashed": true
     }
@@ -87,14 +94,14 @@
     {
       "from": "qs",
       "to": "ctrl",
-      "label": "同步连坐",
+      "label": "同步连带受波及",
       "tone": "purple",
       "style": "dashed"
     }
   ],
   "side_notes": [
     {
-      "title": "静态自治为何挡不住毒丸？",
+      "title": "静态自治为何挡不住异常配置？",
       "text": "Quicksilver 让每个边缘 PoP 本地保存全量配置，在中心失联时可独立续命；但「高一致、低延迟」的反面是坏配置 2.29 秒同步毒化全网。",
       "tone": "amber"
     },

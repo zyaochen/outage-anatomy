@@ -16,7 +16,7 @@
       "id": "a1",
       "kind": "antipattern",
       "label": "高危反模式：控制面雪崩直传数据面",
-      "detail": "先补 EDGE-20 本地不可变快照与降级兜底",
+      "detail": "先补 EDGE-20 本地不可变快照与降级备用保护",
       "tone": "red"
     },
     {
@@ -37,7 +37,7 @@
       "id": "q3",
       "kind": "question",
       "label": "托管机房柴发是否开路隔离，且 UPS 老化满载 > 复位时间？",
-      "detail": "核验 β_bus 共因、门禁备电与降级态告警",
+      "detail": "核验 β_bus 共因、校验机制备电与降级态告警",
       "tone": "amber"
     },
     {

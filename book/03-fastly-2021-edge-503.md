@@ -7,10 +7,10 @@
 这起事故是「潜伏代码 × 合法客户变更 × 多租户共享边缘运行时」共振的典型样本。横跨边缘交付、平台发布、运行时隔离与控制回路四层，五条核心判断值得固化进架构评审基线：
 
 - **直接触发源是一次合法的单客户配置变更，真正的「炸药」早在 27 天前就已埋入全网运行时**：Fastly 官方复盘确认，2021 年 5 月 12 日启动的一次软件部署引入了一个未检出缺陷，仅在特定客户配置与特定运行条件同时满足时触发 [[1]](https://www.fastly.com/blog/summary-of-june-8-outage)。6 月 8 日 09:47 UTC，单个客户推送了一条完全合规的配置更新，立即在共享边缘运行时中命中该路径，令 85% 的 Fastly 网络返回错误 [[1]](https://www.fastly.com/blog/summary-of-june-8-outage)。仅靠语法校验与离线 QA 无法拦截「合规输入与潜伏运行时状态交汇」的长尾缺陷 [[17]](https://sre.google/sre-book/testing-reliability/)。
-- **底层互联网路由全程正常，故障位于应用层共享缓存，BGP Anycast 反而把全球流量持续送入报错节点**：APNIC 事后分析指出，6 月 8 日通往 Fastly 边缘节点的 IPv4/IPv6 与 BGP 路由并未中断，用户无法访问是因为边缘 Web 缓存服务器在应用层返回了 `HTTP 503 Service Unavailable` [[4]](https://blog.apnic.net/2021/06/09/no-the-internet-was-not-down/) [[18]](https://datatracker.ietf.org/doc/html/rfc9110)。由于 Anycast 路由层未感知应用层故障（符合 RFC 4786 特征 [[21]](https://datatracker.ietf.org/doc/html/rfc4786)），Kentik 遥测到 Fastly 出口流量体积自 09:49 UTC 起暴跌 75% [[3]](https://www.kentik.com/analysis/fastly-outage-knocks-major-websites-offline/)。
-- **秒级全球配置推送与多租户共享进程叠加，将单租户变更的爆炸半径放大至全网 85%**：Fastly 将基于 Varnish 的 VCL 编译执行与秒级全球配置同步作为核心优势 [[6]](https://www.fastly.com/documentation/guides/full-site-delivery/fastly-vcl/about-fastly-vcl/) [[11]](https://www.fastly.com/blog/introducing-fastly-staging-environment-test-with-confidence-deploy-with-ease)。在缺少细胞级逻辑分片（Shuffle Sharding） [[13]](https://builder.aws.com/content/3F06NpJ8YeoIGP8VHTw4n81pFn8/workload-isolation-using-shuffle-sharding)、每请求沙箱隔离 [[10]](https://www.fastly.com/blog/announcing-lucet-fastly-native-webassembly-compiler-runtime) 与配置分波灰度门禁的前提下，全球秒推机制反而充当了零延迟放大器，使单个客户的常规操作瞬间波及绝大多数全球站点 [[5]](https://blog.apnic.net/2021/07/02/opinion-cdns-and-centrality/)。
+- **底层互联网路由全程正常，故障位于应用层共享缓存，BGP Anycast 反而把全球流量持续送入报错节点**：APNIC 事后分析指出，6 月 8 日通往 Fastly 边缘节点的 IPv4/IPv6 与 BGP 路由并未中断，用户无法访问是因为边缘 Web 缓存服务器在应用层返回了 HTTP 503 Service Unavailable [[4]](https://blog.apnic.net/2021/06/09/no-the-internet-was-not-down/) [[18]](https://datatracker.ietf.org/doc/html/rfc9110)。由于 Anycast 路由层未感知应用层故障（符合 RFC 4786 特征 [[21]](https://datatracker.ietf.org/doc/html/rfc4786)），Kentik 遥测到 Fastly 出口流量体积自 09:49 UTC 起暴跌 75% [[3]](https://www.kentik.com/analysis/fastly-outage-knocks-major-websites-offline/)。
+- **秒级全球配置推送与多租户共享进程叠加，将单租户变更的爆炸半径放大至全网 85%**：Fastly 将基于 Varnish 的 VCL 编译执行与秒级全球配置同步作为核心优势 [[6]](https://www.fastly.com/documentation/guides/full-site-delivery/fastly-vcl/about-fastly-vcl/) [[11]](https://www.fastly.com/blog/introducing-fastly-staging-environment-test-with-confidence-deploy-with-ease)。在缺少细胞级逻辑分片（Shuffle Sharding） [[13]](https://builder.aws.com/content/3F06NpJ8YeoIGP8VHTw4n81pFn8/workload-isolation-using-shuffle-sharding)、每请求沙箱隔离 [[10]](https://www.fastly.com/blog/announcing-lucet-fastly-native-webassembly-compiler-runtime) 与配置分波灰度校验的前提下，全球秒推机制反而充当了零延迟放大器，使单个客户的常规操作瞬间波及绝大多数全球站点 [[5]](https://blog.apnic.net/2021/07/02/opinion-cdns-and-centrality/)。
 - **49 分钟恢复 95% 网络虽属极快响应，但对依赖人工观察与慢速 DNS 切流的客户，逃逸窗口恰好与恢复窗口迎头相撞**：Fastly 监测在 1 min 内（09:48 UTC）发现异常，10:27 UTC（T+40 min）锁定并禁用触发配置，10:36 UTC 启动恢复并在 49 min 内恢复 95% 网络 [[1]](https://www.fastly.com/blog/summary-of-june-8-outage)。GOV.UK 一手复盘显示，团队 T+4 min 发现故障、按预案观察 15 min 后启动次级 CDN 切流、30 min 内完成 DNS 部署开始导流（累计恰好 49 min）——切流刚起量，主 CDN 便已开始恢复 [[2]](https://insidegovuk.blog.gov.uk/2021/06/11/incident-report-gov-uk-outage-on-8-june-2021/)。单 CDN 站点的 49 min 中断一次就会吃掉全年 99.99% 错误预算的 79.2% 至 93.2%。
-- **恢复期 119 分钟长尾与 14 至 50 倍冷缓存回源放大，说明「逃离故障 CDN」与「回到恢复后的 CDN」同样暗藏二次雪崩风险**：Fastly 直到 12:35 UTC（总耗时 168 min）才宣告事故全面缓解，并提示客户缓存重填期间面临偏低命中率与更高源站负载 [[1]](https://www.fastly.com/blog/summary-of-june-8-outage)。按 GOV.UK 披露的 93% 稳态缓存命中率测算 [[2]](https://insidegovuk.blog.gov.uk/2021/06/11/incident-report-gov-uk-outage-on-8-june-2021/)，直切源站叠加 1.5× 重试积压将带来 21.43× 瞬时回源；对 98% 命中率站点更可放大至 75.0×。唯有保持温热双活多 CDN，叠加 POP 内 Clustering、Origin Shielding 请求折叠 [[7]](https://www.fastly.com/documentation/guides/full-site-delivery/fastly-vcl/clustering-in-vcl/) [[8]](https://www.fastly.com/documentation/guides/concepts/shielding/) 与 `stale-if-error` [[20]](https://datatracker.ietf.org/doc/html/rfc5861)，才能将切流冲击压回 2.14× 至 7.5× 的安全区间。
+- **恢复期 119 分钟长尾与 14 至 50 倍冷缓存回源放大，说明「逃离故障 CDN」与「回到恢复后的 CDN」同样暗藏二次雪崩风险**：Fastly 直到 12:35 UTC（总耗时 168 min）才宣告事故全面缓解 [[1]](https://www.fastly.com/blog/summary-of-june-8-outage)，当日状态页亦提示客户缓存重填期间将面临偏低命中率与更高源站负载。按 GOV.UK 披露的 93% 稳态缓存命中率测算 [[2]](https://insidegovuk.blog.gov.uk/2021/06/11/incident-report-gov-uk-outage-on-8-june-2021/)，直切源站叠加 1.5× 重试积压将带来 21.43× 瞬时回源；对 98% 命中率站点更可放大至 75.0×。唯有保持温热双活多 CDN，叠加 POP 内 Clustering、Origin Shielding 请求折叠 [[7]](https://www.fastly.com/documentation/guides/full-site-delivery/fastly-vcl/clustering-in-vcl/) [[8]](https://www.fastly.com/documentation/guides/concepts/shielding/) 与 `stale-if-error` [[20]](https://datatracker.ietf.org/doc/html/rfc5861)，才能将切流冲击压回 2.14× 至 7.5× 的安全区间。
 
 | 档案维度 | 核心事实与一手口径 |
 |---|---|
@@ -51,7 +51,7 @@
 
 倘若缺陷只令「触发它的那一位客户」报错，事故便只停留在单租户级别。真正把单客户变更放大为 85% 全网中断的，是运行时隔离平面与配置控制面同时缺少爆炸半径上限：
 
-1. **多租户共享底层边缘进程池**：大批客户的 VCL 编译产物与路由逻辑运行在同一套全球 Varnish 运行时机队之上，缺少类似 AWS Shuffle Sharding 那样的组合细胞硬隔离（将租户分散至互不完全重叠的逻辑细胞子集 [[13]](https://builder.aws.com/content/3F06NpJ8YeoIGP8VHTw4n81pFn8/workload-isolation-using-shuffle-sharding)），也未普遍运行在请求级内存隔离的 WebAssembly 沙箱内 [[10]](https://www.fastly.com/blog/announcing-lucet-fastly-native-webassembly-compiler-runtime)。一旦单客户合法配置命中共享引擎的致命边界，同一物理机队上托管的其余所有客户随之陷入 `503` 连坐 [[1]](https://www.fastly.com/blog/summary-of-june-8-outage)。
+1. **多租户共享底层边缘进程池**：大批客户的 VCL 编译产物与路由逻辑运行在同一套全球 Varnish 运行时机队之上，缺少类似 AWS Shuffle Sharding 那样的组合细胞硬隔离（将租户分散至互不完全重叠的逻辑细胞子集 [[13]](https://builder.aws.com/content/3F06NpJ8YeoIGP8VHTw4n81pFn8/workload-isolation-using-shuffle-sharding)），也未普遍运行在请求级内存隔离的 WebAssembly 沙箱内 [[10]](https://www.fastly.com/blog/announcing-lucet-fastly-native-webassembly-compiler-runtime)。一旦单客户合法配置命中共享引擎的致命边界，同一物理机队上托管的其余所有客户随之陷入 503 连带受波及 [[1]](https://www.fastly.com/blog/summary-of-june-8-outage)。
 2. **「秒级全网同步」对客户配置缺少分波灰度与自动熔断**：工程团队通常会对平台二进制发布实施分批波次推进，却容易将「通过语法校验的客户配置」视作低危租户数据而放行至全局秒推通道 [[11]](https://www.fastly.com/blog/introducing-fastly-staging-environment-test-with-confidence-deploy-with-ease) [[14]](https://builder.aws.com/content/3ErTKQOTKc5NIw031UePBPxTQ6I/automating-safe-hands-off-deployments)。当「27 天前推完的潜伏代码」遇上「当下秒推的合法配置」构成二元引信时，无灰度秒推在几秒内就把引信送达全球 POP，连让监控拦截在首个金丝雀机房的物理时间窗都不复存在。Fastly 直到 2025 年 1 月才推出免改域名的原生 Staging Environment [[11]](https://www.fastly.com/blog/introducing-fastly-staging-environment-test-with-confidence-deploy-with-ease)，从侧面印证了 2021 年变更前隔离验证防线的历史空白。
 
 ### 1.4 潜伏脆弱点三：行业单 CDN 集中度、高缓存护源依赖与慢速逃逸
@@ -112,7 +112,7 @@
 
 ## 第 3 章 · 跨层级联放大与止血受阻机理
 
-本章拆解让单条合法配置演变为全球 503 中断的三组跨层机理，并结合独立复算脚本 `spec/calc/03.py` 给出定量边界（凡非一手复盘披露的参数一律明标「示意」）。
+本章拆解让单条合法配置演变为全球 503 中断的三组跨层机理，并结合独立复算脚本 `calc/03.py` 给出定量边界（凡非一手复盘披露的参数一律明标「示意」）。
 
 ![潜伏代码、有效配置与共享运行时三者交汇，把局部边界缺陷放大为全域 503](assets/03-fastly-2021-edge-503/fig-03.svg)
 
@@ -128,11 +128,11 @@ $$P_{\text{detect}} = 1 - (1 - p)^{M_{\text{qa}}} \approx 1 - e^{-p M_{\text{qa}
 
 $$P_{\text{trigger}}(T) = 1 - e^{-\Lambda p T}$$
 
-用 `spec/calc/03.py` 代入示意参数（日均有效配置激活 $`\Lambda = 5{,}000/\text{d}`$，稀有边界命中率 $`p = 10^{-5}`$，日触发率 $`\lambda = 0.05/\text{d}`$，离线测试套件 $`M_{\text{qa}} = 500`$ 套），结果清晰暴露出常规发布门禁的统计盲区：
+用 `calc/03.py` 代入示意参数（日均有效配置激活 $`\Lambda = 5{,}000/\text{d}`$，稀有边界命中率 $`p = 10^{-5}`$，日触发率 $`\lambda = 0.05/\text{d}`$，离线测试套件 $`M_{\text{qa}} = 500`$ 套），结果清晰暴露出常规发布校验的统计盲区：
 
-- **离线 QA 几乎必然漏检**：500 套配置测试的检出概率仅 `0.499%`，漏检概率高达 `99.501%` [[17]](https://sre.google/sre-book/testing-reliability/)。
-- **24 小时金丝雀极易给出虚假绿灯**：在生产上观察 1 天（5,000 次激活），触发概率仅 `4.88%`（超 95% 概率放行）；观察 3 天仅 `13.93%`，7 天也只有 `29.53%`。
-- **潜伏 27 天后触发成为必然大概率事件**：运行至本次实发窗口 $`T = 27`$ 天（累计 135,000 次激活），累积触发概率跃升至 `74.08%`（期望等待时间 $`E[T] = 20.0`$ 天，中位触发时间 $`T_{50} = 13.86`$ 天）；拖延至 60 天更将达到 `95.02%`。
+- **离线 QA 几乎必然漏检**：500 套配置测试的检出概率仅 0.499%，漏检概率高达 99.501% [[17]](https://sre.google/sre-book/testing-reliability/)。
+- **24 小时金丝雀极易给出虚假绿灯**：在生产上观察 1 天（5,000 次激活），触发概率仅 4.88%（超 95% 概率放行）；观察 3 天仅 13.93%，7 天也只有 29.53%。
+- **潜伏 27 天后触发成为必然大概率事件**：运行至本次实发窗口 $`T = 27`$ 天（累计 135,000 次激活），累积触发概率跃升至 74.08%（期望等待时间 $`E[T] = 20.0`$ 天，中位触发时间 $`T_{50} = 13.86`$ 天）；拖延至 60 天更将达到 95.02%。
 
 | 阶段 / 观察窗（示意 $`\Lambda=5{,}000/\text{d}`$，$`p=10^{-5}`$） | 累计配置激活次数 | 累计触发概率 $`P(T)`$ | 工程含义 |
 |---|---|---|---|
@@ -143,7 +143,7 @@ $$P_{\text{trigger}}(T) = 1 - e^{-\Lambda p T}$$
 | 全网运行第 27 天（本次实发锚点） | 135,000 | 74.08% | 触发成为大概率事件，且与 05-12 变更脱节难归因 |
 | 全网运行第 60 天 | 300,000 | 95.02% | 几乎必然在某个业务高峰爆发 |
 
-潜伏缺陷必然在某一天被某位客户触发，但真正决定影响尺度的是运行时隔离边界。在共享 Varnish 进程机队中，单客户触发直接牵连全网 85% POP [[1]](https://www.fastly.com/blog/summary-of-june-8-outage) [[12]](https://www.varnish.org/docs/users-guide/vcl.html)。若引入 AWS Builders' Library 提出的 Shuffle Sharding 组合隔离模型 [[13]](https://builder.aws.com/content/3F06NpJ8YeoIGP8VHTw4n81pFn8/workload-isolation-using-shuffle-sharding)，把全球边缘逻辑拆分为 $`K`$ 个独立故障域细胞，每客户仅分配 $`k`$ 个细胞，共形成 $`\binom{K}{k}`$ 个虚拟分片：单租户触发的配置毒丸至多波及 $`k/K`$ 的边缘容量，与任意另一家客户完全重叠的概率仅 $`1/\binom{K}{k}`$。
+潜伏缺陷必然在某一天被某位客户触发，但真正决定影响尺度的是运行时隔离边界。在共享 Varnish 进程机队中，单客户触发直接牵连全网 85% POP [[1]](https://www.fastly.com/blog/summary-of-june-8-outage) [[12]](https://www.varnish.org/docs/users-guide/vcl.html)。若引入 AWS Builders' Library 提出的 Shuffle Sharding 组合隔离模型 [[13]](https://builder.aws.com/content/3F06NpJ8YeoIGP8VHTw4n81pFn8/workload-isolation-using-shuffle-sharding)，把全球边缘逻辑拆分为 $`K`$ 个独立故障域细胞，每客户仅分配 $`k`$ 个细胞，共形成 $`\binom{K}{k}`$ 个虚拟分片：单租户触发的异常配置至多波及 $`k/K`$ 的边缘容量，与任意另一家客户完全重叠的概率仅 $`1/\binom{K}{k}`$。
 
 | 多租户隔离架构 | 独立细胞数 $`K`$ | 每租户细胞 $`k`$ | 虚拟分片组合数 $`\binom{K}{k}`$ | 单租户最大爆炸半径 | 与任意他客完全重叠概率 |
 |---|---|---|---|---|---|
@@ -152,7 +152,7 @@ $$P_{\text{trigger}}(T) = 1 - e^{-\Lambda p T}$$
 | Shuffle Sharding（32 细胞选 2） | 32 | 2 | 496 | 6.25% | 0.20161% |
 | Shuffle Sharding（64 细胞选 4） | 64 | 4 | 635,376 | 6.25% | 0.00016% |
 
-只需划分为 32 个逻辑细胞并按 $`k=2`$ 分配，单客户最大爆炸半径便从 85% 骤降至 6.25%（降幅 92.6%），与任意他客完全重叠概率仅 0.20%。再叠加 Fastly 复盘中明确的 WebAssembly / Compute@Edge 每请求内存沙箱（基于 Lucet 实现微秒级启动与独立虚拟地址围栏） [[1]](https://www.fastly.com/blog/summary-of-june-8-outage) [[10]](https://www.fastly.com/blog/announcing-lucet-fastly-native-webassembly-compiler-runtime)，即可在微观层面彻底切断跨租户进程连坐。
+只需划分为 32 个逻辑细胞并按 $`k=2`$ 分配，单客户最大爆炸半径便从 85% 骤降至 6.25%（降幅 92.6%），与任意他客完全重叠概率仅 0.20%。再叠加 Fastly 复盘中明确的 WebAssembly / Compute@Edge 每请求内存沙箱（基于 Lucet 实现微秒级启动与独立虚拟地址围栏） [[1]](https://www.fastly.com/blog/summary-of-june-8-outage) [[10]](https://www.fastly.com/blog/announcing-lucet-fastly-native-webassembly-compiler-runtime)，即可在微观层面彻底切断跨租户进程连带受波及。
 
 ![四层正向优化叠加为共振链，从 27 天静默潜伏推演至 14 至 50 倍冷回源冲击](assets/03-fastly-2021-edge-503/fig-04.svg)
 
@@ -162,7 +162,7 @@ $$P_{\text{trigger}}(T) = 1 - e^{-\Lambda p T}$$
 
 $$t_{\text{failover}} = t_{\text{detect}} + t_{\text{hold}} + t_{\text{dns\_exec}} = 4\text{ min} + 15\text{ min} + 30\text{ min} = 49\text{ min}$$
 
-以全年 99.99% 可用性 SLO 错误预算（52.56 min/年）和 99.95% 预算（262.80 min/年）为标尺，在 `spec/calc/03.py` 中对 49 min 核心窗口内的有效错误率积分，计算等效全损分钟数：
+以全年 99.99% 可用性 SLO 错误预算（52.56 min/年）和 99.95% 预算（262.80 min/年）为标尺，在 `calc/03.py` 中对 49 min 核心窗口内的有效错误率积分，计算等效全损分钟数：
 
 $$T_{\text{eq}} = \int_{0}^{T_{\text{out}}} w_{\text{fastly}}(t) \cdot e_{\text{fastly}} \, dt = \left(t_{\text{pre}} + \frac{1}{2} t_{\text{drain}}\right) \cdot w_{0} \cdot e_{\text{fastly}}$$
 
@@ -177,7 +177,7 @@ $$T_{\text{eq}} = \int_{0}^{T_{\text{out}}} w_{\text{fastly}}(t) \cdot e_{\text{
 | 双活多 CDN（示意：50/50 权重 + 检测切流 2m + 排空 2m） | 3.00 min | 1.27 min | 2.4% | 0.5% | +96.9% |
 | 端侧多域名容灾 / BGP Anycast 秒级逃逸（示意：50/50 + 1 min 收敛） | 1.00 min | 0.42 min | 0.8% | 0.2% | +99.0% |
 
-进一步结合 RFC 1034 递归解析缓存语义 [[22]](https://datatracker.ietf.org/doc/html/rfc1034)，权威 DNS 改写记录后，遵循标准的递归解析器按剩余 TTL 均匀排空，而公网中部分粘性 ISP 解析器会忽略过短 TTL 并强制下限（示意设 10% 解析器下限为 300 s）。`spec/calc/03.py` 算出的 DNS 排空尾长如下：
+进一步结合 RFC 1034 递归解析缓存语义 [[22]](https://datatracker.ietf.org/doc/html/rfc1034)，权威 DNS 改写记录后，遵循标准的递归解析器按剩余 TTL 均匀排空，而公网中部分粘性 ISP 解析器会忽略过短 TTL 并强制下限（示意设 10% 解析器下限为 300 s）。`calc/03.py` 算出的 DNS 排空尾长如下：
 
 | 权威 DNS 配置 TTL | 90% 流量切离耗时 | 95% 流量切离耗时 | 粘性解析器全量排空上限（示意 10% 下限 300 s） |
 |---|---|---|---|
@@ -191,11 +191,11 @@ $$T_{\text{eq}} = \int_{0}^{T_{\text{out}}} w_{\text{fastly}}(t) \cdot e_{\text{
 
 ### 3.3 机理三：切流逃逸与长尾恢复期的瞬时源站回源放大
 
-逃离故障 CDN 或等待主 CDN 恢复，都会立刻撞上第二道物理约束：源站冷缓存回源冲击。Fastly 在 10:36 UTC 恢复启动后又耗时 119 min（至 12:35 UTC）才宣告全面缓解，并专门警示客户恢复期面临偏低缓存命中率与升高源站负载 [[1]](https://www.fastly.com/blog/summary-of-june-8-outage)。设稳态命中率为 $`H_0`$，切流或冷恢复瞬间的有效命中率为 $`H_{\text{eff}}`$，叠加近一小时中断后的用户刷新与静态资产补拉积压倍率 $`B`$（示意取 1.5），则源站瞬时回源放大倍率为：
+逃离故障 CDN 或等待主 CDN 恢复，都会立刻撞上第二道物理约束：源站冷缓存回源冲击。Fastly 在 10:36 UTC 恢复启动后又耗时 119 min（至 12:35 UTC）才宣告全面缓解 [[1]](https://www.fastly.com/blog/summary-of-june-8-outage)，当日状态页同时提醒客户恢复期会出现缓存命中率偏低与源站负载升高。设稳态命中率为 $`H_0`$，切流或冷恢复瞬间的有效命中率为 $`H_{\text{eff}}`$，叠加近一小时中断后的用户刷新与静态资产补拉积压倍率 $`B`$（示意取 1.5），则源站瞬时回源放大倍率为：
 
 $$A_{\text{origin}} = B \cdot \frac{1 - H_{\text{eff}}}{1 - H_0}$$
 
-以 GOV.UK 一手披露的 $`H_0 = 93\%`$ 为锚点 [[2]](https://insidegovuk.blog.gov.uk/2021/06/11/incident-report-gov-uk-outage-on-8-june-2021/)，延伸至 95%、98% 与 99% 三类示意画像，`spec/calc/03.py` 给出定量对比：
+以 GOV.UK 一手披露的 $`H_0 = 93\%`$ 为锚点 [[2]](https://insidegovuk.blog.gov.uk/2021/06/11/incident-report-gov-uk-outage-on-8-june-2021/)，延伸至 95%、98% 与 99% 三类示意画像，`calc/03.py` 给出定量对比：
 
 | 业务缓存画像 | 稳态回源占比 $`1-H_0`$ | 直切冷源站（纯冷 / 含 1.5× 积压） | 切冷备 CDN（示意 $`H=20\%`$，纯 / 含积压） | 切温热备 CDN（示意 $`H=80\%`$，纯 / 含积压） | 温热备 CDN + Shield + stale-if-error（示意 $`H=90\%`$，含积压） |
 |---|---|---|---|---|---|
@@ -210,27 +210,27 @@ $$A_{\text{origin}} = B \cdot \frac{1 - H_{\text{eff}}}{1 - H_0}$$
 2. **冷备 CDN 仍不够安全，须靠温热双活 + 多级请求折叠 + `stale-if-error` 护源**：平时 0% 流量的冷备 CDN 在切换初期仍会放大 17.14×（GOV.UK 画像）至 60.0×（98% 站点），且对热点首页与核心静态资源会爆发全球 POP 并发未命中惊群。按 Fastly Clustering 与 Shielding 机制建立热点键折叠模型（示意 60 座边缘 POP 同时对同一热门对象产生 100 个并发未命中，原始回源 6,000 次） [[7]](https://www.fastly.com/documentation/guides/full-site-delivery/fastly-vcl/clustering-in-vcl/) [[8]](https://www.fastly.com/documentation/guides/concepts/shielding/)：
    - 开启 POP 内 Clustering（Delivery → Fetch 一致性哈希折叠）：压至 60 次回源（降幅 100×）；
    - 再叠加双活 Origin Shielding 二次折叠：到达源站的瞬时热键并发压缩至 2 次（累计压缩 3,000×）；
-   - 配合备 CDN 常态承载 5%–50% 温热流量预热热键，并按 RFC 5861 启用 `stale-if-error` 允许边缘在源站高压时以陈旧副本兜底 [[20]](https://datatracker.ietf.org/doc/html/rfc5861)，即可将 GOV.UK 级站点的切流冲击压回 2.14×，安全落入常规扩容余量内。
+   - 配合备 CDN 常态承载 5%–50% 温热流量预热热键，并按 RFC 5861 启用 `stale-if-error` 允许边缘在源站高压时以陈旧副本备用保护 [[20]](https://datatracker.ietf.org/doc/html/rfc5861)，即可将 GOV.UK 级站点的切流冲击压回 2.14×，安全落入常规扩容余量内。
 
 ---
 
 ## 第 4 章 · 反事实推演
 
-反事实推演旨在回到四个关键时间锚点，检验「若提前落地某项防线，级联链条将在哪一层截断、需付出什么长期代价、又会引入哪些新失效模式」。以下结论均基于前文机理与 `spec/calc/03.py` 定量模型，属假设推演。
+反事实推演旨在回到四个关键时间锚点，检验「若提前落地某项防线，级联链条将在哪一层截断、需付出什么长期代价、又会引入哪些新失效模式」。以下结论均基于前文机理与 `calc/03.py` 定量模型，属假设推演。
 
-![在发布门禁、隔离单元与自动切流四处布防，可将全域瘫痪压至局部可逆波动](assets/03-fastly-2021-edge-503/fig-05.svg)
+![在发布校验、隔离单元与自动切流四处布防，可将全域瘫痪压至局部可逆波动](assets/03-fastly-2021-edge-503/fig-05.svg)
 
 ### 4.1 锚点一（T-27d · 2021-05-12 发布前）：配置模糊测试与生产影子回放
 
 - **假设改造（What-If）**：在 5 月 12 日软件部署进入生产前，对脱敏后的海量真实客户 VCL 语料执行生产影子流量回放，并对 VCL 语法树、指令组合与运行时状态机执行持续性模糊测试与变异测试 [[16]](https://sre.google/sre-book/release-engineering/) [[17]](https://sre.google/sre-book/testing-reliability/)。
 - **截断层级与预期结果（推演）**：截断 Platform / QA 层。突破 500 套常规测试仅 0.499% 检出率的天花板，将潜伏缺陷在进入全球机队前暴露于隔离环境。
 - **工程代价**：需长期维护与生产同构的影子集群、脱敏配置语料库及高算力模糊测试流水线，显著拉长发布前回归验证时长 [[14]](https://builder.aws.com/content/3ErTKQOTKc5NIw031UePBPxTQ6I/automating-safe-hands-off-deployments)。
-- **引入的新失效模式**：存量配置影子回放无法 100% 覆盖 27 天后客户新写入的未知组合。若团队因重投入影子测试而松懈运行时隔离与灰度护栏，反而会放大零日边界态命中后的后果。
+- **引入的新失效模式**：存量配置影子回放无法 100% 覆盖 27 天后客户新写入的未知组合。若团队因重投入影子测试而松懈运行时隔离与灰度保护机制，反而会放大零日边界态命中后的后果。
 
 ### 4.2 锚点二（T-0 · 架构层）：Shuffle Sharding 细胞化与请求级 Wasm 沙箱
 
 - **假设改造（What-If）**：即便潜伏缺陷依然漏网并在 09:47 UTC 触发，全球边缘机队已预先划分为 32 个逻辑独立细胞并采用 Shuffle Sharding 为每客户分配 2 细胞 [[13]](https://builder.aws.com/content/3F06NpJ8YeoIGP8VHTw4n81pFn8/workload-isolation-using-shuffle-sharding)，同时将客户可编程扩展迁入基于 WebAssembly 的每请求内存沙箱 [[10]](https://www.fastly.com/blog/announcing-lucet-fastly-native-webassembly-compiler-runtime)。
-- **截断层级与预期结果（推演）**：截断 Runtime 层。按 `spec/calc/03.py` 算出的组合边界，单客户最大爆炸半径由 85% 骤降至 6.25%（降幅 92.6%），与任意他客完全重叠概率仅 0.20%；若叠加请求级 Wasm 沙箱，故障甚至可被锁死在单个租户服务内部。
+- **截断层级与预期结果（推演）**：截断 Runtime 层。按 `calc/03.py` 算出的组合边界，单客户最大爆炸半径由 85% 骤降至 6.25%（降幅 92.6%），与任意他客完全重叠概率仅 0.20%；若叠加请求级 Wasm 沙箱，故障甚至可被锁死在单个租户服务内部。
 - **工程代价**：细胞化切碎共享缓存池导致长尾命中率微降，增加容量碎片与调度编排复杂度；由经典 VCL 向 Wasm 迁移需长期维护双栈并改写存量客户脚本。
 - **引入的新失效模式**：单细胞绝对容量池变小，若缺少跨细胞弹性溢出保护，单一大客户突发流量峰或 DDoS 在小细胞内更容易先触达过载阈值。
 
@@ -267,11 +267,11 @@ $$A_{\text{origin}} = B \cdot \frac{1 - H_{\text{eff}}}{1 - H_0}$$
 - **云与基础供应商故障疏散**：参见 `PLT-19` [云厂商与基础供应商故障疏散](https://zyaochen.github.io/sre-platform/19-cloud-provider-outage-evacuation/)，回应 APNIC 警示的头部厂商集中度风险 [[5]](https://blog.apnic.net/2021/07/02/opinion-cdns-and-centrality/)，给出按 SLO 错误预算分级的双活投入决策矩阵。
 - **运行时配置重载与隔离沙箱**：参见 `RT-18` [运行时配置重载与 SDK 膨胀治理](https://zyaochen.github.io/sre-runtime/18-runtime-config-reload-sdk-bloat/)，结合 Varnish `.so` 动态加载机理 [[12]](https://www.varnish.org/docs/users-guide/vcl.html) 与 WebAssembly 沙箱隔离实践 [[10]](https://www.fastly.com/blog/announcing-lucet-fastly-native-webassembly-compiler-runtime)，详解热重载双缓冲与异常隔离边界。
 
-### 5.3 控制回路与变更治理层：渐进交付、序贯检验与毒丸防护
+### 5.3 控制回路与变更治理层：渐进交付、序贯检验与异常配置防护
 
 - **渐进交付控制器**：参见 `CTL-14` [渐进交付控制器与波次推进](https://zyaochen.github.io/sre-control/14-progressive-delivery-controllers/)，覆盖细胞化波次推送、烘烤期设定以及区分平台进程 503 与上游源站 503 的自动回滚状态机 [[14]](https://builder.aws.com/content/3ErTKQOTKc5NIw031UePBPxTQ6I/automating-safe-hands-off-deployments)。
 - **金丝雀序贯假设检验**：参见 `CTL-15` [金丝雀分析与序贯假设检验](https://zyaochen.github.io/sre-control/15-canary-sequential-testing/)，量化短窗金丝雀对低概率潜伏缺陷的检出上限，补足多维度异常判别与误报控制 [[17]](https://sre.google/sre-book/testing-reliability/)。
-- **配置推送毒丸与规范化变更**：参见 `CTL-13` [配置推送毒丸与全局发布护栏](https://zyaochen.github.io/sre-control/13-config-push-poison-pill/) 与 `SRE-09` [变更管理与安全发布](https://zyaochen.github.io/sre-runbook/09-change-management/)，固化「动态客户配置与平台代码同级防护」铁律，配套原生 Staging 预演 [[11]](https://www.fastly.com/blog/introducing-fastly-staging-environment-test-with-confidence-deploy-with-ease)、Shuffle Sharding [[13]](https://builder.aws.com/content/3F06NpJ8YeoIGP8VHTw4n81pFn8/workload-isolation-using-shuffle-sharding) 与自动熔断 [[16]](https://sre.google/sre-book/release-engineering/)。
+- **配置推送异常配置与规范化变更**：参见 `CTL-13` [配置推送异常配置与全局发布保护机制](https://zyaochen.github.io/sre-control/13-config-push-poison-pill/) 与 `SRE-09` [变更管理与安全发布](https://zyaochen.github.io/sre-runbook/09-change-management/)，固化「动态客户配置与平台代码同级防护」铁律，配套原生 Staging 预演 [[11]](https://www.fastly.com/blog/introducing-fastly-staging-environment-test-with-confidence-deploy-with-ease)、Shuffle Sharding [[13]](https://builder.aws.com/content/3F06NpJ8YeoIGP8VHTw4n81pFn8/workload-isolation-using-shuffle-sharding) 与自动熔断 [[16]](https://sre.google/sre-book/release-engineering/)。
 
 | 事故暴露的脆弱环节 | 所属基础设施层 | 精确回链 SRE 正传章节 | 核心工程手段 |
 |---|---|---|---|

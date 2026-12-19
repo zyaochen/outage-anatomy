@@ -51,5 +51,5 @@
       "tone": "amber"
     }
   ],
-  "note": "量化数字由 spec/calc/16.py 复算：Peukert 3.98 min、3-DC HA 668x 恶化及 500 GB/PoP 2.08 h 满槽均为示意参数模型，UTC 窗口为官方实测。"
+  "note": "量化数字由 calc/16.py 复算：Peukert 3.98 min、3-DC HA 668x 恶化及 500 GB/PoP 2.08 h 满槽均为示意参数模型，UTC 窗口为官方实测。"
 }

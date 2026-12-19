@@ -73,6 +73,6 @@
 <text x="54.0" y="532.0" font-size="12.5" fill="#14532D">✓ 前端节点规模用细胞边界（固定最大台数）封顶，消除全互联 O(N) 线程随业务增长撞墙的数学前提</text>
 <text x="54.0" y="554.0" font-size="12.5" fill="#14532D">✓ 将 shard-map 缓存构建外置至独立缓存机队，冷启动路径彻底与在线请求转发资源解耦</text>
 <rect x="34.0" y="582.0" width="1112.0" height="53.0" rx="8.0" fill="#F7F3E8" fill-opacity="0.9"/><path d="M 42.1 581.5 Q 590.9 582.1, 1138.0 582.5 Q 1145.8 582.0, 1145.8 590.2 Q 1145.2 609.6, 1145.7 626.8 Q 1145.8 635.3, 1138.7 635.1 Q 591.0 634.0, 42.4 635.2 Q 34.5 634.4, 33.5 626.6 Q 33.5 607.9, 33.7 590.0 Q 34.6 582.5, 41.6 581.9" fill="none" stroke="#C7BEAA" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/><path d="M 42.4 581.4 Q 589.2 581.8, 1138.7 581.5 Q 1145.6 581.5, 1146.2 589.3 Q 1147.2 607.8, 1145.5 627.5 Q 1145.6 635.6, 1138.8 634.5 Q 589.4 634.2, 42.8 634.6 Q 34.2 635.4, 34.1 626.5 Q 34.9 606.8, 33.3 589.1 Q 34.7 582.5, 41.8 581.2" fill="none" stroke="#C7BEAA" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>
-<text x="46.0" y="602.0" font-size="12.5" fill="#5C6378">注：节点台数与 32,768 上限为依据 Linux 经典 pid_max 与 AWS 复盘「数千台前端、小幅扩容」口径标定的示意算例（spec/calc/07.py）；状态转换机理完全忠实于</text>
-<text x="46.0" y="620.5" font-size="12.5" fill="#5C6378">AWS 官方复盘。</text>
+<text x="46.0" y="602.0" font-size="12.5" fill="#5C6378">注：节点台数与 32,768 上限为依据 Linux 经典 pid_max 与 AWS 复盘「数千台前端、小幅扩容」口径标定的示意算例（calc/07.py）；状态转换机理完全忠实于 AWS</text>
+<text x="46.0" y="620.5" font-size="12.5" fill="#5C6378">官方复盘。</text>
 </svg>

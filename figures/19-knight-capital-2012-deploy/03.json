@@ -4,23 +4,108 @@
   "row_height": 165,
   "badge": "失控状态机",
   "title": "复用旧标志与前移计数函数构成双锁死循环，母单已满却永不触发停单状态",
-  "subtitle": "SMARS 第 8 台节点收到 RLP 订单后跳过停单检查，进入无终态的子单喷射闭环",
+  "subtitle": "SMARS 第 8 台节点收到 RLP 订单后跳过停单检查，进入无终态的子单喷射完整链路",
   "states": [
-    {"id": "idle", "label": "接收父订单", "sub": "212 笔 RLP 客户母单\n携带复用旧标志位", "row": 0, "col": 0, "tone": "blue", "icon": "server"},
-    {"id": "rlp_ok", "label": "新版 RLP 路由", "sub": "7 台已更新节点\n正常按新逻辑处理", "row": 0, "col": 1, "tone": "green", "icon": "bolt"},
-    {"id": "dead_wake", "label": "唤醒 Power Peg", "sub": "8 号机仍跑旧二进制\n将新标志解读为旧开关", "row": 0, "col": 2, "tone": "amber", "icon": "zzz"},
-    {"id": "bypass", "label": "停单计数被绕过", "sub": "2005 重构将累计成交\n检查前移，死代码未重测", "row": 1, "col": 2, "tone": "red", "icon": "crash"},
-    {"id": "spray", "label": "无限子单死循环", "sub": "外侧知晓已满但无回传\n狂发 400 万+成交", "row": 1, "col": 1, "tone": "red", "icon": "bolt"},
-    {"id": "amp8x", "label": "8/8 全集群崩盘", "sub": "误卸载 7 台新版代码\n流血速率放大 8 倍", "row": 1, "col": 0, "tone": "red", "icon": "crash"}
+    {
+      "id": "idle",
+      "label": "接收父订单",
+      "sub": "212 笔 RLP 客户母单\n携带复用旧标志位",
+      "row": 0,
+      "col": 0,
+      "tone": "blue",
+      "icon": "server"
+    },
+    {
+      "id": "rlp_ok",
+      "label": "新版 RLP 路由",
+      "sub": "7 台已更新节点\n正常按新逻辑处理",
+      "row": 0,
+      "col": 1,
+      "tone": "green",
+      "icon": "bolt"
+    },
+    {
+      "id": "dead_wake",
+      "label": "唤醒 Power Peg",
+      "sub": "8 号机仍跑旧二进制\n将新标志解读为旧开关",
+      "row": 0,
+      "col": 2,
+      "tone": "amber",
+      "icon": "zzz"
+    },
+    {
+      "id": "bypass",
+      "label": "停单计数被绕过",
+      "sub": "2005 重构将累计成交\n检查前移，死代码未重测",
+      "row": 1,
+      "col": 2,
+      "tone": "red",
+      "icon": "crash"
+    },
+    {
+      "id": "spray",
+      "label": "无限子单死循环",
+      "sub": "外侧知晓已满但无回传\n狂发 400 万+成交",
+      "row": 1,
+      "col": 1,
+      "tone": "red",
+      "icon": "bolt"
+    },
+    {
+      "id": "amp8x",
+      "label": "8/8 全集群崩盘",
+      "sub": "误卸载 7 台新版代码\n流血速率放大 8 倍",
+      "row": 1,
+      "col": 0,
+      "tone": "red",
+      "icon": "crash"
+    }
   ],
   "transitions": [
-    {"from": "idle", "to": "rlp_ok", "label": "路由至 1–7 号机", "tone": "green"},
-    {"from": "idle", "to": "dead_wake", "label": "路由至漏发 8 号机", "tone": "amber", "curve": -45},
-    {"from": "dead_wake", "to": "bypass", "label": "执行 2003 遗留分支", "tone": "red"},
-    {"from": "bypass", "to": "spray", "label": "缺少终止条件", "tone": "red"},
-    {"from": "spray", "to": "spray", "label": "循环拆单（18,868x）", "tone": "red"},
-    {"from": "rlp_ok", "to": "amp8x", "label": "团队盲目回滚卸载新版", "tone": "red", "curve": 35},
-    {"from": "spray", "to": "amp8x", "label": "1 台失控扩至 8 台", "tone": "red"}
+    {
+      "from": "idle",
+      "to": "rlp_ok",
+      "label": "路由至 1–7 号机",
+      "tone": "green"
+    },
+    {
+      "from": "idle",
+      "to": "dead_wake",
+      "label": "路由至漏发 8 号机",
+      "tone": "amber",
+      "curve": -45
+    },
+    {
+      "from": "dead_wake",
+      "to": "bypass",
+      "label": "执行 2003 遗留分支",
+      "tone": "red"
+    },
+    {
+      "from": "bypass",
+      "to": "spray",
+      "label": "缺少终止条件",
+      "tone": "red"
+    },
+    {
+      "from": "spray",
+      "to": "spray",
+      "label": "循环拆单（18,868x）",
+      "tone": "red"
+    },
+    {
+      "from": "rlp_ok",
+      "to": "amp8x",
+      "label": "团队盲目回滚卸载新版",
+      "tone": "red",
+      "curve": 35
+    },
+    {
+      "from": "spray",
+      "to": "amp8x",
+      "label": "1 台失控扩至 8 台",
+      "tone": "red"
+    }
   ],
   "guards_title": "本可截断循环的三条硬不变量（Rule 15c3-5 Safety Guards）",
   "guards": [

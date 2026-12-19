@@ -26,7 +26,7 @@
     {
       "id": "c_poison",
       "kind": "choice",
-      "label": "锁定配置毒丸：停发并回退 LKG",
+      "label": "锁定异常配置：停发并回退 LKG",
       "detail": "立即冻结定时生成器、注入最后已知良好版本并走 HMD 灰度 -> 见 CTL-13 / CTL-14",
       "tone": "green"
     },
@@ -40,7 +40,7 @@
     {
       "id": "q3",
       "kind": "question",
-      "label": "代理是否因 panic / 调试采集导致 CPU 飙升或连坐控制面？",
+      "label": "代理是否因 panic / 调试采集导致 CPU 飙升或连带受波及控制面？",
       "tone": "amber"
     },
     {
@@ -98,7 +98,7 @@
     {
       "from": "q3",
       "to": "c_isolate",
-      "label": "CPU 溢出或控制面连坐",
+      "label": "CPU 溢出或控制面连带受波及",
       "tone": "teal"
     },
     {

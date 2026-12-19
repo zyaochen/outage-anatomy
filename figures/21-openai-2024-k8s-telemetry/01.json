@@ -59,12 +59,20 @@
   "groups": [
     {
       "label": "控制面共享瓶颈域",
-      "members": ["telemetry", "apiserver", "etcd"],
+      "members": [
+        "telemetry",
+        "apiserver",
+        "etcd"
+      ],
       "tone": "red"
     },
     {
       "label": "服务发现延迟传导域",
-      "members": ["coredns", "nodelocal", "dataplane"],
+      "members": [
+        "coredns",
+        "nodelocal",
+        "dataplane"
+      ],
       "tone": "amber"
     }
   ],

@@ -15,11 +15,36 @@
           "tone": "blue",
           "commit_idx": 4,
           "entries": [
-            {"idx": 98, "term": "E", "cmd": "push#98", "state": "committed"},
-            {"idx": 99, "term": "E", "cmd": "issue#99", "state": "committed"},
-            {"idx": 100, "term": "E", "cmd": "pr#100", "state": "committed"},
-            {"idx": 101, "term": "E", "cmd": "E-tx101", "state": "normal"},
-            {"idx": 102, "term": "E", "cmd": "E-tx102", "state": "normal"}
+            {
+              "idx": 98,
+              "term": "E",
+              "cmd": "push#98",
+              "state": "committed"
+            },
+            {
+              "idx": 99,
+              "term": "E",
+              "cmd": "issue#99",
+              "state": "committed"
+            },
+            {
+              "idx": 100,
+              "term": "E",
+              "cmd": "pr#100",
+              "state": "committed"
+            },
+            {
+              "idx": 101,
+              "term": "E",
+              "cmd": "E-tx101",
+              "state": "normal"
+            },
+            {
+              "idx": 102,
+              "term": "E",
+              "cmd": "E-tx102",
+              "state": "normal"
+            }
           ]
         },
         {
@@ -29,11 +54,36 @@
           "tone": "slate",
           "commit_idx": 3,
           "entries": [
-            {"idx": 98, "term": "E", "cmd": "push#98", "state": "committed"},
-            {"idx": 99, "term": "E", "cmd": "issue#99", "state": "committed"},
-            {"idx": 100, "term": "E", "cmd": "pr#100", "state": "committed"},
-            {"idx": 101, "term": "?", "cmd": "未达美西", "state": "ghost"},
-            {"idx": 102, "term": "?", "cmd": "链路已断", "state": "ghost"}
+            {
+              "idx": 98,
+              "term": "E",
+              "cmd": "push#98",
+              "state": "committed"
+            },
+            {
+              "idx": 99,
+              "term": "E",
+              "cmd": "issue#99",
+              "state": "committed"
+            },
+            {
+              "idx": 100,
+              "term": "E",
+              "cmd": "pr#100",
+              "state": "committed"
+            },
+            {
+              "idx": 101,
+              "term": "?",
+              "cmd": "未达美西",
+              "state": "ghost"
+            },
+            {
+              "idx": 102,
+              "term": "?",
+              "cmd": "链路已断",
+              "state": "ghost"
+            }
           ]
         }
       ],
@@ -48,11 +98,36 @@
           "icon": "crash",
           "tone": "red",
           "entries": [
-            {"idx": 98, "term": "E", "cmd": "push#98", "state": "committed"},
-            {"idx": 99, "term": "E", "cmd": "issue#99", "state": "committed"},
-            {"idx": 100, "term": "E", "cmd": "pr#100", "state": "committed"},
-            {"idx": 101, "term": "E", "cmd": "E-tx101", "state": "conflict"},
-            {"idx": 102, "term": "E", "cmd": "E-tx102", "state": "conflict"}
+            {
+              "idx": 98,
+              "term": "E",
+              "cmd": "push#98",
+              "state": "committed"
+            },
+            {
+              "idx": 99,
+              "term": "E",
+              "cmd": "issue#99",
+              "state": "committed"
+            },
+            {
+              "idx": 100,
+              "term": "E",
+              "cmd": "pr#100",
+              "state": "committed"
+            },
+            {
+              "idx": 101,
+              "term": "E",
+              "cmd": "E-tx101",
+              "state": "conflict"
+            },
+            {
+              "idx": 102,
+              "term": "E",
+              "cmd": "E-tx102",
+              "state": "conflict"
+            }
           ]
         },
         {
@@ -61,11 +136,36 @@
           "icon": "crown",
           "tone": "purple",
           "entries": [
-            {"idx": 98, "term": "E", "cmd": "push#98", "state": "committed"},
-            {"idx": 99, "term": "E", "cmd": "issue#99", "state": "committed"},
-            {"idx": 100, "term": "E", "cmd": "pr#100", "state": "committed"},
-            {"idx": 101, "term": "W", "cmd": "W-tx101", "state": "conflict"},
-            {"idx": 102, "term": "W", "cmd": "W-tx1.2M", "state": "conflict"}
+            {
+              "idx": 98,
+              "term": "E",
+              "cmd": "push#98",
+              "state": "committed"
+            },
+            {
+              "idx": 99,
+              "term": "E",
+              "cmd": "issue#99",
+              "state": "committed"
+            },
+            {
+              "idx": 100,
+              "term": "E",
+              "cmd": "pr#100",
+              "state": "committed"
+            },
+            {
+              "idx": 101,
+              "term": "W",
+              "cmd": "W-tx101",
+              "state": "conflict"
+            },
+            {
+              "idx": 102,
+              "term": "W",
+              "cmd": "W-tx1.2M",
+              "state": "conflict"
+            }
           ]
         }
       ],

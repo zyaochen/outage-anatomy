@@ -56,12 +56,19 @@
   "groups": [
     {
       "label": "控制面三机房 Active-Active 集群",
-      "members": ["dc1", "dc2", "pdx_ha"],
+      "members": [
+        "dc1",
+        "dc2",
+        "pdx_ha"
+      ],
       "tone": "blue"
     },
     {
       "label": "PDX-04 同物理供电域（Flexential Tier III）",
-      "members": ["pdx_ha", "pdx_ana"],
+      "members": [
+        "pdx_ha",
+        "pdx_ana"
+      ],
       "tone": "red"
     }
   ],

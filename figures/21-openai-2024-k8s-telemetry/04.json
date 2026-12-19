@@ -42,7 +42,7 @@
   "sticky_notes": [
     {
       "title": "定量复算口径",
-      "text": "50 vs 5,000 节点吞吐/内存数值取自 spec/calc/21.py 示意模型，29m/20m/80m/262m 为官方复盘实测",
+      "text": "50 vs 5,000 节点吞吐/内存数值取自 calc/21.py 示意模型，29m/20m/80m/262m 为官方复盘实测",
       "tone": "amber"
     },
     {
@@ -51,5 +51,5 @@
       "tone": "red"
     }
   ],
-  "note": "串联 OpenAI 官方时间线与 spec/calc/21.py 模型 1/2/3 的跨层因果量化结果。"
+  "note": "串联 OpenAI 官方时间线与 calc/21.py 模型 1/2/3 的跨层因果量化结果。"
 }
