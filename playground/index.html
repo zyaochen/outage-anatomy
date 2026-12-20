@@ -18,7 +18,7 @@
         <span class="title-badge">纯浏览器运行 · 免装依赖</span>
       </div>
       <div class="topbar-actions">
-        <span id="badge-count-chip" class="badge-chip" title="已解锁的通关挑战徽章">徽章 0/8</span>
+        <span id="badge-count-chip" class="badge-chip" title="已解锁的通关挑战徽章">徽章 0/11</span>
         <button id="share-link-btn" class="theme-btn" type="button" title="复制当前实验状态的直达链接">&#128279; 分享现场</button>
         <button id="scene-card-btn" class="theme-btn" type="button" title="把当前实验状态画成一张可保存的图片卡片">&#128247; 存为卡片</button>
         <button id="theme-toggle" class="theme-btn" type="button" aria-label="切换深浅色手账模式">
@@ -39,25 +39,25 @@
     </div>
 
     <nav class="tab-nav" id="tab-nav" aria-label="交互模块导航">
-            <button class="tab-btn active" data-tab="0" data-tone="red" type="button">
+      <button class="tab-btn active" data-tab="0" data-tone="red" type="button">
         <span class="tab-num">01</span>
-        <span class="tab-label">Meta BGP 拔管理面双因子</span>
+        <span class="tab-label">Meta BGP 管理面</span>
       </button>
       <button class="tab-btn" data-tab="1" data-tone="amber" type="button">
         <span class="tab-num">02</span>
-        <span class="tab-label">CF WAF regex 拔分批推送</span>
+        <span class="tab-label">CF WAF 正则灰度</span>
       </button>
       <button class="tab-btn" data-tab="2" data-tone="purple" type="button">
         <span class="tab-num">03</span>
-        <span class="tab-label">AWS S3 拔两步速率限制</span>
+        <span class="tab-label">AWS S3 限速防错字</span>
       </button>
       <button class="tab-btn" data-tab="3" data-tone="amber" type="button">
         <span class="tab-num">04</span>
-        <span class="tab-label">Knight 45min 拔分批部署</span>
+        <span class="tab-label">Knight 45m 硬熔断</span>
       </button>
       <button class="tab-btn" data-tab="4" data-tone="teal" type="button">
         <span class="tab-num">05</span>
-        <span class="tab-label">AWS Kinesis 线程不足</span>
+        <span class="tab-label">Kinesis 线程撞墙</span>
       </button>
       <button class="tab-btn" data-tab="5" data-tone="red" type="button">
         <span class="tab-num">06</span>
@@ -71,9 +71,17 @@
         <span class="tab-num">08</span>
         <span class="tab-label">CF PDX04 供电双链</span>
       </button>
-      <button class="tab-btn" data-tab="8" data-tone="slate" type="button">
+      <button class="tab-btn" data-tab="8" data-tone="purple" type="button">
         <span class="tab-num">09</span>
-        <span class="tab-label">22 起事故全景剧场</span>
+        <span class="tab-label">云与数据 6 案</span>
+      </button>
+      <button class="tab-btn" data-tab="9" data-tone="teal" type="button">
+        <span class="tab-num">10</span>
+        <span class="tab-label">边缘·设施·AI 8 案</span>
+      </button>
+      <button class="tab-btn" data-tab="10" data-tone="slate" type="button">
+        <span class="tab-num">11</span>
+        <span class="tab-label">22 起全景剧场</span>
       </button>
     </nav>
 
@@ -121,7 +129,7 @@
 
   <footer class="app-footer">
     <span>《世界级生产事故解剖录》配套浏览器交互实验室 · 纯原生 HTML5 / CSS3 / ES6 / 手绘 SVG</span>
-    <span>8 起真实事故反事实护栏剧、数字取自 calc/ · <a href="../">返回目录</a></span>
+    <span>全部 22 起真实事故「原护栏 vs 拔护栏」双曲线反事实实验 · 口径取自 calc/01–22.py · <a href="../">返回目录</a></span>
   </footer>
 
   <script src="./pg_core.js"></script>
