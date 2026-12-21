@@ -6,11 +6,11 @@
 
 这起持续 27 分钟的全球中断，把安全规则、正则运行时、边缘代理、控制面分发与可观测性五层系统之间的隐性耦合暴露无遗。跨层审视，五条核心判断值得沉淀进架构评审基线：
 
-- **「不拦截」绝不等于「零成本」：`simulate` 模式只跳过阻断动作，仍会在同步热路径上完整执行正则匹配**：涉事规则意在监测内联 JavaScript 相关的 XSS 攻击，团队特意以 `simulate` 模式上线收集误报率 [[1]](https://blog.cloudflare.com/cloudflare-outage/) [[2]](https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/)。但在 LuaJIT 嵌入 NGINX 的同步执行模型里，每条进入规则链的 HTTP 请求都必须跑完正则匹配；一旦规则包含 `.*(?:.*=.*)` 式的相邻贪婪通配符，回溯引擎在非匹配载荷上的计算量呈立方级暴涨，直接吃光全部计算核心 [[2]](https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/) [[3]](https://blog.cloudflare.com/cloudflares-new-waf-compiling-to-lua/) [[17]](https://github.com/openresty/lua-nginx-module)。
-- **在非抢占事件循环与排队论拐点叠加下，不到 1% 的触发请求即可压垮边缘主机并制造 80% 以上的 502 跌落**：由 `calc/02.py` 示意排队模型核算，在常态利用率 40% 的 32 核主机上，若病态回溯均值耗时 250 ms，仅需 0.602% 的请求命中就会把 CPU 推至 100%；命中比例升至 4.62%–5.18% 时，可持续吞吐塌陷至供给流量的 18%–20%，尚有余力的前端 Web 服务器因连不上 HTTP 处理进程而集中返回 `502 Bad Gateway`，复现 Cloudflare 实测的 80%–82% 流量损失 [[1]](https://blog.cloudflare.com/cloudflare-outage/) [[2]](https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/) [[18]](https://datatracker.ietf.org/doc/html/rfc9110)。
+- **「不拦截」绝不等于「零成本」：`simulate` 模式只跳过阻断动作，仍会在同步热路径上完整执行正则匹配**：涉事规则意在监测内联 JavaScript 相关的 XSS 攻击，团队特意以 `simulate` 模式上线收集误报率 [[1]](https://blog.cloudflare.com/cloudflare-outage/) [[2]](https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/)。但在 LuaJIT 嵌入 NGINX 的同步执行模型里，每条进入规则链的 HTTP 请求都必须跑完正则匹配；一旦规则包含 `.*(?:.*=.*)` 式的相邻贪婪通配符，回溯引擎在非匹配载荷上的计算量呈立方级暴涨，直接吃光全部计算核心 [[2]](https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/) [[3]](https://blog.cloudflare.com/cloudflares-new-waf-compiling-to-lua/) [[4]](https://github.com/openresty/lua-nginx-module)。
+- **在非抢占事件循环与排队论拐点叠加下，不到 1% 的触发请求即可压垮边缘主机并制造 80% 以上的 502 跌落**：由 `calc/02.py` 示意排队模型核算，在常态利用率 40% 的 32 核主机上，若病态回溯均值耗时 250 ms，仅需 0.602% 的请求命中就会把 CPU 推至 100%；命中比例升至 4.62%–5.18% 时，可持续吞吐塌陷至供给流量的 18%–20%，尚有余力的前端 Web 服务器因连不上 HTTP 处理进程而集中返回 `502 Bad Gateway`，复现 Cloudflare 实测的 80%–82% 流量损失 [[1]](https://blog.cloudflare.com/cloudflare-outage/) [[2]](https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/) [[5]](https://datatracker.ietf.org/doc/html/rfc9110)。
 - **事故根源于 11 项防线同日收敛失守，而非孤立的正则笔误**：Cloudflare 首席技术官 John Graham-Cumming 在复盘中列出 11 项叠加缺陷——数周前一次降耗重构误删了正则 CPU 保护；旧版 PCRE 引擎缺乏线性时间保证；CI 只测检出率与误报率而无 CPU 性能剖析；标准操作规程（SOP）允许日常规则绕过动物机房灰度直推全球；回滚流程需完整跑两遍构建耗时过长；加上告警与状态页滞后及工具自锁，才酿成全球停机 [[2]](https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/)。
-- **为抵御中心失联设计的秒级 KV（Quicksilver），在缺灰度校验时会反向充当异常配置加速器**：Quicksilver 以平均每秒 350 次变更、p99 仅 2.29 秒的速度同步全球 180 多座城市，赋予节点断联静态自治能力 [[2]](https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/) [[4]](https://blog.cloudflare.com/introducing-quicksilver-configuration-distribution-at-internet-scale/)。当 60 天多达 476 次的日常规则变更（每 3 小时一次）与零日应急共享同一条直推通道时，异常配置在 3 秒内同步毒化全网，局部自治对全域共因毫无招架之力。
-- **控制面「内部系统复用生产环境」叠加安全凭据静默过期，在止血关头亲手锁死逃生门**：工程师 14:00 UTC 锁定 WAF、14:02 UTC 拍板触发全球停用开关（global terminate），却因 Cloudflare Access、内部控制台、Jira 与构建系统本身走自家边缘而无法认证，且部分 SRE 因久未登录控制台被安全策略自动禁用凭据，启用冷门旁路多耗 5 分钟至 14:07 UTC 才止血 [[2]](https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/)。事后从 PCRE 迁向受 RE2 启发的 DFA 引擎并最终以 Rust 与 WireFilter 重写 WAF，才把运行时风险降维为算法不变量 [[5]](https://blog.cloudflare.com/making-the-waf-40-faster/) [[6]](https://blog.cloudflare.com/new-cloudflare-waf/) [[14]](https://github.com/cloudflare/wirefilter)。
+- **为抵御中心失联设计的秒级 KV（Quicksilver），在缺灰度校验时会反向充当异常配置加速器**：Quicksilver 以平均每秒 350 次变更、p99 仅 2.29 秒的速度同步全球 180 多座城市，赋予节点断联静态自治能力 [[2]](https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/) [[6]](https://blog.cloudflare.com/introducing-quicksilver-configuration-distribution-at-internet-scale/)。当 60 天多达 476 次的日常规则变更（每 3 小时一次）与零日应急共享同一条直推通道时，异常配置在 3 秒内同步毒化全网，局部自治对全域共因毫无招架之力。
+- **控制面「内部系统复用生产环境」叠加安全凭据静默过期，在止血关头亲手锁死逃生门**：工程师 14:00 UTC 锁定 WAF、14:02 UTC 拍板触发全球停用开关（global terminate），却因 Cloudflare Access、内部控制台、Jira 与构建系统本身走自家边缘而无法认证，且部分 SRE 因久未登录控制台被安全策略自动禁用凭据，启用冷门旁路多耗 5 分钟至 14:07 UTC 才止血 [[2]](https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/)。事后从 PCRE 迁向受 RE2 启发的 DFA 引擎并最终以 Rust 与 WireFilter 重写 WAF，才把运行时风险降维为算法不变量 [[7]](https://blog.cloudflare.com/making-the-waf-40-faster/) [[8]](https://blog.cloudflare.com/new-cloudflare-waf/) [[9]](https://github.com/cloudflare/wirefilter)。
 
 | 档案维度 | 核心事实与一手口径 |
 |---|---|
@@ -18,27 +18,27 @@
 | 影响范围 | Cloudflare 全球 180+ 城市核心反向代理、CDN、WAF，以及经由边缘的客户 Dashboard、API 与内部 Access、Jira、构建系统；流量最高跌落 82%（事中通报 80%），广泛返回 `502 Bad Gateway` [[1]](https://blog.cloudflare.com/cloudflare-outage/) [[2]](https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/) |
 | 跨越基础设施层 | Security（WAF 规则与 Access 认证） → Runtime（NGINX / LuaJIT / PCRE 回溯引擎） → Edge（180+ 城市边缘代理与 502 前端） → Control（Quicksilver 秒级分发、灰度 SOP 与 Global Terminate 开关） → Observability（合成拨测、全局流量告警与 `strace`/CPU 实机剖析） |
 | 直接触发源 | 一条 `simulate` 模式 XSS 托管规则含回溯子式 `.*(?:.*=.*)`，通过 CI 功能测试后经 Quicksilver 一步推送全球 [[1]](https://blog.cloudflare.com/cloudflare-outage/) [[2]](https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/) |
-| 核心放大器 | 重构误删正则 CPU 保护 + 非抢占事件循环遇立方级回溯致全核 ~100% 饱和 + Quicksilver p99 2.29 s 同步放大至全网 [[2]](https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/) [[4]](https://blog.cloudflare.com/introducing-quicksilver-configuration-distribution-at-internet-scale/) [[17]](https://github.com/openresty/lua-nginx-module) |
+| 核心放大器 | 重构误删正则 CPU 保护 + 非抢占事件循环遇立方级回溯致全核 ~100% 饱和 + Quicksilver p99 2.29 s 同步放大至全网 [[2]](https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/) [[6]](https://blog.cloudflare.com/introducing-quicksilver-configuration-distribution-at-internet-scale/) [[4]](https://github.com/openresty/lua-nginx-module) |
 | 恢复瓶颈 | 初期 15 min 怀疑新型全网攻击；常规回滚需双次完整构建过慢；Access 随边缘宕机且部分 SRE 凭据过期，启用冷门旁路多耗 5 min [[2]](https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/) |
-| 一手复盘与后续披露 | Cloudflare 2019-07-02 初步通报 [[1]](https://blog.cloudflare.com/cloudflare-outage/) 与 2019-07-12 完整复盘 [[2]](https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/)；2020-07-01 PCRE→DFA 迁移复盘 [[5]](https://blog.cloudflare.com/making-the-waf-40-faster/)；2021-03-29 Rust/WireFilter 新 WAF [[6]](https://blog.cloudflare.com/new-cloudflare-waf/) |
+| 一手复盘与后续披露 | Cloudflare 2019-07-02 初步通报 [[1]](https://blog.cloudflare.com/cloudflare-outage/) 与 2019-07-12 完整复盘 [[2]](https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/)；2020-07-01 PCRE→DFA 迁移复盘 [[7]](https://blog.cloudflare.com/making-the-waf-40-faster/)；2021-03-29 Rust/WireFilter 新 WAF [[8]](https://blog.cloudflare.com/new-cloudflare-waf/) |
 
 ---
 
 ## 第 1 章 · 事发前架构与潜伏脆弱点
 
-Cloudflare 上一次全球性大中断还要追溯到 2013 年 3 月 3 日——当时一条异常 BGP Flowspec 规则同步下发至 23 座数据中心的边缘路由器，导致全网在 09:47 UTC 掉线 [[7]](https://blog.cloudflare.com/todays-outage-post-mortem-82515/)。此后六年，节点从 23 座扩展到 180 余座城市，峰值 HTTP 流量攀升至每秒 1,400 万次以上，全网再未发生全局停机 [[2]](https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/) [[4]](https://blog.cloudflare.com/introducing-quicksilver-configuration-distribution-at-internet-scale/)。
+Cloudflare 上一次全球性大中断还要追溯到 2013 年 3 月 3 日——当时一条异常 BGP Flowspec 规则同步下发至 23 座数据中心的边缘路由器，导致全网在 09:47 UTC 掉线 [[10]](https://blog.cloudflare.com/todays-outage-post-mortem-82515/)。此后六年，节点从 23 座扩展到 180 余座城市，峰值 HTTP 流量攀升至每秒 1,400 万次以上，全网再未发生全局停机 [[2]](https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/) [[6]](https://blog.cloudflare.com/introducing-quicksilver-configuration-distribution-at-internet-scale/)。
 
 六年平稳运转掩盖了边缘运行时、配置分发与运维控制面之间悄然累积的三条隐性耦合。拆开事发前的系统拓扑，才能看清一条百余字符的正则为何能在三分钟内把全球核心网络压进 502。
 
 ### 1.1 边缘代理、Lua WAF 与 Quicksilver 全球分发底座
 
-2019 年 7 月事发时，Cloudflare 边缘节点上承载 L7 HTTP/HTTPS 代理、缓存与安全过滤的基石是定制化 NGINX 与 OpenResty 栈 [[3]](https://blog.cloudflare.com/cloudflares-new-waf-compiling-to-lua/) [[17]](https://github.com/openresty/lua-nginx-module)。早在 2013 年，John Graham-Cumming 便主导将原本运行在 Apache `mod_security` 中的旧 WAF 重写为嵌入 NGINX 的 Lua WAF：在请求处理的 `access` 阶段经 `access_by_lua` 调用编译后的 Lua 规则模块，逐项解析方法、路径、请求头与请求体变量，最终由 `ngx.exit()` 决定放行（200）或拦截（403） [[3]](https://blog.cloudflare.com/cloudflares-new-waf-compiling-to-lua/) [[5]](https://blog.cloudflare.com/making-the-waf-40-faster/)。
+2019 年 7 月事发时，Cloudflare 边缘节点上承载 L7 HTTP/HTTPS 代理、缓存与安全过滤的基石是定制化 NGINX 与 OpenResty 栈 [[3]](https://blog.cloudflare.com/cloudflares-new-waf-compiling-to-lua/) [[4]](https://github.com/openresty/lua-nginx-module)。早在 2013 年，John Graham-Cumming 便主导将原本运行在 Apache `mod_security` 中的旧 WAF 重写为嵌入 NGINX 的 Lua WAF：在请求处理的 `access` 阶段经 `access_by_lua` 调用编译后的 Lua 规则模块，逐项解析方法、路径、请求头与请求体变量，最终由 `ngx.exit()` 决定放行（200）或拦截（403） [[3]](https://blog.cloudflare.com/cloudflares-new-waf-compiling-to-lua/) [[7]](https://blog.cloudflare.com/making-the-waf-40-faster/)。
 
-为同时兼容 ModSecurity 语法（如 OWASP 核心规则集）与自研规则语言，编译流水线把数千条托管规则（事后全量排查共 3,868 条）先转译为统一 JSON 中间表示，再编译成 LuaJIT 字节码；执行前对变量做 `urlDecode`、`lowercase` 等转换，并借助字节/子串预过滤（pre-filtering）尽可能跳过明显不命中的规则 [[2]](https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/) [[3]](https://blog.cloudflare.com/cloudflares-new-waf-compiling-to-lua/) [[5]](https://blog.cloudflare.com/making-the-waf-40-faster/)。但一旦进入模式匹配阶段，底层依赖的是传统回溯型 PCRE 正则引擎 [[2]](https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/) [[15]](https://www.pcre.org/original/doc/html/pcreapi.html)。
+为同时兼容 ModSecurity 语法（如 OWASP 核心规则集）与自研规则语言，编译流水线把数千条托管规则（事后全量排查共 3,868 条）先转译为统一 JSON 中间表示，再编译成 LuaJIT 字节码；执行前对变量做 `urlDecode`、`lowercase` 等转换，并借助字节/子串预过滤（pre-filtering）尽可能跳过明显不命中的规则 [[2]](https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/) [[3]](https://blog.cloudflare.com/cloudflares-new-waf-compiling-to-lua/) [[7]](https://blog.cloudflare.com/making-the-waf-40-faster/)。但一旦进入模式匹配阶段，底层依赖的是传统回溯型 PCRE 正则引擎 [[2]](https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/) [[11]](https://www.pcre.org/original/doc/html/pcreapi.html)。
 
-在主机进程分层上，最外层的前端 Web 服务器负责终结公网连接并转发给后端的 HTTP/HTTPS 业务与 WAF 处理进程。当处理 HTTP/HTTPS 的全部 CPU 核心被钉死在 100% 时，外层前端服务器仍有空闲核，却迟迟拿不到上游响应，于是按 RFC 9110 第 15.6.3 节语义向全球访问者持续吐出 `502 Bad Gateway` 页面 [[2]](https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/) [[18]](https://datatracker.ietf.org/doc/html/rfc9110)。
+在主机进程分层上，最外层的前端 Web 服务器负责终结公网连接并转发给后端的 HTTP/HTTPS 业务与 WAF 处理进程。当处理 HTTP/HTTPS 的全部 CPU 核心被钉死在 100% 时，外层前端服务器仍有空闲核，却迟迟拿不到上游响应，于是按 RFC 9110 第 15.6.3 节语义向全球访问者持续吐出 `502 Bad Gateway` 页面 [[2]](https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/) [[5]](https://datatracker.ietf.org/doc/html/rfc9110)。
 
-把 180 多座城市织成一张实时可编程网络的中枢，是自研分布式键值存储 Quicksilver。2015 年起 Cloudflare 用 Quicksilver 替代了难以支撑百城规模的 Kyoto Tycoon，统一分发客户配置、WAF 托管规则与 Workers 代码：每个边缘节点本地保留完整副本，即便与中心断联仍可独立服务；中心写入落盘后平均以每秒 350 次变更向全球复制，p99 仅需 2.29 秒即可触达世界各地的每一台主机 [[2]](https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/) [[4]](https://blog.cloudflare.com/introducing-quicksilver-configuration-distribution-at-internet-scale/)。
+把 180 多座城市织成一张实时可编程网络的中枢，是自研分布式键值存储 Quicksilver。2015 年起 Cloudflare 用 Quicksilver 替代了难以支撑百城规模的 Kyoto Tycoon，统一分发客户配置、WAF 托管规则与 Workers 代码：每个边缘节点本地保留完整副本，即便与中心断联仍可独立服务；中心写入落盘后平均以每秒 350 次变更向全球复制，p99 仅需 2.29 秒即可触达世界各地的每一台主机 [[2]](https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/) [[6]](https://blog.cloudflare.com/introducing-quicksilver-configuration-distribution-at-internet-scale/)。
 
 ![三条隐性耦合叠加：重构删保护机制、无界正则与秒级全局推送构成共因雷管](assets/02-cloudflare-2019-waf-regex/fig-01.svg)
 
@@ -46,9 +46,9 @@ Cloudflare 上一次全球性大中断还要追溯到 2013 年 3 月 3 日——
 
 ### 1.2 潜伏脆弱点一：PCRE 无界回溯与降耗重构误删 CPU 保护
 
-PCRE 采用基于递归或显式栈的回溯型 NFA 求值模型，为换取反向引用与环视等高级语法，放弃了最坏情况下的线性时间保证 [[8]](https://swtch.com/~rsc/regexp/regexp1.html) [[9]](https://swtch.com/~rsc/regexp/regexp2.html)。只要模式中出现重叠或嵌套的重复量词，引擎在匹配失败时会穷举所有子串切分方式，计算量随输入长度呈立方级（$`O(n^3)`$）乃至指数级（$`O(2^n)`$）暴涨。
+PCRE 采用基于递归或显式栈的回溯型 NFA 求值模型，为换取反向引用与环视等高级语法，放弃了最坏情况下的线性时间保证 [[12]](https://swtch.com/~rsc/regexp/regexp1.html) [[13]](https://swtch.com/~rsc/regexp/regexp2.html)。只要模式中出现重叠或嵌套的重复量词，引擎在匹配失败时会穷举所有子串切分方式，计算量随输入长度呈立方级（$`O(n^3)`$）乃至指数级（$`O(2^n)`$）暴涨。
 
-Cloudflare 原本在 WAF 代码中设有防止正则过度占用 CPU 的保护机制（类似 PCRE 的 `match_limit` 步数上限） [[2]](https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/) [[15]](https://www.pcre.org/original/doc/html/pcreapi.html)。极具讽刺意味的是，就在事发数周前，团队为了压低 WAF 常态 CPU 消耗发起一次代码重构，过程中不慎删掉了这条 CPU 保护逻辑；由于测试套件没有专门验证「保护保护机制仍在生效」的回归用例，这次误删悄无声息地滑入了生产环境 [[2]](https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/)。
+Cloudflare 原本在 WAF 代码中设有防止正则过度占用 CPU 的保护机制（类似 PCRE 的 `match_limit` 步数上限） [[2]](https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/) [[11]](https://www.pcre.org/original/doc/html/pcreapi.html)。极具讽刺意味的是，就在事发数周前，团队为了压低 WAF 常态 CPU 消耗发起一次代码重构，过程中不慎删掉了这条 CPU 保护逻辑；由于测试套件没有专门验证「保护保护机制仍在生效」的回归用例，这次误删悄无声息地滑入了生产环境 [[2]](https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/)。
 
 同样缺位的是 CI 性能校验机制。规则仓库托管在内部 BitBucket，由 TeamCity 构建并跑完单元测试与海量 HTTP 请求样本，严格校验漏报率与误报率，却完全没有规则级 CPU 剖析与静态回溯检查；事后翻看构建日志，涉事规则在测试套件里甚至未引起总耗时波动 [[2]](https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/)。
 
@@ -140,7 +140,7 @@ $$T_{\text{BT}}(n) = \sum_{m=0}^{n} \frac{(m+1)(m+2)}{2} = \binom{n+3}{3} = \fra
 
 当 $`n=20`$ 时，$`\binom{23}{3} = 1,771`$ 组状态对，乘以每次尝试约 2.3 条引擎指令恰好落入 Perl 实测的 4,067 步量级。
 
-与之对立的是 Ken Thompson 于 1968 年提出、并由 Russ Cox 在 2007–2010 年系统化并工程落地为 Google RE2 与 Rust `regex` 的有限自动机路线 [[2]](https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/) [[8]](https://swtch.com/~rsc/regexp/regexp1.html) [[10]](https://swtch.com/~rsc/regexp/regexp3.html) [[11]](https://github.com/google/re2) [[12]](https://docs.rs/regex/latest/regex/)。Thompson NFA 为 `.*.*=.*` 构造 5 个状态，每读入一个字节便同步推进当前全部活跃状态集合——无论两段 `.*` 存在多少等价切分，全部折叠进同一状态集合 `{1, 2}`，把最坏时间锁死在 $`O(m \cdot n)`$；叠加 RE2 与 Rust `regex` 的惰性 DFA 状态缓存后，每个字节只需一次查表，稳定在 $`O(n)`$ [[10]](https://swtch.com/~rsc/regexp/regexp3.html) [[13]](https://github.com/rust-lang/regex)。而在 Russ Cox 经典的指数级反例 $`a?^n a^n`$ 匹配 $`a^n`$ 中，回溯路径高达 $`2^n`$（$`n=29`$ 为 536,870,912 条路径，Perl 耗时超 60 秒；$`n=30`$ 破 10.74 亿条），Thompson NFA 仍仅需微秒级 [[8]](https://swtch.com/~rsc/regexp/regexp1.html)。
+与之对立的是 Ken Thompson 于 1968 年提出、并由 Russ Cox 在 2007–2010 年系统化并工程落地为 Google RE2 与 Rust `regex` 的有限自动机路线 [[2]](https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/) [[12]](https://swtch.com/~rsc/regexp/regexp1.html) [[14]](https://swtch.com/~rsc/regexp/regexp3.html) [[15]](https://github.com/google/re2) [[16]](https://docs.rs/regex/latest/regex/)。Thompson NFA 为 `.*.*=.*` 构造 5 个状态，每读入一个字节便同步推进当前全部活跃状态集合——无论两段 `.*` 存在多少等价切分，全部折叠进同一状态集合 `{1, 2}`，把最坏时间锁死在 $`O(m \cdot n)`$；叠加 RE2 与 Rust `regex` 的惰性 DFA 状态缓存后，每个字节只需一次查表，稳定在 $`O(n)`$ [[14]](https://swtch.com/~rsc/regexp/regexp3.html) [[17]](https://github.com/rust-lang/regex)。而在 Russ Cox 经典的指数级反例 $`a?^n a^n`$ 匹配 $`a^n`$ 中，回溯路径高达 $`2^n`$（$`n=29`$ 为 536,870,912 条路径，Perl 耗时超 60 秒；$`n=30`$ 破 10.74 亿条），Thompson NFA 仍仅需微秒级 [[12]](https://swtch.com/~rsc/regexp/regexp1.html)。
 
 下表为 `calc/02.py` Model 1 的精确状态计数与示意耗时对照（示意假设：回溯单状态评估 10 ns，缓存命中 DFA 单字节查表 2 ns）：
 
@@ -153,13 +153,13 @@ $$T_{\text{BT}}(n) = \sum_{m=0}^{n} \frac{(m+1)(m+2)}{2} = \binom{n+3}{3} = \fra
 | 1,000 | 167,668,501 | 2,000 | 83,834.3× | 1,676.6850 ms | 0.002000 ms |
 | 2,000 | 1,337,337,001 | 4,000 | 334,334.3× | 13,373.3700 ms | 0.004000 ms |
 
-在 20 字节短单元测试里，回溯只花 0.0177 ms，CI 日志自然风平浪静；但真实 HTTP 请求头或表单一旦拉长到 500–1,000 字节，单次匹配耗时便跃升至 0.21–1.68 秒，比缓存 DFA 慢出十万倍以上。而若数周前的重构未误删 PCRE 保护（如设置示意 `match_limit = 10,000`），1,000 字节最坏耗时也会在 0.1 ms 被截断，比放任自旋低 16,766.9 倍 [[15]](https://www.pcre.org/original/doc/html/pcreapi.html) [[16]](https://www.pcre.org/current/doc/html/pcre2api.html)。
+在 20 字节短单元测试里，回溯只花 0.0177 ms，CI 日志自然风平浪静；但真实 HTTP 请求头或表单一旦拉长到 500–1,000 字节，单次匹配耗时便跃升至 0.21–1.68 秒，比缓存 DFA 慢出十万倍以上。而若数周前的重构未误删 PCRE 保护（如设置示意 `match_limit = 10,000`），1,000 字节最坏耗时也会在 0.1 ms 被截断，比放任自旋低 16,766.9 倍 [[11]](https://www.pcre.org/original/doc/html/pcreapi.html) [[18]](https://www.pcre.org/current/doc/html/pcre2api.html)。
 
 ### 3.2 机理二：非抢占事件循环、排队论拐点与 80%–82% 的 502 雪崩
 
 为什么少数包含特定字符模式的请求变慢，就能把同机绝大多数无辜请求拖入 `502 Bad Gateway`？答案在于运行时调度模型与多核排队论的叠加放大。
 
-在运行时侧，Lua WAF 经 OpenResty `lua-nginx-module` 跑在 NGINX 单线程事件循环 Worker 内 [[3]](https://blog.cloudflare.com/cloudflares-new-waf-compiling-to-lua/) [[17]](https://github.com/openresty/lua-nginx-module)。协程让出依赖异步 I/O，而进入 C 层 PCRE 正则求值后完全不可抢占；只要单条请求占用某颗核心自旋 250 ms 以上，该核心上复用的成百上千条正常连接便全部冻结在事件队列里。
+在运行时侧，Lua WAF 经 OpenResty `lua-nginx-module` 跑在 NGINX 单线程事件循环 Worker 内 [[3]](https://blog.cloudflare.com/cloudflares-new-waf-compiling-to-lua/) [[4]](https://github.com/openresty/lua-nginx-module)。协程让出依赖异步 I/O，而进入 C 层 PCRE 正则求值后完全不可抢占；只要单条请求占用某颗核心自旋 250 ms 以上，该核心上复用的成百上千条正常连接便全部冻结在事件队列里。
 
 用 `calc/02.py` Model 2 构建一台示意 32 核 HTTP/WAF 主机（微观参数均明标「示意」，目标对齐 ~100% CPU 与 80%–82% 流量跌落）：设供给流量 $`\lambda = 12,800\text{ RPS}`$（400 RPS/核），常态单请求服务时间 $`s_0 = 1.0\text{ ms}`$，稳态 CPU 利用率 $`\rho_0 = 0.40`$（留有 60% 余量）。当比例 $`p`$ 的请求触发病态回溯且示意均值耗时 $`s_{\text{bad}} = 250\text{ ms}`$ 时，混合服务时间与利用率满足：
 
@@ -169,7 +169,7 @@ $$E[S] = (1 - p)\,s_0 + p\,s_{\text{bad}}, \qquad \rho(p) = \frac{\lambda\,E[S]}
 
 $$W_q = \frac{P_W \cdot E[S]}{c\,(1 - \rho)}$$
 
-一旦 $`E[S]`$ 跨过饱和线 $`s_{\text{sat}} = c / \lambda = 2.50\text{ ms}`$ 令 $`\rho(p) \ge 1`$，可持续吞吐塌缩至 $`\mu_{\max} = c / E[S]`$，超出部分在前端 Web 服务器超时后化为 `502 Bad Gateway`，理论丢弃率为 $`L(p) = 1 - 1/\rho(p)`$ [[18]](https://datatracker.ietf.org/doc/html/rfc9110)。
+一旦 $`E[S]`$ 跨过饱和线 $`s_{\text{sat}} = c / \lambda = 2.50\text{ ms}`$ 令 $`\rho(p) \ge 1`$，可持续吞吐塌缩至 $`\mu_{\max} = c / E[S]`$，超出部分在前端 Web 服务器超时后化为 `502 Bad Gateway`，理论丢弃率为 $`L(p) = 1 - 1/\rho(p)`$ [[5]](https://datatracker.ietf.org/doc/html/rfc9110)。
 
 | 触发回溯流量占比 $`p`$ | 混合均值服务时间 $`E[S]`$ | CPU 利用率 $`\rho`$ | 单机最大可持续吞吐 | $`M/M/32`$ 均值排队延迟 $`W_q`$ | 理论 502 流量跌落比例 |
 |---|---|---|---|---|---|
@@ -185,7 +185,7 @@ $$W_q = \frac{P_W \cdot E[S]}{c\,(1 - \rho)}$$
 | 4.00% | 10.960 ms | 4.384 | 2,919.7 RPS | 无穷大（积压超时） | 77.19% |
 | 4.80% | 12.952 ms | 5.181 | 2,470.7 RPS | 无穷大（积压超时） | 80.70% |
 
-两个反直觉的相变结论跃然纸上：第一，尽管常态冗余高达 60%，只需 $`p_{\text{crit}} = 0.602\%`$ 的流量命中回溯即可把整机打满 100%，且 $`p`$ 从 0.50% 微增到 0.60% 时排队延迟暴涨 103 倍（0.310 ms → 31.949 ms）；第二，命中比例仅需达到 4.62%–5.18%，即便其余约 95% 的请求完全正常，前端依然被迫丢弃 80%–82% 的流量返回 502 [[1]](https://blog.cloudflare.com/cloudflare-outage/) [[2]](https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/)。参照 Quicksilver 架构文给出的 1,400 万 HTTP RPS 峰值口径 [[4]](https://blog.cloudflare.com/introducing-quicksilver-configuration-distribution-at-internet-scale/)，按示意均值 1,000 万 RPS 折算，27 分钟（1,620 秒）内 80% 流量损失对应约 129.6 亿次失败请求（示意估算），客户端重试与用户刷新则把饱和状态死死锁在高原上。
+两个反直觉的相变结论跃然纸上：第一，尽管常态冗余高达 60%，只需 $`p_{\text{crit}} = 0.602\%`$ 的流量命中回溯即可把整机打满 100%，且 $`p`$ 从 0.50% 微增到 0.60% 时排队延迟暴涨 103 倍（0.310 ms → 31.949 ms）；第二，命中比例仅需达到 4.62%–5.18%，即便其余约 95% 的请求完全正常，前端依然被迫丢弃 80%–82% 的流量返回 502 [[1]](https://blog.cloudflare.com/cloudflare-outage/) [[2]](https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/)。参照 Quicksilver 架构文给出的 1,400 万 HTTP RPS 峰值口径 [[6]](https://blog.cloudflare.com/introducing-quicksilver-configuration-distribution-at-internet-scale/)，按示意均值 1,000 万 RPS 折算，27 分钟（1,620 秒）内 80% 流量损失对应约 129.6 亿次失败请求（示意估算），客户端重试与用户刷新则把饱和状态死死锁在高原上。
 
 ### 3.3 机理三：高速一致性分发击穿静态自治，控制面自锁拉长止血尾巴
 
@@ -193,7 +193,7 @@ $$W_q = \frac{P_W \cdot E[S]}{c\,(1 - \rho)}$$
 
 ![Quicksilver 2.29 秒同步半径覆盖 180+ 城市，令边缘静态自治在规则异常配置下失效](assets/02-cloudflare-2019-waf-regex/fig-04.svg)
 
-边缘本地保存配置副本以实现断联静态自治（static autonomy），能完美抵御中心宕机或链路闪断，却对合法签发、秒级同步的异常配置毫无防御力 [[4]](https://blog.cloudflare.com/introducing-quicksilver-configuration-distribution-at-internet-scale/) [[21]](https://builder.aws.com/content/3K9SiqiJ369TGkkGzqPM95BuYWI/static-stability-using-availability-zones)。Quicksilver p99 2.29 秒的同步速度比首条外部拨测告警（13:45 UTC，距发布 180 秒）快出近两个数量级 [[2]](https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/)。
+边缘本地保存配置副本以实现断联静态自治（static autonomy），能完美抵御中心宕机或链路闪断，却对合法签发、秒级同步的异常配置毫无防御力 [[6]](https://blog.cloudflare.com/introducing-quicksilver-configuration-distribution-at-internet-scale/) [[19]](https://builder.aws.com/content/3K9SiqiJ369TGkkGzqPM95BuYWI/static-stability-using-availability-zones)。Quicksilver p99 2.29 秒的同步速度比首条外部拨测告警（13:45 UTC，距发布 180 秒）快出近两个数量级 [[2]](https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/)。
 
 放到年化运维频次下看，这种暴露近乎必然。按 `calc/02.py` Model 3 对 60 天 476 次 WAF CR 的折算，平均每 3.03 小时即上线一次变更，年化约 2,895.7 次 [[2]](https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/)。哪怕每次变更的示意漏网概率只有 $`q_{\text{CR}} = 0.05\%`$，无灰度全球直推下一年内至少爆发一次全局故障的概率仍高达：
 
@@ -213,11 +213,11 @@ $$P_{\text{year}} = 1 - (1 - 0.0005)^{2895.7} \approx 76.5\%$$
 
 ### 4.1 锚点一（T-1 年 · 引擎底座）：提前迁至 RE2 / Rust DFA 线性自动机
 
-若在事发前就已完成从 PCRE 到 Google RE2 或 Rust `regex` 线性引擎的迁移 [[2]](https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/) [[11]](https://github.com/google/re2) [[12]](https://docs.rs/regex/latest/regex/)，同一条 `.*(?:.*=.*)` 即使一步推向全网也会在 Runtime 层被直接消音——1,000 字节非匹配载荷耗时压至微秒级，爆炸半径归零。但算法降维伴随两类实打实的工程代价：一是舍弃反向引用和环视语法，须重写不兼容的历史规则（Cloudflare 事后人工审查了全部 3,868 条规则） [[2]](https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/)；二是 DFA 状态缓存会显著放大内存占用——Cloudflare 在 2020 年 7 月公开证实，初版多线程未共享正则缓存的 DFA 实现耗用了惊人内存，直到落地跨线程共享缓存才解决隐患，最终在均值 CPU 持平下压低了 p95/p99 尾延迟 [[5]](https://blog.cloudflare.com/making-the-waf-40-faster/)。
+若在事发前就已完成从 PCRE 到 Google RE2 或 Rust `regex` 线性引擎的迁移 [[2]](https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/) [[15]](https://github.com/google/re2) [[16]](https://docs.rs/regex/latest/regex/)，同一条 `.*(?:.*=.*)` 即使一步推向全网也会在 Runtime 层被直接消音——1,000 字节非匹配载荷耗时压至微秒级，爆炸半径归零。但算法降维伴随两类实打实的工程代价：一是舍弃反向引用和环视语法，须重写不兼容的历史规则（Cloudflare 事后人工审查了全部 3,868 条规则） [[2]](https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/)；二是 DFA 状态缓存会显著放大内存占用——Cloudflare 在 2020 年 7 月公开证实，初版多线程未共享正则缓存的 DFA 实现耗用了惊人内存，直到落地跨线程共享缓存才解决隐患，最终在均值 CPU 持平下压低了 p95/p99 尾延迟 [[7]](https://blog.cloudflare.com/making-the-waf-40-faster/)。
 
 ### 4.2 锚点二（T-数周 · 重构评审）：保留 PCRE `match_limit` 并加回归单测
 
-若数周前的降耗重构配有专门回归单测——注入已知立方/指数回溯正则并断言必须在步数上限（如示意 `match_limit = 10,000` [[15]](https://www.pcre.org/original/doc/html/pcreapi.html)）内中止——误删保护会在代码评审即被拦截，7 月 2 日单次最坏匹配被截断在 0.1 ms，全网零 502。但运行时步数截断自带 `fail-open` 与 `fail-close` 两难：选择放行会给攻击者留下靠超长载荷逃逸检测的绕过面（漏报），选择拦截则会在误匹配正常流量时把「全网 502」变成「全网误杀 403」，因此只宜作过渡期备用保护。
+若数周前的降耗重构配有专门回归单测——注入已知立方/指数回溯正则并断言必须在步数上限（如示意 `match_limit = 10,000` [[11]](https://www.pcre.org/original/doc/html/pcreapi.html)）内中止——误删保护会在代码评审即被拦截，7 月 2 日单次最坏匹配被截断在 0.1 ms，全网零 502。但运行时步数截断自带 `fail-open` 与 `fail-close` 两难：选择放行会给攻击者留下靠超长载荷逃逸检测的绕过面（漏报），选择拦截则会在误匹配正常流量时把「全网 502」变成「全网误杀 403」，因此只宜作过渡期备用保护。
 
 ### 4.3 锚点三（T-5 min · 13:37 UTC CI 校验机制）：增加规则级 CPU 剖析与静态回溯检测
 
@@ -225,7 +225,7 @@ $$P_{\text{year}} = 1 - (1 - 0.0005)^{2895.7} \approx 76.5\%$$
 
 ### 4.4 锚点四（T+0 · 13:42 UTC 发布编排）：日常规则强制走 DOG → PIG → Canary 灰度
 
-若 SOP 严格区隔日常迭代与零日热修，要求这条 `simulate` 模式规则走完动物机房灰度并配 CPU/502 自动中止回滚 [[2]](https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/) [[19]](https://sre.google/workbook/canarying-releases/)，以「全球流量分钟损失（GTM = 暴露客户流量占比 × 错误率 × 持续分钟数）」度量，`calc/02.py` Model 3 对照如下：
+若 SOP 严格区隔日常迭代与零日热修，要求这条 `simulate` 模式规则走完动物机房灰度并配 CPU/502 自动中止回滚 [[2]](https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/) [[20]](https://sre.google/workbook/canarying-releases/)，以「全球流量分钟损失（GTM = 暴露客户流量占比 × 错误率 × 持续分钟数）」度量，`calc/02.py` Model 3 对照如下：
 
 | 发布与止血情景 | 拦截所在层级 | 暴露客户流量占比 | 预计暴露时长 | 全球流量分钟损失（GTM） | 爆炸半径缩减比例（倍数） |
 |---|---|---|---|---|---|
@@ -239,13 +239,13 @@ $$P_{\text{year}} = 1 - (1 - 0.0005)^{2895.7} \approx 76.5\%$$
 
 ### 4.5 锚点五（T+20 min · 14:02 UTC 止血通道）：带外开关、快速告警与指针回滚
 
-若前四道防线全失，但平时已落实：60 秒内把全局流量跌落自动关联最近 Quicksilver 变更告警、`global terminate` 与鉴权完全脱离自家边缘 [[21]](https://builder.aws.com/content/3K9SiqiJ369TGkkGzqPM95BuYWI/static-stability-using-availability-zones)、应急硬件凭据免静默过期且定期演练、规则回滚改用不可变版本指针秒级切换而非双次完整重构建 [[20]](https://sre.google/sre-book/release-engineering/)，则 27 分钟可压缩 85.2% 至约 4 分钟（GTM 降至 3.2）。其代价是需要独立维护一套跨云带外控制面与高审计等级的应急身份体系。
+若前四道防线全失，但平时已落实：60 秒内把全局流量跌落自动关联最近 Quicksilver 变更告警、`global terminate` 与鉴权完全脱离自家边缘 [[19]](https://builder.aws.com/content/3K9SiqiJ369TGkkGzqPM95BuYWI/static-stability-using-availability-zones)、应急硬件凭据免静默过期且定期演练、规则回滚改用不可变版本指针秒级切换而非双次完整重构建 [[21]](https://sre.google/sre-book/release-engineering/)，则 27 分钟可压缩 85.2% 至约 4 分钟（GTM 降至 3.2）。其代价是需要独立维护一套跨云带外控制面与高审计等级的应急身份体系。
 
 ---
 
 ## 第 5 章 · 回归 SRE 正传的工程落点
 
-事故后的 20 个月内，Cloudflare 兑现了从底层引擎到发布编排的彻底重构：先恢复 CPU 保护、审计全部 3,868 条规则并补齐 CI 性能剖析 [[2]](https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/)；随后于 2019 年 7 月底将正则内核从 PCRE 迁至受 RE2 启发的 DFA 引擎并调优跨线程共享缓存 [[5]](https://blog.cloudflare.com/making-the-waf-40-faster/)；2021 年 3 月正式发布基于 Rust 与开源 WireFilter 的新一代 WAF，以原生规则集版本控制、秒级回滚与线性复杂度承载日均 570 亿次（每秒 65 万次）攻击拦截 [[6]](https://blog.cloudflare.com/new-cloudflare-waf/) [[14]](https://github.com/cloudflare/wirefilter)。下图汇总通用选型决策流，并把每一层问题精确映射回 SRE 正传对应章节。
+事故后的 20 个月内，Cloudflare 兑现了从底层引擎到发布编排的彻底重构：先恢复 CPU 保护、审计全部 3,868 条规则并补齐 CI 性能剖析 [[2]](https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/)；随后于 2019 年 7 月底将正则内核从 PCRE 迁至受 RE2 启发的 DFA 引擎并调优跨线程共享缓存 [[7]](https://blog.cloudflare.com/making-the-waf-40-faster/)；2021 年 3 月正式发布基于 Rust 与开源 WireFilter 的新一代 WAF，以原生规则集版本控制、秒级回滚与线性复杂度承载日均 570 亿次（每秒 65 万次）攻击拦截 [[8]](https://blog.cloudflare.com/new-cloudflare-waf/) [[9]](https://github.com/cloudflare/wirefilter)。下图汇总通用选型决策流，并把每一层问题精确映射回 SRE 正传对应章节。
 
 ![边缘规则引擎与秒级推送防线选型：何时用线性自动机、何时强制分层灰度与带外开关](assets/02-cloudflare-2019-waf-regex/fig-06.svg)
 
@@ -278,27 +278,47 @@ $$P_{\text{year}} = 1 - (1 - 0.0005)^{2895.7} \approx 76.5\%$$
 
 ## 参考文献
 
-[1] John Graham-Cumming, "Cloudflare outage caused by bad software deploy (updated)", Cloudflare Blog, 2019-07-02 (https://blog.cloudflare.com/cloudflare-outage/)
-[2] John Graham-Cumming, "Details of the Cloudflare outage on July 2, 2019", Cloudflare Blog, 2019-07-12 (https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/)
-[3] John Graham-Cumming, "CloudFlare's new WAF: compiling to Lua", Cloudflare Blog, 2013-08-23 (https://blog.cloudflare.com/cloudflares-new-waf-compiling-to-lua/)
-[4] Geoffrey Plouviez, "Introducing Quicksilver: Configuration Distribution at Internet Scale", Cloudflare Blog, 2020-03-30 (https://blog.cloudflare.com/introducing-quicksilver-configuration-distribution-at-internet-scale/)
-[5] Miguel de Moura, "Making the WAF 40% faster", Cloudflare Blog, 2020-07-01 (https://blog.cloudflare.com/making-the-waf-40-faster/)
-[6] Michael Tremante, "A new Cloudflare Web Application Firewall", Cloudflare Blog, 2021-03-29 (https://blog.cloudflare.com/new-cloudflare-waf/)
-[7] Matthew Prince, "Today's Outage Post Mortem", Cloudflare Blog, 2013-03-03 (https://blog.cloudflare.com/todays-outage-post-mortem-82515/)
-[8] Russ Cox, "Regular Expression Matching Can Be Simple And Fast (but is slow in Java, Perl, PHP, Python, Ruby, ...)", swtch.com, 2007-01 (https://swtch.com/~rsc/regexp/regexp1.html)
-[9] Russ Cox, "Regular Expression Matching: the Virtual Machine Approach", swtch.com, 2009-12 (https://swtch.com/~rsc/regexp/regexp2.html)
-[10] Russ Cox, "Regular Expression Matching in the Wild", swtch.com, 2010-03 (https://swtch.com/~rsc/regexp/regexp3.html)
-[11] Google, "RE2: A fast, safe, thread-friendly alternative to backtracking regular expression engines", GitHub (https://github.com/google/re2)
-[12] Andrew Gallant et al., "Crate `regex` Documentation", docs.rs (https://docs.rs/regex/latest/regex/)
-[13] Rust Project Developers, "rust-lang/regex: Linear-time Regular Expression Engine in Rust", GitHub (https://github.com/rust-lang/regex)
-[14] Cloudflare, "wirefilter: An execution engine for Wireshark-like filters written in Rust", GitHub (https://github.com/cloudflare/wirefilter)
-[15] Philip Hazel, "PCRE Native API Specification (`pcre_extra` and `match_limit`)", PCRE Documentation (https://www.pcre.org/original/doc/html/pcreapi.html)
-[16] Philip Hazel, "PCRE2 Native API Specification (`pcre2_set_match_limit` and `pcre2_set_depth_limit`)", PCRE2 Documentation (https://www.pcre.org/current/doc/html/pcre2api.html)
-[17] OpenResty, "lua-nginx-module: Embed the Power of Lua into NGINX HTTP Servers", GitHub (https://github.com/openresty/lua-nginx-module)
-[18] R. Fielding, M. Nottingham, and J. Reschke, "RFC 9110: HTTP Semantics (Section 15.6.3: 502 Bad Gateway)", IETF, 2022-06 (https://datatracker.ietf.org/doc/html/rfc9110)
-[19] Betsy Beyer, Niall Richard Murphy, David K. Rensin, Kent Kawahara, and Stephen Thorne, "Canarying Releases", The Site Reliability Workbook, Google SRE (https://sre.google/workbook/canarying-releases/)
-[20] Dinah McNutt, "Release Engineering", Site Reliability Engineering, Google SRE (https://sre.google/sre-book/release-engineering/)
-[21] Becky Weiss and Mike Furr, "Static stability using Availability Zones", AWS Builders' Library, 2019-12-05 (https://builder.aws.com/content/3K9SiqiJ369TGkkGzqPM95BuYWI/static-stability-using-availability-zones)
+[1] John Graham-Cumming, "Cloudflare outage caused by bad software deploy (updated)", Cloudflare Blog, 2019-07-02 [https://blog.cloudflare.com/cloudflare-outage/](https://blog.cloudflare.com/cloudflare-outage/)
+
+[2] John Graham-Cumming, "Details of the Cloudflare outage on July 2, 2019", Cloudflare Blog, 2019-07-12 [https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/](https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/)
+
+[3] John Graham-Cumming, "CloudFlare's new WAF: compiling to Lua", Cloudflare Blog, 2013-08-23 [https://blog.cloudflare.com/cloudflares-new-waf-compiling-to-lua/](https://blog.cloudflare.com/cloudflares-new-waf-compiling-to-lua/)
+
+[4] OpenResty, "lua-nginx-module: Embed the Power of Lua into NGINX HTTP Servers", GitHub [https://github.com/openresty/lua-nginx-module](https://github.com/openresty/lua-nginx-module)
+
+[5] R. Fielding, M. Nottingham, and J. Reschke, "RFC 9110: HTTP Semantics (Section 15.6.3: 502 Bad Gateway)", IETF, 2022-06 [https://datatracker.ietf.org/doc/html/rfc9110](https://datatracker.ietf.org/doc/html/rfc9110)
+
+[6] Geoffrey Plouviez, "Introducing Quicksilver: Configuration Distribution at Internet Scale", Cloudflare Blog, 2020-03-30 [https://blog.cloudflare.com/introducing-quicksilver-configuration-distribution-at-internet-scale/](https://blog.cloudflare.com/introducing-quicksilver-configuration-distribution-at-internet-scale/)
+
+[7] Miguel de Moura, "Making the WAF 40% faster", Cloudflare Blog, 2020-07-01 [https://blog.cloudflare.com/making-the-waf-40-faster/](https://blog.cloudflare.com/making-the-waf-40-faster/)
+
+[8] Michael Tremante, "A new Cloudflare Web Application Firewall", Cloudflare Blog, 2021-03-29 [https://blog.cloudflare.com/new-cloudflare-waf/](https://blog.cloudflare.com/new-cloudflare-waf/)
+
+[9] Cloudflare, "wirefilter: An execution engine for Wireshark-like filters written in Rust", GitHub [https://github.com/cloudflare/wirefilter](https://github.com/cloudflare/wirefilter)
+
+[10] Matthew Prince, "Today's Outage Post Mortem", Cloudflare Blog, 2013-03-03 [https://blog.cloudflare.com/todays-outage-post-mortem-82515/](https://blog.cloudflare.com/todays-outage-post-mortem-82515/)
+
+[11] Philip Hazel, "PCRE Native API Specification (`pcre_extra` and `match_limit`)", PCRE Documentation [https://www.pcre.org/original/doc/html/pcreapi.html](https://www.pcre.org/original/doc/html/pcreapi.html)
+
+[12] Russ Cox, "Regular Expression Matching Can Be Simple And Fast (but is slow in Java, Perl, PHP, Python, Ruby, ...)", swtch.com, 2007-01 [https://swtch.com/~rsc/regexp/regexp1.html](https://swtch.com/~rsc/regexp/regexp1.html)
+
+[13] Russ Cox, "Regular Expression Matching: the Virtual Machine Approach", swtch.com, 2009-12 [https://swtch.com/~rsc/regexp/regexp2.html](https://swtch.com/~rsc/regexp/regexp2.html)
+
+[14] Russ Cox, "Regular Expression Matching in the Wild", swtch.com, 2010-03 [https://swtch.com/~rsc/regexp/regexp3.html](https://swtch.com/~rsc/regexp/regexp3.html)
+
+[15] Google, "RE2: A fast, safe, thread-friendly alternative to backtracking regular expression engines", GitHub [https://github.com/google/re2](https://github.com/google/re2)
+
+[16] Andrew Gallant et al., "Crate `regex` Documentation", docs.rs [https://docs.rs/regex/latest/regex/](https://docs.rs/regex/latest/regex/)
+
+[17] Rust Project Developers, "rust-lang/regex: Linear-time Regular Expression Engine in Rust", GitHub [https://github.com/rust-lang/regex](https://github.com/rust-lang/regex)
+
+[18] Philip Hazel, "PCRE2 Native API Specification (`pcre2_set_match_limit` and `pcre2_set_depth_limit`)", PCRE2 Documentation [https://www.pcre.org/current/doc/html/pcre2api.html](https://www.pcre.org/current/doc/html/pcre2api.html)
+
+[19] Becky Weiss and Mike Furr, "Static stability using Availability Zones", AWS Builders' Library, 2019-12-05 [https://builder.aws.com/content/3K9SiqiJ369TGkkGzqPM95BuYWI/static-stability-using-availability-zones](https://builder.aws.com/content/3K9SiqiJ369TGkkGzqPM95BuYWI/static-stability-using-availability-zones)
+
+[20] Betsy Beyer, Niall Richard Murphy, David K. Rensin, Kent Kawahara, and Stephen Thorne, "Canarying Releases", The Site Reliability Workbook, Google SRE [https://sre.google/workbook/canarying-releases/](https://sre.google/workbook/canarying-releases/)
+
+[21] Dinah McNutt, "Release Engineering", Site Reliability Engineering, Google SRE [https://sre.google/sre-book/release-engineering/](https://sre.google/sre-book/release-engineering/)
 
 ---
 

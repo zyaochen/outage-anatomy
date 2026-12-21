@@ -5,18 +5,18 @@
 ## 核心结论
 
 - **双根因互相掩护拉长了 47 小时的诊断泥潭**：Consul 1.10 Streaming 在高并发读写下将更新汇聚到更少的 Go channel，引发共享锁竞争并阻塞 KV 写入；同时，部分 Consul 节点底层 BoltDB 滚动 Raft WAL 从未压缩，膨胀至 4.2 GiB（实际有效数据仅约 489 MiB），积压近 100 万个 4 KiB 空闲页 ID，使 freelist 高达 7.8 MB，每次 16 KiB 级 Raft 追加都被迫全量重写 freelist，产生约 500 倍写放大[[1]](https://blog.roblox.com/2022/01/roblox-return-to-service-10-28-10-31-2021/)[[2]](https://github.com/hashicorp/raft-boltdb)。单修其一，另一个缺陷仍会把延迟拖回秒级。
-- **共享锁主导路径上的垂直加核会触发负扩展反噬**：面对 CPU 飙高，团队将全部 Consul 主机从 64 核替换为 128 核[[1]](https://blog.roblox.com/2022/01/roblox-return-to-service-10-28-10-31-2021/)。但在共享互斥锁主宰的并发路径下，核数翻倍叠加跨 NUMA 缓存行一致性跳数，反而把吞吐推入通用可扩展性定律（USL）的负扩展区间[[15]](https://docs.kernel.org/admin-guide/sysctl/kernel.html)。
-- **单一共享控制面与遥测自依赖构成 100% 爆炸半径的共因域**：Roblox 自建数据中心超 18,000 台服务器、170,000 个容器共用同一个 5 voter 加 5 non-voter 的 Consul 集群，Nomad、Vault、服务发现、健康检查、分布式锁与 KV 存储全系于单一 Raft Leader，连关键监控系统也强依赖该集群[[1]](https://blog.roblox.com/2022/01/roblox-return-to-service-10-28-10-31-2021/)[[5]](https://developer.hashicorp.com/consul/docs/architecture/consensus)。控制面崩溃的瞬间，观测大盘同步失明[[10]](https://sre.google/sre-book/managing-incidents/)。
-- **亚稳态失效在撤走业务负载后依然无法自愈**：2021-10-29 23:00 UTC 第二次重启时，团队停掉非核心 Consul 用途、大服务缩至个位数、健康检查间隔由 60 s 拉长至 10 min，但 10 小时后集群仍在极低负载下复崩[[1]](https://blog.roblox.com/2022/01/roblox-return-to-service-10-28-10-31-2021/)。当存储写放大与运行时锁争用维持住超时选主循环，系统便锁定在低效稳态[[13]](https://sigops.org/s/conferences/hotos/2021/papers/hotos21-s11-bronson.pdf)[[14]](https://www.usenix.org/conference/osdi22/presentation/huang-lexiang)。
-- **长尾冷启动与缓存预热占去核心停机的 34.5%**：2021-10-30 22:51 UTC 全局禁用 Streaming 并禁止膨胀节点当选 Leader 后，写延迟即回落至 300 ms，但直至 10-31 23:45 UTC 才 100% 恢复玩家访问，长尾耗时 24 小时 54 分钟（占核心中断 72 小时 10 分钟、官方统称 73 小时的 34.5%）[[1]](https://blog.roblox.com/2022/01/roblox-return-to-service-10-28-10-31-2021/)[[11]](https://builder.aws.com/content/3K9SiqiJ369TGkkGzqPM95BuYWI/static-stability-using-availability-zones)。
+- **共享锁主导路径上的垂直加核会触发负扩展反噬**：面对 CPU 飙高，团队将全部 Consul 主机从 64 核替换为 128 核[[1]](https://blog.roblox.com/2022/01/roblox-return-to-service-10-28-10-31-2021/)。但在共享互斥锁主宰的并发路径下，核数翻倍叠加跨 NUMA 缓存行一致性跳数，反而把吞吐推入通用可扩展性定律（USL）的负扩展区间[[3]](https://docs.kernel.org/admin-guide/sysctl/kernel.html)。
+- **单一共享控制面与遥测自依赖构成 100% 爆炸半径的共因域**：Roblox 自建数据中心超 18,000 台服务器、170,000 个容器共用同一个 5 voter 加 5 non-voter 的 Consul 集群，Nomad、Vault、服务发现、健康检查、分布式锁与 KV 存储全系于单一 Raft Leader，连关键监控系统也强依赖该集群[[1]](https://blog.roblox.com/2022/01/roblox-return-to-service-10-28-10-31-2021/)[[4]](https://developer.hashicorp.com/consul/docs/architecture/consensus)。控制面崩溃的瞬间，观测大盘同步失明[[5]](https://sre.google/sre-book/managing-incidents/)。
+- **亚稳态失效在撤走业务负载后依然无法自愈**：2021-10-29 23:00 UTC 第二次重启时，团队停掉非核心 Consul 用途、大服务缩至个位数、健康检查间隔由 60 s 拉长至 10 min，但 10 小时后集群仍在极低负载下复崩[[1]](https://blog.roblox.com/2022/01/roblox-return-to-service-10-28-10-31-2021/)。当存储写放大与运行时锁争用维持住超时选主循环，系统便锁定在低效稳态[[6]](https://sigops.org/s/conferences/hotos/2021/papers/hotos21-s11-bronson.pdf)[[7]](https://www.usenix.org/conference/osdi22/presentation/huang-lexiang)。
+- **长尾冷启动与缓存预热占去核心停机的 34.5%**：2021-10-30 22:51 UTC 全局禁用 Streaming 并禁止膨胀节点当选 Leader 后，写延迟即回落至 300 ms，但直至 10-31 23:45 UTC 才 100% 恢复玩家访问，长尾耗时 24 小时 54 分钟（占核心中断 72 小时 10 分钟、官方统称 73 小时的 34.5%）[[1]](https://blog.roblox.com/2022/01/roblox-return-to-service-10-28-10-31-2021/)[[8]](https://builder.aws.com/content/3K9SiqiJ369TGkkGzqPM95BuYWI/static-stability-using-availability-zones)。
 
 | 维度 | 事实核验档案 |
 |---|---|
 | 发生日期与 UTC 窗口 | 首发异常 2021-10-28 20:37 UTC；核心全站中断 2021-10-28 23:35 UTC 至 2021-10-31 23:45 UTC（精确 72 h 10 min，官方统称 73 小时；换算自 PDT = UTC-7）[[1]](https://blog.roblox.com/2022/01/roblox-return-to-service-10-28-10-31-2021/) |
 | 影响范围 | 自建数据中心超 18,000 台服务器、170,000 个容器、约 5,000 万日活玩家全平台中断；无外部攻击，无用户数据丢失[[1]](https://blog.roblox.com/2022/01/roblox-return-to-service-10-28-10-31-2021/) |
 | 跨越基础设施层 | 硬件与内核层（64→128 核跨 NUMA、NVMe 同步写）→ 嵌入式存储层（BoltDB freelist 写放大）→ 共识与运行时层（Consul 1.10 Raft 与 Go channel 锁竞争）→ 编排与安全层（Nomad、Vault）→ 遥测与缓存层 |
-| 直接触发源 | 2021-10-27 21:00 UTC 在某后端流量路由服务启用 Consul 1.10 Streaming 特性，触发高并发 Go channel 锁竞争[[1]](https://blog.roblox.com/2022/01/roblox-return-to-service-10-28-10-31-2021/)[[3]](https://developer.hashicorp.com/consul/api-docs/features/blocking) |
-| 核心放大器 | ① 升 128 核触发跨 NUMA 负扩展；② 部分节点 BoltDB 4.2 GiB / 7.8 MB freelist 产生 ~500× 写放大；③ 监控强依赖故障 Consul 致排障失明[[1]](https://blog.roblox.com/2022/01/roblox-return-to-service-10-28-10-31-2021/)[[14]](https://www.usenix.org/conference/osdi22/presentation/huang-lexiang) |
+| 直接触发源 | 2021-10-27 21:00 UTC 在某后端流量路由服务启用 Consul 1.10 Streaming 特性，触发高并发 Go channel 锁竞争[[1]](https://blog.roblox.com/2022/01/roblox-return-to-service-10-28-10-31-2021/)[[9]](https://developer.hashicorp.com/consul/api-docs/features/blocking) |
+| 核心放大器 | ① 升 128 核触发跨 NUMA 负扩展；② 部分节点 BoltDB 4.2 GiB / 7.8 MB freelist 产生 ~500× 写放大；③ 监控强依赖故障 Consul 致排障失明[[1]](https://blog.roblox.com/2022/01/roblox-return-to-service-10-28-10-31-2021/)[[7]](https://www.usenix.org/conference/osdi22/presentation/huang-lexiang) |
 | 恢复瓶颈 | 遥测失明叠双根因互掩耗去 47 h 16 min 诊断；禁流后需避选膨胀 Leader；17 万容器与冷缓存分阶段回拉耗时 24 h 54 min[[1]](https://blog.roblox.com/2022/01/roblox-return-to-service-10-28-10-31-2021/) |
 | 一手复盘来源 | Daniel Sturman 等，《Roblox Return to Service 10/28-10/31 2021》，Roblox 官方工程博客，2022-01-20 发布[[1]](https://blog.roblox.com/2022/01/roblox-return-to-service-10-28-10-31-2021/) |
 
@@ -30,9 +30,9 @@
 
 ### 1.1 单共享 Consul 集群的「全网单脑」假设与遥测共因
 
-Roblox 的核心控制面由单一共享 Consul 集群构成，部署形态为 5 个投票节点（voter）加 5 个非投票只读副本（non-voter）[[1]](https://blog.roblox.com/2022/01/roblox-return-to-service-10-28-10-31-2021/)[[5]](https://developer.hashicorp.com/consul/docs/architecture/consensus)。从纸面高可用看，5 个 voter 构成法定人数为 3 的 Raft 组，可容忍 2 台物理机同时损毁，5 个 non-voter 负责分担读负载与热备补位。
+Roblox 的核心控制面由单一共享 Consul 集群构成，部署形态为 5 个投票节点（voter）加 5 个非投票只读副本（non-voter）[[1]](https://blog.roblox.com/2022/01/roblox-return-to-service-10-28-10-31-2021/)[[4]](https://developer.hashicorp.com/consul/docs/architecture/consensus)。从纸面高可用看，5 个 voter 构成法定人数为 3 的 Raft 组，可容忍 2 台物理机同时损毁，5 个 non-voter 负责分担读负载与热备补位。
 
-但 Raft 状态机复制协议存在一条硬物理约束：无论外围挂载多少 non-voter，任意任期（term）内全集群只能有唯一一台 Leader[[5]](https://developer.hashicorp.com/consul/docs/architecture/consensus)[[7]](https://raft.github.io/raft.pdf)。全网 18,000 台服务器与 170,000 个容器的全部强一致写操作——服务注册、健康检查翻转、Nomad 调度租约、Vault 后端密钥索引与业务 KV 更新——全部必须路由至这唯一一台 Leader，经本地预写日志（WAL）落盘并复制到至少 2 个 Follower（凑足 3/5 多数派）后方可提交。此外，Consul 的反熵（Anti-Entropy）机制让每台宿主机上的 Agent 周期性校验并向 Server 回写本地容器状态（默认健康检查间隔 60 s），使单一 Leader 长期处于高频持续写入之下[[6]](https://developer.hashicorp.com/consul/docs/architecture/anti-entropy)。
+但 Raft 状态机复制协议存在一条硬物理约束：无论外围挂载多少 non-voter，任意任期（term）内全集群只能有唯一一台 Leader[[4]](https://developer.hashicorp.com/consul/docs/architecture/consensus)[[10]](https://raft.github.io/raft.pdf)。全网 18,000 台服务器与 170,000 个容器的全部强一致写操作——服务注册、健康检查翻转、Nomad 调度租约、Vault 后端密钥索引与业务 KV 更新——全部必须路由至这唯一一台 Leader，经本地预写日志（WAL）落盘并复制到至少 2 个 Follower（凑足 3/5 多数派）后方可提交。此外，Consul 的反熵（Anti-Entropy）机制让每台宿主机上的 Agent 周期性校验并向 Server 回写本地容器状态（默认健康检查间隔 60 s），使单一 Leader 长期处于高频持续写入之下[[11]](https://developer.hashicorp.com/consul/docs/architecture/anti-entropy)。
 
 ![单个共享 Consul 集群同时托住业务控制面与可观测性平面](assets/14-roblox-2021-consul-73h/fig-01.svg)
 
@@ -40,23 +40,23 @@ Roblox 的核心控制面由单一共享 Consul 集群构成，部署形态为 5
 
 ### 1.2 脆弱点一：Consul 1.10 Streaming 的 Go Channel 汇聚锁热点
 
-事故爆发数月前，团队将共享 Consul 集群从 1.9 升至 1.10，并分批在业务上启用 1.10 新引入的 Streaming 特性，目标是降低服务端 CPU 与出口带宽消耗[[1]](https://blog.roblox.com/2022/01/roblox-return-to-service-10-28-10-31-2021/)[[3]](https://developer.hashicorp.com/consul/api-docs/features/blocking)。
+事故爆发数月前，团队将共享 Consul 集群从 1.9 升至 1.10，并分批在业务上启用 1.10 新引入的 Streaming 特性，目标是降低服务端 CPU 与出口带宽消耗[[1]](https://blog.roblox.com/2022/01/roblox-return-to-service-10-28-10-31-2021/)[[9]](https://developer.hashicorp.com/consul/api-docs/features/blocking)。
 
-在传统阻塞查询（Blocking Queries）模式下，成百上千的监听客户端长轮询同一服务目录；只要大服务中任意一个实例健康状态抖动，Consul Server 就要为每个监听者重复遍历内存状态机并全量 JSON 序列化整个实例清单，CPU 与带宽开销随规模平方级膨胀[[6]](https://developer.hashicorp.com/consul/docs/architecture/anti-entropy)。Streaming 通过服务端事件发布/订阅推送紧凑增量变更，在早期中小服务上效果显著。
+在传统阻塞查询（Blocking Queries）模式下，成百上千的监听客户端长轮询同一服务目录；只要大服务中任意一个实例健康状态抖动，Consul Server 就要为每个监听者重复遍历内存状态机并全量 JSON 序列化整个实例清单，CPU 与带宽开销随规模平方级膨胀[[11]](https://developer.hashicorp.com/consul/docs/architecture/anti-entropy)。Streaming 通过服务端事件发布/订阅推送紧凑增量变更，在早期中小服务上效果显著。
 
-但该实现在 Go 运行时层面引入了一处隐蔽的并发折衷：新的 Streaming 路径把更新汇聚到了数量更少的共享 Go channel 中[[1]](https://blog.roblox.com/2022/01/roblox-return-to-service-10-28-10-31-2021/)[[3]](https://developer.hashicorp.com/consul/api-docs/features/blocking)。Go 的 `channel` 底层由 `runtime.hchan` 结构体及其互斥锁 `lock` 保护，每次收发都必须抢占该锁。一旦高并发读写、高扇出的核心流量路由服务接入 Streaming，海量读写协程撞向极少数共享 channel 互斥锁，引发严重竞争并通过发布队列反压阻塞上游 KV 写入，把全网 Vault、Nomad 与目录写路径一起拖入泥潭。
+但该实现在 Go 运行时层面引入了一处隐蔽的并发折衷：新的 Streaming 路径把更新汇聚到了数量更少的共享 Go channel 中[[1]](https://blog.roblox.com/2022/01/roblox-return-to-service-10-28-10-31-2021/)[[9]](https://developer.hashicorp.com/consul/api-docs/features/blocking)。Go 的 `channel` 底层由 `runtime.hchan` 结构体及其互斥锁 `lock` 保护，每次收发都必须抢占该锁。一旦高并发读写、高扇出的核心流量路由服务接入 Streaming，海量读写协程撞向极少数共享 channel 互斥锁，引发严重竞争并通过发布队列反压阻塞上游 KV 写入，把全网 Vault、Nomad 与目录写路径一起拖入泥潭。
 
 ### 1.3 脆弱点二：BoltDB 滚动 WAL 永不收缩导致的 4.2 GiB 膨胀与 7.8 MB Freelist
 
-第二枚定时炸弹蛰伏在更底层的嵌入式存储引擎中。Consul 通过 `hashicorp/raft-boltdb` 将滚动 Raft WAL 存于 BoltDB（社区分支 `etcd-io/bbolt`）单文件 B+ 树中[[2]](https://github.com/hashicorp/raft-boltdb)[[4]](https://github.com/etcd-io/bbolt)。Raft 的访问特征是尾部持续追加递增日志、定期制作状态机快照后批量删除快照前的旧日志页[[5]](https://developer.hashicorp.com/consul/docs/architecture/consensus)[[7]](https://raft.github.io/raft.pdf)。
+第二枚定时炸弹蛰伏在更底层的嵌入式存储引擎中。Consul 通过 `hashicorp/raft-boltdb` 将滚动 Raft WAL 存于 BoltDB（社区分支 `etcd-io/bbolt`）单文件 B+ 树中[[2]](https://github.com/hashicorp/raft-boltdb)[[13]](https://github.com/etcd-io/bbolt)。Raft 的访问特征是尾部持续追加递增日志、定期制作状态机快照后批量删除快照前的旧日志页[[4]](https://developer.hashicorp.com/consul/docs/architecture/consensus)[[10]](https://raft.github.io/raft.pdf)。
 
-BoltDB 采用写时复制（CoW）B+ 树与 4 KiB 固定页，设计上永不向操作系统收缩文件体积（不执行在线截断）。被快照删掉的旧日志页不会缩小 `raft.db`，而是以 `uint64`（8 字节）空闲页 ID 的形式堆积在全局 `freelist` 中[[4]](https://github.com/etcd-io/bbolt)。Roblox 事后查明，部分运行较久的 Consul 节点文件已膨胀至 4.2 GiB，其中有效活跃数据仅约 489 MiB，滞留了近 100 万个空闲页 ID，使 freelist 自身体积膨胀到 7.8 MB[[1]](https://blog.roblox.com/2022/01/roblox-return-to-service-10-28-10-31-2021/)。
+BoltDB 采用写时复制（CoW）B+ 树与 4 KiB 固定页，设计上永不向操作系统收缩文件体积（不执行在线截断）。被快照删掉的旧日志页不会缩小 `raft.db`，而是以 `uint64`（8 字节）空闲页 ID 的形式堆积在全局 `freelist` 中[[13]](https://github.com/etcd-io/bbolt)。Roblox 事后查明，部分运行较久的 Consul 节点文件已膨胀至 4.2 GiB，其中有效活跃数据仅约 489 MiB，滞留了近 100 万个空闲页 ID，使 freelist 自身体积膨胀到 7.8 MB[[1]](https://blog.roblox.com/2022/01/roblox-return-to-service-10-28-10-31-2021/)。
 
 由于 BoltDB 每次写事务提交都会全量序列化并重写整个 freelist，原本不超 16 KiB 的常规 Raft 日志追加被迫演变为 7.8 MB 的同步磁盘写入（约 500 倍写放大）[[1]](https://blog.roblox.com/2022/01/roblox-return-to-service-10-28-10-31-2021/)。这枚暗雷极具欺骗性：只有部分老节点发生了严重膨胀，且只要它们未当选 Leader 或写入温和，平时几乎不可见；一旦集群震荡触发重新选主并把膨胀节点推上 Leader 位置，写延迟就会立刻飙升至数秒。
 
 ### 1.4 脆弱点三：数据面缺乏静态稳定性
 
-除双根因与遥测共因外，应用运行态与控制面之间缺少静态稳定性（Static Stability）隔离[[11]](https://builder.aws.com/content/3K9SiqiJ369TGkkGzqPM95BuYWI/static-stability-using-availability-zones)。17 万个容器高度依赖 60 秒高频健康检查、Vault 动态凭证续约与实时目录更新。一旦 Consul 写路径卡顿，控制面抖动在短时间内触发 Nomad 重调度、Vault 凭证超时与客户端密集重试，将局部共识慢写迅速转化为全平台断服与缓存全面失冷。
+除双根因与遥测共因外，应用运行态与控制面之间缺少静态稳定性（Static Stability）隔离[[8]](https://builder.aws.com/content/3K9SiqiJ369TGkkGzqPM95BuYWI/static-stability-using-availability-zones)。17 万个容器高度依赖 60 秒高频健康检查、Vault 动态凭证续约与实时目录更新。一旦 Consul 写路径卡顿，控制面抖动在短时间内触发 Nomad 重调度、Vault 凭证超时与客户端密集重试，将局部共识慢写迅速转化为全平台断服与缓存全面失冷。
 
 ---
 
@@ -88,13 +88,13 @@ Roblox 官方于 2022 年 1 月 20 日发布的复盘报告采用太平洋夏令
 
 ### 2.4 缺少监控信号剖析、禁用流式与避选膨胀 Leader（2021-10-30 09:00 UTC — 2021-10-30 22:51 UTC）
 
-`2021-10-30 09:00–19:00 UTC`（10/30 02:00–12:00 PDT），在常规监控仍失明的条件下，工程师退回宿主机底层取证——采集 OS 指标、分析 Consul debug 日志、用 `htop` 观察核间调度并对进程做性能剖析[[1]](https://blog.roblox.com/2022/01/roblox-return-to-service-10-28-10-31-2021/)[[10]](https://sre.google/sre-book/managing-incidents/)。剖析直接锁定了 KV 写入路径上的严重阻塞竞争。团队尝试把节点退回 64 核以消除跨 NUMA 放大，但阻塞仍未消失；顺着剖析栈深挖，最终精确锁定了 Consul 1.10 Streaming 代码[[1]](https://blog.roblox.com/2022/01/roblox-return-to-service-10-28-10-31-2021/)[[3]](https://developer.hashicorp.com/consul/api-docs/features/blocking)。
+`2021-10-30 09:00–19:00 UTC`（10/30 02:00–12:00 PDT），在常规监控仍失明的条件下，工程师退回宿主机底层取证——采集 OS 指标、分析 Consul debug 日志、用 `htop` 观察核间调度并对进程做性能剖析[[1]](https://blog.roblox.com/2022/01/roblox-return-to-service-10-28-10-31-2021/)[[5]](https://sre.google/sre-book/managing-incidents/)。剖析直接锁定了 KV 写入路径上的严重阻塞竞争。团队尝试把节点退回 64 核以消除跨 NUMA 放大，但阻塞仍未消失；顺着剖析栈深挖，最终精确锁定了 Consul 1.10 Streaming 代码[[1]](https://blog.roblox.com/2022/01/roblox-return-to-service-10-28-10-31-2021/)[[9]](https://developer.hashicorp.com/consul/api-docs/features/blocking)。
 
 2021-10-30 22:51 UTC（10/30 15:51 PDT），距全站中断 47 小时 16 分钟，团队全局禁用 Consul Streaming，p50 KV 写延迟应声骤降至 300 ms[[1]](https://blog.roblox.com/2022/01/roblox-return-to-service-10-28-10-31-2021/)。但紧接着发现部分新选出的 Leader 依然表现高延迟（事后联合 HashiCorp 证实为 BoltDB 4.2 GiB / 7.8 MB freelist 缺陷，并通过 BoltDB 压缩根除）。一线团队果断用运维手段禁止这些异常高延迟节点当选 Leader，成功绕过第二枚暗雷[[1]](https://blog.roblox.com/2022/01/roblox-return-to-service-10-28-10-31-2021/)。
 
 ### 2.5 分阶段冷启动与全量恢复（2021-10-30 22:51 UTC — 2021-10-31 23:45 UTC）
 
-根因受控后，全平台 170,000 个容器与冷缓存层无法一次性拉满[[8]](https://sre.google/sre-book/handling-overload/)[[9]](https://sre.google/sre-book/addressing-cascading-failures/)。团队先耗时约 13 小时逐级稳住 Consul、Vault、Nomad 与核心缓存层；2021-10-31 12:00 UTC（05:00 PDT）确认底座与缓存稳固，转入分阶段回拉业务容量；17:00 UTC（10:00 PDT）起按比例逐步放开真实玩家入口流量，防止冷缓存压垮后端数据库；23:45 UTC（16:45 PDT）100% 玩家恢复访问，距 10-28 23:35 UTC 核心中断历时 72 h 10 min（官方统称 73 小时），无外部攻击，无数据丢失[[1]](https://blog.roblox.com/2022/01/roblox-return-to-service-10-28-10-31-2021/)。
+根因受控后，全平台 170,000 个容器与冷缓存层无法一次性拉满[[14]](https://sre.google/sre-book/handling-overload/)[[15]](https://sre.google/sre-book/addressing-cascading-failures/)。团队先耗时约 13 小时逐级稳住 Consul、Vault、Nomad 与核心缓存层；2021-10-31 12:00 UTC（05:00 PDT）确认底座与缓存稳固，转入分阶段回拉业务容量；17:00 UTC（10:00 PDT）起按比例逐步放开真实玩家入口流量，防止冷缓存压垮后端数据库；23:45 UTC（16:45 PDT）100% 玩家恢复访问，距 10-28 23:35 UTC 核心中断历时 72 h 10 min（官方统称 73 小时），无外部攻击，无数据丢失[[1]](https://blog.roblox.com/2022/01/roblox-return-to-service-10-28-10-31-2021/)。
 
 | UTC 时刻 | 对应 PDT | 阶段与关键事件 | 因果定位与来源 |
 |---|---|---|---|
@@ -118,7 +118,7 @@ Roblox 官方于 2022 年 1 月 20 日发布的复盘报告采用太平洋夏令
 
 ### 3.1 嵌入式存储层：BoltDB 4.2 GiB 膨胀、7.8 MB Freelist 与 ~500× 写放大
 
-Consul 经由 `hashicorp/raft-boltdb` 将滚动 WAL 写入单文件写时复制 B+ 树引擎 BoltDB[[2]](https://github.com/hashicorp/raft-boltdb)[[4]](https://github.com/etcd-io/bbolt)。每次 Raft `StoreLogs` 提交 `tx.Commit()` 必须串行完成四步：① 分配新 4 KiB 页写入脏 B+ 树页；② 将整张全局 `freelist`（全部 `uint64` 空闲页 ID）全量序列化写入连续空闲页块；③ 第一次 `fdatasync` 确保数据页与 freelist 落盘；④ 翻转写入文件头交替 `meta` 页并执行第二次 `fdatasync` 完成原子提交。
+Consul 经由 `hashicorp/raft-boltdb` 将滚动 WAL 写入单文件写时复制 B+ 树引擎 BoltDB[[2]](https://github.com/hashicorp/raft-boltdb)[[13]](https://github.com/etcd-io/bbolt)。每次 Raft `StoreLogs` 提交 `tx.Commit()` 必须串行完成四步：① 分配新 4 KiB 页写入脏 B+ 树页；② 将整张全局 `freelist`（全部 `uint64` 空闲页 ID）全量序列化写入连续空闲页块；③ 第一次 `fdatasync` 确保数据页与 freelist 落盘；④ 翻转写入文件头交替 `meta` 页并执行第二次 `fdatasync` 完成原子提交。
 
 ![BoltDB 永不收缩导致 97.6 万空闲页每次提交重写 7.8 MB](assets/14-roblox-2021-consul-73h/fig-03.svg)
 
@@ -146,11 +146,11 @@ $$N_{\text{free}} = \frac{F - D_{\text{live}}}{P}, \qquad S_{\text{freelist}} = 
 
 $$E[R]_{M/D/1} = S \left(1 + \frac{\rho}{2(1-\rho)}\right), \qquad E[R]_{M/M/1} = \frac{S}{1-\rho}, \qquad \rho = \frac{\lambda}{\mu}$$
 
-对照 Consul 默认 `raft_multiplier = 1` 的 1,000 ms 选举超时红线[[5]](https://developer.hashicorp.com/consul/docs/architecture/consensus)[[7]](https://raft.github.io/raft.pdf)，`calc/14.py` 给出清晰碰撞点：$`\rho = 0.50`$（`18.9/s`）时延迟仅 39.6–52.8 ms；$`\rho = 0.90`$（`34.1/s`）升至 145.3–264.1 ms；到达率仅微增至 `37.1/s`（$`\rho = 0.98`$）时，高方差 $`M/M/1`$ 延迟即跃升至 1,320.5 ms 击穿 1,000 ms 选举超时；$`\rho = 0.99`$（`37.5/s`）时连确定性 $`M/D/1`$ 也达 1,333.7 ms（$`M/M/1`$ 达 2,641.0 ms）。只要 Leader 落盘超过选举周期，Follower 即发起重新选主，客户端在报错中批量重试，直接把延迟钉死在 ~2 s 以上的震荡深坑中[[1]](https://blog.roblox.com/2022/01/roblox-return-to-service-10-28-10-31-2021/)。
+对照 Consul 默认 `raft_multiplier = 1` 的 1,000 ms 选举超时红线[[4]](https://developer.hashicorp.com/consul/docs/architecture/consensus)[[10]](https://raft.github.io/raft.pdf)，`calc/14.py` 给出清晰碰撞点：$`\rho = 0.50`$（`18.9/s`）时延迟仅 39.6–52.8 ms；$`\rho = 0.90`$（`34.1/s`）升至 145.3–264.1 ms；到达率仅微增至 `37.1/s`（$`\rho = 0.98`$）时，高方差 $`M/M/1`$ 延迟即跃升至 1,320.5 ms 击穿 1,000 ms 选举超时；$`\rho = 0.99`$（`37.5/s`）时连确定性 $`M/D/1`$ 也达 1,333.7 ms（$`M/M/1`$ 达 2,641.0 ms）。只要 Leader 落盘超过选举周期，Follower 即发起重新选主，客户端在报错中批量重试，直接把延迟钉死在 ~2 s 以上的震荡深坑中[[1]](https://blog.roblox.com/2022/01/roblox-return-to-service-10-28-10-31-2021/)。
 
 ### 3.2 运行时与硬件层：Streaming 锁竞争与 64→128 核跨 NUMA 负扩展
 
-为什么把全部 Consul 节点从 64 核升级到 128 核反而加剧了崩溃[[1]](https://blog.roblox.com/2022/01/roblox-return-to-service-10-28-10-31-2021/)？因为 Consul 1.10 Streaming 把高并发读写汇聚到少量共享 Go channel，所有收发协程都必须争抢同一批 `runtime.hchan.lock` 互斥锁[[3]](https://developer.hashicorp.com/consul/api-docs/features/blocking)。多核抢占热锁存在串行排队（Contention）与硬件 MESI/MOESI 缓存行一致性弹跳（Coherency）双重损耗[[15]](https://docs.kernel.org/admin-guide/sysctl/kernel.html)。从 64 核换到 128 核后，Go 默认 `GOMAXPROCS` 翻倍使同时撞锁的协程数翻倍，且 128 核跨越更多 NUMA 节点，锁所有权每跨一次片间互连总线（UPI / Infinity Fabric），缓存行失效传递延迟就成倍放大。
+为什么把全部 Consul 节点从 64 核升级到 128 核反而加剧了崩溃[[1]](https://blog.roblox.com/2022/01/roblox-return-to-service-10-28-10-31-2021/)？因为 Consul 1.10 Streaming 把高并发读写汇聚到少量共享 Go channel，所有收发协程都必须争抢同一批 `runtime.hchan.lock` 互斥锁[[9]](https://developer.hashicorp.com/consul/api-docs/features/blocking)。多核抢占热锁存在串行排队（Contention）与硬件 MESI/MOESI 缓存行一致性弹跳（Coherency）双重损耗[[3]](https://docs.kernel.org/admin-guide/sysctl/kernel.html)。从 64 核换到 128 核后，Go 默认 `GOMAXPROCS` 翻倍使同时撞锁的协程数翻倍，且 128 核跨越更多 NUMA 节点，锁所有权每跨一次片间互连总线（UPI / Infinity Fabric），缓存行失效传递延迟就成倍放大。
 
 在 `calc/14.py` 模型 2 中，引入 Neil Gunther 通用可扩展性定律（USL）刻画该效应：
 
@@ -170,21 +170,21 @@ $$C(N) = \frac{N}{1 + \alpha (N - 1) + \beta N (N - 1)}, \qquad N_{\text{peak}} 
 
 ### 3.3 控制面与遥测自锁：双根因互相掩护与亚稳态维持循环
 
-把存储写放大、跨 NUMA 锁竞争与遥测自依赖拼合在一起，便呈现出 HotOS 2021 与 OSDI 2022 定义的标准「亚稳态失效」（触发器 → 维持循环 → 外部强制逃逸）[[13]](https://sigops.org/s/conferences/hotos/2021/papers/hotos21-s11-bronson.pdf)[[14]](https://www.usenix.org/conference/osdi22/presentation/huang-lexiang)。
+把存储写放大、跨 NUMA 锁竞争与遥测自依赖拼合在一起，便呈现出 HotOS 2021 与 OSDI 2022 定义的标准「亚稳态失效」（触发器 → 维持循环 → 外部强制逃逸）[[6]](https://sigops.org/s/conferences/hotos/2021/papers/hotos21-s11-bronson.pdf)[[7]](https://www.usenix.org/conference/osdi22/presentation/huang-lexiang)。
 
 ![流式锁竞争与 BoltDB 写放大相互掩护，将集群锁死在亚稳态](assets/14-roblox-2021-consul-73h/fig-04.svg)
 
 如图 4 所示，三道互相加固的完整链路将集群锁死了整整两天：
 
 - **双根因诊断互掩完整链路**：Streaming 锁竞争触发超时与选主，一旦选主落到 4.2 GiB 膨胀节点，BoltDB 约 500 倍写放大立刻接管延迟天花板；反之即便通过快照或切换暂时避开膨胀盘，只要 Streaming 仍开启，放流后 Go channel 竞争又会把新 Leader 拉回 2 秒泥潭。单变量试错反复受挫，耗尽了前 47 小时。
-- **工作放大驱动的极低负载复崩**：OSDI 2022 指出「单位请求工作放大」是亚稳态不自愈的共性内核[[14]](https://www.usenix.org/conference/osdi22/presentation/huang-lexiang)。10/29 23:00 UTC 第二次重启把核心服务缩到个位数、健康检查放宽到 10 min，外部到达率看似微弱，但 478–1,909 倍写放大叠流式锁阻塞把有效服务率 $`\mu`$ 砍掉近两个数量级，仅靠 Nomad/Vault 后台租约与零星重试就在 10 小时内再度击穿集群[[1]](https://blog.roblox.com/2022/01/roblox-return-to-service-10-28-10-31-2021/)。
-- **遥测失明拉长决策完整链路**：强依赖故障 Consul 的监控同步黑屏，迫使每轮假设验证从分钟级面板查询退化为小时级人工 SSH、debug 日志与离线剖析[[10]](https://sre.google/sre-book/managing-incidents/)，放大了误判 128 核与两次无效重启的时间代价。
+- **工作放大驱动的极低负载复崩**：OSDI 2022 指出「单位请求工作放大」是亚稳态不自愈的共性内核[[7]](https://www.usenix.org/conference/osdi22/presentation/huang-lexiang)。10/29 23:00 UTC 第二次重启把核心服务缩到个位数、健康检查放宽到 10 min，外部到达率看似微弱，但 478–1,909 倍写放大叠流式锁阻塞把有效服务率 $`\mu`$ 砍掉近两个数量级，仅靠 Nomad/Vault 后台租约与零星重试就在 10 小时内再度击穿集群[[1]](https://blog.roblox.com/2022/01/roblox-return-to-service-10-28-10-31-2021/)。
+- **遥测失明拉长决策完整链路**：强依赖故障 Consul 的监控同步黑屏，迫使每轮假设验证从分钟级面板查询退化为小时级人工 SSH、debug 日志与离线剖析[[5]](https://sre.google/sre-book/managing-incidents/)，放大了误判 128 核与两次无效重启的时间代价。
 
 ### 3.4 十万级容器冷启动积压与多细胞隔离爆炸半径复算
 
 最后用 `calc/14.py` 模型 3 拆解时间结构、冷启动积压与细胞化收益。官方时间线中，核心停机 72 h 10 min（72.17 h）由两段构成：诊断止血段 47 h 16 min（65.5%）与冷启动恢复尾段 24 h 54 min（34.5%，其中 `10-31 12:00 → 23:45 UTC` 业务回拉与分级放量占 11.75 h）。
 
-在示意冷启动模型中，设 170,000 个容器各需 3 次初始控制面写入（服务注册 + 健康检查注册 + Vault/KV 元数据），瞬间产生 $`510,000`$ 次 Raft 写入：健康集群（`1,000 writes/s`）纯排空仅需 8.5 min；若退化至 `60 writes/s` 且无重试，仅注册积压就需 2.36 h；一旦触发 4× 超时重试（2,040,000 次写入），排空时间拉长至 9.44 h 并持续自锁。即便 Consul 恢复健康，全站冰冷缓存仍需多波次浸泡预热（如 5 波次 5%→15%→30%→60%→100% 每波 1.5 h 示意即需 7.5 h，实际叠加跨层核验耗时 11.75 h），否则 5,000 万玩家流量将直接穿透冷缓存击垮数据库[[8]](https://sre.google/sre-book/handling-overload/)[[9]](https://sre.google/sre-book/addressing-cascading-failures/)。
+在示意冷启动模型中，设 170,000 个容器各需 3 次初始控制面写入（服务注册 + 健康检查注册 + Vault/KV 元数据），瞬间产生 $`510,000`$ 次 Raft 写入：健康集群（`1,000 writes/s`）纯排空仅需 8.5 min；若退化至 `60 writes/s` 且无重试，仅注册积压就需 2.36 h；一旦触发 4× 超时重试（2,040,000 次写入），排空时间拉长至 9.44 h 并持续自锁。即便 Consul 恢复健康，全站冰冷缓存仍需多波次浸泡预热（如 5 波次 5%→15%→30%→60%→100% 每波 1.5 h 示意即需 7.5 h，实际叠加跨层核验耗时 11.75 h），否则 5,000 万玩家流量将直接穿透冷缓存击垮数据库[[14]](https://sre.google/sre-book/handling-overload/)[[15]](https://sre.google/sre-book/addressing-cascading-failures/)。
 
 对比将单共享 Consul 拆分为 $`M`$ 个独立细胞（Cell-based）架构的定量改善（`calc/14.py` 模型 3）[[12]](https://builder.aws.com/content/3Ev2H7t3l2eZa9xBXiZcAjz12JK/minimizing-correlated-failures-in-distributed-systems)：
 
@@ -214,21 +214,21 @@ $$C(N) = \frac{N}{1 + \alpha (N - 1) + \beta N (N - 1)}, \qquad N_{\text{peak}} 
 
 ### 4.2 锚点二：T+0（2021-10-27 21:00 UTC，后端流量路由启用 Streaming）
 
-- **反事实动作**：在单集群现状下，为 Streaming 配置独立毫秒级热回滚开关、以 17 万容器扇出规模做 48 小时高并发影子压测并采 `mutex`/`block` profile，上线后把 p99 KV 写延迟与 Vault 延迟绑定 48 小时变更强关联自动熔断[[1]](https://blog.roblox.com/2022/01/roblox-return-to-service-10-28-10-31-2021/)[[8]](https://sre.google/sre-book/handling-overload/)。
+- **反事实动作**：在单集群现状下，为 Streaming 配置独立毫秒级热回滚开关、以 17 万容器扇出规模做 48 小时高并发影子压测并采 `mutex`/`block` profile，上线后把 p99 KV 写延迟与 Vault 延迟绑定 48 小时变更强关联自动熔断[[1]](https://blog.roblox.com/2022/01/roblox-return-to-service-10-28-10-31-2021/)[[14]](https://sre.google/sre-book/handling-overload/)。
 - **截断层级与结果**：在「特性发布与灰度层」截断。真实时间线中 10-28 20:37 UTC 已现 Vault 降级与单机 CPU 飙高，距 23:35 UTC 全站瘫痪尚有近 3 小时缓冲窗；若自动关联 23.6 小时前的 Streaming 开关并优先回退，流式通道锁竞争将在诱发换机选主前被撤除，膨胀节点也不会被推上 Leader。
 - **工程代价**：需维护逼真模拟十万级订阅与高并发写入的影子压测环境，并将运行时配置开关纳入与二进制发版同等严格的变更审计。
 - **新风险**：锁竞争具有剧烈非线性拐点，低比例自然流量灰度（如 1%）可能始终停在拐点左侧、浸泡一周全绿却在全量后突崩，必须辅以合成并发加压，避免制造虚假安全感。
 
 ### 4.3 锚点三：T+27h（2021-10-28 23:35 UTC，全平台中断与硬件决策瞬间）
 
-- **反事实动作**：全站中断且监控失明瞬间，克制「立刻全集群换 128 核大机器」的直觉，用宿主机预置的零依赖本地取证脚本在 15 分钟内并行抓取四类硬证据——Go 30 秒 CPU/`mutex`/`block` profile、各节点 `raft.db` 文件与有效快照体积比、`iostat -x` 平均写块大小与 `fsync` 延迟、以及本地备份的近 48 小时变更清单[[10]](https://sre.google/sre-book/managing-incidents/)[[15]](https://docs.kernel.org/admin-guide/sysctl/kernel.html)。
+- **反事实动作**：全站中断且监控失明瞬间，克制「立刻全集群换 128 核大机器」的直觉，用宿主机预置的零依赖本地取证脚本在 15 分钟内并行抓取四类硬证据——Go 30 秒 CPU/`mutex`/`block` profile、各节点 `raft.db` 文件与有效快照体积比、`iostat -x` 平均写块大小与 `fsync` 延迟、以及本地备份的近 48 小时变更清单[[5]](https://sre.google/sre-book/managing-incidents/)[[3]](https://docs.kernel.org/admin-guide/sysctl/kernel.html)。
 - **截断层级与结果**：在「诊断与决策层」大幅压缩停机。15 分钟取证即可同时暴露 Streaming Go channel 锁等待与部分节点 4.2 GiB / 每笔数 MB 写放大，直接绕开耗时十小时且适得其反的 128 核升级以及 10/29 一昼夜的两次盲重启，把 47 h 16 min 诊断期压缩至 2–4 小时内。
 - **工程代价**：要求极成熟的事故指挥纪律——在 5,000 万用户断服的高压下坚持先抓证据再动硬件——并需常态化维护宿主机离线诊断包。
 - **新风险**：若确属物理固件故障或真实容量过载，延后换机可能短暂延长单机受损；解法是将离线取证自动化为 60 秒一键命令，与备机预检并行执行。
 
 ### 4.4 锚点四：T+74h（2021-10-30 22:51 UTC，禁用 Streaming 后的恢复长尾）
 
-- **反事实动作**：在服务发现与凭证客户端全面落地静态稳定性宽限（`stale-while-error`，控制面失联时沿用本地最后健康快照）并建设声明式自动化分层冷启动与缓存预热流水线[[8]](https://sre.google/sre-book/handling-overload/)[[11]](https://builder.aws.com/content/3K9SiqiJ369TGkkGzqPM95BuYWI/static-stability-using-availability-zones)。
+- **反事实动作**：在服务发现与凭证客户端全面落地静态稳定性宽限（`stale-while-error`，控制面失联时沿用本地最后健康快照）并建设声明式自动化分层冷启动与缓存预热流水线[[14]](https://sre.google/sre-book/handling-overload/)[[8]](https://builder.aws.com/content/3K9SiqiJ369TGkkGzqPM95BuYWI/static-stability-using-availability-zones)。
 - **截断层级与结果**：同时截断「故障传导层」与「长尾恢复层」。事前可阻断控制面探活超时向存量健康容器的连带受波及驱逐；事后可将占总停机 34.5% 的 24 h 54 min 恢复尾段压缩至数小时。
 - **工程代价**：需穿透全网微服务 SDK 统一治理重试退避、凭证提前续约与本地降级缓存，并定期做「断 Consul 写入口 30 分钟」的真实混沌演练防止代码腐化。
 - **新风险**：过期本地目录宽限期若遇真实宿主机宕机，会把流量发往死节点形成黑洞；必须配对客户端被动健康摘除（outlier detection），由调用方依据实时建连失败率自行摘除坏实例。
@@ -258,10 +258,10 @@ Roblox 2021 73 小时大停机把 Raft 共识单写瓶颈、共享控制面爆�
 结合图 6 决策树与上述七卷工程底座，所有维护万级以上容器集群的团队都应将以下五条保护机制纳入年度架构评审与控制面升级准入：
 
 1. **先切断可观测性共因，再谈业务高可用**：参照 [OBS-05](https://zyaochen.github.io/sre-observability/05-meta-monitoring-plane/)，清查指标采集、告警路由与排障通道是否依赖主业务控制面。凡存在循环自依赖的，必须先建带外独立通道或在主机本地预置零依赖 OS / `pprof` 离线取证能力，并在演练中验证主控制面断网时监控 100% 在线。
-2. **用空间放大率与单次落盘字节数取代粗放磁盘容量告警**：参照 [DATA-08](https://zyaochen.github.io/sre-data/08-etcd-zk-controlplane/) 与 [SYS-04](https://zyaochen.github.io/sre-system/04-vfs-block-nvme/)，对一切采用 BoltDB / `bbolt` 承载滚动 WAL 的共识组件，直接盯紧 `db_file_size / live_data_size`、`freelist` 空闲页总数与平均 `StoreLogs` 写入大小，超线即自动触发滚动压缩或节点重建[[2]](https://github.com/hashicorp/raft-boltdb)[[4]](https://github.com/etcd-io/bbolt)。
+2. **用空间放大率与单次落盘字节数取代粗放磁盘容量告警**：参照 [DATA-08](https://zyaochen.github.io/sre-data/08-etcd-zk-controlplane/) 与 [SYS-04](https://zyaochen.github.io/sre-system/04-vfs-block-nvme/)，对一切采用 BoltDB / `bbolt` 承载滚动 WAL 的共识组件，直接盯紧 `db_file_size / live_data_size`、`freelist` 空闲页总数与平均 `StoreLogs` 写入大小，超线即自动触发滚动压缩或节点重建[[2]](https://github.com/hashicorp/raft-boltdb)[[13]](https://github.com/etcd-io/bbolt)。
 3. **坚持先看锁剖析、再动硬件规格**：参照 [RT-07](https://zyaochen.github.io/sre-runtime/07-lock-contention-false-sharing/) 与 [SYS-06](https://zyaochen.github.io/sre-system/06-numa-pcie-iommu/)，高 CPU 叠加高延迟时必须先用 `mutex`/`block` profile 区分「算力饱和」与「锁争用自旋」；未经跨 NUMA 压测与 USL 拐点测绘，严禁对核心共享状态服务盲目加核。
 4. **给单一 Raft 组设硬性细胞上限，并固化异常节点禁选能力**：参照 [DATA-06](https://zyaochen.github.io/sre-data/06-raft-paxos-quorum/) 与 [DATA-08](https://zyaochen.github.io/sre-data/08-etcd-zk-controlplane/)，用多细胞隔离把单点缺陷爆炸半径锁死在 `<= 12.5%`，并将「识别高延迟膨胀节点并将其移出 Leader 选举池」固化为标准应急动作。
-5. **把数据面静态稳定性与细胞冷启动时长作为硬性演练 SLO**：参照 [PLT-20](https://zyaochen.github.io/sre-platform/20-regional-cold-start-bootstrap/) 与静态稳定性准则[[11]](https://builder.aws.com/content/3K9SiqiJ369TGkkGzqPM95BuYWI/static-stability-using-availability-zones)，常态演练「控制面冻结 30 分钟存量业务存活」与「单细胞冷态分层自举与缓存预热」，消灭长达一昼夜的恢复尾巴。
+5. **把数据面静态稳定性与细胞冷启动时长作为硬性演练 SLO**：参照 [PLT-20](https://zyaochen.github.io/sre-platform/20-regional-cold-start-bootstrap/) 与静态稳定性准则[[8]](https://builder.aws.com/content/3K9SiqiJ369TGkkGzqPM95BuYWI/static-stability-using-availability-zones)，常态演练「控制面冻结 30 分钟存量业务存活」与「单细胞冷态分层自举与缓存预热」，消灭长达一昼夜的恢复尾巴。
 
 超大规模分布式系统的真正天敌，极少是一台孤立损坏的物理机，而是软件并发优化、嵌入式存储页布局、硬件 NUMA 拓扑与遥测自依赖之间的隐性耦合。唯有在晴天拆开共享命运、紧盯存储写放大与运行时锁竞争、并护住那双永不与业务同生共死的带外监控之眼，基础设施才真正具备穿越长夜的韧性。
 
@@ -269,35 +269,35 @@ Roblox 2021 73 小时大停机把 Raft 共识单写瓶颈、共享控制面爆�
 
 ## 参考文献
 
-[1] Daniel Sturman et al., *Roblox Return to Service 10/28-10/31 2021*, Roblox Engineering Blog, 2022-01-20, [原文链接](https://blog.roblox.com/2022/01/roblox-return-to-service-10-28-10-31-2021/)
+[1] Daniel Sturman et al., *Roblox Return to Service 10/28-10/31 2021*, Roblox Engineering Blog, 2022-01-20 [https://blog.roblox.com/2022/01/roblox-return-to-service-10-28-10-31-2021/](https://blog.roblox.com/2022/01/roblox-return-to-service-10-28-10-31-2021/)
 
-[2] HashiCorp, *raft-boltdb: BoltDB-backed LogStore and StableStore for HashiCorp Raft*, GitHub, [代码仓库](https://github.com/hashicorp/raft-boltdb)
+[2] HashiCorp, *raft-boltdb: BoltDB-backed LogStore and StableStore for HashiCorp Raft*, GitHub [https://github.com/hashicorp/raft-boltdb](https://github.com/hashicorp/raft-boltdb)
 
-[3] HashiCorp, *Consul HTTP API Features: Blocking Queries & Streaming*, Official Documentation, [官方文档](https://developer.hashicorp.com/consul/api-docs/features/blocking)
+[3] Linux Kernel Organization, *Documentation for /proc/sys/kernel/*, Linux Kernel Admin Guide [https://docs.kernel.org/admin-guide/sysctl/kernel.html](https://docs.kernel.org/admin-guide/sysctl/kernel.html)
 
-[4] etcd-io, *bbolt: An Embedded Key/Value Database for Go (BoltDB Fork & Freelist Architecture)*, GitHub, [代码仓库](https://github.com/etcd-io/bbolt)
+[4] HashiCorp, *Consul Architecture: Consensus Protocol*, Official Documentation [https://developer.hashicorp.com/consul/docs/architecture/consensus](https://developer.hashicorp.com/consul/docs/architecture/consensus)
 
-[5] HashiCorp, *Consul Architecture: Consensus Protocol*, Official Documentation, [官方文档](https://developer.hashicorp.com/consul/docs/architecture/consensus)
+[5] Andrew Stribblehill, *Managing Incidents*, Google Site Reliability Engineering Book [https://sre.google/sre-book/managing-incidents/](https://sre.google/sre-book/managing-incidents/)
 
-[6] HashiCorp, *Consul Architecture: Anti-Entropy*, Official Documentation, [官方文档](https://developer.hashicorp.com/consul/docs/architecture/anti-entropy)
+[6] Nathan Bronson et al., *Metastable Failures in Distributed Systems*, HotOS 2021 [https://sigops.org/s/conferences/hotos/2021/papers/hotos21-s11-bronson.pdf](https://sigops.org/s/conferences/hotos/2021/papers/hotos21-s11-bronson.pdf)
 
-[7] Diego Ongaro and John Ousterhout, *In Search of an Understandable Consensus Algorithm*, USENIX ATC 2014, [论文原文](https://raft.github.io/raft.pdf)
+[7] Lexiang Huang et al., *Metastable Failures in the Wild*, USENIX OSDI 2022 [https://www.usenix.org/conference/osdi22/presentation/huang-lexiang](https://www.usenix.org/conference/osdi22/presentation/huang-lexiang)
 
-[8] Alejandro Forero Cuervo et al., *Handling Overload*, Google Site Reliability Engineering Book, [章节原文](https://sre.google/sre-book/handling-overload/)
+[8] Becky Weiss and Mike Furr, *Static Stability Using Availability Zones*, Amazon Builders' Library [https://builder.aws.com/content/3K9SiqiJ369TGkkGzqPM95BuYWI/static-stability-using-availability-zones](https://builder.aws.com/content/3K9SiqiJ369TGkkGzqPM95BuYWI/static-stability-using-availability-zones)
 
-[9] Mike Ulrich, *Addressing Cascading Failures*, Google Site Reliability Engineering Book, [章节原文](https://sre.google/sre-book/addressing-cascading-failures/)
+[9] HashiCorp, *Consul HTTP API Features: Blocking Queries & Streaming*, Official Documentation [https://developer.hashicorp.com/consul/api-docs/features/blocking](https://developer.hashicorp.com/consul/api-docs/features/blocking)
 
-[10] Andrew Stribblehill, *Managing Incidents*, Google Site Reliability Engineering Book, [章节原文](https://sre.google/sre-book/managing-incidents/)
+[10] Diego Ongaro and John Ousterhout, *In Search of an Understandable Consensus Algorithm*, USENIX ATC 2014 [https://raft.github.io/raft.pdf](https://raft.github.io/raft.pdf)
 
-[11] Becky Weiss and Mike Furr, *Static Stability Using Availability Zones*, Amazon Builders' Library, [原文链接](https://builder.aws.com/content/3K9SiqiJ369TGkkGzqPM95BuYWI/static-stability-using-availability-zones)
+[11] HashiCorp, *Consul Architecture: Anti-Entropy*, Official Documentation [https://developer.hashicorp.com/consul/docs/architecture/anti-entropy](https://developer.hashicorp.com/consul/docs/architecture/anti-entropy)
 
-[12] Joe Magerramov, *Minimizing Correlated Failures in Distributed Systems*, Amazon Builders' Library, [原文链接](https://builder.aws.com/content/3Ev2H7t3l2eZa9xBXiZcAjz12JK/minimizing-correlated-failures-in-distributed-systems)
+[12] Joe Magerramov, *Minimizing Correlated Failures in Distributed Systems*, Amazon Builders' Library [https://builder.aws.com/content/3Ev2H7t3l2eZa9xBXiZcAjz12JK/minimizing-correlated-failures-in-distributed-systems](https://builder.aws.com/content/3Ev2H7t3l2eZa9xBXiZcAjz12JK/minimizing-correlated-failures-in-distributed-systems)
 
-[13] Nathan Bronson et al., *Metastable Failures in Distributed Systems*, HotOS 2021, [论文原文](https://sigops.org/s/conferences/hotos/2021/papers/hotos21-s11-bronson.pdf)
+[13] etcd-io, *bbolt: An Embedded Key/Value Database for Go (BoltDB Fork & Freelist Architecture)*, GitHub [https://github.com/etcd-io/bbolt](https://github.com/etcd-io/bbolt)
 
-[14] Lexiang Huang et al., *Metastable Failures in the Wild*, USENIX OSDI 2022, [论文页面](https://www.usenix.org/conference/osdi22/presentation/huang-lexiang)
+[14] Alejandro Forero Cuervo et al., *Handling Overload*, Google Site Reliability Engineering Book [https://sre.google/sre-book/handling-overload/](https://sre.google/sre-book/handling-overload/)
 
-[15] Linux Kernel Organization, *Documentation for /proc/sys/kernel/*, Linux Kernel Admin Guide, [官方文档](https://docs.kernel.org/admin-guide/sysctl/kernel.html)
+[15] Mike Ulrich, *Addressing Cascading Failures*, Google Site Reliability Engineering Book [https://sre.google/sre-book/addressing-cascading-failures/](https://sre.google/sre-book/addressing-cascading-failures/)
 
 ---
 
