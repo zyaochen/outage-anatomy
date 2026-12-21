@@ -29,23 +29,23 @@
 
 ## 第 1 章 · 22 起世界级生产事故全栈档案总表
 
-将 22 起事故按五阶段顺序并排建档，一条核心规律格外醒目：事故时长并不与起火错误的显眼程度成正比，而取决于受损状态是否锁死了诊断与恢复路径。PM-02 中一条回溯正则虽瞬间把全球边缘 CPU 钉死在 100%，但团队借助全局停用开关在 27 分钟内完成止血 [[2]](https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/)；相反，PM-11 仅源于 43 秒光设备闪断，却因跨区自动切主撞上异步复制滞后酿成双主脑裂，把恢复拉长至 24 小时 11 分钟 [[11]](https://github.blog/news-insights/company-news/oct21-post-incident-analysis/)；PM-14 更在零数据丢失的前提下，因遥测绑定故障 Consul 与双根因互掩被困 73 小时。
+将 22 起事故按五阶段顺序并排建档，一条核心规律格外醒目：事故时长并不与起火错误的显眼程度成正比，而取决于受损状态是否锁死了诊断与恢复路径。PM-02 中一条回溯正则虽瞬间把全球边缘 CPU 钉死在 100%，但团队借助全局停用开关在 27 分钟内完成止血 [[1]](https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/)；相反，PM-11 仅源于 43 秒光设备闪断，却因跨区自动切主撞上异步复制滞后酿成双主脑裂，把恢复拉长至 24 小时 11 分钟 [[2]](https://github.blog/news-insights/company-news/oct21-post-incident-analysis/)；PM-14 更在零数据丢失的前提下，因遥测绑定故障 Consul 与双根因互掩被困 73 小时。
 
 ### 1.1 五阶段 22 篇事故档案总表
 
 | 篇号与链接 | 日期（UTC） | 核心持续时长 | 跨越层 | 直接触发源 | 核心放大器 | 恢复瓶颈 | 一手来源 |
 |---|---|---|---|---|---|---|---|
-| [PM-01 Meta 2021](./01-meta-2021-bgp-lockout.md) | 2021-10-04 | 约 5 h 45 min 至近 6 h | Network / Edge / Control / Security / Platform / Facility | 骨干容量评估命令误断全部骨干，审计未拦截 | 边缘 DNS 探活全撤 BGP；30 倍递归重试 | 主网与带外同域失联，物理门禁拖慢接管，复通须控数十 MW 爬坡 | Meta [[1]](https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/) |
-| [PM-02 Cloudflare 2019](./02-cloudflare-2019-waf-regex.md) | 2019-07-02 | 核心 27 min（WAF 停 45 min） | Security / Runtime / Edge / Control / Observability | `simulate` 模式 XSS 规则含回溯正则秒推全网 | 误删 CPU 保护 + PCRE 立方回溯 + Quicksilver 秒推 | 前 15 min 误判攻击；Access 随边缘宕机改走旁路 | Cloudflare [[2]](https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/) |
-| [PM-03 Fastly 2021](./03-fastly-2021-edge-503.md) | 2021-06-08 | 核心 49 min（全缓解 168 min） | Edge / Platform / Runtime / Control | 单客户合规配置引爆 27 天前部署的潜伏缺陷 | 秒级全球推送 + 多租户共享运行时无细胞隔离 | 海量配置定界耗 40 min；缓存重填与源站负载拉出长尾 | Fastly [[3]](https://www.fastly.com/blog/summary-of-june-8-outage) |
-| [PM-04 Cloudflare 2022](./04-cloudflare-2022-spine-bgp.md) | 2022-06-21 | 1 h 15 min | Control / Network / Edge / Platform | Junos `AGGREGATES-OUT` 项序重排使前缀落入 `reject` 后 | 占 50% 流量的 19 座核心 MCP 末波齐发 + Anycast 吸流 | 主管理面失联转带外；多人并发手工回滚互相覆盖拖 44 min | Cloudflare [[4]](https://blog.cloudflare.com/cloudflare-outage-on-june-21-2022/) |
-| [PM-05 Cloudflare 2025](./05-cloudflare-2025-bot-feature.md) | 2025-11-18 | 核心 3 h 10 min（全量 5 h 46 min） | Data / Control / Runtime / Edge / Observability | ClickHouse 权限变更致元数据查询返重复列，突破 200 槽上限 | 5 min 生成遇渐进更新造锯齿震荡；无灰度秒推；FL2 `.unwrap()` 恐慌 | 间歇自愈叠状态页巧合宕机致误判 DDoS；重启消化登录积压 | Cloudflare [[5]](https://blog.cloudflare.com/18-november-2025-outage/) |
-| [PM-06 AWS S3 2017](./06-aws-s3-2017-typo-restart.md) | 2017-02-28 | 核心 4 h 17 min | Platform / Data / Observability / Control | 排障命令输错参数，过量摘除索引与放置子系统 | 无下限保护机制的批量摘容 + 多年未冷重启元数据债务 | 索引校验耗 221 min 且放置串行依赖；SHD 自依赖绿灯 2 h | AWS [[6]](https://aws.amazon.com/message/41926/) |
-| [PM-07 AWS Kinesis 2020](./07-aws-kinesis-2020-threads.md) | 2020-11-25 | 17 h 8 min（告警 17 h 16 min） | System / Data / Runtime / Observability / Platform | 面向 Kinesis 前端机队的例行小幅扩容 | 全互联线程单机 $`O(N)`$ / 全池 $`O(N^2)`$ 超出 OS 上限 + 1 h 滞后 | 定因耗 4 h 24 min；摘容不自愈须按数百台/小时冷启耗 12 h 16 min | AWS [[7]](https://aws.amazon.com/message/11201/) |
-| [PM-08 AWS 2021](./08-aws-useast1-2021-network-auto.md) | 2021-12-07 | 核心 6 h 52 min（长尾 11 h 10 min） | Control / Network / Observability / Platform | 主 AWS 网络某服务的例行自动扩容活动 | 客户端退避缺陷触发重连风暴压垮桥接 NAT/路由池，锁入亚稳态 | 监控失明前 118 min 迁内部 DNS；API GW 回收依赖受损 EC2 | AWS [[8]](https://aws.amazon.com/message/12721/) |
-| [PM-09 AWS 2025](./09-aws-useast1-2025-dynamodb-dns.md) | 2025-10-20 | 主事件 14 h 32 min（Redshift 28 h 17 min） | Edge/DNS / Data / Control / Network / Platform/Security | 3-AZ DNS Enactor TOCTOU 竞态覆写并删空 DynamoDB 端点记录 | 15 min 负缓存 + DWFM 租约重连惊群 + NM 308 min 积压 + NLB 误切区 | DNS 无自愈；DWFM 崩塌无预案；NLB 振荡须人工关自动切区 | AWS [[9]](https://aws.amazon.com/message/101925/) |
-| [PM-10 GCP 2025](./10-gcp-2025-service-control.md) | 2025-06-12 | 多数区 2 h / us-central1 3 h（长尾 7.5 h） | Data / Control / Observability / Edge / Platform | 含空白字段策略命中两周前上线的无保护校验代码 | Spanner 数秒全球复制绕过灰度；Cloudflare 迁移过渡期单云连带受波及 | 停开关后 us-central1 无退避重启触发二次惊群压垮 Spanner 61 min | GCP [[10]](https://status.cloud.google.com/incidents/ow5i3PPK96RduMcb1SsW) |
-| [PM-11 GitHub 2018](./11-github-2018-split-brain.md) | 2018-10-21 | 24 h 11 min | Network / Control / Data / Observability | 更换 100G 光设备致美东枢纽与主 DC 断联 43 秒 | Orchestrator Raft 跨区自动切主美西，缺 Fencing 与异步复制酿脑裂 | 5 TB 备份回灌带宽受限；副本追平 5 h 12 min，Webhook 泄洪 6 h 18 min | GitHub [[11]](https://github.blog/news-insights/company-news/oct21-post-incident-analysis/) |
+| [PM-01 Meta 2021](./01-meta-2021-bgp-lockout.md) | 2021-10-04 | 约 5 h 45 min 至近 6 h | Network / Edge / Control / Security / Platform / Facility | 骨干容量评估命令误断全部骨干，审计未拦截 | 边缘 DNS 探活全撤 BGP；30 倍递归重试 | 主网与带外同域失联，物理门禁拖慢接管，复通须控数十 MW 爬坡 | Meta [[3]](https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/) |
+| [PM-02 Cloudflare 2019](./02-cloudflare-2019-waf-regex.md) | 2019-07-02 | 核心 27 min（WAF 停 45 min） | Security / Runtime / Edge / Control / Observability | `simulate` 模式 XSS 规则含回溯正则秒推全网 | 误删 CPU 保护 + PCRE 立方回溯 + Quicksilver 秒推 | 前 15 min 误判攻击；Access 随边缘宕机改走旁路 | Cloudflare [[1]](https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/) |
+| [PM-03 Fastly 2021](./03-fastly-2021-edge-503.md) | 2021-06-08 | 核心 49 min（全缓解 168 min） | Edge / Platform / Runtime / Control | 单客户合规配置引爆 27 天前部署的潜伏缺陷 | 秒级全球推送 + 多租户共享运行时无细胞隔离 | 海量配置定界耗 40 min；缓存重填与源站负载拉出长尾 | Fastly [[4]](https://www.fastly.com/blog/summary-of-june-8-outage) |
+| [PM-04 Cloudflare 2022](./04-cloudflare-2022-spine-bgp.md) | 2022-06-21 | 1 h 15 min | Control / Network / Edge / Platform | Junos `AGGREGATES-OUT` 项序重排使前缀落入 `reject` 后 | 占 50% 流量的 19 座核心 MCP 末波齐发 + Anycast 吸流 | 主管理面失联转带外；多人并发手工回滚互相覆盖拖 44 min | Cloudflare [[5]](https://blog.cloudflare.com/cloudflare-outage-on-june-21-2022/) |
+| [PM-05 Cloudflare 2025](./05-cloudflare-2025-bot-feature.md) | 2025-11-18 | 核心 3 h 10 min（全量 5 h 46 min） | Data / Control / Runtime / Edge / Observability | ClickHouse 权限变更致元数据查询返重复列，突破 200 槽上限 | 5 min 生成遇渐进更新造锯齿震荡；无灰度秒推；FL2 `.unwrap()` 恐慌 | 间歇自愈叠状态页巧合宕机致误判 DDoS；重启消化登录积压 | Cloudflare [[6]](https://blog.cloudflare.com/18-november-2025-outage/) |
+| [PM-06 AWS S3 2017](./06-aws-s3-2017-typo-restart.md) | 2017-02-28 | 核心 4 h 17 min | Platform / Data / Observability / Control | 排障命令输错参数，过量摘除索引与放置子系统 | 无下限保护机制的批量摘容 + 多年未冷重启元数据债务 | 索引校验耗 221 min 且放置串行依赖；SHD 自依赖绿灯 2 h | AWS [[7]](https://aws.amazon.com/message/41926/) |
+| [PM-07 AWS Kinesis 2020](./07-aws-kinesis-2020-threads.md) | 2020-11-25 | 17 h 8 min（告警 17 h 16 min） | System / Data / Runtime / Observability / Platform | 面向 Kinesis 前端机队的例行小幅扩容 | 全互联线程单机 $`O(N)`$ / 全池 $`O(N^2)`$ 超出 OS 上限 + 1 h 滞后 | 定因耗 4 h 24 min；摘容不自愈须按数百台/小时冷启耗 12 h 16 min | AWS [[8]](https://aws.amazon.com/message/11201/) |
+| [PM-08 AWS 2021](./08-aws-useast1-2021-network-auto.md) | 2021-12-07 | 核心 6 h 52 min（长尾 11 h 10 min） | Control / Network / Observability / Platform | 主 AWS 网络某服务的例行自动扩容活动 | 客户端退避缺陷触发重连风暴压垮桥接 NAT/路由池，锁入亚稳态 | 监控失明前 118 min 迁内部 DNS；API GW 回收依赖受损 EC2 | AWS [[9]](https://aws.amazon.com/message/12721/) |
+| [PM-09 AWS 2025](./09-aws-useast1-2025-dynamodb-dns.md) | 2025-10-20 | 主事件 14 h 32 min（Redshift 28 h 17 min） | Edge/DNS / Data / Control / Network / Platform/Security | 3-AZ DNS Enactor TOCTOU 竞态覆写并删空 DynamoDB 端点记录 | 15 min 负缓存 + DWFM 租约重连惊群 + NM 308 min 积压 + NLB 误切区 | DNS 无自愈；DWFM 崩塌无预案；NLB 振荡须人工关自动切区 | AWS [[10]](https://aws.amazon.com/message/101925/) |
+| [PM-10 GCP 2025](./10-gcp-2025-service-control.md) | 2025-06-12 | 多数区 2 h / us-central1 3 h（长尾 7.5 h） | Data / Control / Observability / Edge / Platform | 含空白字段策略命中两周前上线的无保护校验代码 | Spanner 数秒全球复制绕过灰度；Cloudflare 迁移过渡期单云连带受波及 | 停开关后 us-central1 无退避重启触发二次惊群压垮 Spanner 61 min | GCP [[11]](https://status.cloud.google.com/incidents/ow5i3PPK96RduMcb1SsW) |
+| [PM-11 GitHub 2018](./11-github-2018-split-brain.md) | 2018-10-21 | 24 h 11 min | Network / Control / Data / Observability | 更换 100G 光设备致美东枢纽与主 DC 断联 43 秒 | Orchestrator Raft 跨区自动切主美西，缺 Fencing 与异步复制酿脑裂 | 5 TB 备份回灌带宽受限；副本追平 5 h 12 min，Webhook 泄洪 6 h 18 min | GitHub [[2]](https://github.blog/news-insights/company-news/oct21-post-incident-analysis/) |
 | [PM-12 GitLab 2017](./12-gitlab-2017-db-backup-fail.md) | 2017-01-31 | 停服约 18 h（永丢 6 h 数据） | Data / System / Platform / Observability / Security | 重建断链备库时误在生产主库终端执行 `rm -rf` | 五道备份集体静默失效（备库空、版本错、缺 DMARC、漏快照、LVM 滞后） | 未启 WAL 归档；网络盘 60 Mbps 限速回拷 300 GB 耗约 18 h | GitLab [[12]](https://about.gitlab.com/blog/2017/02/10/postmortem-of-database-outage-of-january-31/) |
 | [PM-13 Slack 2021](./13-slack-2021-tgw-metastable.md) | 2021-01-04 | 3 h 43 min | Network / Runtime / Control / Platform / Observability | 节后冷缓存洪峰遇单个 AWS TGW 未能及时自动扩容丢包 | 看板跨 TGW 失明；低 CPU 反向缩容踢断 SSH；14 min 暴冲 1,200 台超出配额 | 修 `provision-service` 与清僵尸 EC2 耗 1 h；补容 1 h；等 AWS 扩 TGW | Slack（见 PM-13） |
 | [PM-14 Roblox 2021](./14-roblox-2021-consul-73h.md) | 2021-10-28 | 核心 72 h 10 min（官称 73 h） | System / Data / Runtime / Platform / Observability | 启用 Consul 1.10 Streaming 触发高并发 Go channel 锁竞争 | 升 128 核跨 NUMA 负扩展 + BoltDB 约 500 倍写放大 + 监控自依赖 | 遥测失明叠双根因耗 47 h 16 min 定因；17 万容器冷启动拉取耗时 24 h 54 min | Roblox（见 PM-14） |
@@ -60,7 +60,7 @@
 
 ### 1.2 跨越 14 年的三条演进分水岭
 
-通读 22 起事故档案，三条演进趋势格外清晰。其一，故障「触发—暴露」时滞向两极撕裂：一边是数秒到数十分钟覆盖全网的高速复制（PM-01、PM-02、PM-05、PM-10、PM-18），另一边是潜伏 27 天、1 年、9 年乃至全程 200 OK 静默劣化 44 天的慢燃隐患（PM-03、PM-15、PM-19、PM-22）。其二，主故障修复只占真实 MTTR 的小半壁江山：PM-09 中 DNS 空记录仅持续 2 小时 52 分钟，但后续租约重连、积压队列与 NLB 振荡将主事件拉长 5 倍至 14 小时 32 分钟 [[9]](https://aws.amazon.com/message/101925/)；PM-10 推完止血开关仅耗 40 分钟，却因无退避重启触发 61 分钟二次惊群 [[10]](https://status.cloud.google.com/incidents/ow5i3PPK96RduMcb1SsW)。其三，全部 22 起事故遵循同一张四阶段演进状态机，真正决定胜负的防线位于「阻断滑入 S2 自锁环」与「避免 S4 冷启跌回 S2」。
+通读 22 起事故档案，三条演进趋势格外清晰。其一，故障「触发—暴露」时滞向两极撕裂：一边是数秒到数十分钟覆盖全网的高速复制（PM-01、PM-02、PM-05、PM-10、PM-18），另一边是潜伏 27 天、1 年、9 年乃至全程 200 OK 静默劣化 44 天的慢燃隐患（PM-03、PM-15、PM-19、PM-22）。其二，主故障修复只占真实 MTTR 的小半壁江山：PM-09 中 DNS 空记录仅持续 2 小时 52 分钟，但后续租约重连、积压队列与 NLB 振荡将主事件拉长 5 倍至 14 小时 32 分钟 [[10]](https://aws.amazon.com/message/101925/)；PM-10 推完止血开关仅耗 40 分钟，却因无退避重启触发 61 分钟二次惊群 [[11]](https://status.cloud.google.com/incidents/ow5i3PPK96RduMcb1SsW)。其三，全部 22 起事故遵循同一张四阶段演进状态机，真正决定胜负的防线位于「阻断滑入 S2 自锁环」与「避免 S4 冷启跌回 S2」。
 
 ![跨事故通用四阶段演进状态机：阻断「放大」比阻止「触发」更能决定是否演变为小时级灾难](assets/23-cascade-taxonomy-index/fig-03.svg)
 
@@ -75,13 +75,13 @@
 ### 2.1 模式 01：配置与元数据异常配置的全球秒级复制
 
 - **命中事故**：PM-02、PM-03、PM-04、PM-05、PM-10、PM-18、PM-20（7 起）。
-- **核心机理**：团队普遍为代码发布建起严密的分波灰度流水线，却把 WAF 规则、客户配置、特征文件、配额策略、安全通道文件乃至 OS 补丁当成「普通数据」放进秒级全局复制通道。PM-02 的 Quicksilver 在 p99 2.29 s 内推遍 180 余座城市 [[2]](https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/)；PM-05 的特征文件翻倍突破 200 槽上限触发 Rust `.unwrap()` 恐慌并打出近 2,900 万 req/s 的 5xx [[5]](https://blog.cloudflare.com/18-november-2025-outage/)；PM-10 中代码灰度了两周，一条空字段策略却借 Spanner 数秒推垮数十区域 [[10]](https://status.cloud.google.com/incidents/ow5i3PPK96RduMcb1SsW)。
+- **核心机理**：团队普遍为代码发布建起严密的分波灰度流水线，却把 WAF 规则、客户配置、特征文件、配额策略、安全通道文件乃至 OS 补丁当成「普通数据」放进秒级全局复制通道。PM-02 的 Quicksilver 在 p99 2.29 s 内推遍 180 余座城市 [[1]](https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/)；PM-05 的特征文件翻倍突破 200 槽上限触发 Rust `.unwrap()` 恐慌并打出近 2,900 万 req/s 的 5xx [[6]](https://blog.cloudflare.com/18-november-2025-outage/)；PM-10 中代码灰度了两周，一条空字段策略却借 Spanner 数秒推垮数十区域 [[11]](https://status.cloud.google.com/incidents/ow5i3PPK96RduMcb1SsW)。
 - **共同破局原则**：贯彻「一切改变运行时行为的数据即代码」。所有配置、特征文件与规则必须与代码同级走分环灰度，消费端强制执行 Schema 与上下限熔断、保底回退 Last-Known-Good，严禁数据面遇配置越界直接恐慌崩进程。
 
 ### 2.2 模式 02：带外通道、监控与状态页的同域自依赖
 
 - **命中事故**：PM-01、PM-02、PM-06、PM-08、PM-11、PM-13、PM-14、PM-16、PM-20、PM-21（10 起直接命中；广义观测与状态页依赖共覆盖 13 篇回链 OBS-05 的事故）。
-- **核心机理**：监控、状态页、身份认证、发布平台与带外管理（OOB）平时寄生在生产底座上省心省钱，一旦骨干、DNS、S3、Consul 或 K8s API 瘫痪，立刻陷入「盲查 + 失联 + 无法回滚」的三重自锁。PM-01 主网与带外共域迫使现场破门 [[1]](https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/)；PM-06 状态页强依赖故障 S3 状态页误显正常 120 分钟 [[6]](https://aws.amazon.com/message/41926/)；PM-08 前 118 分钟被迫忙迁内部 DNS 恢复监控 [[8]](https://aws.amazon.com/message/12721/)；PM-14 遥测绑死 Consul 拖慢定因至 47 小时 16 分钟；PM-21 回滚依赖已过载的 K8s API 形成死锁 [[17]](https://status.openai.com/incidents/ctrsv3lwd797)。
+- **核心机理**：监控、状态页、身份认证、发布平台与带外管理（OOB）平时寄生在生产底座上省心省钱，一旦骨干、DNS、S3、Consul 或 K8s API 瘫痪，立刻陷入「盲查 + 失联 + 无法回滚」的三重自锁。PM-01 主网与带外共域迫使现场破门 [[3]](https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/)；PM-06 状态页强依赖故障 S3 状态页误显正常 120 分钟 [[7]](https://aws.amazon.com/message/41926/)；PM-08 前 118 分钟被迫忙迁内部 DNS 恢复监控 [[9]](https://aws.amazon.com/message/12721/)；PM-14 遥测绑死 Consul 拖慢定因至 47 小时 16 分钟；PM-21 回滚依赖已过载的 K8s API 形成死锁 [[17]](https://status.openai.com/incidents/ctrsv3lwd797)。
 
 ![主网、DNS、监控、带外与云 API 共享同一故障域，是 13 起事故排障失明与自锁的共同根源](assets/23-cascade-taxonomy-index/fig-04.svg)
 
@@ -90,13 +90,13 @@
 ### 2.3 模式 03：局部自保保护机制在全域故障下的共振
 
 - **命中事故**：PM-01、PM-04、PM-09、PM-11（4 起）。
-- **核心机理**：面向单点故障设计的自动自保（探活失败撤 BGP、健康抖动切 AZ、43 秒失联自动切主）在全域抖动时同时触发，合流为集体自毁。PM-01 边缘权威 DNS 集体撤回 BGP 令自治系统从公网消失 [[1]](https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/)；PM-04 19 座核心 MCP 撤回源前缀却未撤 Anycast 持续吸流黑洞 [[4]](https://blog.cloudflare.com/cloudflare-outage-on-june-21-2022/)；PM-09 半就绪实例引发 NLB 探活振荡误摘健康可用区 [[9]](https://aws.amazon.com/message/101925/)；PM-11 Orchestrator 跨区自动切主撞上异步复制滞后造成 24 小时脑裂 [[11]](https://github.blog/news-insights/company-news/oct21-post-incident-analysis/)。
-- **共同破局原则**：凡具备撤路由、切区或切主能力的控制器，必须硬编码全局存活下限（Panic Threshold 与最大撤出比例熔断）、跨地域切主硬 Fencing 与静态稳定性备用保护 [[21]](https://builder.aws.com/content/3K9SiqiJ369TGkkGzqPM95BuYWI/static-stability-using-availability-zones)。
+- **核心机理**：面向单点故障设计的自动自保（探活失败撤 BGP、健康抖动切 AZ、43 秒失联自动切主）在全域抖动时同时触发，合流为集体自毁。PM-01 边缘权威 DNS 集体撤回 BGP 令自治系统从公网消失 [[3]](https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/)；PM-04 19 座核心 MCP 撤回源前缀却未撤 Anycast 持续吸流黑洞 [[5]](https://blog.cloudflare.com/cloudflare-outage-on-june-21-2022/)；PM-09 半就绪实例引发 NLB 探活振荡误摘健康可用区 [[10]](https://aws.amazon.com/message/101925/)；PM-11 Orchestrator 跨区自动切主撞上异步复制滞后造成 24 小时脑裂 [[2]](https://github.blog/news-insights/company-news/oct21-post-incident-analysis/)。
+- **共同破局原则**：凡具备撤路由、切区或切主能力的控制器，必须硬编码全局存活下限（Panic Threshold 与最大撤出比例熔断）、跨地域切主硬 Fencing 与静态稳定性备用保护 [[19]](https://builder.aws.com/content/3K9SiqiJ369TGkkGzqPM95BuYWI/static-stability-using-availability-zones)。
 
 ### 2.4 模式 04：无退避与无预算重试引发的亚稳态自维持
 
 - **命中事故**：PM-01、PM-08、PM-09、PM-10、PM-13、PM-14（6 起）。
-- **核心机理**：按 HotOS '21 与 OSDI '22 理论框架，脆弱系统受短暂触发后，即便触发源已消失，仍会被多层无抖动重试等维持效应锁死在有效吞吐趋零的坏稳态 [[19]](https://sigops.org/s/conferences/hotos/2021/papers/hotos21-s11-bronson.pdf) [[20]](https://www.usenix.org/conference/osdi22/presentation/huang-lexiang)。一条 $`k`$ 层调用链若每层固定重试 $`r`$ 次，最坏瞬时放大可达 $`(1 + r)^k`$。PM-01 引发 1.1.1.1 递归查询暴涨 30 倍；PM-08 退避缺陷压垮主网—内部网络桥接池；PM-09 DWFM 租约重连惊群引发 109 分钟拥塞崩塌 [[9]](https://aws.amazon.com/message/101925/)；PM-10 停开关后无抖动重连直接二次压垮 Spanner。
+- **核心机理**：按 HotOS '21 与 OSDI '22 理论框架，脆弱系统受短暂触发后，即便触发源已消失，仍会被多层无抖动重试等维持效应锁死在有效吞吐趋零的坏稳态 [[20]](https://sigops.org/s/conferences/hotos/2021/papers/hotos21-s11-bronson.pdf) [[21]](https://www.usenix.org/conference/osdi22/presentation/huang-lexiang)。一条 $`k`$ 层调用链若每层固定重试 $`r`$ 次，最坏瞬时放大可达 $`(1 + r)^k`$。PM-01 引发 1.1.1.1 递归查询暴涨 30 倍；PM-08 退避缺陷压垮主网—内部网络桥接池；PM-09 DWFM 租约重连惊群引发 109 分钟拥塞崩塌 [[10]](https://aws.amazon.com/message/101925/)；PM-10 停开关后无抖动重连直接二次压垮 Spanner。
 - **共同破局原则**：全链路强制全抖动指数退避、客户端重试预算（如上限 10%）与 Deadline 透传；服务端入口采用自适应 LIFO 或 CoDel 弃载，优先保住即将完成的请求以跳出迟滞环。
 
 ### 2.5 模式 05：反向扩缩反馈与云 API 配额耗尽
@@ -108,7 +108,7 @@
 ### 2.6 模式 06：全互联拓扑与尺度相关 $`O(N^2)`$ 撞墙
 
 - **命中事故**：PM-07、PM-14、PM-21（3 起）。
-- **核心机理**：当 $`N`$ 个节点全互联建连或每节点向控制面发起随规模增长的全量查询时，总开销按 $`O(N^2)`$ 飙升。20 节点 Staging 环境里 $`N^2 = 400`$ 一切绿灯，推入 2,000 节点生产即暴涨一万倍。PM-07 中 Kinesis 例行小幅扩容令全互联线程越过 Linux 上限返回 `EAGAIN`，瘫痪 17 小时 8 分钟 [[7]](https://aws.amazon.com/message/11201/)；PM-14 中 Consul 升 128 核反而因跨 NUMA 锁竞争出现负扩展；PM-21 中 Staging 全绿的遥测变更在生产大集群引爆 K8s API 序列化与内存崩溃 [[17]](https://status.openai.com/incidents/ctrsv3lwd797)。
+- **核心机理**：当 $`N`$ 个节点全互联建连或每节点向控制面发起随规模增长的全量查询时，总开销按 $`O(N^2)`$ 飙升。20 节点 Staging 环境里 $`N^2 = 400`$ 一切绿灯，推入 2,000 节点生产即暴涨一万倍。PM-07 中 Kinesis 例行小幅扩容令全互联线程越过 Linux 上限返回 `EAGAIN`，瘫痪 17 小时 8 分钟 [[8]](https://aws.amazon.com/message/11201/)；PM-14 中 Consul 升 128 核反而因跨 NUMA 锁竞争出现负扩展；PM-21 中 Staging 全绿的遥测变更在生产大集群引爆 K8s API 序列化与内存崩溃 [[17]](https://status.openai.com/incidents/ctrsv3lwd797)。
 - **共同破局原则**：评审时显式审计 $`O(N^2)`$ 路径，用细胞化架构封顶单池最大规模 $`N_{\max}`$，配置 K8s APF 优先级隔离并采用近生产尺度的影子流量预检 [[22]](https://builder.aws.com/content/3Ev2H7t3l2eZa9xBXiZcAjz12JK/minimizing-correlated-failures-in-distributed-systems)。
 
 ### 2.7 模式 07：物理共因与单一控制对象击穿逻辑可用区
@@ -126,19 +126,19 @@
 ### 2.9 模式 09：潜伏代码、隐式 TTL 与休眠标志的延迟引爆
 
 - **命中事故**：PM-03、PM-05、PM-10、PM-15、PM-19（5 起）。
-- **核心机理**：缺陷植入与引爆间隔数周至九年，事发当天变更记录一片清白。PM-03 缺陷潜伏 27 天后被单客户合规配置引爆 [[3]](https://www.fastly.com/blog/summary-of-june-8-outage)；PM-10 无空值校验代码潜伏两周后撞上空白策略；PM-15 内部工具退役半年后孤儿 1 年定时器准点删云 [[13]](https://cloud.google.com/blog/products/infrastructure/details-of-google-cloud-gcve-incident)；PM-19 复用标志位唤醒七年前拆掉刹车的死代码，45 分钟狂亏超 4.6 亿美元。
+- **核心机理**：缺陷植入与引爆间隔数周至九年，事发当天变更记录一片清白。PM-03 缺陷潜伏 27 天后被单客户合规配置引爆 [[4]](https://www.fastly.com/blog/summary-of-june-8-outage)；PM-10 无空值校验代码潜伏两周后撞上空白策略；PM-15 内部工具退役半年后孤儿 1 年定时器准点删云 [[13]](https://cloud.google.com/blog/products/infrastructure/details-of-google-cloud-gcve-incident)；PM-19 复用标志位唤醒七年前拆掉刹车的死代码，45 分钟狂亏超 4.6 亿美元。
 - **共同破局原则**：严禁复用历史 Feature Flag ID 并强制死代码清理 TTL；所有定时销毁逻辑禁用隐式默认期限，强制叠加到期前多波次预警、软删除回收站与人工复核（HITL）。
 
 ### 2.10 模式 10：并发无锁回滚与盘中盲查的反向放大
 
 - **命中事故**：PM-04、PM-19（2 起）。
-- **核心机理**：危机高压下缺乏排他锁与版本核验的仓促操作会把故障越修越大。PM-04 中带外多人并发手工回滚互相覆盖（reverting the previous reverts），将恢复白白拖长 44 分钟 [[4]](https://blog.cloudflare.com/cloudflare-outage-on-june-21-2022/)；PM-19 未查明单机漏发便卸载其余 7 台健康节点新版代码，直接将 1/8 故障放大 8 倍。
+- **核心机理**：危机高压下缺乏排他锁与版本核验的仓促操作会把故障越修越大。PM-04 中带外多人并发手工回滚互相覆盖（reverting the previous reverts），将恢复白白拖长 44 分钟 [[5]](https://blog.cloudflare.com/cloudflare-outage-on-june-21-2022/)；PM-19 未查明单机漏发便卸载其余 7 台健康节点新版代码，直接将 1/8 故障放大 8 倍。
 - **共同破局原则**：应急回滚严格遵守单指挥与变更互斥锁（CAS 代次校验及路由器 `commit confirmed`）；执行回退前先核验全集群二进制与配置哈希一致性，绝不盲卸健康节点。
 
 ### 2.11 模式 11：多年未冷重启债务、积压队列与恢复期二次惊群
 
 - **命中事故**：PM-01、PM-06、PM-07、PM-09、PM-10、PM-11、PM-14、PM-16、PM-20（9 起）。
-- **核心机理**：长期稳态运行的系统积累了未曾验证的冷启校验耗时，同时故障期积压的队列与冷缓存会在复通瞬间打出 5–10 倍峰值海啸。PM-06 中 S3 索引冷启校验耗 221 分钟 [[6]](https://aws.amazon.com/message/41926/)；PM-07 中 Kinesis 前端按数百台/小时冷启动拉取耗时 12 小时 16 分钟 [[7]](https://aws.amazon.com/message/11201/)；PM-09 Network Manager 积压耗时 308 分钟；PM-11 逾 500 万条 Webhook 泄洪耗 6 小时 18 分钟 [[11]](https://github.blog/news-insights/company-news/oct21-post-incident-analysis/)；PM-14 17 万容器冷启动拉取耗时 24 小时 54 分钟。
+- **核心机理**：长期稳态运行的系统积累了未曾验证的冷启校验耗时，同时故障期积压的队列与冷缓存会在复通瞬间打出 5–10 倍峰值海啸。PM-06 中 S3 索引冷启校验耗 221 分钟 [[7]](https://aws.amazon.com/message/41926/)；PM-07 中 Kinesis 前端按数百台/小时冷启动拉取耗时 12 小时 16 分钟 [[8]](https://aws.amazon.com/message/11201/)；PM-09 Network Manager 积压耗时 308 分钟；PM-11 逾 500 万条 Webhook 泄洪耗 6 小时 18 分钟 [[2]](https://github.blog/news-insights/company-news/oct21-post-incident-analysis/)；PM-14 17 万容器冷启动拉取耗时 24 小时 54 分钟。
 - **共同破局原则**：核心状态服务细胞化并定期做单细胞冷启演练；历史回补队列与实时流量硬隔离限速；复通阶段按 Tier-0 至 Tier-3 顺序自举并分波渐进放量预热缓存。
 
 ### 2.12 模式 12：内核态、启动链与操作系统更新的远端自锁
@@ -219,28 +219,49 @@
 
 ## 参考文献
 
-[1] Santosh Janardhan, "More details about the October 4 outage", Engineering at Meta, 2021-10-05 (https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/)
-[2] John Graham-Cumming, "Details of the Cloudflare outage on July 2, 2019", Cloudflare Blog, 2019-07-12 (https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/)
-[3] Nick Rockwell, "Summary of June 8 outage", Fastly Blog, 2021-06-08 (https://www.fastly.com/blog/summary-of-june-8-outage)
-[4] Tom Strickx and Jeremy Hartman, "Cloudflare outage on June 21, 2022", Cloudflare Blog, 2022-06-21 (https://blog.cloudflare.com/cloudflare-outage-on-june-21-2022/)
-[5] Matthew Prince, "Cloudflare outage on November 18, 2025", Cloudflare Blog, 2025-11-18 (https://blog.cloudflare.com/18-november-2025-outage/)
-[6] Amazon Web Services, "Summary of the Amazon S3 Service Disruption in the Northern Virginia (US-EAST-1) Region", AWS Post-Event Summary, 2017-03-02 (https://aws.amazon.com/message/41926/)
-[7] Amazon Web Services, "Summary of the Amazon Kinesis Event in the Northern Virginia (US-EAST-1) Region", AWS Post-Event Summary, 2020-11-25 (https://aws.amazon.com/message/11201/)
-[8] Amazon Web Services, "Summary of the AWS Service Event in the Northern Virginia (US-EAST-1) Region", AWS Post-Event Summary, 2021-12-10 (https://aws.amazon.com/message/12721/)
-[9] Amazon Web Services, "Summary of the Amazon DynamoDB Service Disruption in the Northern Virginia (US-EAST-1) Region", AWS Post-Event Summary, 2025-10 (https://aws.amazon.com/message/101925/)
-[10] Google Cloud Service Health, "Google Cloud Incident #25005: Multiple Google Cloud products are experiencing Service Unavailable errors", 2025-06-12 (https://status.cloud.google.com/incidents/ow5i3PPK96RduMcb1SsW)
-[11] GitHub Engineering, "October 21: Post-incident analysis", 2018-10-30 (https://github.blog/news-insights/company-news/oct21-post-incident-analysis/)
-[12] GitLab, "Postmortem of database outage of January 31", GitLab Blog, 2017-02-10 (https://about.gitlab.com/blog/2017/02/10/postmortem-of-database-outage-of-january-31/)
-[13] Google Cloud Blog, "Details of Google Cloud GCVE incident", 2024-05 (https://cloud.google.com/blog/products/infrastructure/details-of-google-cloud-gcve-incident)
-[14] Cloudflare, "Post mortem on the Cloudflare Control Plane and Analytics Outage", Cloudflare Blog, 2023-11-04 (https://blog.cloudflare.com/post-mortem-on-cloudflare-control-plane-and-analytics-outage/)
-[15] CrowdStrike, "Falcon Content Update Preliminary Post Incident Report", 2024-07-24 (https://www.crowdstrike.com/en-us/blog/falcon-content-update-preliminary-post-incident-report/)
-[16] Datadog, "2023-03-08 Incident: Infrastructure connectivity issue affecting multiple regions", Datadog Blog, 2023-05-16 (https://www.datadoghq.com/blog/2023-03-08-multiregion-infrastructure-connectivity-issue/)
-[17] OpenAI Status, "Postmortem of December 11, 2024 Outage", 2024-12 (https://status.openai.com/incidents/ctrsv3lwd797)
-[18] Anthropic Engineering, "A postmortem of three recent issues", 2025-09 (https://www.anthropic.com/research/a-postmortem-of-three-recent-issues)
-[19] Nathan Bronson et al., "Metastable Failures in Distributed Systems", ACM HotOS 2021 (https://sigops.org/s/conferences/hotos/2021/papers/hotos21-s11-bronson.pdf)
-[20] Lexiang Huang et al., "Metastable Failures in the Wild", USENIX OSDI 2022 (https://www.usenix.org/conference/osdi22/presentation/huang-lexiang)
-[21] Amazon Builders' Library, "Static stability using Availability Zones" (https://builder.aws.com/content/3K9SiqiJ369TGkkGzqPM95BuYWI/static-stability-using-availability-zones)
-[22] Amazon Builders' Library, "Minimizing correlated failures in distributed systems" (https://builder.aws.com/content/3Ev2H7t3l2eZa9xBXiZcAjz12JK/minimizing-correlated-failures-in-distributed-systems)
+[1] John Graham-Cumming, "Details of the Cloudflare outage on July 2, 2019", Cloudflare Blog, 2019-07-12 [https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/](https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/)
+
+[2] GitHub Engineering, "October 21: Post-incident analysis", 2018-10-30 [https://github.blog/news-insights/company-news/oct21-post-incident-analysis/](https://github.blog/news-insights/company-news/oct21-post-incident-analysis/)
+
+[3] Santosh Janardhan, "More details about the October 4 outage", Engineering at Meta, 2021-10-05 [https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/](https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/)
+
+[4] Nick Rockwell, "Summary of June 8 outage", Fastly Blog, 2021-06-08 [https://www.fastly.com/blog/summary-of-june-8-outage](https://www.fastly.com/blog/summary-of-june-8-outage)
+
+[5] Tom Strickx and Jeremy Hartman, "Cloudflare outage on June 21, 2022", Cloudflare Blog, 2022-06-21 [https://blog.cloudflare.com/cloudflare-outage-on-june-21-2022/](https://blog.cloudflare.com/cloudflare-outage-on-june-21-2022/)
+
+[6] Matthew Prince, "Cloudflare outage on November 18, 2025", Cloudflare Blog, 2025-11-18 [https://blog.cloudflare.com/18-november-2025-outage/](https://blog.cloudflare.com/18-november-2025-outage/)
+
+[7] Amazon Web Services, "Summary of the Amazon S3 Service Disruption in the Northern Virginia (US-EAST-1) Region", AWS Post-Event Summary, 2017-03-02 [https://aws.amazon.com/message/41926/](https://aws.amazon.com/message/41926/)
+
+[8] Amazon Web Services, "Summary of the Amazon Kinesis Event in the Northern Virginia (US-EAST-1) Region", AWS Post-Event Summary, 2020-11-25 [https://aws.amazon.com/message/11201/](https://aws.amazon.com/message/11201/)
+
+[9] Amazon Web Services, "Summary of the AWS Service Event in the Northern Virginia (US-EAST-1) Region", AWS Post-Event Summary, 2021-12-10 [https://aws.amazon.com/message/12721/](https://aws.amazon.com/message/12721/)
+
+[10] Amazon Web Services, "Summary of the Amazon DynamoDB Service Disruption in the Northern Virginia (US-EAST-1) Region", AWS Post-Event Summary, 2025-10 [https://aws.amazon.com/message/101925/](https://aws.amazon.com/message/101925/)
+
+[11] Google Cloud Service Health, "Google Cloud Incident #25005: Multiple Google Cloud products are experiencing Service Unavailable errors", 2025-06-12 [https://status.cloud.google.com/incidents/ow5i3PPK96RduMcb1SsW](https://status.cloud.google.com/incidents/ow5i3PPK96RduMcb1SsW)
+
+[12] GitLab, "Postmortem of database outage of January 31", GitLab Blog, 2017-02-10 [https://about.gitlab.com/blog/2017/02/10/postmortem-of-database-outage-of-january-31/](https://about.gitlab.com/blog/2017/02/10/postmortem-of-database-outage-of-january-31/)
+
+[13] Google Cloud Blog, "Details of Google Cloud GCVE incident", 2024-05 [https://cloud.google.com/blog/products/infrastructure/details-of-google-cloud-gcve-incident](https://cloud.google.com/blog/products/infrastructure/details-of-google-cloud-gcve-incident)
+
+[14] Cloudflare, "Post mortem on the Cloudflare Control Plane and Analytics Outage", Cloudflare Blog, 2023-11-04 [https://blog.cloudflare.com/post-mortem-on-cloudflare-control-plane-and-analytics-outage/](https://blog.cloudflare.com/post-mortem-on-cloudflare-control-plane-and-analytics-outage/)
+
+[15] CrowdStrike, "Falcon Content Update Preliminary Post Incident Report", 2024-07-24 [https://www.crowdstrike.com/en-us/blog/falcon-content-update-preliminary-post-incident-report/](https://www.crowdstrike.com/en-us/blog/falcon-content-update-preliminary-post-incident-report/)
+
+[16] Datadog, "2023-03-08 Incident: Infrastructure connectivity issue affecting multiple regions", Datadog Blog, 2023-05-16 [https://www.datadoghq.com/blog/2023-03-08-multiregion-infrastructure-connectivity-issue/](https://www.datadoghq.com/blog/2023-03-08-multiregion-infrastructure-connectivity-issue/)
+
+[17] OpenAI Status, "Postmortem of December 11, 2024 Outage", 2024-12 [https://status.openai.com/incidents/ctrsv3lwd797](https://status.openai.com/incidents/ctrsv3lwd797)
+
+[18] Anthropic Engineering, "A postmortem of three recent issues", 2025-09 [https://www.anthropic.com/research/a-postmortem-of-three-recent-issues](https://www.anthropic.com/research/a-postmortem-of-three-recent-issues)
+
+[19] Amazon Builders' Library, "Static stability using Availability Zones" [https://builder.aws.com/content/3K9SiqiJ369TGkkGzqPM95BuYWI/static-stability-using-availability-zones](https://builder.aws.com/content/3K9SiqiJ369TGkkGzqPM95BuYWI/static-stability-using-availability-zones)
+
+[20] Nathan Bronson et al., "Metastable Failures in Distributed Systems", ACM HotOS 2021 [https://sigops.org/s/conferences/hotos/2021/papers/hotos21-s11-bronson.pdf](https://sigops.org/s/conferences/hotos/2021/papers/hotos21-s11-bronson.pdf)
+
+[21] Lexiang Huang et al., "Metastable Failures in the Wild", USENIX OSDI 2022 [https://www.usenix.org/conference/osdi22/presentation/huang-lexiang](https://www.usenix.org/conference/osdi22/presentation/huang-lexiang)
+
+[22] Amazon Builders' Library, "Minimizing correlated failures in distributed systems" [https://builder.aws.com/content/3Ev2H7t3l2eZa9xBXiZcAjz12JK/minimizing-correlated-failures-in-distributed-systems](https://builder.aws.com/content/3Ev2H7t3l2eZa9xBXiZcAjz12JK/minimizing-correlated-failures-in-distributed-systems)
 
 ---
 
