@@ -1,8 +1,8 @@
 {
   "type": "decision_tree",
   "width": 1160,
-  "title": "面对全球边缘周期性 5xx 震荡，按变更关联与代理失效模式分流止血并回查正传",
-  "subtitle": "从 PM-05 提炼的跨层排障分流图与 12 本 SRE 正传对应工程手册索引",
+  "title": "面对全球边缘周期性 5xx 震荡，按变更关联与代理失效模式分流止血与分层工程防线",
+  "subtitle": "从 PM-05 提炼的跨层排障分流图与分层工程防线索引",
   "nodes": [
     {
       "id": "q1",
@@ -14,7 +14,7 @@
       "id": "c_ddos",
       "kind": "choice",
       "label": "按 DDoS / 拥塞路径核查",
-      "detail": "核对入口带宽、SYN/UDP 特征与清洗容量 -> 见 EDGE-11 / SEC-17",
+      "detail": "核对入口带宽、SYN/UDP 特征与清洗容量",
       "tone": "blue"
     },
     {
@@ -27,14 +27,14 @@
       "id": "c_poison",
       "kind": "choice",
       "label": "锁定异常配置：停发并回退 LKG",
-      "detail": "立即冻结定时生成器、注入最后已知良好版本并走 HMD 灰度 -> 见 CTL-13 / CTL-14",
+      "detail": "立即冻结定时生成器、注入最后已知良好版本并走 HMD 灰度",
       "tone": "green"
     },
     {
       "id": "a_trap",
       "kind": "anti_pattern",
       "label": "警惕「无特征 DDoS」认知陷阱",
-      "detail": "外部状态页巧合离线不等于攻击，须用变更时间线证伪 -> 见 OBS-16 / OBS-05",
+      "detail": "外部状态页巧合离线不等于攻击，须用变更时间线证伪",
       "tone": "red"
     },
     {
@@ -47,14 +47,14 @@
       "id": "c_isolate",
       "kind": "choice",
       "label": "切旁路 + 限流错误栈 + 防登录回流",
-      "detail": "KV/控制面切应急通道、降采样错误增强、恢复前预扩并发 -> 见 RT-18 / PLT-08 / CTL-16",
+      "detail": "KV/控制面切应急通道、降采样错误增强、恢复前预扩并发",
       "tone": "teal"
     },
     {
       "id": "c_db",
       "kind": "choice",
       "label": "核查上游元数据引擎与静默降级",
-      "detail": "审计 ClickHouse system.columns 显式库名与旧代代理 bot score=0 误杀 -> 见 DATA-17 / DATA-08",
+      "detail": "审计 ClickHouse system.columns 显式库名与旧代代理 bot score=0 误杀",
       "tone": "purple"
     }
   ],
@@ -108,5 +108,5 @@
       "tone": "purple"
     }
   ],
-  "note": "本图将 PM-05 的跨层定界与止血分流精确映射至 SRE 正传对应卷（CTL-13/14/16、RT-18、EDGE-11、OBS-05/16、DATA-08/17、SEC-17、PLT-08）。"
+  "note": "本图将 PM-05 的跨层定界与止血分流精确映射至 基础设施域对应卷（CTL-13/14/16、RT-18、EDGE-11、OBS-05/16、DATA-08/17、SEC-17、PLT-08）。"
 }

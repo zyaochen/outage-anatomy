@@ -1,128 +1,123 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="662" viewBox="0 0 1180 662" role="img" aria-label="184 条跨书回链指向四大最高频工程短板：控制论保护机制与平台解耦合计占去一半以上" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', -apple-system, BlinkMacSystemFont, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="660" viewBox="0 0 1180 660" role="img" aria-label="22 起跨层事故指向四大最高频工程短板：控制论保护机制与平台解耦合计占去一半以上" font-family="'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', -apple-system, BlinkMacSystemFont, sans-serif">
 <defs>
 <pattern id="dotgrid" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="11" cy="11" r="1.0" fill="#E7E1D3"/></pattern>
 <clipPath id="hc1"><rect x="30.0" y="100.0" width="1120.0" height="54.0" rx="8.0"/></clipPath>
 </defs>
-<rect x="0" y="0" width="1180" height="662" rx="12" fill="#FCFBF7" stroke="#DFD8C8" stroke-width="1.5"/>
-<rect x="10" y="10" width="1160" height="642" rx="8" fill="url(#dotgrid)" opacity="0.7"/>
-<path d="M 31.0 34.4 Q 518.2 30.0, 1005.4 33.8" fill="none" stroke="#FFE66D" stroke-width="13.7" stroke-linecap="round" opacity="0.52"/>
-<text x="34.0" y="38.0" font-family="'HanziPen SC', 'Kaiti SC', 'STKaiti', 'LXGW WenKai', 'Comic Sans MS', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="20" font-weight="700" fill="#2B2D42">184 条跨书回链指向四大最高频工程短板：控制论保护机制与平台解耦合计占去一半以上</text>
+<rect x="0" y="0" width="1180" height="660" rx="12" fill="#FCFBF7" stroke="#DFD8C8" stroke-width="1.5"/>
+<rect x="10" y="10" width="1160" height="640" rx="8" fill="url(#dotgrid)" opacity="0.7"/>
+<path d="M 31.0 34.4 Q 513.9 30.0, 996.8 33.8" fill="none" stroke="#FFE66D" stroke-width="13.7" stroke-linecap="round" opacity="0.52"/>
+<text x="34.0" y="38.0" font-family="'HanziPen SC', 'Kaiti SC', 'STKaiti', 'LXGW WenKai', 'Comic Sans MS', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="20" font-weight="700" fill="#2B2D42">22 起跨层事故指向四大最高频工程短板：控制论保护机制与平台解耦合计占去一半以上</text>
 <rect x="1034.3" y="18.0" width="111.7" height="26.0" rx="13.0" fill="#EDE9FE" fill-opacity="0.9"/><path d="M 1041.4 18.0 Q 1090.4 18.2, 1140.2 18.2 Q 1146.4 17.9, 1145.3 23.9 Q 1146.2 31.7, 1145.6 37.0 Q 1146.3 44.1, 1139.7 44.6 Q 1089.9 44.4, 1040.6 43.8 Q 1034.0 43.9, 1034.1 36.9 Q 1033.7 32.2, 1033.8 24.6 Q 1034.0 18.2, 1041.5 17.4" fill="none" stroke="#6D28D9" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/><path d="M 1040.1 17.9 Q 1089.0 18.1, 1139.5 18.4 Q 1145.7 18.8, 1146.2 24.2 Q 1145.1 31.5, 1146.2 37.9 Q 1146.8 44.4, 1140.2 44.2 Q 1091.6 44.8, 1041.3 44.3 Q 1034.8 44.4, 1035.2 37.3 Q 1035.5 31.5, 1035.0 24.4 Q 1035.1 18.3, 1041.4 18.9" fill="none" stroke="#6D28D9" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>
 <text x="1090.1" y="35.5" text-anchor="middle" font-family="'HanziPen SC', 'Kaiti SC', 'STKaiti', 'LXGW WenKai', 'Comic Sans MS', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="12" font-weight="700" fill="#4C1D95">企业魔改对照</text>
-<text x="34.0" y="62.0" font-size="13.5" fill="#5C6378">统计 PM-01..22 全部 184 条 SRE 正传章节回链（覆盖全部 12 本书、93 个唯一正传章节），揭示真实事故的工程补课重心</text>
+<text x="34.0" y="62.0" font-size="13.5" fill="#5C6378">统计 PM-01..22 暴露的 184 处跨层脆弱点（覆盖全部 12 个基础设施域），揭示真实事故的工程补课重心</text>
 <path d="M 33.8 82.5 C 401.0 80.6, 779.0 80.2, 1145.8 81.9" fill="none" stroke="#D4CBB8" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
 <rect x="30.0" y="100.0" width="1120.0" height="54.0" rx="8.0" fill="#EDE9FE" fill-opacity="0.9"/><path d="M -24.8 154.0 L 22.7 100.0 M -15.4 154.0 L 29.9 100.0 M -6.6 154.0 L 38.8 100.0 M 2.4 154.0 L 48.6 100.0 M 10.7 154.0 L 57.5 100.0 M 21.0 154.0 L 66.3 100.0 M 29.1 154.0 L 76.6 100.0 M 38.5 154.0 L 85.3 100.0 M 49.4 154.0 L 93.6 100.0 M 57.9 154.0 L 103.1 100.0 M 65.5 154.0 L 112.2 100.0 M 75.5 154.0 L 119.6 100.0 M 84.1 154.0 L 129.1 100.0 M 92.4 154.0 L 138.7 100.0 M 100.2 154.0 L 147.8 100.0 M 110.7 154.0 L 156.5 100.0 M 119.0 154.0 L 165.3 100.0 M 127.7 154.0 L 174.7 100.0 M 136.7 154.0 L 184.0 100.0 M 146.6 154.0 L 193.0 100.0 M 156.0 154.0 L 203.2 100.0 M 166.1 154.0 L 211.0 100.0 M 174.4 154.0 L 220.0 100.0 M 182.9 154.0 L 229.3 100.0 M 192.7 154.0 L 239.0 100.0 M 202.8 154.0 L 247.8 100.0 M 211.0 154.0 L 256.5 100.0 M 220.1 154.0 L 266.9 100.0 M 228.5 154.0 L 275.9 100.0 M 237.0 154.0 L 284.1 100.0 M 246.6 154.0 L 292.0 100.0 M 256.0 154.0 L 300.5 100.0 M 264.1 154.0 L 309.6 100.0 M 272.9 154.0 L 317.7 100.0 M 280.5 154.0 L 327.4 100.0 M 290.8 154.0 L 334.9 100.0 M 297.6 154.0 L 344.9 100.0 M 307.2 154.0 L 352.5 100.0 M 317.1 154.0 L 361.6 100.0 M 326.3 154.0 L 371.4 100.0 M 335.2 154.0 L 379.9 100.0 M 343.2 154.0 L 389.5 100.0 M 351.7 154.0 L 399.0 100.0 M 362.0 154.0 L 407.3 100.0 M 370.0 154.0 L 416.4 100.0 M 379.6 154.0 L 425.0 100.0 M 389.4 154.0 L 433.6 100.0 M 398.9 154.0 L 443.0 100.0 M 408.0 154.0 L 452.5 100.0 M 416.4 154.0 L 462.3 100.0 M 425.1 154.0 L 472.4 100.0 M 435.3 154.0 L 479.5 100.0 M 444.8 154.0 L 489.5 100.0 M 453.4 154.0 L 497.8 100.0 M 460.8 154.0 L 508.3 100.0 M 470.5 154.0 L 518.1 100.0 M 480.0 154.0 L 526.5 100.0 M 488.6 154.0 L 535.0 100.0 M 497.6 154.0 L 543.8 100.0 M 506.8 154.0 L 551.4 100.0 M 515.6 154.0 L 561.6 100.0 M 524.7 154.0 L 570.6 100.0 M 534.2 154.0 L 579.7 100.0 M 544.6 154.0 L 588.9 100.0 M 552.3 154.0 L 598.0 100.0 M 560.9 154.0 L 606.0 100.0 M 569.0 154.0 L 615.8 100.0 M 579.2 154.0 L 623.3 100.0 M 588.1 154.0 L 632.9 100.0 M 596.7 154.0 L 643.2 100.0 M 606.3 154.0 L 651.9 100.0 M 615.2 154.0 L 659.9 100.0 M 623.2 154.0 L 669.6 100.0 M 632.7 154.0 L 678.0 100.0 M 641.4 154.0 L 688.3 100.0 M 649.8 154.0 L 696.5 100.0 M 660.7 154.0 L 705.0 100.0 M 668.5 154.0 L 715.9 100.0 M 679.1 154.0 L 724.9 100.0 M 688.3 154.0 L 734.2 100.0 M 698.7 154.0 L 743.2 100.0 M 707.8 154.0 L 752.4 100.0 M 714.8 154.0 L 762.0 100.0 M 725.5 154.0 L 770.8 100.0 M 734.9 154.0 L 779.8 100.0 M 742.4 154.0 L 790.0 100.0 M 752.7 154.0 L 797.5 100.0 M 760.9 154.0 L 807.7 100.0 M 770.9 154.0 L 815.3 100.0 M 780.1 154.0 L 825.7 100.0 M 789.0 154.0 L 834.7 100.0 M 797.5 154.0 L 845.0 100.0 M 806.9 154.0 L 853.6 100.0 M 816.7 154.0 L 861.4 100.0 M 825.7 154.0 L 871.5 100.0 M 835.4 154.0 L 880.8 100.0 M 843.9 154.0 L 891.3 100.0 M 852.6 154.0 L 899.7 100.0 M 862.2 154.0 L 906.8 100.0 M 869.1 154.0 L 916.3 100.0 M 878.1 154.0 L 924.5 100.0 M 887.1 154.0 L 932.3 100.0 M 894.8 154.0 L 941.0 100.0 M 903.1 154.0 L 949.7 100.0 M 911.4 154.0 L 958.8 100.0 M 921.7 154.0 L 965.9 100.0 M 930.0 154.0 L 976.0 100.0 M 940.2 154.0 L 985.2 100.0 M 949.0 154.0 L 995.4 100.0 M 958.0 154.0 L 1004.1 100.0 M 967.8 154.0 L 1013.6 100.0 M 977.2 154.0 L 1021.9 100.0 M 985.2 154.0 L 1031.6 100.0 M 994.8 154.0 L 1040.1 100.0 M 1002.4 154.0 L 1049.8 100.0 M 1012.9 154.0 L 1058.6 100.0 M 1021.1 154.0 L 1066.8 100.0 M 1029.2 154.0 L 1076.2 100.0 M 1038.1 154.0 L 1085.0 100.0 M 1047.3 154.0 L 1093.3 100.0 M 1056.1 154.0 L 1102.0 100.0 M 1065.3 154.0 L 1110.9 100.0 M 1073.6 154.0 L 1120.1 100.0 M 1082.6 154.0 L 1128.4 100.0 M 1090.5 154.0 L 1138.1 100.0 M 1099.8 154.0 L 1147.4 100.0 M 1109.4 154.0 L 1155.4 100.0 M 1119.6 154.0 L 1164.3 100.0 M 1128.4 154.0 L 1173.5 100.0 M 1138.3 154.0 L 1182.4 100.0 M 1147.4 154.0 L 1191.8 100.0 M 1156.8 154.0 L 1201.3 100.0 M 1165.2 154.0 L 1211.7 100.0 M 1175.1 154.0 L 1220.8 100.0 M 1184.1 154.0 L 1231.0 100.0 M 1192.5 154.0 L 1239.5 100.0 M 1200.8 154.0 L 1248.2 100.0" clip-path="url(#hc1)" fill="none" stroke="#2B2D42" stroke-width="1.2" stroke-linecap="round" opacity="0.22"/><path d="M 38.4 99.9 Q 589.8 100.6, 1142.1 99.3 Q 1150.7 100.2, 1149.7 107.7 Q 1150.7 127.4, 1149.9 146.5 Q 1150.1 154.0, 1142.3 154.7 Q 590.3 152.9, 38.2 153.6 Q 29.6 153.7, 30.3 146.0 Q 31.1 127.7, 30.5 108.4 Q 29.8 100.3, 38.0 99.5" fill="none" stroke="#2B2D42" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/><path d="M 38.6 99.4 Q 589.0 101.0, 1141.8 99.2 Q 1150.9 99.1, 1150.4 108.2 Q 1149.8 127.4, 1150.7 146.7 Q 1149.8 154.2, 1142.9 153.4 Q 588.9 153.9, 37.7 153.7 Q 29.9 154.7, 30.8 146.9 Q 30.2 126.3, 30.2 107.4 Q 29.1 100.3, 38.0 100.9" fill="none" stroke="#2B2D42" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>
-<text x="42.0" y="132.0" font-family="'HanziPen SC', 'Kaiti SC', 'STKaiti', 'LXGW WenKai', 'Comic Sans MS', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="13.5" font-weight="700" fill="#2B2D42">SRE 正传聚类（12 本）</text>
+<text x="42.0" y="132.0" font-family="'HanziPen SC', 'Kaiti SC', 'STKaiti', 'LXGW WenKai', 'Comic Sans MS', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="13.5" font-weight="700" fill="#2B2D42">基础设施域聚类（12 域）</text>
 <path d="M 239.8 104.3 C 239.2 119.2, 239.1 134.8, 240.3 149.9" fill="none" stroke="#B4AEC8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
-<text x="250.0" y="132.0" font-family="'HanziPen SC', 'Kaiti SC', 'STKaiti', 'LXGW WenKai', 'Comic Sans MS', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="13" font-weight="700" fill="#2B2D42">涵盖书卷与回链总量</text>
+<text x="250.0" y="132.0" font-family="'HanziPen SC', 'Kaiti SC', 'STKaiti', 'LXGW WenKai', 'Comic Sans MS', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="13" font-weight="700" fill="#2B2D42">涵盖基础设施域与频次</text>
 <path d="M 457.6 104.0 C 456.9 119.2, 456.9 134.8, 456.8 150.2" fill="none" stroke="#B4AEC8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
-<text x="467.2" y="132.0" font-family="'HanziPen SC', 'Kaiti SC', 'STKaiti', 'LXGW WenKai', 'Comic Sans MS', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="13" font-weight="700" fill="#2B2D42">最常被事故命中的高频正传章节</text>
+<text x="467.2" y="132.0" font-family="'HanziPen SC', 'Kaiti SC', 'STKaiti', 'LXGW WenKai', 'Comic Sans MS', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="13" font-weight="700" fill="#2B2D42">最常被事故命中的高频工程主题</text>
 <path d="M 715.5 103.5 C 715.9 119.2, 715.1 134.8, 715.6 150.2" fill="none" stroke="#B4AEC8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
 <text x="725.7" y="132.0" font-family="'HanziPen SC', 'Kaiti SC', 'STKaiti', 'LXGW WenKai', 'Comic Sans MS', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="13" font-weight="700" fill="#2B2D42">暴露出的共性架构短板</text>
 <path d="M 922.1 103.6 C 921.7 119.2, 922.8 134.8, 922.6 150.2" fill="none" stroke="#B4AEC8" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
 <text x="932.5" y="123.0" font-family="'HanziPen SC', 'Kaiti SC', 'STKaiti', 'LXGW WenKai', 'Comic Sans MS', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="13" font-weight="700" fill="#2B2D42">从事故到工程落地的优先改</text>
 <text x="932.5" y="141.0" font-family="'HanziPen SC', 'Kaiti SC', 'STKaiti', 'LXGW WenKai', 'Comic Sans MS', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="13" font-weight="700" fill="#2B2D42">造</text>
-<rect x="30.0" y="162.0" width="1120.0" height="93.0" rx="8.0" fill="#FFFFFF" fill-opacity="0.9"/><path d="M 38.7 162.5 Q 590.1 161.0, 1141.8 161.4 Q 1149.6 162.7, 1149.5 170.3 Q 1149.5 208.5, 1149.7 246.6 Q 1149.6 254.9, 1141.7 254.6 Q 589.3 254.1, 38.3 254.8 Q 30.4 255.6, 30.4 247.2 Q 30.6 207.5, 30.4 169.6 Q 30.6 161.4, 38.3 161.8" fill="none" stroke="#CFC7B6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/><path d="M 38.5 162.8 Q 588.5 161.5, 1142.6 162.7 Q 1149.7 161.4, 1150.5 169.6 Q 1149.7 207.8, 1149.6 247.6 Q 1149.1 255.1, 1141.3 254.7 Q 588.3 256.2, 38.7 254.1 Q 29.8 254.4, 30.2 247.8 Q 29.9 208.9, 30.6 170.6 Q 29.5 162.8, 37.3 161.6" fill="none" stroke="#CFC7B6" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>
-<rect x="32.0" y="164.0" width="6" height="89.0" rx="3" fill="#DC2626" opacity="0.82"/>
+<rect x="30.0" y="162.0" width="1120.0" height="92.0" rx="8.0" fill="#FFFFFF" fill-opacity="0.9"/><path d="M 38.7 162.5 Q 590.1 161.0, 1141.8 161.4 Q 1149.6 162.7, 1149.5 170.3 Q 1149.5 208.0, 1149.7 245.6 Q 1149.6 253.9, 1141.7 253.6 Q 589.3 253.1, 38.3 253.8 Q 30.4 254.6, 30.4 246.2 Q 30.6 207.0, 30.4 169.6 Q 30.6 161.4, 38.3 161.8" fill="none" stroke="#CFC7B6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/><path d="M 38.5 162.8 Q 588.5 161.5, 1142.6 162.7 Q 1149.7 161.4, 1150.5 169.6 Q 1149.7 207.3, 1149.6 246.6 Q 1149.1 254.1, 1141.3 253.7 Q 588.3 255.2, 38.7 253.1 Q 29.8 253.4, 30.2 246.8 Q 29.9 208.4, 30.6 170.6 Q 29.5 162.8, 37.3 161.6" fill="none" stroke="#CFC7B6" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>
+<rect x="32.0" y="164.0" width="6" height="88.0" rx="3" fill="#DC2626" opacity="0.82"/>
 <text x="46.0" y="183.0" font-family="'HanziPen SC', 'Kaiti SC', 'STKaiti', 'LXGW WenKai', 'Comic Sans MS', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="13.5" font-weight="700" fill="#991B1B">第一梯队：控制与变更</text>
-<text x="46.0" y="202.0" font-size="11" fill="#5C6378">SRE-Control (38) + SRE-</text>
-<text x="46.0" y="217.0" font-size="11" fill="#5C6378">RunBook (22)</text>
-<rect x="46.0" y="222.0" width="95.3" height="18" rx="9" fill="#FEE2E2" stroke="#DC2626" stroke-width="1"/><text x="93.7" y="234.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#991B1B">60 条 / 32.6%</text>
-<path d="M 240.2 167.6 C 239.1 194.7, 240.8 222.3, 240.2 248.6" fill="none" stroke="#E5DFD3" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
-<text x="250.0" y="183.0" font-size="12.2" fill="#2B2D42">SRE-Control 38 条（13 章，</text>
-<text x="250.0" y="201.0" font-size="12.2" fill="#2B2D42">18 篇事故命中）；SRE-</text>
-<text x="250.0" y="219.0" font-size="12.2" fill="#2B2D42">RunBook 22 条（11 章，14 篇</text>
-<text x="250.0" y="237.0" font-size="12.2" fill="#2B2D42">事故命中）。</text>
-<path d="M 457.1 167.9 C 457.9 194.7, 457.0 222.3, 457.5 248.5" fill="none" stroke="#E5DFD3" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="46.0" y="202.0" font-size="11" fill="#5C6378">控制面 (38) + 通用运维 (22)</text>
+<rect x="46.0" y="207.0" width="95.3" height="18" rx="9" fill="#FEE2E2" stroke="#DC2626" stroke-width="1"/><text x="93.7" y="219.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#991B1B">60 条 / 32.6%</text>
+<path d="M 240.2 167.6 C 239.1 194.4, 240.8 221.6, 240.2 247.6" fill="none" stroke="#E5DFD3" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="250.0" y="183.0" font-size="12.2" fill="#2B2D42">控制面 38 条（13 章，18 篇事</text>
+<text x="250.0" y="201.0" font-size="12.2" fill="#2B2D42">故命中）；通用运维 22 条（11</text>
+<text x="250.0" y="219.0" font-size="12.2" fill="#2B2D42">章，14 篇事故命中）。</text>
+<path d="M 457.1 167.9 C 457.9 194.4, 457.0 221.6, 457.5 247.5" fill="none" stroke="#E5DFD3" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
 <text x="467.2" y="183.0" font-size="12.2" fill="#2B2D42">SRE-09 变更管理（7 次）、CTL-13</text>
 <text x="467.2" y="201.0" font-size="12.2" fill="#2B2D42">异常配置（6 次）、CTL-12 协调爆炸</text>
 <text x="467.2" y="219.0" font-size="12.2" fill="#2B2D42">半径（5 次）、CTL-14 渐进发布（5</text>
 <text x="467.2" y="237.0" font-size="12.2" fill="#2B2D42">次）、CTL-03 亚稳态（4 次）。</text>
-<path d="M 715.7 168.0 C 716.2 194.7, 716.6 222.3, 715.5 249.4" fill="none" stroke="#E5DFD3" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<path d="M 715.7 168.0 C 716.2 194.4, 716.6 221.6, 715.5 248.4" fill="none" stroke="#E5DFD3" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
 <text x="725.7" y="183.0" font-size="12.2" fill="#2B2D42">代码灰度严谨但数据/配置秒</text>
 <text x="725.7" y="201.0" font-size="12.2" fill="#2B2D42">推无保护机制；重试与自动扩</text>
 <text x="725.7" y="219.0" font-size="12.2" fill="#2B2D42">缩缺负反馈封顶。</text>
-<path d="M 922.5 167.7 C 922.3 194.7, 922.2 222.3, 922.6 248.6" fill="none" stroke="#E5DFD3" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<path d="M 922.5 167.7 C 922.3 194.4, 922.2 221.6, 922.6 247.6" fill="none" stroke="#E5DFD3" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
 <text x="932.5" y="183.0" font-size="12.2" fill="#2B2D42">将所有配置、特征文件与安全规</text>
 <text x="932.5" y="201.0" font-size="12.2" fill="#2B2D42">则纳入分环发布与自动熔断，确</text>
 <text x="932.5" y="219.0" font-size="12.2" fill="#2B2D42">立全链路重试预算。</text>
-<rect x="30.0" y="263.0" width="1120.0" height="93.0" rx="8.0" fill="#FBF8F1" fill-opacity="0.9"/><path d="M 38.1 263.2 Q 589.5 263.9, 1142.4 263.3 Q 1149.8 263.0, 1149.5 271.5 Q 1150.1 309.3, 1149.7 348.1 Q 1150.6 355.6, 1142.0 355.7 Q 590.0 354.9, 37.6 355.9 Q 30.6 355.3, 30.2 347.7 Q 30.0 310.2, 29.9 270.3 Q 30.1 262.7, 37.6 262.7" fill="none" stroke="#CFC7B6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/><path d="M 37.4 262.2 Q 591.0 263.1, 1141.7 263.4 Q 1150.1 262.8, 1149.2 270.9 Q 1150.3 310.7, 1149.1 347.8 Q 1149.6 355.4, 1141.5 356.3 Q 590.4 356.3, 38.8 355.9 Q 30.4 356.2, 30.4 348.7 Q 29.3 307.9, 29.3 271.4 Q 30.3 263.5, 37.1 262.2" fill="none" stroke="#CFC7B6" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>
-<rect x="32.0" y="265.0" width="6" height="89.0" rx="3" fill="#6D28D9" opacity="0.82"/>
-<text x="46.0" y="284.0" font-family="'HanziPen SC', 'Kaiti SC', 'STKaiti', 'LXGW WenKai', 'Comic Sans MS', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="13.5" font-weight="700" fill="#4C1D95">第二梯队：平台与观测</text>
-<text x="46.0" y="303.0" font-size="11" fill="#5C6378">SRE-Platform (31) + SRE-</text>
-<text x="46.0" y="318.0" font-size="11" fill="#5C6378">Observability (19)</text>
-<rect x="46.0" y="323.0" width="95.3" height="18" rx="9" fill="#EDE9FE" stroke="#6D28D9" stroke-width="1"/><text x="93.7" y="335.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#4C1D95">50 条 / 27.2%</text>
-<path d="M 240.1 269.0 C 240.4 295.7, 240.3 323.3, 239.7 349.7" fill="none" stroke="#E5DFD3" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
-<text x="250.0" y="284.0" font-size="12.2" fill="#2B2D42">SRE-Platform 31 条（12 章，</text>
-<text x="250.0" y="302.0" font-size="12.2" fill="#2B2D42">19 篇事故命中）；SRE-</text>
-<text x="250.0" y="320.0" font-size="12.2" fill="#2B2D42">Observability 19 条（7 章，17</text>
-<text x="250.0" y="338.0" font-size="12.2" fill="#2B2D42">篇事故命中）。</text>
-<path d="M 457.4 269.5 C 458.1 295.7, 456.8 323.3, 457.4 350.0" fill="none" stroke="#E5DFD3" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
-<text x="467.2" y="284.0" font-size="12.2" fill="#2B2D42">OBS-05 独立观测平面（13 次，全书</text>
-<text x="467.2" y="302.0" font-size="12.2" fill="#2B2D42">第一）、PLT-08 应急通道（6 次）、</text>
-<text x="467.2" y="320.0" font-size="12.2" fill="#2B2D42">PLT-19 云区域切换逃生（6 次）、</text>
-<text x="467.2" y="338.0" font-size="12.2" fill="#2B2D42">PLT-20 区域冷启动（5 次）。</text>
-<path d="M 715.6 269.2 C 715.0 295.7, 716.6 323.3, 716.2 350.1" fill="none" stroke="#E5DFD3" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
-<text x="725.7" y="284.0" font-size="12.2" fill="#2B2D42">监控、状态页与发布回滚通道</text>
-<text x="725.7" y="302.0" font-size="12.2" fill="#2B2D42">和生产控制面同生共死；从未</text>
-<text x="725.7" y="320.0" font-size="12.2" fill="#2B2D42">演练过全量冷自举。</text>
-<path d="M 922.9 269.0 C 921.5 295.7, 923.1 323.3, 922.6 350.5" fill="none" stroke="#E5DFD3" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
-<text x="932.5" y="284.0" font-size="12.2" fill="#2B2D42">建设异域元监控与离线 Break-</text>
-<text x="932.5" y="302.0" font-size="12.2" fill="#2B2D42">Glass，梳理 Tier-0 依赖破环清</text>
-<text x="932.5" y="320.0" font-size="12.2" fill="#2B2D42">单并季度演练冷启动。</text>
-<rect x="30.0" y="364.0" width="1120.0" height="112.0" rx="8.0" fill="#FFFFFF" fill-opacity="0.9"/><path d="M 37.8 363.7 Q 589.6 363.0, 1142.3 363.4 Q 1149.6 364.0, 1150.2 372.4 Q 1148.9 419.1, 1149.5 468.3 Q 1149.4 475.7, 1141.5 476.0 Q 588.8 477.1, 38.3 475.9 Q 29.8 476.2, 30.0 467.4 Q 30.0 420.9, 30.4 372.0 Q 30.6 363.5, 38.6 364.3" fill="none" stroke="#CFC7B6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/><path d="M 37.6 364.9 Q 589.8 365.4, 1142.8 364.0 Q 1149.2 363.1, 1150.5 372.6 Q 1151.0 420.0, 1149.5 467.4 Q 1149.9 475.5, 1142.4 475.9 Q 591.6 476.0, 38.0 476.2 Q 30.4 476.2, 30.1 468.0 Q 31.2 419.9, 30.3 371.6 Q 30.0 363.2, 38.5 363.5" fill="none" stroke="#CFC7B6" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>
-<rect x="32.0" y="366.0" width="6" height="108.0" rx="3" fill="#2563EB" opacity="0.82"/>
-<text x="46.0" y="385.0" font-family="'HanziPen SC', 'Kaiti SC', 'STKaiti', 'LXGW WenKai', 'Comic Sans MS', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="13.5" font-weight="700" fill="#1E3A8A">第三梯队：数据与网络边</text>
-<text x="46.0" y="404.0" font-family="'HanziPen SC', 'Kaiti SC', 'STKaiti', 'LXGW WenKai', 'Comic Sans MS', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="13.5" font-weight="700" fill="#1E3A8A">缘</text>
-<text x="46.0" y="423.0" font-size="11" fill="#5C6378">Data (20) + Edge (14) +</text>
-<text x="46.0" y="438.0" font-size="11" fill="#5C6378">Network (10)</text>
-<rect x="46.0" y="443.0" width="95.3" height="18" rx="9" fill="#DBEAFE" stroke="#2563EB" stroke-width="1"/><text x="93.7" y="455.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1E3A8A">44 条 / 23.9%</text>
-<path d="M 239.8 370.4 C 240.6 403.0, 240.4 437.0, 239.6 470.1" fill="none" stroke="#E5DFD3" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
-<text x="250.0" y="385.0" font-size="12.2" fill="#2B2D42">SRE-Data 20 条（11 章）；</text>
-<text x="250.0" y="403.0" font-size="12.2" fill="#2B2D42">SRE-Edge 14 条（9 章）；</text>
-<text x="250.0" y="421.0" font-size="12.2" fill="#2B2D42">SRE-Network 10 条（7 章）。</text>
-<path d="M 456.9 370.1 C 457.3 403.0, 458.2 437.0, 457.0 470.0" fill="none" stroke="#E5DFD3" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
-<text x="467.2" y="385.0" font-size="12.2" fill="#2B2D42">DATA-06 多数派共识（3 次）、</text>
-<text x="467.2" y="403.0" font-size="12.2" fill="#2B2D42">DATA-08 元数据控制面（3 次）、</text>
-<text x="467.2" y="421.0" font-size="12.2" fill="#2B2D42">EDGE-02 全球 DNS（3 次）、EDGE-</text>
-<text x="467.2" y="439.0" font-size="12.2" fill="#2B2D42">20 边缘逃逸（3 次）、NET-03/10/11</text>
-<text x="467.2" y="457.0" font-size="12.2" fill="#2B2D42">（各 2 次）。</text>
-<path d="M 716.1 369.5 C 715.8 403.0, 715.9 437.0, 715.3 469.7" fill="none" stroke="#E5DFD3" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
-<text x="725.7" y="385.0" font-size="12.2" fill="#2B2D42">跨区自动切主缺 Fencing 致</text>
-<text x="725.7" y="403.0" font-size="12.2" fill="#2B2D42">脑裂；DNS 负缓存与 BGP</text>
-<text x="725.7" y="421.0" font-size="12.2" fill="#2B2D42">Anycast 吸流成倍放大恢复延</text>
-<text x="725.7" y="439.0" font-size="12.2" fill="#2B2D42">迟。</text>
-<path d="M 922.3 369.5 C 922.9 403.0, 921.7 437.0, 922.1 470.4" fill="none" stroke="#E5DFD3" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
-<text x="932.5" y="385.0" font-size="12.2" fill="#2B2D42">共识切主绑定单调 Fencing</text>
-<text x="932.5" y="403.0" font-size="12.2" fill="#2B2D42">Token；验证端到端 PITR 备份</text>
-<text x="932.5" y="421.0" font-size="12.2" fill="#2B2D42">恢复；BGP 撤路由设存活底线。</text>
-<rect x="30.0" y="484.0" width="1120.0" height="112.0" rx="8.0" fill="#FBF8F1" fill-opacity="0.9"/><path d="M 38.2 483.9 Q 589.8 484.1, 1141.3 484.1 Q 1150.4 484.5, 1150.2 491.5 Q 1150.2 541.3, 1149.6 588.6 Q 1149.7 596.1, 1142.0 595.7 Q 590.4 595.7, 38.1 596.3 Q 30.7 596.4, 30.1 587.6 Q 30.1 540.9, 29.9 492.2 Q 30.5 484.2, 37.9 483.5" fill="none" stroke="#CFC7B6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/><path d="M 38.0 484.5 Q 590.2 484.0, 1142.2 484.3 Q 1150.0 484.4, 1150.3 492.1 Q 1150.3 541.7, 1149.5 588.4 Q 1149.3 595.4, 1141.7 595.2 Q 589.8 596.5, 38.0 596.9 Q 30.2 596.3, 29.1 588.1 Q 29.0 541.7, 29.5 491.6 Q 30.6 484.9, 38.2 484.9" fill="none" stroke="#CFC7B6" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>
-<rect x="32.0" y="486.0" width="6" height="108.0" rx="3" fill="#0F766E" opacity="0.82"/>
-<text x="46.0" y="505.0" font-family="'HanziPen SC', 'Kaiti SC', 'STKaiti', 'LXGW WenKai', 'Comic Sans MS', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="13.5" font-weight="700" fill="#134E4A">第四梯队：底座设施与新</text>
-<text x="46.0" y="524.0" font-family="'HanziPen SC', 'Kaiti SC', 'STKaiti', 'LXGW WenKai', 'Comic Sans MS', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="13.5" font-weight="700" fill="#134E4A">栈</text>
-<text x="46.0" y="543.0" font-size="11" fill="#5C6378">Facility / System / Runtime /</text>
-<text x="46.0" y="558.0" font-size="11" fill="#5C6378">Security / AI</text>
-<rect x="46.0" y="563.0" width="92.8" height="18" rx="9" fill="#CCFBF1" stroke="#0F766E" stroke-width="1"/><text x="92.4" y="575.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#134E4A">30 条 / 16.3%</text>
-<path d="M 240.0 489.8 C 239.4 523.0, 241.0 557.0, 240.2 589.8" fill="none" stroke="#E5DFD3" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
-<text x="250.0" y="505.0" font-size="12.2" fill="#2B2D42">SRE-Facility、SRE-System、</text>
-<text x="250.0" y="523.0" font-size="12.2" fill="#2B2D42">SRE-Runtime、SRE-</text>
-<text x="250.0" y="541.0" font-size="12.2" fill="#2B2D42">Security、SRE-AI Infra 各 6</text>
-<text x="250.0" y="559.0" font-size="12.2" fill="#2B2D42">条（共 23 个唯一章节）。</text>
-<path d="M 457.1 489.9 C 457.7 523.0, 457.2 557.0, 456.9 589.9" fill="none" stroke="#E5DFD3" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
-<text x="467.2" y="505.0" font-size="12.2" fill="#2B2D42">FAC-11 物理故障域、SYS-09 启动与</text>
-<text x="467.2" y="523.0" font-size="12.2" fill="#2B2D42">内核韧性、RT-18 热配置加载、SEC-</text>
-<text x="467.2" y="541.0" font-size="12.2" fill="#2B2D42">17 WAF/Bot 保护机制、SEC-23 洁净</text>
-<text x="467.2" y="559.0" font-size="12.2" fill="#2B2D42">室恢复、AI-14/24 模型网关与观测（</text>
-<text x="467.2" y="577.0" font-size="12.2" fill="#2B2D42">各 2 次）。</text>
-<path d="M 715.6 490.4 C 715.8 523.0, 714.7 557.0, 715.6 589.6" fill="none" stroke="#E5DFD3" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
-<text x="725.7" y="505.0" font-size="12.2" fill="#2B2D42">逻辑多活被单楼供电/水冷击</text>
-<text x="725.7" y="523.0" font-size="12.2" fill="#2B2D42">穿；Ring 0/NUMA/正则回溯</text>
-<text x="725.7" y="541.0" font-size="12.2" fill="#2B2D42">引发主机崩塌；AI 语义劣化</text>
-<text x="725.7" y="559.0" font-size="12.2" fill="#2B2D42">绕过 5xx。</text>
-<path d="M 922.7 490.5 C 922.3 523.0, 922.5 557.0, 922.3 589.7" fill="none" stroke="#E5DFD3" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
-<text x="932.5" y="505.0" font-size="12.2" fill="#2B2D42">核对物理楼栋/馈线独立性；隔离</text>
-<text x="932.5" y="523.0" font-size="12.2" fill="#2B2D42">内核与热配置边界；为 LLM 推</text>
-<text x="932.5" y="541.0" font-size="12.2" fill="#2B2D42">理建立语义第五黄金信号。</text>
-<rect x="34.0" y="608.0" width="1112.0" height="34.5" rx="8.0" fill="#F7F3E8" fill-opacity="0.9"/><path d="M 42.7 607.4 Q 589.6 607.5, 1137.8 608.1 Q 1145.3 607.5, 1145.7 616.2 Q 1146.0 625.9, 1146.2 633.9 Q 1146.2 642.0, 1138.0 642.1 Q 591.3 642.8, 42.5 642.1 Q 34.7 642.0, 34.7 635.1 Q 34.0 624.4, 34.0 615.8 Q 33.4 607.9, 42.1 607.4" fill="none" stroke="#C7BEAA" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/><path d="M 41.8 608.8 Q 590.9 606.7, 1138.1 607.7 Q 1145.3 608.6, 1146.1 615.5 Q 1145.3 626.0, 1146.9 634.6 Q 1145.6 642.5, 1137.3 642.7 Q 588.9 642.6, 42.2 641.9 Q 33.6 642.4, 34.3 634.0 Q 33.3 626.4, 34.3 615.7 Q 34.0 608.5, 41.8 608.9" fill="none" stroke="#C7BEAA" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>
-<text x="46.0" y="628.0" font-size="12.5" fill="#5C6378">注：统计口径：PM-01..22 正文中指向 https://zyaochen.github.io/sre-*/&lt;chapter&gt;/ 的全部去重章节回链，经脚本与本地 12 仓文件 100% 核验存在。</text>
+<rect x="30.0" y="262.0" width="1120.0" height="92.0" rx="8.0" fill="#FBF8F1" fill-opacity="0.9"/><path d="M 38.1 262.2 Q 589.5 262.9, 1142.4 262.3 Q 1149.8 262.0, 1149.5 270.5 Q 1150.1 307.8, 1149.7 346.1 Q 1150.6 353.6, 1142.0 353.7 Q 590.0 352.9, 37.6 353.9 Q 30.6 353.3, 30.2 345.7 Q 30.0 308.7, 29.9 269.3 Q 30.1 261.7, 37.6 261.7" fill="none" stroke="#CFC7B6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/><path d="M 37.4 261.2 Q 591.0 262.1, 1141.7 262.4 Q 1150.1 261.8, 1149.2 269.9 Q 1150.3 309.2, 1149.1 345.8 Q 1149.6 353.4, 1141.5 354.3 Q 590.4 354.3, 38.8 353.9 Q 30.4 354.2, 30.4 346.7 Q 29.3 306.4, 29.3 270.4 Q 30.3 262.5, 37.1 261.2" fill="none" stroke="#CFC7B6" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>
+<rect x="32.0" y="264.0" width="6" height="88.0" rx="3" fill="#6D28D9" opacity="0.82"/>
+<text x="46.0" y="283.0" font-family="'HanziPen SC', 'Kaiti SC', 'STKaiti', 'LXGW WenKai', 'Comic Sans MS', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="13.5" font-weight="700" fill="#4C1D95">第二梯队：平台与观测</text>
+<text x="46.0" y="302.0" font-size="11" fill="#5C6378">平台交付 (31) + 可观测性 (19)</text>
+<rect x="46.0" y="307.0" width="95.3" height="18" rx="9" fill="#EDE9FE" stroke="#6D28D9" stroke-width="1"/><text x="93.7" y="319.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#4C1D95">50 条 / 27.2%</text>
+<path d="M 240.1 268.0 C 240.4 294.4, 240.3 321.6, 239.7 347.7" fill="none" stroke="#E5DFD3" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="250.0" y="283.0" font-size="12.2" fill="#2B2D42">平台交付 31 条（12 章，19 篇</text>
+<text x="250.0" y="301.0" font-size="12.2" fill="#2B2D42">事故命中）；可观测性 19 条（</text>
+<text x="250.0" y="319.0" font-size="12.2" fill="#2B2D42">7 章，17 篇事故命中）。</text>
+<path d="M 457.4 268.5 C 458.1 294.4, 456.8 321.6, 457.4 348.0" fill="none" stroke="#E5DFD3" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="467.2" y="283.0" font-size="12.2" fill="#2B2D42">OBS-05 独立观测平面（13 次，全书</text>
+<text x="467.2" y="301.0" font-size="12.2" fill="#2B2D42">第一）、PLT-08 应急通道（6 次）、</text>
+<text x="467.2" y="319.0" font-size="12.2" fill="#2B2D42">PLT-19 云区域切换逃生（6 次）、</text>
+<text x="467.2" y="337.0" font-size="12.2" fill="#2B2D42">PLT-20 区域冷启动（5 次）。</text>
+<path d="M 715.6 268.2 C 715.0 294.4, 716.6 321.6, 716.2 348.1" fill="none" stroke="#E5DFD3" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="725.7" y="283.0" font-size="12.2" fill="#2B2D42">监控、状态页与发布回滚通道</text>
+<text x="725.7" y="301.0" font-size="12.2" fill="#2B2D42">和生产控制面同生共死；从未</text>
+<text x="725.7" y="319.0" font-size="12.2" fill="#2B2D42">演练过全量冷自举。</text>
+<path d="M 922.9 268.0 C 921.5 294.4, 923.1 321.6, 922.6 348.5" fill="none" stroke="#E5DFD3" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="932.5" y="283.0" font-size="12.2" fill="#2B2D42">建设异域元监控与离线 Break-</text>
+<text x="932.5" y="301.0" font-size="12.2" fill="#2B2D42">Glass，梳理 Tier-0 依赖破环清</text>
+<text x="932.5" y="319.0" font-size="12.2" fill="#2B2D42">单并季度演练冷启动。</text>
+<rect x="30.0" y="362.0" width="1120.0" height="112.0" rx="8.0" fill="#FFFFFF" fill-opacity="0.9"/><path d="M 37.8 361.7 Q 589.6 361.0, 1142.3 361.4 Q 1149.6 362.0, 1150.2 370.4 Q 1148.9 417.1, 1149.5 466.3 Q 1149.4 473.7, 1141.5 474.0 Q 588.8 475.1, 38.3 473.9 Q 29.8 474.2, 30.0 465.4 Q 30.0 418.9, 30.4 370.0 Q 30.6 361.5, 38.6 362.3" fill="none" stroke="#CFC7B6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/><path d="M 37.6 362.9 Q 589.8 363.4, 1142.8 362.0 Q 1149.2 361.1, 1150.5 370.6 Q 1151.0 418.0, 1149.5 465.4 Q 1149.9 473.5, 1142.4 473.9 Q 591.6 474.0, 38.0 474.2 Q 30.4 474.2, 30.1 466.0 Q 31.2 417.9, 30.3 369.6 Q 30.0 361.2, 38.5 361.5" fill="none" stroke="#CFC7B6" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>
+<rect x="32.0" y="364.0" width="6" height="108.0" rx="3" fill="#2563EB" opacity="0.82"/>
+<text x="46.0" y="383.0" font-family="'HanziPen SC', 'Kaiti SC', 'STKaiti', 'LXGW WenKai', 'Comic Sans MS', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="13.5" font-weight="700" fill="#1E3A8A">第三梯队：数据与网络边</text>
+<text x="46.0" y="402.0" font-family="'HanziPen SC', 'Kaiti SC', 'STKaiti', 'LXGW WenKai', 'Comic Sans MS', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="13.5" font-weight="700" fill="#1E3A8A">缘</text>
+<text x="46.0" y="421.0" font-size="11" fill="#5C6378">Data (20) + Edge (14) +</text>
+<text x="46.0" y="436.0" font-size="11" fill="#5C6378">Network (10)</text>
+<rect x="46.0" y="441.0" width="95.3" height="18" rx="9" fill="#DBEAFE" stroke="#2563EB" stroke-width="1"/><text x="93.7" y="453.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1E3A8A">44 条 / 23.9%</text>
+<path d="M 239.8 368.4 C 240.6 401.0, 240.4 435.0, 239.6 468.1" fill="none" stroke="#E5DFD3" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="250.0" y="383.0" font-size="12.2" fill="#2B2D42">数据存储 20 条（11 章）；全球</text>
+<text x="250.0" y="401.0" font-size="12.2" fill="#2B2D42">边缘 14 条（9 章）；网络 10</text>
+<text x="250.0" y="419.0" font-size="12.2" fill="#2B2D42">条（7 章）。</text>
+<path d="M 456.9 368.1 C 457.3 401.0, 458.2 435.0, 457.0 468.0" fill="none" stroke="#E5DFD3" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="467.2" y="383.0" font-size="12.2" fill="#2B2D42">DATA-06 多数派共识（3 次）、</text>
+<text x="467.2" y="401.0" font-size="12.2" fill="#2B2D42">DATA-08 元数据控制面（3 次）、</text>
+<text x="467.2" y="419.0" font-size="12.2" fill="#2B2D42">EDGE-02 全球 DNS（3 次）、EDGE-</text>
+<text x="467.2" y="437.0" font-size="12.2" fill="#2B2D42">20 边缘逃逸（3 次）、NET-03/10/11</text>
+<text x="467.2" y="455.0" font-size="12.2" fill="#2B2D42">（各 2 次）。</text>
+<path d="M 716.1 367.5 C 715.8 401.0, 715.9 435.0, 715.3 467.7" fill="none" stroke="#E5DFD3" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="725.7" y="383.0" font-size="12.2" fill="#2B2D42">跨区自动切主缺 Fencing 致</text>
+<text x="725.7" y="401.0" font-size="12.2" fill="#2B2D42">脑裂；DNS 负缓存与 BGP</text>
+<text x="725.7" y="419.0" font-size="12.2" fill="#2B2D42">Anycast 吸流成倍放大恢复延</text>
+<text x="725.7" y="437.0" font-size="12.2" fill="#2B2D42">迟。</text>
+<path d="M 922.3 367.5 C 922.9 401.0, 921.7 435.0, 922.1 468.4" fill="none" stroke="#E5DFD3" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="932.5" y="383.0" font-size="12.2" fill="#2B2D42">共识切主绑定单调 Fencing</text>
+<text x="932.5" y="401.0" font-size="12.2" fill="#2B2D42">Token；验证端到端 PITR 备份</text>
+<text x="932.5" y="419.0" font-size="12.2" fill="#2B2D42">恢复；BGP 撤路由设存活底线。</text>
+<rect x="30.0" y="482.0" width="1120.0" height="112.0" rx="8.0" fill="#FBF8F1" fill-opacity="0.9"/><path d="M 38.2 481.9 Q 589.8 482.1, 1141.3 482.1 Q 1150.4 482.5, 1150.2 489.5 Q 1150.2 539.3, 1149.6 586.6 Q 1149.7 594.1, 1142.0 593.7 Q 590.4 593.7, 38.1 594.3 Q 30.7 594.4, 30.1 585.6 Q 30.1 538.9, 29.9 490.2 Q 30.5 482.2, 37.9 481.5" fill="none" stroke="#CFC7B6" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/><path d="M 38.0 482.5 Q 590.2 482.0, 1142.2 482.3 Q 1150.0 482.4, 1150.3 490.1 Q 1150.3 539.7, 1149.5 586.4 Q 1149.3 593.4, 1141.7 593.2 Q 589.8 594.5, 38.0 594.9 Q 30.2 594.3, 29.1 586.1 Q 29.0 539.7, 29.5 489.6 Q 30.6 482.9, 38.2 482.9" fill="none" stroke="#CFC7B6" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>
+<rect x="32.0" y="484.0" width="6" height="108.0" rx="3" fill="#0F766E" opacity="0.82"/>
+<text x="46.0" y="503.0" font-family="'HanziPen SC', 'Kaiti SC', 'STKaiti', 'LXGW WenKai', 'Comic Sans MS', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="13.5" font-weight="700" fill="#134E4A">第四梯队：底座设施与新</text>
+<text x="46.0" y="522.0" font-family="'HanziPen SC', 'Kaiti SC', 'STKaiti', 'LXGW WenKai', 'Comic Sans MS', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', sans-serif" font-size="13.5" font-weight="700" fill="#134E4A">栈</text>
+<text x="46.0" y="541.0" font-size="11" fill="#5C6378">Facility / System / Runtime /</text>
+<text x="46.0" y="556.0" font-size="11" fill="#5C6378">Security / AI</text>
+<rect x="46.0" y="561.0" width="92.8" height="18" rx="9" fill="#CCFBF1" stroke="#0F766E" stroke-width="1"/><text x="92.4" y="573.5" text-anchor="middle" font-size="10.5" font-weight="700" fill="#134E4A">30 条 / 16.3%</text>
+<path d="M 240.0 487.8 C 239.4 521.0, 241.0 555.0, 240.2 587.8" fill="none" stroke="#E5DFD3" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="250.0" y="503.0" font-size="12.2" fill="#2B2D42">机房设施、系统内核、语言运行</text>
+<text x="250.0" y="521.0" font-size="12.2" fill="#2B2D42">时、安全韧性、AI 基础设施 各</text>
+<text x="250.0" y="539.0" font-size="12.2" fill="#2B2D42">6 条（共 23 个唯一章节）。</text>
+<path d="M 457.1 487.9 C 457.7 521.0, 457.2 555.0, 456.9 587.9" fill="none" stroke="#E5DFD3" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="467.2" y="503.0" font-size="12.2" fill="#2B2D42">FAC-11 物理故障域、SYS-09 启动与</text>
+<text x="467.2" y="521.0" font-size="12.2" fill="#2B2D42">内核韧性、RT-18 热配置加载、SEC-</text>
+<text x="467.2" y="539.0" font-size="12.2" fill="#2B2D42">17 WAF/Bot 保护机制、SEC-23 洁净</text>
+<text x="467.2" y="557.0" font-size="12.2" fill="#2B2D42">室恢复、AI-14/24 模型网关与观测（</text>
+<text x="467.2" y="575.0" font-size="12.2" fill="#2B2D42">各 2 次）。</text>
+<path d="M 715.6 488.4 C 715.8 521.0, 714.7 555.0, 715.6 587.6" fill="none" stroke="#E5DFD3" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="725.7" y="503.0" font-size="12.2" fill="#2B2D42">逻辑多活被单楼供电/水冷击</text>
+<text x="725.7" y="521.0" font-size="12.2" fill="#2B2D42">穿；Ring 0/NUMA/正则回溯</text>
+<text x="725.7" y="539.0" font-size="12.2" fill="#2B2D42">引发主机崩塌；AI 语义劣化</text>
+<text x="725.7" y="557.0" font-size="12.2" fill="#2B2D42">绕过 5xx。</text>
+<path d="M 922.7 488.5 C 922.3 521.0, 922.5 555.0, 922.3 587.7" fill="none" stroke="#E5DFD3" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/>
+<text x="932.5" y="503.0" font-size="12.2" fill="#2B2D42">核对物理楼栋/馈线独立性；隔离</text>
+<text x="932.5" y="521.0" font-size="12.2" fill="#2B2D42">内核与热配置边界；为 LLM 推</text>
+<text x="932.5" y="539.0" font-size="12.2" fill="#2B2D42">理建立语义第五黄金信号。</text>
+<rect x="34.0" y="606.0" width="1112.0" height="34.5" rx="8.0" fill="#F7F3E8" fill-opacity="0.9"/><path d="M 42.7 605.4 Q 589.6 605.5, 1137.8 606.1 Q 1145.3 605.5, 1145.7 614.2 Q 1146.0 623.9, 1146.2 631.9 Q 1146.2 640.0, 1138.0 640.1 Q 591.3 640.8, 42.5 640.1 Q 34.7 640.0, 34.7 633.1 Q 34.0 622.4, 34.0 613.8 Q 33.4 605.9, 42.1 605.4" fill="none" stroke="#C7BEAA" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" opacity="1.0"/><path d="M 41.8 606.8 Q 590.9 604.7, 1138.1 605.7 Q 1145.3 606.6, 1146.1 613.5 Q 1145.3 624.0, 1146.9 632.6 Q 1145.6 640.5, 1137.3 640.7 Q 588.9 640.6, 42.2 639.9 Q 33.6 640.4, 34.3 632.0 Q 33.3 624.4, 34.3 613.7 Q 34.0 606.5, 41.8 606.9" fill="none" stroke="#C7BEAA" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round" opacity="0.6"/>
+<text x="46.0" y="626.0" font-size="12.5" fill="#5C6378">注：统计口径：PM-01..22 正文中指向 https://zyaochen.github.io/sre-*/&lt;chapter&gt;/ 的全部去重章节映射，经脚本与本地 12 仓文件 100% 核验存在。</text>
 </svg>

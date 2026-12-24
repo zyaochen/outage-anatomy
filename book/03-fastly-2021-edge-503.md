@@ -252,7 +252,7 @@ $$A_{\text{origin}} = B \cdot \frac{1 - H_{\text{eff}}}{1 - H_0}$$
 
 ## 第 5 章 · 跨层工程治理落点
 
-本书专注事故全景还原与跨层量化推演，不抄录值班 Runbook。下表与分节将 PM-03 暴露的每一层脆弱点精确映射回 12 本 SRE 正传，指明对应排障清单、阈值与设计范式的查阅入口。
+针对本起事故暴露的多层脆弱点，下面按基础设施域梳理关键工程防线、阈值约束与设计范式。
 
 ![单 CDN 依赖度与源站抗冲击能力，决定多 CDN 逃逸与边缘隔离的工程优先级](assets/03-fastly-2021-edge-503/fig-06.svg)
 
@@ -260,7 +260,7 @@ $$A_{\text{origin}} = B \cdot \frac{1 - H_{\text{eff}}}{1 - H_0}$$
 
 - **多 CDN 编排与自动逃逸**：详述 60 s TTL 与粘性 ISP 权衡、合成拨测加 RUM 双源判活、防震荡迟滞阈值及跨厂商配置抽象方案。
 - **边缘混沌与 POP 疏散演练**：直击 GOV.UK「4+15+30 = 49 min」切换慢于主 CDN 恢复的痛点 [[12]](https://insidegovuk.blog.gov.uk/2021/06/11/incident-report-gov-uk-outage-on-8-june-2021/)，给出常态化 5 min 级自动切流演练与状态页解耦核查清单。
-- **多级缓存、Origin Shield 与请求折叠**：与 `EDGE-07` 请求折叠与缓存惊群防护，落实 POP 内一致性哈希折叠、双活 Origin Shield 与 RFC 5861 `stale-if-error` 护源组合，把高命中率站点切流与恢复期的 21×–150× 冲击压回源站安全线。
+- **多级缓存、Origin Shield 与请求折叠**：请求折叠与缓存惊群防护，落实 POP 内一致性哈希折叠、双活 Origin Shield 与 RFC 5861 `stale-if-error` 护源组合，把高命中率站点切流与恢复期的 21×–150× 冲击压回源站安全线。
 
 ### 5.2 平台与运行时层：供应商级疏散与运行时配置隔离
 
@@ -271,14 +271,14 @@ $$A_{\text{origin}} = B \cdot \frac{1 - H_{\text{eff}}}{1 - H_0}$$
 
 - **渐进交付控制器**：覆盖细胞化波次推送、烘烤期设定以及区分平台进程 503 与上游源站 503 的自动回滚状态机 [[18]](https://builder.aws.com/content/3ErTKQOTKc5NIw031UePBPxTQ6I/automating-safe-hands-off-deployments)。
 - **金丝雀序贯假设检验**：量化短窗金丝雀对低概率潜伏缺陷的检出上限，补足多维度异常判别与误报控制 [[2]](https://sre.google/sre-book/testing-reliability/)。
-- **配置推送异常配置与规范化变更**：与 `SRE-09` 变更管理与安全发布，固化「动态客户配置与平台代码同级防护」铁律，配套原生 Staging 预演 [[8]](https://www.fastly.com/blog/introducing-fastly-staging-environment-test-with-confidence-deploy-with-ease)、Shuffle Sharding [[9]](https://builder.aws.com/content/3F06NpJ8YeoIGP8VHTw4n81pFn8/workload-isolation-using-shuffle-sharding) 与自动熔断 [[22]](https://sre.google/sre-book/release-engineering/)。
+- **配置推送异常配置与规范化变更**：变更管理与安全发布，固化「动态客户配置与平台代码同级防护」铁律，配套原生 Staging 预演 [[8]](https://www.fastly.com/blog/introducing-fastly-staging-environment-test-with-confidence-deploy-with-ease)、Shuffle Sharding [[9]](https://builder.aws.com/content/3F06NpJ8YeoIGP8VHTw4n81pFn8/workload-isolation-using-shuffle-sharding) 与自动熔断 [[22]](https://sre.google/sre-book/release-engineering/)。
 
-| 事故暴露的脆弱环节 | 所属基础设施层 | 精确回链 SRE 正传章节 | 核心工程手段 |
-|---|---|---|---|
-| 05-12 潜伏缺陷穿透 QA 滞留 27 天后被激活 | Platform / Control | `CTL-15` / `SRE-09` | 生产 VCL 脱敏影子回放、配置模糊测试、Native Staging 环境 |
-| 单客户有效配置经秒推引爆共享进程致 85% POP 报错 | Runtime / Control | `CTL-13` / `CTL-14` / `RT-18` | Shuffle Sharding 细胞隔离（压至 6.25%）、Wasm 沙箱、配置分波回滚 |
-| 客户侧人工观察 15 min + DNS 实施 30 min 撞上恢复窗 | Edge / Platform | `EDGE-03` / `EDGE-20` / `PLT-19` | 50/50 温热双活多 CDN、TTL ≤ 60 s 自动摘流（降损 96.9%）、常态演练 |
-| 93%–99% 高命中率站点切流与长尾恢复冲击源站 | Edge / Control | `EDGE-05` / `EDGE-07` | POP 内 Clustering + 双活 Origin Shield（热键压 3,000×）+ `stale-if-error` |
+| 事故暴露的脆弱环节 | 所属基础设施层 | 核心工程手段 |
+| --- | --- | --- |
+| 05-12 潜伏缺陷穿透 QA 滞留 27 天后被激活 | Platform / Control | 生产 VCL 脱敏影子回放、配置模糊测试、Native Staging 环境 |
+| 单客户有效配置经秒推引爆共享进程致 85% POP 报错 | Runtime / Control | Shuffle Sharding 细胞隔离（压至 6.25%）、Wasm 沙箱、配置分波回滚 |
+| 客户侧人工观察 15 min + DNS 实施 30 min 撞上恢复窗 | Edge / Platform | 50/50 温热双活多 CDN、TTL ≤ 60 s 自动摘流（降损 96.9%）、常态演练 |
+| 93%–99% 高命中率站点切流与长尾恢复冲击源站 | Edge / Control | POP 内 Clustering + 双活 Origin Shield（热键压 3,000×）+ `stale-if-error` |
 
 ---
 

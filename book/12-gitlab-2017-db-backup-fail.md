@@ -191,27 +191,27 @@ PostgreSQL 将表与索引切分为 1 GB 物理段文件，执行 `rm -rf` 时�
 
 ## 第 5 章 · 跨层工程治理落点
 
-GitLab.com 2017 事故如同一面高倍棱镜，把平时分散在不同工程领域的七项核心规范同时折射在一次 18 小时的停服中。遵循本系列「解剖录拆机理、正传给 Runbook 与阈值」的分工，下表与决策树将 PM-12 的全部结构性病灶精准映射回《SRE 正传》各卷对应章节。
+GitLab.com 2017 事故如同一面高倍棱镜，把平时分散在不同工程领域的七项核心规范同时折射在一次 18 小时的停服中。下表与决策树将 PM-12 暴露的全部结构性病灶按基础设施域拆解为可落地的防线、告警规则与演练要点。
 
-![数据库可验证备份与防误删决策树：精准映射回 SRE 正传各卷落点](assets/12-gitlab-2017-db-backup-fail/fig-06.svg)
+![数据库可验证备份与防误删决策树：四层工程检验与防线落点](assets/12-gitlab-2017-db-backup-fail/fig-06.svg)
 
-| 事故暴露的结构性病灶 | 对应 SRE 正传卷章 | 查验重点与核心工程落点 |
-|---|---|---|
-| 未启持续 WAL 归档丧失 PITR；应用机 `pg_dump 9.2` 漂移致 S3 空桶 | DATA-05｜数据损坏、备份与 PITR | 查全量基础备份 + 持续 WAL 归档 + 校验和规范、`archive_timeout <= 60s` RPO 约束与逻辑备份主版本强绑定校验[[2]](https://www.postgresql.org/docs/current/continuous-archiving.html)[[11]](https://www.postgresql.org/docs/current/app-pgdump.html) |
-| 流复制滞后超窗断链；缺延迟备库防逻辑误删；`max_wal_senders` 与 `kernel.sem` 隐性冲突 | DATA-10｜MySQL 与 PostgreSQL 复制高可用 | 查物理复制槽容量封顶、`restore_command` 回补、`recovery_min_apply_delay` 延迟备库及内核 IPC 静态自动校验[[10]](https://www.postgresql.org/docs/current/warm-standby.html)[[5]](https://docs.kernel.org/admin-guide/sysctl/kernel.html) |
-| 报错邮件缺 DMARC 被静默拒收，负向告警盲区持续数月 | OBS-05｜元监控平面与告警可靠性 | 查元监控架构与缺失心跳告警（Dead-Man's Switch），以独立通道正向成功心跳取代脆弱的报错邮件通知[[9]](https://datatracker.ietf.org/doc/html/rfc7489) |
-| 五道备份长期未做真实还原演练，关键时刻共因塌方 | PLT-17｜混沌工程与容灾 Game Days | 查自动化备份还原演练沙箱、周期性 Game Day 实测 RTO/RPO 验收校验机制与防「假绿校验」准则[[12]](https://sre.google/sre-book/data-integrity/)[[14]](https://sre.google/sre-book/testing-reliability/) |
-| DB 回滚 6h 而 NFS 零丢失撕出跨存储分裂窗，staging 脚本抹除 webhooks | SRE-11｜容灾目标、RPO/RTO 与分级标准 | 查多存储统一 RPO/RTO 约定、跨介质分裂窗口核算与生产容灾介质同测试脱敏链路的物理隔离规范[[6]](https://datatracker.ietf.org/doc/html/rfc9110) |
-| 主库高权限终端可直接删毁全站核心数据，备份缺乏权限防删隔离 | SEC-23｜网络韧性、洁净室恢复与不可变合规 | 查对象存储 WORM 不可变锁、跨账号只读归档、洁净室验证与高权限职责分离防线[[3]](https://builder.aws.com/content/3Ev2H7t3l2eZa9xBXiZcAjz12JK/minimizing-correlated-failures-in-distributed-systems) |
-| 深夜同构终端与无进度工具诱发误操作；公开直播与无指责复盘范式 | SRE-08｜无指责复盘与整改完整链路 | 查无指责复盘方法论、终端色标与角色校验防呆设计、透明危机沟通及整改项长期防退化完整链路[[7]](https://sre.google/sre-book/postmortem-culture/)[[8]](https://sre.google/sre-book/managing-incidents/)[[15]](https://sre.google/workbook/postmortem-culture/) |
+| 事故暴露的结构性病灶 | 查验重点与核心工程落点 |
+| --- | --- |
+| 未启持续 WAL 归档丧失 PITR；应用机 `pg_dump 9.2` 漂移致 S3 空桶 | 查全量基础备份 + 持续 WAL 归档 + 校验和规范、`archive_timeout <= 60s` RPO 约束与逻辑备份主版本强绑定校验[[2]](https://www.postgresql.org/docs/current/continuous-archiving.html)[[11]](https://www.postgresql.org/docs/current/app-pgdump.html) |
+| 流复制滞后超窗断链；缺延迟备库防逻辑误删；`max_wal_senders` 与 `kernel.sem` 隐性冲突 | 查物理复制槽容量封顶、`restore_command` 回补、`recovery_min_apply_delay` 延迟备库及内核 IPC 静态自动校验[[10]](https://www.postgresql.org/docs/current/warm-standby.html)[[5]](https://docs.kernel.org/admin-guide/sysctl/kernel.html) |
+| 报错邮件缺 DMARC 被静默拒收，负向告警盲区持续数月 | 查元监控架构与缺失心跳告警（Dead-Man's Switch），以独立通道正向成功心跳取代脆弱的报错邮件通知[[9]](https://datatracker.ietf.org/doc/html/rfc7489) |
+| 五道备份长期未做真实还原演练，关键时刻共因塌方 | 查自动化备份还原演练沙箱、周期性 Game Day 实测 RTO/RPO 验收校验机制与防「假绿校验」准则[[12]](https://sre.google/sre-book/data-integrity/)[[14]](https://sre.google/sre-book/testing-reliability/) |
+| DB 回滚 6h 而 NFS 零丢失撕出跨存储分裂窗，staging 脚本抹除 webhooks | 查多存储统一 RPO/RTO 约定、跨介质分裂窗口核算与生产容灾介质同测试脱敏链路的物理隔离规范[[6]](https://datatracker.ietf.org/doc/html/rfc9110) |
+| 主库高权限终端可直接删毁全站核心数据，备份缺乏权限防删隔离 | 查对象存储 WORM 不可变锁、跨账号只读归档、洁净室验证与高权限职责分离防线[[3]](https://builder.aws.com/content/3Ev2H7t3l2eZa9xBXiZcAjz12JK/minimizing-correlated-failures-in-distributed-systems) |
+| 深夜同构终端与无进度工具诱发误操作；公开直播与无指责复盘范式 | 查无指责复盘方法论、终端色标与角色校验防呆设计、透明危机沟通及整改项长期防退化完整链路[[7]](https://sre.google/sre-book/postmortem-culture/)[[8]](https://sre.google/sre-book/managing-incidents/)[[15]](https://sre.google/workbook/postmortem-culture/) |
 
 ### 5.1 数据面解耦与观测链路
 
-高可用（防硬件宕机）与数据保护（防逻辑与人为误删）绝不能混为一谈。参照 DATA-05 与 DATA-10，在线 PostgreSQL 集群应以「流复制 + 带上限复制槽 + 归档回补」稳住热备，以「持续 WAL 归档 + 独立延迟备库 + 客户端版本锁定的基础备份」锁死秒级 RPO 与分钟级 RTO，并将启动级参数与 `kernel.sem` 校验前移至配置 CI 校验机制。在此之上，必须接入 OBS-05 与 PLT-17 的双轮完整链路：由独立沙箱按周真实还原最新备份并校验核心业务表，通过与企业邮件解耦的缺失心跳告警上报实测 RPO/RTO，彻底消灭「没有报错邮件就以为备份健康」的静默盲区。
+高可用（防硬件宕机）与数据保护（防逻辑与人为误删）绝不能混为一谈。，在线 PostgreSQL 集群应以「流复制 + 带上限复制槽 + 归档回补」稳住热备，以「持续 WAL 归档 + 独立延迟备库 + 客户端版本锁定的基础备份」锁死秒级 RPO 与分钟级 RTO，并将启动级参数与 `kernel.sem` 校验前移至配置 CI 校验机制。在此之上，必须接入 与 的双轮完整链路：由独立沙箱按周真实还原最新备份并校验核心业务表，通过与企业邮件解耦的缺失心跳告警上报实测 RPO/RTO，彻底消灭「没有报错邮件就以为备份健康」的静默盲区。
 
 ### 5.2 不可变防线、跨介质对齐与无指责文化
 
-面对高权限误操作或横向渗透，SEC-23 要求核心 WAL 归档与基础备份必须写入跨账号 WORM 不可变对象存储，切断生产运维终端对历史备份的删除权限；SRE-11 强调将关系数据库、NFS 仓库与外部 Webhook 约定作为一个整体对齐 RPO/RTO，杜绝测试脱敏快照客串生产容灾介质。最终落到组织层面，SRE-08 记录了 GitLab 2017 事故最珍贵的文化遗产：拒绝追责在午夜同构终端与无进度黑屏前犯错的个人，而是用角色校验脚本、终端警示色、缺失心跳告警与自动化恢复演练，把系统构筑成「即便人类在疲惫中犯错，也不会造成不可逆数据失血」的韧性工程体系[[7]](https://sre.google/sre-book/postmortem-culture/)[[15]](https://sre.google/workbook/postmortem-culture/)。
+面对高权限误操作或横向渗透， 要求核心 WAL 归档与基础备份必须写入跨账号 WORM 不可变对象存储，切断生产运维终端对历史备份的删除权限； 强调将关系数据库、NFS 仓库与外部 Webhook 约定作为一个整体对齐 RPO/RTO，杜绝测试脱敏快照客串生产容灾介质。最终落到组织层面， 记录了 GitLab 2017 事故最珍贵的文化遗产：拒绝追责在午夜同构终端与无进度黑屏前犯错的个人，而是用角色校验脚本、终端警示色、缺失心跳告警与自动化恢复演练，把系统构筑成「即便人类在疲惫中犯错，也不会造成不可逆数据失血」的韧性工程体系[[7]](https://sre.google/sre-book/postmortem-culture/)[[15]](https://sre.google/workbook/postmortem-culture/)。
 
 ---
 

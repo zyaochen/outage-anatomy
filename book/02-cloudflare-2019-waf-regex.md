@@ -245,7 +245,7 @@ $$P_{\text{year}} = 1 - (1 - 0.0005)^{2895.7} \approx 76.5\%$$
 
 ## 第 5 章 · 跨层工程治理落点
 
-事故后的 20 个月内，Cloudflare 兑现了从底层引擎到发布编排的彻底重构：先恢复 CPU 保护、审计全部 3,868 条规则并补齐 CI 性能剖析 [[2]](https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/)；随后于 2019 年 7 月底将正则内核从 PCRE 迁至受 RE2 启发的 DFA 引擎并调优跨线程共享缓存 [[7]](https://blog.cloudflare.com/making-the-waf-40-faster/)；2021 年 3 月正式发布基于 Rust 与开源 WireFilter 的新一代 WAF，以原生规则集版本控制、秒级回滚与线性复杂度承载日均 570 亿次（每秒 65 万次）攻击拦截 [[8]](https://blog.cloudflare.com/new-cloudflare-waf/) [[9]](https://github.com/cloudflare/wirefilter)。下图汇总通用选型决策流，并把每一层问题精确映射回 SRE 正传对应章节。
+事故后的 20 个月内，Cloudflare 兑现了从底层引擎到发布编排的彻底重构：先恢复 CPU 保护、审计全部 3,868 条规则并补齐 CI 性能剖析 [[2]](https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/)；随后于 2019 年 7 月底将正则内核从 PCRE 迁至受 RE2 启发的 DFA 引擎并调优跨线程共享缓存 [[7]](https://blog.cloudflare.com/making-the-waf-40-faster/)；2021 年 3 月正式发布基于 Rust 与开源 WireFilter 的新一代 WAF，以原生规则集版本控制、秒级回滚与线性复杂度承载日均 570 亿次（每秒 65 万次）攻击拦截 [[8]](https://blog.cloudflare.com/new-cloudflare-waf/) [[9]](https://github.com/cloudflare/wirefilter)。下图汇总通用选型决策流，并把每一层问题精确映射回 对应基础设施域。
 
 ![边缘规则引擎与秒级推送防线选型：何时用线性自动机、何时强制分层灰度与带外开关](assets/02-cloudflare-2019-waf-regex/fig-06.svg)
 
@@ -259,20 +259,20 @@ $$P_{\text{year}} = 1 - (1 - 0.0005)^{2895.7} \approx 76.5\%$$
 
 - **配置秒级推送与异常配置防护**：针对 Quicksilver 型秒级 KV 落地不可变版本指针秒级回滚、最后已知良好版本（LKG）备用保护及应急通道与日常通道物理隔离。
 - **功能开关与熔断开关反自锁架构**：直击 14:02–14:07 UTC Access 与凭据自锁痛点，给出脱离边缘数据面的独立带外 Kill Switch 拓扑、应急硬件凭据防闲置策略与常态切换演练。
-- **渐进发布、排队论拐点与变更治理**：`CTL-02` 排队论给控制器的约束：利特尔定律、利用率拐点、尾延迟放大与滞后信号 与 `SRE-09` 变更是头号故障源：发布、灰度、回滚与冻结，落实动物机房分波权重、$`M/M/c`$ 饱和拐点自动止损阈值与零日快道双人审批。
+- **渐进发布、排队论拐点与变更治理**：排队论给控制器的约束：利特尔定律、利用率拐点、尾延迟放大与滞后信号 与 变更是头号故障源：发布、灰度、回滚与冻结，落实动物机房分波权重、$`M/M/c`$ 饱和拐点自动止损阈值与零日快道双人审批。
 
 ### 5.3 观测与排障层：消除 15 分钟归因盲区与独立状态面
 
 - **观测系统自身的独立故障域与带外告警**：消除全局流量下跌告警迟滞、状态页人工延迟与客户 Dashboard/API 同域失明。
 - **全集群持续性能剖析**：把 14:00 UTC 人工登机抓 CPU 数据和 `strace` 升级为常驻低开销 eBPF/PMU 连续火焰图，将归因从 15 分钟压进秒级。
 
-| 事故暴露的脆弱环节 | 所属基础设施层 | 精确回链 SRE 正传章节 | 核心工程手段 |
-|---|---|---|---|
-| `.*(?:.*=.*)` 引发 PCRE 立方回溯且 `simulate` 照跑全量 | Security / Runtime | `RT-12` / `SEC-17` / `EDGE-11` | 迁至 RE2/Rust DFA、跨线程共享缓存、过渡期强绑 `match_limit` 单测 |
-| 0.6%–5% 触发流量经非抢占事件循环钉死全核并致 80% 502 | Runtime / Edge / Ctrl | `EDGE-11` / `CTL-02` / `RT-12` | Worker 级 CPU 预算熔断、前缀预过滤、排队利用率拐点自动降级 |
-| 非紧急规则借 Quicksilver p99 2.29 s 跳过动物机房直推全球 | Control / Security | `CTL-13` / `CTL-14` / `SRE-09` | CI CPU 剖析、强制 DOG→PIG→Canary、版本指针秒级回滚、零日快道审批 |
-| Access/Jira/API 随边缘自锁 + SRE 凭据静默过期 | Security / Control | `CTL-16` / `OBS-05` | 脱离边缘的带外 Kill Switch 与鉴权、应急硬件凭据、旁路常态演练 |
-| 15 min 怀疑攻击、靠人工实机 CPU 数据与 `strace` 锁责 | Observability | `OBS-14` / `OBS-05` | 全集群常驻持续火焰图、变更流与流量陡降自动关联、自动化状态页 |
+| 事故暴露的脆弱环节 | 所属基础设施层 | 核心工程手段 |
+| --- | --- | --- |
+| `.*(?:.*=.*)` 引发 PCRE 立方回溯且 `simulate` 照跑全量 | Security / Runtime | 迁至 RE2/Rust DFA、跨线程共享缓存、过渡期强绑 `match_limit` 单测 |
+| 0.6%–5% 触发流量经非抢占事件循环钉死全核并致 80% 502 | Runtime / Edge / Ctrl | Worker 级 CPU 预算熔断、前缀预过滤、排队利用率拐点自动降级 |
+| 非紧急规则借 Quicksilver p99 2.29 s 跳过动物机房直推全球 | Control / Security | CI CPU 剖析、强制 DOG→PIG→Canary、版本指针秒级回滚、零日快道审批 |
+| Access/Jira/API 随边缘自锁 + SRE 凭据静默过期 | Security / Control | 脱离边缘的带外 Kill Switch 与鉴权、应急硬件凭据、旁路常态演练 |
+| 15 min 怀疑攻击、靠人工实机 CPU 数据与 `strace` 锁责 | Observability | 全集群常驻持续火焰图、变更流与流量陡降自动关联、自动化状态页 |
 
 ---
 
