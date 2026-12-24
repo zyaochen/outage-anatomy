@@ -231,27 +231,27 @@ AWS 公布的四大整改项（修复并加固 DynamoDB DNS 自动化、NLB 速�
 
 ---
 
-## 第 5 章 · 回归 SRE 正传的工程落点
+## 第 5 章 · 跨层工程治理落点
 
 本书专注跨层事故全景与机理推演，不堆砌值班命令清单；将 PM-09 暴露的六类结构问题落地为配置阈值、校验脚本与容灾演练 Runbook，请精确回链至《12 本 SRE 正传》对应章节：
 
 ### 5.1 数据、租约与 DNS 边缘层：消除无 Fencing Token 并发与空解析风险
 
-- **跨区多活与复制滞后治理**：参见 `DATA-23` [无主仲裁与多活一致性](https://zyaochen.github.io/sre-data/23-leaderless-quorum-consistency/)，结合本次 DynamoDB Global Tables 他区副本照常读写、美东滞后至 09:32 UTC 追平的实况，查核多活读写切换与延迟观测规范。
-- **分布式租约与单调 Fencing Token**：参见 `DATA-07` [时钟、租约与 Fencing Token](https://zyaochen.github.io/sre-data/07-clock-lease-fencing/)，将存储端原子 CAS 校验与引用计数清理落地至分布式控制器，并整定大规模宿主机租约超时与续租抖动。
-- **权威 DNS 变更闸口与负缓存权衡**：参见 `EDGE-02` [DNS 与全球流量路由](https://zyaochen.github.io/sre-edge/02-dns-global-traffic-routing/)，落实空 RRset 与最大缩减比例硬守卫、SOA `MINIMUM` 负缓存与重连洪峰算术，以及 `NODATA` 击穿 `serve-stale` 的前置防线。
+- **跨区多活与复制滞后治理**：结合本次 DynamoDB Global Tables 他区副本照常读写、美东滞后至 09:32 UTC 追平的实况，查核多活读写切换与延迟观测规范。
+- **分布式租约与单调 Fencing Token**：将存储端原子 CAS 校验与引用计数清理落地至分布式控制器，并整定大规模宿主机租约超时与续租抖动。
+- **权威 DNS 变更闸口与负缓存权衡**：落实空 RRset 与最大缩减比例硬守卫、SOA `MINIMUM` 负缓存与重连洪峰算术，以及 `NODATA` 击穿 `serve-stale` 的前置防线。
 
 ### 5.2 控制回路与亚稳态治理层：打破队列拥塞崩塌与探活误杀
 
-- **亚稳态识别与破环原语**：参见 `CTL-03` [亚稳态故障与拥塞崩塌](https://zyaochen.github.io/sre-control/03-metastable-failures/)，系统查阅 FIFO 临界队列深度 $`Q_{\text{crit}} = \mu W_{\max}`$、LIFO/CoDel 弃旧以及「上游恢复但下游零吞吐」的监控指纹。
-- **重试预算与截止时间传播**：参见 `CTL-07` [重试预算与超时截止](https://zyaochen.github.io/sre-control/07-retry-budget-deadline/)，针对上游复通瞬间的重连惊群落实令牌桶重试预算、剩余 deadline 透传与抖动退避。
-- **自动化调谐器与爆炸半径封顶**：参见 `CTL-12` [自动化调谐与变更爆炸半径控制](https://zyaochen.github.io/sre-control/12-reconcile-automation-blast-radius/)，提炼 DNS Enactor、NLB 自动切区速度控制与 Redshift 自动替换控制器的通用熔断范式。
+- **亚稳态识别与破环原语**：系统查阅 FIFO 临界队列深度 $`Q_{\text{crit}} = \mu W_{\max}`$、LIFO/CoDel 弃旧以及「上游恢复但下游零吞吐」的监控指纹。
+- **重试预算与截止时间传播**：针对上游复通瞬间的重连惊群落实令牌桶重试预算、剩余 deadline 透传与抖动退避。
+- **自动化调谐器与爆炸半径封顶**：提炼 DNS Enactor、NLB 自动切区速度控制与 Redshift 自动替换控制器的通用熔断范式。
 
 ### 5.3 平台依赖、区域自举与云容灾层：切断隐性耦合与跨区孤岛生存
 
-- **隐性依赖测绘与脏响应校验**：参见 `PLT-18` [依赖测绘与隐性耦合治理](https://zyaochen.github.io/sre-platform/18-dependency-mapping-hidden-couplings/)，常态审计跨区调用美东 IAM、旁路逻辑漏验语义脏响应及控制面反向依赖托管存储等隐蔽耦合。
-- **区域冷启动与分层自举编排**：参见 `PLT-20` [区域冷启动与自举恢复](https://zyaochen.github.io/sre-platform/20-regional-cold-start-bootstrap/)，对照本次「先修内部工具 → 恢复存储 → 限流清队列建租约 → 消化网络积压 → 分步松绑节流」的恢复序固化自举手册与规模演练。
-- **流量切离与公有云跨区容灾边界**：参见 `SRE-13` [流量切换与容灾逃逸](https://zyaochen.github.io/sre-runbook/13-traffic-failover/) 与 `SRE-22` [云也会宕机：跨区与多云容灾边界](https://zyaochen.github.io/sre-runbook/22-cloud-also-fails/)，指导云上架构依托静态稳定存量容量抗过单区冻结、配合 ARC Zonal Shift 与跨区切换逃生，并为 IAM/Redshift 类跨区耦合预备本地应急凭证。
+- **隐性依赖测绘与脏响应校验**：常态审计跨区调用美东 IAM、旁路逻辑漏验语义脏响应及控制面反向依赖托管存储等隐蔽耦合。
+- **区域冷启动与分层自举编排**：对照本次「先修内部工具 → 恢复存储 → 限流清队列建租约 → 消化网络积压 → 分步松绑节流」的恢复序固化自举手册与规模演练。
+- **流量切离与公有云跨区容灾边界**：与 `SRE-22` 云也会宕机：跨区与多云容灾边界，指导云上架构依托静态稳定存量容量抗过单区冻结、配合 ARC Zonal Shift 与跨区切换逃生，并为 IAM/Redshift 类跨区耦合预备本地应急凭证。
 
 | 事故暴露的脆弱环节 | 所属基础设施层 | 精确回链 SRE 正传章节 | 核心工程落点 |
 |---|---|---|---|

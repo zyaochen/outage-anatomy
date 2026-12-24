@@ -7,7 +7,7 @@
 本书属于 SRE 工程电子书的编外实战案例体系，与十二卷 SRE 正传及姊妹编外卷各司其职、互为表里：
 
 - **与 12 本 SRE 正传的分工**：正传十二卷按技术域（网络、系统、数据、控制、设施、平台、边缘、安全、运行时、可观测、AI Infra 与通用运维）纵向讲透底层原理、容量算术、告警规则与值班 Runbook；本书则横向切开全部 12 层基础设施，复原真实事故如何从一层穿透到另一层，并在每篇第 5 章与 [PM-23](./23-cascade-taxonomy-index.md) 提供 184 条精确到章节的双向回链。因此，本书刻意不重复堆砌操作命令与告警模板。
-- **与《分布式算法演进录》的分工**：[《分布式算法演进录》](https://zyaochen.github.io/distributed-algorithms/) 聚焦共识、时钟、事务与亚稳态的协议起源、数学不变量与开源源码分叉；本书关注这些机制在真实机房、公有云、内核与组织值班流程里如何撞墙并触发跨层雪崩。
+- **与《分布式算法演进录》的分工**：《分布式算法演进录》 聚焦共识、时钟、事务与亚稳态的协议起源、数学不变量与开源源码分叉；本书关注这些机制在真实机房、公有云、内核与组织值班流程里如何撞墙并触发跨层雪崩。
 - **事实口径约定**：22 篇事故的所有关键时间点、影响面与根因均取材于官方事故复盘、状态页、SEC 执法文件与权威第三方网络遥测公开资料；一手披露未给出的微观参数在正文与复算脚本中一律明标「示意」。
 
 ## 全书五阶段 23 篇目录总表
@@ -80,21 +80,3 @@
 - **系统架构与容灾评审（防物理共因与假备份）**：`PM-07` → `PM-11` → `PM-12` → `PM-15` → `PM-16` → `PM-17` → `PM-23`。
 - **云原生平台与 AI 推理（防尺度撞墙与静默劣化）**：`PM-03` → `PM-10` → `PM-20` → `PM-21` → `PM-22` → `PM-23`。
 
-## SRE 正传十二书与编外体系导航
-
-| 体系与书名 | 核心主题与分工边界 | 在线阅读 |
-|---|---|---|
-| SRE-RunBook | 可靠性目标、度量、事故、变更、多活单元化、依赖治理与大规模组织演进 | [进入阅读](https://zyaochen.github.io/sre-runbook/) |
-| SRE-Network | 协议栈、TCP 拥塞、Clos 机房、DCI 骨干、互联网 BGP Anycast 与容器 CNI | [进入阅读](https://zyaochen.github.io/sre-network/) |
-| SRE-System | Linux 调度、VFS/NVMe、多路 NUMA、启动链与内核韧性、cgroups v2 | [进入阅读](https://zyaochen.github.io/sre-system/) |
-| SRE-Data | 存储引擎、多数派共识、Fencing 租约、主从高可用、备份 PITR 与分布式流存储 | [进入阅读](https://zyaochen.github.io/sre-data/) |
-| SRE-Security | 生产运维审计、eBPF 运行时检测、WAF/Bot 规则保护机制与洁净室韧性 | [进入阅读](https://zyaochen.github.io/sre-security/) |
-| SRE-Observability | 采集背压、独立观测故障域、分布式时序、持续剖析与大模型推理追踪 | [进入阅读](https://zyaochen.github.io/sre-observability/) |
-| SRE-Control | 排队论、亚稳态故障、弃载与重试预算、自动扩缩、异常配置与渐进发布控制 | [进入阅读](https://zyaochen.github.io/sre-control/) |
-| SRE-Facility | 供电链、UPS 与柴油发电机、机柜功率预算、消防与物理故障域 | [进入阅读](https://zyaochen.github.io/sre-facility/) |
-| SRE-AI Infra | GPU 算力与训练容错、模型网关与降级、量化评测校验与大模型统一观测 | [进入阅读](https://zyaochen.github.io/sre-ai-infra/) |
-| SRE-Runtime | 线程池与舱壁、锁争用、进程内背压、正则回溯 CPU 耗尽与热配置加载 | [进入阅读](https://zyaochen.github.io/sre-runtime/) |
-| SRE-Platform | IaC 爆炸半径、漂移与不可变镜像、Break-Glass 应急通道、多集群与区域冷启动 | [进入阅读](https://zyaochen.github.io/sre-platform/) |
-| SRE-Edge | Anycast 接入、全球 DNS 调度、多 CDN 编排、多层缓存护源与全球边缘逃逸 | [进入阅读](https://zyaochen.github.io/sre-edge/) |
-| 分布式算法演进录（编外姊妹卷） | 1978–2026 共识、时钟、事务、亚稳态与形式化验证的理论推演与企业源码分叉 | [进入阅读](https://zyaochen.github.io/distributed-algorithms/) |
-| 世界级生产事故解剖录（本卷 · 编外实战卷） | 2012–2025 共 22 起公开生产事故的全栈跨层解剖、级联分类学与正传双向回链 | 本书总览 |

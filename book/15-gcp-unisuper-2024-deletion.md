@@ -239,7 +239,7 @@ $$P_{\text{intercept}}(W) = 1 - e^{-W / \mu_{\text{halt}}}, \qquad P_{\text{resi
 
 ---
 
-## 第 5 章 · 回归 SRE 正传的工程落点
+## 第 5 章 · 跨层工程治理落点
 
 2024 年 5 月的删云风波迫使整个行业重新正视两件事：对于云平台构建者，破坏性控制面必须把 Fail-Closed 校验、工具退场状态清算与底层不可绕过软删除当作硬定律；对于云上企业租户，必须穿透「多可用区高可用」的物理表象直抵控制面删除域，并将「防永久丢数」与「压低恢复时间 RTO」拆成两套独立完整链路的容灾蓝图。
 
@@ -249,13 +249,13 @@ $$P_{\text{intercept}}(W) = 1 - e^{-W / \mu_{\text{halt}}}, \qquad P_{\text{resi
 
 | 事故暴露的跨层缺陷 | 精准映射的 SRE 正传章节 | 在正传中应查阅的具体工程规范与防护阈值 |
 |---|---|---|
-| 物理跨双区与逻辑删除域错位（单 Private Cloud 共因系数 $`\beta = 1.0`$） | [SRE-03｜故障域建模与共因隔离](https://zyaochen.github.io/sre-runbook/03-failure-domains/) | 查阅共享命运图谱测绘方法，严格区分物理机房域、网络域与控制面删除域，消灭「伪多区高可用」盲区 |
-| 数据损失压至最小却耗时 1 至 2 周冷重建（低 RPO 与周级 RTO 错配） | [SRE-11｜容灾目标 RTO/RPO 与分级演练](https://zyaochen.github.io/sre-runbook/11-dr-objectives/) | 查阅金融与核心业务 RTO/RPO 分级矩阵、非传输串行恢复税估算方法及跨控制面真实演练验收标准 |
-| 内部例外工具空白参数触发隐式 TTL 并绕过软删除与人工复核 | [CTL-12｜控制面对账自动化与爆炸半径保护机制](https://zyaochen.github.io/sre-control/12-reconcile-automation-blast-radius/) | 查阅控制面状态机底层保护机制下沉模式、爆炸半径熔断器、不可绕过软删除宽限期与大半径 HITL 双签闸门 |
-| 私有云硬删后 VPC、专线、微隔离防火墙与集群从零手工重配 | [PLT-01｜IaC 状态管理与变更爆炸半径](https://zyaochen.github.io/sre-platform/01-iac-state-blast-radius/) | 查阅声明式 IaC 按故障域拆分状态文件、`prevent_destroy` 保护锁、配置漂移检测与洁净室一键拉起规范 |
-| 单云控制面毁灭威胁下的双独立控制面、试点灯与跨云双活权衡 | [PLT-19｜云厂商故障与跨云撤离架构](https://zyaochen.github.io/sre-platform/19-cloud-provider-outage-evacuation/) | 查阅 TCOR 成本-RTO 帕累托选型框架、试点灯保鲜演练机制及防范跨云脑裂与共因自动化的隔离红线 |
-| 同区域独立 GCS 备份与第三方异云备份将 62 万余名会员数据丢失压至最小 | [DATA-05｜数据损坏、不可变备份与时间点恢复](https://zyaochen.github.io/sre-data/05-corruption-backup-pitr/) | 查阅 3-2-1-1-0 不可变备份（Bucket Lock / WORM）设计、备份与生产凭据双隔离、日志重放及真实吞吐实测方法 |
-| 事发初期排除勒索网络攻击、洁净室合规重建与跨企业透明复盘 | [SEC-23｜网络韧性、洁净室恢复与金融合规](https://zyaochen.github.io/sre-security/23-cyber-resilience-clean-room-compliance/) | 查阅误删与恶意入侵鉴别排疑清单、洁净室安全验真、独立 KMS 密钥托管及面向客户与监管的透明危机沟通机制[[15]](https://sre.google/sre-book/postmortem-culture/) |
+| 物理跨双区与逻辑删除域错位（单 Private Cloud 共因系数 $`\beta = 1.0`$） | SRE-03｜故障域建模与共因隔离 | 查阅共享命运图谱测绘方法，严格区分物理机房域、网络域与控制面删除域，消灭「伪多区高可用」盲区 |
+| 数据损失压至最小却耗时 1 至 2 周冷重建（低 RPO 与周级 RTO 错配） | SRE-11｜容灾目标 RTO/RPO 与分级演练 | 查阅金融与核心业务 RTO/RPO 分级矩阵、非传输串行恢复税估算方法及跨控制面真实演练验收标准 |
+| 内部例外工具空白参数触发隐式 TTL 并绕过软删除与人工复核 | CTL-12｜控制面对账自动化与爆炸半径保护机制 | 查阅控制面状态机底层保护机制下沉模式、爆炸半径熔断器、不可绕过软删除宽限期与大半径 HITL 双签闸门 |
+| 私有云硬删后 VPC、专线、微隔离防火墙与集群从零手工重配 | PLT-01｜IaC 状态管理与变更爆炸半径 | 查阅声明式 IaC 按故障域拆分状态文件、`prevent_destroy` 保护锁、配置漂移检测与洁净室一键拉起规范 |
+| 单云控制面毁灭威胁下的双独立控制面、试点灯与跨云双活权衡 | PLT-19｜云厂商故障与跨云撤离架构 | 查阅 TCOR 成本-RTO 帕累托选型框架、试点灯保鲜演练机制及防范跨云脑裂与共因自动化的隔离红线 |
+| 同区域独立 GCS 备份与第三方异云备份将 62 万余名会员数据丢失压至最小 | DATA-05｜数据损坏、不可变备份与时间点恢复 | 查阅 3-2-1-1-0 不可变备份（Bucket Lock / WORM）设计、备份与生产凭据双隔离、日志重放及真实吞吐实测方法 |
+| 事发初期排除勒索网络攻击、洁净室合规重建与跨企业透明复盘 | SEC-23｜网络韧性、洁净室恢复与金融合规 | 查阅误删与恶意入侵鉴别排疑清单、洁净室安全验真、独立 KMS 密钥托管及面向客户与监管的透明危机沟通机制[[15]](https://sre.google/sre-book/postmortem-culture/) |
 
 ### 5.1 给云平台构建者的三条刚性自检
 

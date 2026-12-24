@@ -237,7 +237,7 @@ $$T_{\text{drain}} = \frac{\lambda \cdot T_{\text{down}}}{\mu - \lambda} \implie
 
 ---
 
-## 第 5 章 · 回归 SRE 正传的工程落点
+## 第 5 章 · 跨层工程治理落点
 
 本书专注解剖世界级生产事故的跨层因果链，不重复编撰值班手册；若要把 PM-08 揭示的每一道防线转化为可执行的 Runbook、算法阈值与架构校验机制，请按以下应急分流图与对照表直接查阅 12 本 SRE 正传的对应章节。
 
@@ -247,18 +247,18 @@ $$T_{\text{drain}} = \frac{\lambda \cdot T_{\text{down}}}{\mu - \lambda} \implie
 
 | 事故暴露的核心问题 | 对应基础设施层 | 回归 SRE 正传章节（点击直达） | 去该章查什么（Runbook / 阈值 / 算术工具） |
 |---|---|---|---|
-| 触发扩缩停用后，重试维持环将桥接锁死在拥塞退化态 | Control（控制回路） | [CTL-03 亚稳态故障与相变动力学](https://zyaochen.github.io/sre-control/03-metastable-failures/) | 查亚稳态势阱判据、触发器与维持效应拆解、强制卸载逃逸门槛与恢复滞后曲线 |
-| 客户端多年潜伏冷路径致退避失效，诱发 25x 重连风暴 | Control（控制回路） | [CTL-07 重试预算、Full Jitter 与截止期传播](https://zyaochen.github.io/sre-control/07-retry-budget-deadline/) | 查令牌桶重试预算（≤10%）、Full Jitter 模板与跨跳截止期防重试放大保护机制 |
-| 桥接池过载下有效吞吐坍塌，被迫人工关停 EventBridge | Control（控制回路） | [CTL-06 过载保护与优先级卸载](https://zyaochen.github.io/sre-control/06-load-shedding/) | 查 LIFO/CoDel 队列治理、控制/遥测流量优先级保活与分级早丢弃策略 |
-| 常规自动扩缩活动成为击穿底层共享桥接的直接扳机 | Control（控制回路） | [CTL-09 自动扩缩控制环与反噬防范](https://zyaochen.github.io/sre-control/09-autoscaling-loops/) | 查扩缩步长封顶、冷却窗、下游背压联锁及防范扩缩激活冷路径风暴的评审项 |
-| 桥接设备高并发建连引发队列微突发、NAT 耗尽与尾丢包 | Network（网络转发） | [NET-09 微突发、队列治理与内核旁路](https://zyaochen.github.io/sre-network/09-microburst-kernel-bypass/) | 查共享转发面微突发观测、硬件队列隔离、AQM/ECN 配置与高 PPS 建连防护 |
-| 30%–50% 丢包下的 TCP SYN 重传放大与缓冲区膨胀 | Network（网络转发） | [NET-03 TCP 拥塞控制与丢包动力学](https://zyaochen.github.io/sre-network/03-tcp-congestion/) | 查 RTO 退避、SYN 重传放大倍数、Bufferbloat 诊断与传输层超时协同调优 |
-| 监控与生产共用桥接致 412 分钟盲排与 SHD 切备失败 | Observability（观测平面） | [OBS-05 元监控平面与独立观测故障域](https://zyaochen.github.io/sre-observability/05-meta-monitoring-plane/) | 查监控自身故障域隔离、带外遥测最小生存集、黑盒合成探测与多活状态页设计 |
-| 内部部署系统同域受损拖慢 246 分钟止血操作 | Platform（平台工程） | [PLT-08 Break-Glass 应急交付与逃生通道](https://zyaochen.github.io/sre-platform/08-break-glass-emergency-delivery/) | 查独立于生产网络的应急配置下发、静态凭证破冰与定期断网逃生演练规范 |
-| 云租户遭遇单区控制面长时中断（EC2/R53/API GW/Fargate） | Platform（平台工程） | [PLT-19 云厂商单区故障逃逸与切流](https://zyaochen.github.io/sre-platform/19-cloud-provider-outage-evacuation/) | 查多区静态稳定预置容量、绕开受损控制面 API 的数据面切流与 DNS 逃逸演练 |
-| 客户应用依赖 VPC Endpoints、CloudWatch 与云控制台时的盲区 | Methodology（SRE 总纲） | [SRE-22 云也会宕机：云上静态稳定与单区容灾](https://zyaochen.github.io/sre-runbook/22-cloud-also-fails/) | 查云上隐性控制面依赖排查表、无控制面干预的多活架构与外部独立监控备用保护 |
+| 触发扩缩停用后，重试维持环将桥接锁死在拥塞退化态 | Control（控制回路） | CTL-03 亚稳态故障与相变动力学 | 查亚稳态势阱判据、触发器与维持效应拆解、强制卸载逃逸门槛与恢复滞后曲线 |
+| 客户端多年潜伏冷路径致退避失效，诱发 25x 重连风暴 | Control（控制回路） | CTL-07 重试预算、Full Jitter 与截止期传播 | 查令牌桶重试预算（≤10%）、Full Jitter 模板与跨跳截止期防重试放大保护机制 |
+| 桥接池过载下有效吞吐坍塌，被迫人工关停 EventBridge | Control（控制回路） | CTL-06 过载保护与优先级卸载 | 查 LIFO/CoDel 队列治理、控制/遥测流量优先级保活与分级早丢弃策略 |
+| 常规自动扩缩活动成为击穿底层共享桥接的直接扳机 | Control（控制回路） | CTL-09 自动扩缩控制环与反噬防范 | 查扩缩步长封顶、冷却窗、下游背压联锁及防范扩缩激活冷路径风暴的评审项 |
+| 桥接设备高并发建连引发队列微突发、NAT 耗尽与尾丢包 | Network（网络转发） | NET-09 微突发、队列治理与内核旁路 | 查共享转发面微突发观测、硬件队列隔离、AQM/ECN 配置与高 PPS 建连防护 |
+| 30%–50% 丢包下的 TCP SYN 重传放大与缓冲区膨胀 | Network（网络转发） | NET-03 TCP 拥塞控制与丢包动力学 | 查 RTO 退避、SYN 重传放大倍数、Bufferbloat 诊断与传输层超时协同调优 |
+| 监控与生产共用桥接致 412 分钟盲排与 SHD 切备失败 | Observability（观测平面） | OBS-05 元监控平面与独立观测故障域 | 查监控自身故障域隔离、带外遥测最小生存集、黑盒合成探测与多活状态页设计 |
+| 内部部署系统同域受损拖慢 246 分钟止血操作 | Platform（平台工程） | PLT-08 Break-Glass 应急交付与逃生通道 | 查独立于生产网络的应急配置下发、静态凭证破冰与定期断网逃生演练规范 |
+| 云租户遭遇单区控制面长时中断（EC2/R53/API GW/Fargate） | Platform（平台工程） | PLT-19 云厂商单区故障逃逸与切流 | 查多区静态稳定预置容量、绕开受损控制面 API 的数据面切流与 DNS 逃逸演练 |
+| 客户应用依赖 VPC Endpoints、CloudWatch 与云控制台时的盲区 | Methodology（SRE 总纲） | SRE-22 云也会宕机：云上静态稳定与单区容灾 | 查云上隐性控制面依赖排查表、无控制面干预的多活架构与外部独立监控备用保护 |
 
-对于运行在公有云之上的工程团队而言，PM-08 划出了一条无法妥协的实战底线：绝不能把单区域故障时的自救动作绑死在该区域自身的控制面 API 上。2021 年 12 月 7 日，那些早已按静态稳定原则预留多区冗余容量、未在主请求链路上耦合 API Gateway 自动回收或实时 EC2 扩容、且配置了独立第三方黑盒合成监控的系统，在长达 7 小时的暴风眼中安然度过；而那些在故障爆发后才试图调用 EC2/Fargate 扩容、临时修改 Route 53 权重切流，或仅靠受损区域 CloudWatch 判断业务存活的团队，则被牢牢锁死在控制面泥潭里。这正是 [PLT-19](https://zyaochen.github.io/sre-platform/19-cloud-provider-outage-evacuation/) 与 [SRE-22](https://zyaochen.github.io/sre-runbook/22-cloud-also-fails/) 反复重申的核心准则——面向云区域故障的逃逸切换，必须在数据面静态预备就绪，并在控制面完全哑火时依然能够执行。
+对于运行在公有云之上的工程团队而言，PM-08 划出了一条无法妥协的实战底线：绝不能把单区域故障时的自救动作绑死在该区域自身的控制面 API 上。2021 年 12 月 7 日，那些早已按静态稳定原则预留多区冗余容量、未在主请求链路上耦合 API Gateway 自动回收或实时 EC2 扩容、且配置了独立第三方黑盒合成监控的系统，在长达 7 小时的暴风眼中安然度过；而那些在故障爆发后才试图调用 EC2/Fargate 扩容、临时修改 Route 53 权重切流，或仅靠受损区域 CloudWatch 判断业务存活的团队，则被牢牢锁死在控制面泥潭里。这正是 PLT-19 与 SRE-22 反复重申的核心准则——面向云区域故障的逃逸切换，必须在数据面静态预备就绪，并在控制面完全哑火时依然能够执行。
 
 ---
 

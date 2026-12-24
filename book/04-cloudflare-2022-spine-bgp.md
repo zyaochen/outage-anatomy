@@ -266,7 +266,7 @@ $$d_b = \frac{1 + p_{\mathrm{up}}(b)\, d_{b+1}}{p_{\mathrm{down}}(b)}, \qquad E[
 
 ---
 
-## 第 5 章 · 回归 SRE 正传的工程落点
+## 第 5 章 · 跨层工程治理落点
 
 本书专注跨层事故全景解剖与定量机理，具体的 Clos 交换架构、BGP 策略模板、Anycast 健康联动、渐进发布控制器与 Break-Glass 应急清单均沉淀在 12 本 SRE 正传对应卷册中。面对「异构网络共存、顺序敏感 BGP 策略、帕累托重尾灰度与断联回滚」问题，可按下图直接路由至对应章节。
 
@@ -274,21 +274,21 @@ $$d_b = \frac{1 + p_{\mathrm{up}}(b)\, d_{b+1}}{p_{\mathrm{down}}(b)}, \qquad E[
 
 ### 5.1 网络与数据中心互联层：加固 Clos Spine 与 BGP 策略安全
 
-- **Clos Spine-Leaf 拓扑与维护隔离边界**：参见 `NET-06` [Clos 拓扑与数据中心交换架构](https://zyaochen.github.io/sre-network/06-clos-topology/)，拆解多级 Clos Spine 网格的故障域隔离与异构计算集群上联容量配比。
-- **数据中心 BGP 策略安全与 BFD 快速联动**：参见 `NET-07` [数据中心 BGP 与 BFD 协议实战](https://zyaochen.github.io/sre-network/07-dc-bgp-bfd/)，对照 RFC 7938 [[11]](https://datatracker.ietf.org/doc/html/rfc7938)、RFC 8212 [[15]](https://datatracker.ietf.org/doc/html/rfc8212) 与 RFC 8326 优雅关闭 [[19]](https://datatracker.ietf.org/doc/html/rfc8326)，提供拆分式路由策略链写法、Batfish 仿真接入与 Junos `commit confirmed` 自动化封装。
-- **公网 BGP 运营安全与前缀骤缩熔断**：参见 `NET-11` [公网 BGP 与 Anycast 接入](https://zyaochen.github.io/sre-network/11-internet-bgp-anycast/)，落脚 RFC 7454 [[16]](https://datatracker.ietf.org/doc/html/rfc7454)，说明如何在边界与外部采集端配置前缀集异常收缩告警与误撤熔断校验机制。
+- **Clos Spine-Leaf 拓扑与维护隔离边界**：拆解多级 Clos Spine 网格的故障域隔离与异构计算集群上联容量配比。
+- **数据中心 BGP 策略安全与 BFD 快速联动**：对照 RFC 7938 [[11]](https://datatracker.ietf.org/doc/html/rfc7938)、RFC 8212 [[15]](https://datatracker.ietf.org/doc/html/rfc8212) 与 RFC 8326 优雅关闭 [[19]](https://datatracker.ietf.org/doc/html/rfc8326)，提供拆分式路由策略链写法、Batfish 仿真接入与 Junos `commit confirmed` 自动化封装。
+- **公网 BGP 运营安全与前缀骤缩熔断**：落脚 RFC 7454 [[16]](https://datatracker.ietf.org/doc/html/rfc7454)，说明如何在边界与外部采集端配置前缀集异常收缩告警与误撤熔断校验机制。
 
 ### 5.2 边缘接入与流量调度层：杜绝「入向吸流、出向黑洞」与 L4 失衡
 
-- **Anycast 入向接入与出向单播耦合治理**：参见 `EDGE-01` [Anycast BGP 与边缘流量接入](https://zyaochen.github.io/sre-edge/01-anycast-bgp-edge-ingress/)，剖析「入向 Anycast、出向单播」不对称架构的健康联动摘流设计——一旦出向回源或内部 L4 均衡受损即自动撤回对应 Anycast 入口前缀，避免半盲黑洞（附 Unimog 与软单播架构对比 [[5]](https://blog.cloudflare.com/unimog-cloudflares-edge-load-balancer/) [[4]](https://blog.cloudflare.com/cloudflare-servers-dont-own-ips-anymore/)）。
-- **边缘 PoP 排空与异构失衡演练**：参见 `EDGE-20` [边缘混沌工程与 PoP 摘流演练](https://zyaochen.github.io/sre-edge/20-edge-chaos-pop-evacuation-drill/)，给出核心 MCP 常态摘流演练、L4 降级压测与邻近 PoP 承压核验手册。
+- **Anycast 入向接入与出向单播耦合治理**：剖析「入向 Anycast、出向单播」不对称架构的健康联动摘流设计——一旦出向回源或内部 L4 均衡受损即自动撤回对应 Anycast 入口前缀，避免半盲黑洞（附 Unimog 与软单播架构对比 [[5]](https://blog.cloudflare.com/unimog-cloudflares-edge-load-balancer/) [[4]](https://blog.cloudflare.com/cloudflare-servers-dont-own-ips-anymore/)）。
+- **边缘 PoP 排空与异构失衡演练**：给出核心 MCP 常态摘流演练、L4 降级压测与邻近 PoP 承压核验手册。
 
 ### 5.3 控制面、变更与应急平台层：消灭灰度盲区与并发回滚内耗
 
-- **渐进发布控制器与架构分层流量灰度**：参见 `CTL-14` [渐进发布控制器与分波调度](https://zyaochen.github.io/sre-control/14-progressive-delivery-controllers/)，针对帕累托重尾拓扑提供「架构族群 × 流量权重」波次编排与自动停波回退控制回路。
-- **金丝雀统计检验与分层抽样**：参见 `CTL-15` [金丝雀序贯检验与灰度判定](https://zyaochen.github.io/sre-control/15-canary-sequential-testing/)，应对模型 2 揭示的 81.47% 随机漏检风险，给出异构集群分层抽样与低噪指标置信判定规范。
-- **异常配置拦截与变更管理校验机制**：参见 `CTL-13` [配置推送异常配置与变更炸弹防护](https://zyaochen.github.io/sre-control/13-config-push-poison-pill/) 与 `SRE-09` [变更管理与安全发布](https://zyaochen.github.io/sre-runbook/09-change-management/)，将人工文本 diff 评审升级为机器可验证的语义不变式校验机制。
-- **独立带外通道与幂等应急逃生舱**：参见 `PLT-08` [Break-Glass 应急交付与逃生通道](https://zyaochen.github.io/sre-platform/08-break-glass-emergency-delivery/)，落实与生产前缀隔离的带外管理域、离线黄金配置快照、排他锁租约及幂等目标态回滚工具链。
+- **渐进发布控制器与架构分层流量灰度**：针对帕累托重尾拓扑提供「架构族群 × 流量权重」波次编排与自动停波回退控制回路。
+- **金丝雀统计检验与分层抽样**：应对模型 2 揭示的 81.47% 随机漏检风险，给出异构集群分层抽样与低噪指标置信判定规范。
+- **异常配置拦截与变更管理校验机制**：与 `SRE-09` 变更管理与安全发布，将人工文本 diff 评审升级为机器可验证的语义不变式校验机制。
+- **独立带外通道与幂等应急逃生舱**：落实与生产前缀隔离的带外管理域、离线黄金配置快照、排他锁租约及幂等目标态回滚工具链。
 
 | 事故暴露的脆弱环节 | 所属基础设施层 | 精确回链 SRE 正传章节 | 核心工程手段 |
 |---|---|---|---|

@@ -250,7 +250,7 @@ $$A_{\text{origin}} = B \cdot \frac{1 - H_{\text{eff}}}{1 - H_0}$$
 
 ---
 
-## 第 5 章 · 回归 SRE 正传的工程落点
+## 第 5 章 · 跨层工程治理落点
 
 本书专注事故全景还原与跨层量化推演，不抄录值班 Runbook。下表与分节将 PM-03 暴露的每一层脆弱点精确映射回 12 本 SRE 正传，指明对应排障清单、阈值与设计范式的查阅入口。
 
@@ -258,20 +258,20 @@ $$A_{\text{origin}} = B \cdot \frac{1 - H_{\text{eff}}}{1 - H_0}$$
 
 ### 5.1 边缘交付层：多 CDN 编排、护源折叠与常态 POP 疏散演练
 
-- **多 CDN 编排与自动逃逸**：参见 `EDGE-03` [多 CDN 编排与全局流量调度](https://zyaochen.github.io/sre-edge/03-multi-cdn-orchestration/)，详述 60 s TTL 与粘性 ISP 权衡、合成拨测加 RUM 双源判活、防震荡迟滞阈值及跨厂商配置抽象方案。
-- **边缘混沌与 POP 疏散演练**：参见 `EDGE-20` [边缘混沌工程与 POP 疏散演练](https://zyaochen.github.io/sre-edge/20-edge-chaos-pop-evacuation-drill/)，直击 GOV.UK「4+15+30 = 49 min」切换慢于主 CDN 恢复的痛点 [[12]](https://insidegovuk.blog.gov.uk/2021/06/11/incident-report-gov-uk-outage-on-8-june-2021/)，给出常态化 5 min 级自动切流演练与状态页解耦核查清单。
-- **多级缓存、Origin Shield 与请求折叠**：参见 `EDGE-05` [多级缓存与源站护盾](https://zyaochen.github.io/sre-edge/05-multi-tier-cache-origin-shield/) 与 `EDGE-07` [请求折叠与缓存惊群防护](https://zyaochen.github.io/sre-edge/07-request-coalescing-thundering-herd/)，落实 POP 内一致性哈希折叠、双活 Origin Shield 与 RFC 5861 `stale-if-error` 护源组合，把高命中率站点切流与恢复期的 21×–150× 冲击压回源站安全线。
+- **多 CDN 编排与自动逃逸**：详述 60 s TTL 与粘性 ISP 权衡、合成拨测加 RUM 双源判活、防震荡迟滞阈值及跨厂商配置抽象方案。
+- **边缘混沌与 POP 疏散演练**：直击 GOV.UK「4+15+30 = 49 min」切换慢于主 CDN 恢复的痛点 [[12]](https://insidegovuk.blog.gov.uk/2021/06/11/incident-report-gov-uk-outage-on-8-june-2021/)，给出常态化 5 min 级自动切流演练与状态页解耦核查清单。
+- **多级缓存、Origin Shield 与请求折叠**：与 `EDGE-07` 请求折叠与缓存惊群防护，落实 POP 内一致性哈希折叠、双活 Origin Shield 与 RFC 5861 `stale-if-error` 护源组合，把高命中率站点切流与恢复期的 21×–150× 冲击压回源站安全线。
 
 ### 5.2 平台与运行时层：供应商级疏散与运行时配置隔离
 
-- **云与基础供应商故障疏散**：参见 `PLT-19` [云厂商与基础供应商故障疏散](https://zyaochen.github.io/sre-platform/19-cloud-provider-outage-evacuation/)，回应 APNIC 警示的头部厂商集中度风险 [[11]](https://blog.apnic.net/2021/07/02/opinion-cdns-and-centrality/)，给出按 SLO 错误预算分级的双活投入决策矩阵。
-- **运行时配置重载与隔离沙箱**：参见 `RT-18` [运行时配置重载与 SDK 膨胀治理](https://zyaochen.github.io/sre-runtime/18-runtime-config-reload-sdk-bloat/)，结合 Varnish `.so` 动态加载机理 [[16]](https://www.varnish.org/docs/users-guide/vcl.html) 与 WebAssembly 沙箱隔离实践 [[10]](https://www.fastly.com/blog/announcing-lucet-fastly-native-webassembly-compiler-runtime)，详解热重载双缓冲与异常隔离边界。
+- **云与基础供应商故障疏散**：回应 APNIC 警示的头部厂商集中度风险 [[11]](https://blog.apnic.net/2021/07/02/opinion-cdns-and-centrality/)，给出按 SLO 错误预算分级的双活投入决策矩阵。
+- **运行时配置重载与隔离沙箱**：结合 Varnish `.so` 动态加载机理 [[16]](https://www.varnish.org/docs/users-guide/vcl.html) 与 WebAssembly 沙箱隔离实践 [[10]](https://www.fastly.com/blog/announcing-lucet-fastly-native-webassembly-compiler-runtime)，详解热重载双缓冲与异常隔离边界。
 
 ### 5.3 控制回路与变更治理层：渐进交付、序贯检验与异常配置防护
 
-- **渐进交付控制器**：参见 `CTL-14` [渐进交付控制器与波次推进](https://zyaochen.github.io/sre-control/14-progressive-delivery-controllers/)，覆盖细胞化波次推送、烘烤期设定以及区分平台进程 503 与上游源站 503 的自动回滚状态机 [[18]](https://builder.aws.com/content/3ErTKQOTKc5NIw031UePBPxTQ6I/automating-safe-hands-off-deployments)。
-- **金丝雀序贯假设检验**：参见 `CTL-15` [金丝雀分析与序贯假设检验](https://zyaochen.github.io/sre-control/15-canary-sequential-testing/)，量化短窗金丝雀对低概率潜伏缺陷的检出上限，补足多维度异常判别与误报控制 [[2]](https://sre.google/sre-book/testing-reliability/)。
-- **配置推送异常配置与规范化变更**：参见 `CTL-13` [配置推送异常配置与全局发布保护机制](https://zyaochen.github.io/sre-control/13-config-push-poison-pill/) 与 `SRE-09` [变更管理与安全发布](https://zyaochen.github.io/sre-runbook/09-change-management/)，固化「动态客户配置与平台代码同级防护」铁律，配套原生 Staging 预演 [[8]](https://www.fastly.com/blog/introducing-fastly-staging-environment-test-with-confidence-deploy-with-ease)、Shuffle Sharding [[9]](https://builder.aws.com/content/3F06NpJ8YeoIGP8VHTw4n81pFn8/workload-isolation-using-shuffle-sharding) 与自动熔断 [[22]](https://sre.google/sre-book/release-engineering/)。
+- **渐进交付控制器**：覆盖细胞化波次推送、烘烤期设定以及区分平台进程 503 与上游源站 503 的自动回滚状态机 [[18]](https://builder.aws.com/content/3ErTKQOTKc5NIw031UePBPxTQ6I/automating-safe-hands-off-deployments)。
+- **金丝雀序贯假设检验**：量化短窗金丝雀对低概率潜伏缺陷的检出上限，补足多维度异常判别与误报控制 [[2]](https://sre.google/sre-book/testing-reliability/)。
+- **配置推送异常配置与规范化变更**：与 `SRE-09` 变更管理与安全发布，固化「动态客户配置与平台代码同级防护」铁律，配套原生 Staging 预演 [[8]](https://www.fastly.com/blog/introducing-fastly-staging-environment-test-with-confidence-deploy-with-ease)、Shuffle Sharding [[9]](https://builder.aws.com/content/3F06NpJ8YeoIGP8VHTw4n81pFn8/workload-isolation-using-shuffle-sharding) 与自动熔断 [[22]](https://sre.google/sre-book/release-engineering/)。
 
 | 事故暴露的脆弱环节 | 所属基础设施层 | 精确回链 SRE 正传章节 | 核心工程手段 |
 |---|---|---|---|

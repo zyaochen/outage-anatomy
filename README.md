@@ -14,7 +14,7 @@
   - 在索引卷 [PM-23](./book/23-cascade-taxonomy-index.md) 提炼横跨 14 年的 12 类系统性放大器与自锁模式、12 本 SRE 正传双向反查总表，以及 60 分钟团队桌面演练规程。
 - **不写什么**：
   - 不重复编写冗长的值班排障 Runbook、Prometheus 告警规则或内核参数手册；具体工程防线直接回链至十二卷 SRE 正传对应章节。
-  - 不展开分布式协议的纯数学证明与开源源码逐行对比；这类内容归在姊妹编外卷 [分布式算法演进录](https://zyaochen.github.io/distributed-algorithms/)。
+  - 不展开分布式协议的纯数学证明与开源源码逐行对比；这类内容归在姊妹编外卷 分布式算法演进录。
 
 ## 全书 23 篇目录总表
 
@@ -75,30 +75,6 @@ python3 -m unittest discover -s docs-site
 pip install -r docs-site/requirements.txt
 mkdocs serve
 ```
-
-## SRE 正传十二书与编外体系
-
-本仓与《分布式算法演进录》共同构成十二卷 SRE 正传之外的编外深度阅读体系：
-
-- **SRE 正传十二书**：
-  [SRE-RunBook](https://zyaochen.github.io/sre-runbook/) ·
-  [SRE-Network](https://zyaochen.github.io/sre-network/) ·
-  [SRE-System](https://zyaochen.github.io/sre-system/) ·
-  [SRE-Data](https://zyaochen.github.io/sre-data/) ·
-  [SRE-Security](https://zyaochen.github.io/sre-security/) ·
-  [SRE-Observability](https://zyaochen.github.io/sre-observability/) ·
-  [SRE-Control](https://zyaochen.github.io/sre-control/) ·
-  [SRE-Facility](https://zyaochen.github.io/sre-facility/) ·
-  [SRE-AI Infra](https://zyaochen.github.io/sre-ai-infra/) ·
-  [SRE-Runtime](https://zyaochen.github.io/sre-runtime/) ·
-  [SRE-Platform](https://zyaochen.github.io/sre-platform/) ·
-  [SRE-Edge](https://zyaochen.github.io/sre-edge/)
-- **编外体系**：
-  [分布式算法演进录](https://zyaochen.github.io/distributed-algorithms/)（算法演进与企业源码分叉） ·
-  **世界级生产事故解剖录**（本仓：跨层生产事故解剖与正传反查） ·
-  [SRE 架构评审与故障推演](https://zyaochen.github.io/sre-review-drills/)（50 题开放推演与标尺） ·
-  [可靠性形式化验证与故障仿真](https://zyaochen.github.io/reliability-verification/)（9 套 TLA+ × 10 个 DES 仿真） ·
-  [生产故障现场取证与排障实录](https://zyaochen.github.io/sre-debugging-labs/)（18 案现场取证与 `tools/forensics.py`）
 
 ## 限制
 

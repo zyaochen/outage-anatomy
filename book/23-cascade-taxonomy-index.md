@@ -149,30 +149,30 @@
 
 ---
 
-## 第 3 章 · 12 本 SRE 正传双向反查总表
+## 第 3 章 · 十二大基础设施域缺陷反查总表
 
 本书作为 SRE 编外实战案例卷，专注讲透事故前脆弱点、逐分钟时间线、放大机理与反事实推演；具体的告警规则、数学推导、命令清单与架构改造方案则通过每篇第 5 章精准回链至 12 本 SRE 正传。经脚本对 PM-01 至 PM-22 全文扫描并与本地 12 仓逐一核验，全书共含 184 条有效回链，完整覆盖全部 12 本正传的 93 个唯一章节。
 
 ![184 条跨书回链指向四大最高频工程短板：控制论保护机制与平台解耦合计占去一半以上](assets/23-cascade-taxonomy-index/fig-05.svg)
 
-### 3.1 12 本 SRE 正传双向反查表
+### 3.1 十二大基础设施域与 22 起事故反查表
 
 | SRE 正传卷名 | 唯一章节 / 回链数 | 命中事故（PM-NN） | 映射的真实事故教训 | 代表性正传章节（已全量核验存在） |
 |---|---|---|---|---|
-| [SRE-Control](https://zyaochen.github.io/sre-control/) | 13 章 / 38 条 | PM-01–11、13、15、18–22（18 篇） | 异常配置秒推、重试亚稳态、反向扩缩、协调爆炸半径、K8s 过载与序贯金丝雀 | [CTL-13 异常配置](https://zyaochen.github.io/sre-control/13-config-push-poison-pill/) · [CTL-12 协调爆炸半径](https://zyaochen.github.io/sre-control/12-reconcile-automation-blast-radius/) · [CTL-14 渐进发布](https://zyaochen.github.io/sre-control/14-progressive-delivery-controllers/) · [CTL-03 亚稳态](https://zyaochen.github.io/sre-control/03-metastable-failures/) |
-| [SRE-Platform](https://zyaochen.github.io/sre-platform/) | 12 章 / 31 条 | PM-01、03–10、12–21（19 篇） | Break-Glass 自锁、区域冷启债务、隐蔽耦合、云区域切换逃生、云 API 配额与不可变镜像 | [PLT-08 应急旁路](https://zyaochen.github.io/sre-platform/08-break-glass-emergency-delivery/) · [PLT-19 云区域切换逃生](https://zyaochen.github.io/sre-platform/19-cloud-provider-outage-evacuation/) · [PLT-20 区域冷启动](https://zyaochen.github.io/sre-platform/20-regional-cold-start-bootstrap/) · [PLT-18 隐蔽依赖](https://zyaochen.github.io/sre-platform/18-dependency-mapping-hidden-couplings/) |
-| [SRE-RunBook](https://zyaochen.github.io/sre-runbook/) | 11 章 / 22 条 | PM-01–04、06–09、11–12、15、17–19（14 篇） | 变更管理、故障域相关失效、多活细胞化、依赖治理、RTO/RPO 与公有云容灾 | [SRE-09 变更管理](https://zyaochen.github.io/sre-runbook/09-change-management/) · [SRE-03 故障域](https://zyaochen.github.io/sre-runbook/03-failure-domains/) · [SRE-12 多活单元化](https://zyaochen.github.io/sre-runbook/12-multi-active-cells/) · [SRE-22 云也会坏](https://zyaochen.github.io/sre-runbook/22-cloud-also-fails/) |
-| [SRE-Data](https://zyaochen.github.io/sre-data/) | 11 章 / 20 条 | PM-05–07、09–12、14–17、21（12 篇） | 多数派失守、跨区切主脑裂与 Fencing、五道备份失灵、BoltDB 膨胀与 Spanner 共因 | [DATA-06 多数派共识](https://zyaochen.github.io/sre-data/06-raft-paxos-quorum/) · [DATA-08 元数据控制面](https://zyaochen.github.io/sre-data/08-etcd-zk-controlplane/) · [DATA-05 备份与 PITR](https://zyaochen.github.io/sre-data/05-corruption-backup-pitr/) · [DATA-10 主从切主](https://zyaochen.github.io/sre-data/10-mysql-pg-replication-ha/) |
-| [SRE-Observability](https://zyaochen.github.io/sre-observability/) | 7 章 / 19 条 | PM-01–02、05–08、10–14、16–17、19–22（17 篇） | 观测与状态页同域失明、持续剖析缺位、变更定界滞后、采集背压与 LLM 语义追踪 | [OBS-05 独立观测域](https://zyaochen.github.io/sre-observability/05-meta-monitoring-plane/) · [OBS-03 采集背压](https://zyaochen.github.io/sre-observability/03-collector-pipeline-backpressure/) · [OBS-14 持续剖析](https://zyaochen.github.io/sre-observability/14-continuous-profiling-ebpf/) · [OBS-19 大模型追踪](https://zyaochen.github.io/sre-observability/19-llm-inference-agent-tracing/) |
-| [SRE-Edge](https://zyaochen.github.io/sre-edge/) | 9 章 / 14 条 | PM-01–05、09–10、16、21（9 篇） | 权威 DNS 全撤与负缓存、Anycast 黑洞、多 CDN 切换、缓存护源与边缘 WAF 自锁 | [EDGE-02 全球 DNS](https://zyaochen.github.io/sre-edge/02-dns-global-traffic-routing/) · [EDGE-20 边缘混沌逃逸](https://zyaochen.github.io/sre-edge/20-edge-chaos-pop-evacuation-drill/) · [EDGE-11 边缘 WAF](https://zyaochen.github.io/sre-edge/11-edge-waf-bot-ddos-mitigation/) · [EDGE-01 Anycast 接入](https://zyaochen.github.io/sre-edge/01-anycast-bgp-edge-ingress/) |
-| [SRE-Network](https://zyaochen.github.io/sre-network/) | 7 章 / 10 条 | PM-01、04、08、11、13、20（6 篇） | 美东光层闪断、Clos Spine BGP 项序错误、微突发桥接拥塞、TCP 重传与 CNI 路由清空 | [NET-03 TCP 拥塞](https://zyaochen.github.io/sre-network/03-tcp-congestion/) · [NET-10 跨机房骨干](https://zyaochen.github.io/sre-network/10-dci-backbone-srv6/) · [NET-11 互联网 BGP](https://zyaochen.github.io/sre-network/11-internet-bgp-anycast/) · [NET-14 容器 CNI](https://zyaochen.github.io/sre-network/14-container-cni/) |
-| [SRE-AI Infra](https://zyaochen.github.io/sre-ai-infra/) | 4 章 / 6 条 | PM-10、21、22（3 篇） | 上下文池误路由与粘性锁死、多供应商容灾、TPU/XLA 数值漂移与 LLM 语义观测 | [AI-14 模型网关降级](https://zyaochen.github.io/sre-ai-infra/14-model-gateway-routing-fallback/) · [AI-15 量化评测校验](https://zyaochen.github.io/sre-ai-infra/15-quantization-drift-eval-gates/) · [AI-24 大模型观测](https://zyaochen.github.io/sre-ai-infra/24-llm-infra-observability/) |
-| [SRE-Facility](https://zyaochen.github.io/sre-facility/) | 5 章 / 6 条 | PM-01、16、17（3 篇） | 十台柴发并网联跳、UPS 实际仅撑 4 min、数十 MW 爬坡、水冷火灾与同楼物理故障域 | [FAC-11 物理故障域](https://zyaochen.github.io/sre-facility/11-physical-fault-domains/) · [FAC-02 UPS 与柴发](https://zyaochen.github.io/sre-facility/02-ups-generator/) · [FAC-09 火灾与灭火](https://zyaochen.github.io/sre-facility/09-fire-suppression/) |
-| [SRE-Runtime](https://zyaochen.github.io/sre-runtime/) | 5 章 / 6 条 | PM-02、03、05、07、13、14（6 篇） | PCRE 正则立方回溯、热配置撕裂与 Rust 恐慌、线程池钉死、进程内背压与锁争用 | [RT-18 热配置加载](https://zyaochen.github.io/sre-runtime/18-runtime-config-reload-sdk-bloat/) · [RT-05 线程池舱壁](https://zyaochen.github.io/sre-runtime/05-thread-pools-bulkheads/) · [RT-12 正则 CPU 耗尽](https://zyaochen.github.io/sre-runtime/12-regex-parsers-cpu-dos/) |
-| [SRE-Security](https://zyaochen.github.io/sre-security/) | 4 章 / 6 条 | PM-01、02、05、12、15、18（6 篇） | 强校验机制阻断带外抢修、WAF/Bot 规则灰度熔断、eBPF 沙箱替代 Ring 0 与不可变备份库 | [SEC-17 WAF 保护机制](https://zyaochen.github.io/sre-security/17-waf-bot-edge-guardrails/) · [SEC-23 洁净室韧性](https://zyaochen.github.io/sre-security/23-cyber-resilience-clean-room-compliance/) · [SEC-12 eBPF 检测](https://zyaochen.github.io/sre-security/12-ebpf-runtime-detection/) |
-| [SRE-System](https://zyaochen.github.io/sre-system/) | 5 章 / 6 条 | PM-07、14、18、20（4 篇） | Linux 线程上限 `EAGAIN`、cgroups、NVMe 尾延迟、跨 NUMA 负扩展与启动链自锁 | [SYS-09 启动链韧性](https://zyaochen.github.io/sre-system/09-boot-kpatch-kdump/) · [SYS-02 进程调度](https://zyaochen.github.io/sre-system/02-process-scheduler/) · [SYS-06 多路 NUMA](https://zyaochen.github.io/sre-system/06-numa-pcie-iommu/) |
+| SRE-Control | 13 章 / 38 条 | PM-01–11、13、15、18–22（18 篇） | 异常配置秒推、重试亚稳态、反向扩缩、协调爆炸半径、K8s 过载与序贯金丝雀 | CTL-13 异常配置 · CTL-12 协调爆炸半径 · CTL-14 渐进发布 · CTL-03 亚稳态 |
+| SRE-Platform | 12 章 / 31 条 | PM-01、03–10、12–21（19 篇） | Break-Glass 自锁、区域冷启债务、隐蔽耦合、云区域切换逃生、云 API 配额与不可变镜像 | PLT-08 应急旁路 · PLT-19 云区域切换逃生 · PLT-20 区域冷启动 · PLT-18 隐蔽依赖 |
+| SRE-RunBook | 11 章 / 22 条 | PM-01–04、06–09、11–12、15、17–19（14 篇） | 变更管理、故障域相关失效、多活细胞化、依赖治理、RTO/RPO 与公有云容灾 | SRE-09 变更管理 · SRE-03 故障域 · SRE-12 多活单元化 · SRE-22 云也会坏 |
+| SRE-Data | 11 章 / 20 条 | PM-05–07、09–12、14–17、21（12 篇） | 多数派失守、跨区切主脑裂与 Fencing、五道备份失灵、BoltDB 膨胀与 Spanner 共因 | DATA-06 多数派共识 · DATA-08 元数据控制面 · DATA-05 备份与 PITR · DATA-10 主从切主 |
+| SRE-Observability | 7 章 / 19 条 | PM-01–02、05–08、10–14、16–17、19–22（17 篇） | 观测与状态页同域失明、持续剖析缺位、变更定界滞后、采集背压与 LLM 语义追踪 | OBS-05 独立观测域 · OBS-03 采集背压 · OBS-14 持续剖析 · OBS-19 大模型追踪 |
+| SRE-Edge | 9 章 / 14 条 | PM-01–05、09–10、16、21（9 篇） | 权威 DNS 全撤与负缓存、Anycast 黑洞、多 CDN 切换、缓存护源与边缘 WAF 自锁 | EDGE-02 全球 DNS · EDGE-20 边缘混沌逃逸 · EDGE-11 边缘 WAF · EDGE-01 Anycast 接入 |
+| SRE-Network | 7 章 / 10 条 | PM-01、04、08、11、13、20（6 篇） | 美东光层闪断、Clos Spine BGP 项序错误、微突发桥接拥塞、TCP 重传与 CNI 路由清空 | NET-03 TCP 拥塞 · NET-10 跨机房骨干 · NET-11 互联网 BGP · NET-14 容器 CNI |
+| SRE-AI Infra | 4 章 / 6 条 | PM-10、21、22（3 篇） | 上下文池误路由与粘性锁死、多供应商容灾、TPU/XLA 数值漂移与 LLM 语义观测 | AI-14 模型网关降级 · AI-15 量化评测校验 · AI-24 大模型观测 |
+| SRE-Facility | 5 章 / 6 条 | PM-01、16、17（3 篇） | 十台柴发并网联跳、UPS 实际仅撑 4 min、数十 MW 爬坡、水冷火灾与同楼物理故障域 | FAC-11 物理故障域 · FAC-02 UPS 与柴发 · FAC-09 火灾与灭火 |
+| SRE-Runtime | 5 章 / 6 条 | PM-02、03、05、07、13、14（6 篇） | PCRE 正则立方回溯、热配置撕裂与 Rust 恐慌、线程池钉死、进程内背压与锁争用 | RT-18 热配置加载 · RT-05 线程池舱壁 · RT-12 正则 CPU 耗尽 |
+| SRE-Security | 4 章 / 6 条 | PM-01、02、05、12、15、18（6 篇） | 强校验机制阻断带外抢修、WAF/Bot 规则灰度熔断、eBPF 沙箱替代 Ring 0 与不可变备份库 | SEC-17 WAF 保护机制 · SEC-23 洁净室韧性 · SEC-12 eBPF 检测 |
+| SRE-System | 5 章 / 6 条 | PM-07、14、18、20（4 篇） | Linux 线程上限 `EAGAIN`、cgroups、NVMe 尾延迟、跨 NUMA 负扩展与启动链自锁 | SYS-09 启动链韧性 · SYS-02 进程调度 · SYS-06 多路 NUMA |
 
-### 3.2 高频回链正传单篇 Top 10：稳定性专项整改的最高性价比清单
+### 3.2 高频共性工程整改主题 Top 10：稳定性专项整改的最高性价比清单
 
 在全部 93 个被引正传章节中，排名前 10 的章节合计吸收了 60 条回链（占全书近三分之一），代表了跨行业投入产出比最高的十项底层补课：
 
@@ -189,7 +189,7 @@
 | 9 | CTL-03 亚稳态故障与恢复降载深度 | 4 次 | PM-07–09、13 | 识别迟滞环维持效应，通过入口硬降载跳出坏稳态 |
 | 10 | CTL-16 功能开关与熔断开关 | 4 次 | PM-02、05、10、19 | 打造可靠的一键 Kill Switch，严禁复用过期标志位 |
 
-若需继续下探分布式共识、时钟误差界、Fencing Token 与亚稳态排队模型的理论推演与协议源码分叉，可配套阅读编外姊妹卷 [《分布式算法演进录》](https://zyaochen.github.io/distributed-algorithms/)。
+若需继续下探分布式共识、时钟误差界、Fencing Token 与亚稳态排队模型的理论推演与协议源码分叉，可配套阅读编外姊妹卷 《分布式算法演进录》。
 
 ---
 

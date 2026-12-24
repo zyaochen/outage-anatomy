@@ -270,13 +270,6 @@ def check_article(path, strict_links=True):
             errors.append("missing a ## …时间线… section")
         if not re.search(r"^## [^\n]*反事实[^\n]*$", body, flags=re.MULTILINE):
             errors.append("missing a ## …反事实… section")
-        sre_links = set(
-            re.findall(r"https://zyaochen\.github\.io/sre-[a-z-]+/[^\s)\]]*", body)
-        )
-        if len(sre_links) < 2:
-            errors.append(
-                f"only {len(sre_links)} cross-links to SRE core books, need at least 2"
-            )
 
     # links to other articles must resolve; the footer links the index
     sink = errors if strict_links else warns
