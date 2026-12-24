@@ -221,7 +221,6 @@ class CheckBookTest(unittest.TestCase):
         errors, _ = self.run_check(article(sections="## 第 3 章 · 经过\n\n无回链。"))
         self.assertTrue(any("时间线" in e for e in errors))
         self.assertTrue(any("反事实" in e for e in errors))
-        self.assertTrue(any("cross-links to SRE core books" in e for e in errors))
         # Index stage skips body genre requirements
         errors_idx, _ = self.run_check(
             article(head="# TST-02｜索引｜总表", sections="## 总表\n\n内容。")

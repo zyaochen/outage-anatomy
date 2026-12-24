@@ -225,7 +225,7 @@ Kinesis 前端失路由后，故障沿着云厂商内部复用依赖链在四层
 
 ---
 
-## 第 5 章 · 回归 SRE 正传的工程落点
+## 第 5 章 · 跨层工程治理落点
 
 本书专注跨层事故因果全景，具体的内核巡检脚本、细胞路由模板、有界队列实现与元监控落地方案沉淀在 12 本 SRE 正传对应卷册中。面对全互联线程逼近天花板、漫长冷启动亚稳态与跨服务监控失明，可按下图直接路由至正传章节。
 
@@ -233,19 +233,19 @@ Kinesis 前端失路由后，故障沿着云厂商内部复用依赖链在四层
 
 ### 5.1 系统内核与容量层：守住线程硬上限与非单调扩容红线
 
-- **Linux 进程调度与四级线程上限**：参见 `SYS-02` [进程调度与线程模型](https://zyaochen.github.io/sre-system/02-process-scheduler/)，详解 `clone(2)` 任务结构、`RLIMIT_NPROC`、`pid_max` 与 `threads-max` 的裁决顺序及 `EAGAIN` 快速排障；配合 `SYS-11` [cgroups v2 与 PSI 压力隔离](https://zyaochen.github.io/sre-system/11-cgroups-v2-psi/) 为宿主机旁路采集代理设置 `pids.max` 与 `memory.max` 硬边界，杜绝代理内存膨胀反噬业务进程。
-- **非单调容量建模与过载校验机制**：参见 `PLT-13` [容量建模与需求预测](https://zyaochen.github.io/sre-platform/13-capacity-modeling-demand-forecast/) 与 `SRE-10` [容量规划与过载保护](https://zyaochen.github.io/sre-runbook/10-capacity-overload/)，给出 $`O(N)`$ / $`O(N^2)`$ 隐性内核资源消耗的识别方法、扩容前临界节点数自动校验与准入削峰规范。
+- **Linux 进程调度与四级线程上限**：详解 `clone(2)` 任务结构、`RLIMIT_NPROC`、`pid_max` 与 `threads-max` 的裁决顺序及 `EAGAIN` 快速排障；配合 `SYS-11` cgroups v2 与 PSI 压力隔离 为宿主机旁路采集代理设置 `pids.max` 与 `memory.max` 硬边界，杜绝代理内存膨胀反噬业务进程。
+- **非单调容量建模与过载校验机制**：与 `SRE-10` 容量规划与过载保护，给出 $`O(N)`$ / $`O(N^2)`$ 隐性内核资源消耗的识别方法、扩容前临界节点数自动校验与准入削峰规范。
 
 ### 5.2 数据流、细胞化与冷启动层：拆掉全互联大池并压缩恢复长尾
 
-- **流式系统元数据与分区路由解耦**：参见 `DATA-16` [Kafka、Pulsar 与流式日志系统](https://zyaochen.github.io/sre-data/16-kafka-pulsar-log-stream/)，对照 Kinesis 前后端分层与主流流系统分区元数据同步演进，落位独立元数据/缓存层以根除全互联路由线程耦合。
-- **定界多活与细胞化架构**：参见 `SRE-12` [多活与细胞化架构](https://zyaochen.github.io/sre-runbook/12-multi-active-cells/)，涵盖细胞最大规模封顶、薄细胞路由静态稳定性、大租户专属池与洗牌分片组合核算。
-- **区域冷启动与亚稳态脱困**：参见 `PLT-20` [区域冷启动与自举恢复](https://zyaochen.github.io/sre-platform/20-regional-cold-start-bootstrap/) 与 `CTL-03` [亚稳态故障与自持雪崩](https://zyaochen.github.io/sre-control/03-metastable-failures/)，拆解触发器移除后为何仍困于退化稳态、冷启动缓存预热与在线流量资源隔离以及健康检查 fail-open 防误杀阈值。
+- **流式系统元数据与分区路由解耦**：对照 Kinesis 前后端分层与主流流系统分区元数据同步演进，落位独立元数据/缓存层以根除全互联路由线程耦合。
+- **定界多活与细胞化架构**：涵盖细胞最大规模封顶、薄细胞路由静态稳定性、大租户专属池与洗牌分片组合核算。
+- **区域冷启动与亚稳态脱困**：与 `CTL-03` 亚稳态故障与自持雪崩，拆解触发器移除后为何仍困于退化稳态、冷启动缓存预热与在线流量资源隔离以及健康检查 fail-open 防误杀阈值。
 
 ### 5.3 运行期缓冲、观测平面与依赖治理层：斩断跨服务两跳连带受波及
 
-- **独立故障域的元监控与状态页通报**：参见 `OBS-05` [元监控平面与监控自身故障域](https://zyaochen.github.io/sre-observability/05-meta-monitoring-plane/)，解决主力监控随底层瘫痪、告警成片落入 `INSUFFICIENT_DATA` 时的盲排困局，落位独立带外采集、本地热指标库与零同区依赖状态页演练。
-- **进程内有界背压与强弱依赖治理**：参见 `RT-08` [进程内背压与有界内存队列](https://zyaochen.github.io/sre-runtime/08-inprocess-backpressure-memory-queues/) 与 `SRE-15` [强弱依赖治理与静态稳定性](https://zyaochen.github.io/sre-runbook/15-dependency-governance/)，对照 Cognito 缓冲阻塞与 Lambda 指标代理争用教训，落实固定环形缓冲、满载早丢弃（drop-on-full）与周期性「长时依赖黑洞」混沌验收。
+- **独立故障域的元监控与状态页通报**：解决主力监控随底层瘫痪、告警成片落入 `INSUFFICIENT_DATA` 时的盲排困局，落位独立带外采集、本地热指标库与零同区依赖状态页演练。
+- **进程内有界背压与强弱依赖治理**：与 `SRE-15` 强弱依赖治理与静态稳定性，对照 Cognito 缓冲阻塞与 Lambda 指标代理争用教训，落实固定环形缓冲、满载早丢弃（drop-on-full）与周期性「长时依赖黑洞」混沌验收。
 
 | 事故暴露的脆弱环节 | 所属基础设施层 | 精确回链 SRE 正传章节 | 核心工程落点 |
 |---|---|---|---|

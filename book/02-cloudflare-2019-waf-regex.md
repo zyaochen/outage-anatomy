@@ -243,7 +243,7 @@ $$P_{\text{year}} = 1 - (1 - 0.0005)^{2895.7} \approx 76.5\%$$
 
 ---
 
-## 第 5 章 · 回归 SRE 正传的工程落点
+## 第 5 章 · 跨层工程治理落点
 
 事故后的 20 个月内，Cloudflare 兑现了从底层引擎到发布编排的彻底重构：先恢复 CPU 保护、审计全部 3,868 条规则并补齐 CI 性能剖析 [[2]](https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/)；随后于 2019 年 7 月底将正则内核从 PCRE 迁至受 RE2 启发的 DFA 引擎并调优跨线程共享缓存 [[7]](https://blog.cloudflare.com/making-the-waf-40-faster/)；2021 年 3 月正式发布基于 Rust 与开源 WireFilter 的新一代 WAF，以原生规则集版本控制、秒级回滚与线性复杂度承载日均 570 亿次（每秒 65 万次）攻击拦截 [[8]](https://blog.cloudflare.com/new-cloudflare-waf/) [[9]](https://github.com/cloudflare/wirefilter)。下图汇总通用选型决策流，并把每一层问题精确映射回 SRE 正传对应章节。
 
@@ -251,20 +251,20 @@ $$P_{\text{year}} = 1 - (1 - 0.0005)^{2895.7} \approx 76.5\%$$
 
 ### 5.1 安全、运行时与边缘层：用线性复杂度不变量根治 ReDoS
 
-- **应用边界 WAF 规则安全变更与灰度熔断**：参见 `SEC-17` [应用边界防护与规则安全变更：WAF 正则回溯（ReDoS）打满 CPU、令牌桶限流、机器人对抗与规则灰度熔断](https://zyaochen.github.io/sre-security/17-waf-bot-edge-guardrails/)，系统梳理规则静态复杂度校验机制、`fail-open`/`fail-close` 权衡与规则级 CPU 熔断器。
-- **正则回溯与解析器 CPU 耗尽机理及运行时保护机制**：参见 `RT-12` [正则回溯、模板与解析器 CPU 耗尽：ReDoS 机制、深嵌套载荷与安全解析保护机制](https://zyaochen.github.io/sre-runtime/12-regex-parsers-cpu-dos/)，对照 PCRE 回溯栈与 RE2/Rust `regex` 惰性 DFA，给出跨语言选型清单、共享缓存内存上限核算与 `match_limit`/`depth_limit` 回归单测范式。
-- **边缘 L7 WAF、Bot 防护与 DDoS 清洗自锁防护**：参见 `EDGE-11` [边缘 L7 WAF、Bot 防护与 DDoS 清洗：规则误杀、ReDoS 自锁与清洗容量过载](https://zyaochen.github.io/sre-edge/11-edge-waf-bot-ddos-mitigation/)，覆盖 `simulate` 与 `block` 模式统一的资源配额隔离、预过滤降耗及前端代理与 WAF 进程间背压保护。
+- **应用边界 WAF 规则安全变更与灰度熔断**：系统梳理规则静态复杂度校验机制、`fail-open`/`fail-close` 权衡与规则级 CPU 熔断器。
+- **正则回溯与解析器 CPU 耗尽机理及运行时保护机制**：对照 PCRE 回溯栈与 RE2/Rust `regex` 惰性 DFA，给出跨语言选型清单、共享缓存内存上限核算与 `match_limit`/`depth_limit` 回归单测范式。
+- **边缘 L7 WAF、Bot 防护与 DDoS 清洗自锁防护**：覆盖 `simulate` 与 `block` 模式统一的资源配额隔离、预过滤降耗及前端代理与 WAF 进程间背压保护。
 
 ### 5.2 控制面与变更编排层：封顶秒级推送半径并解耦止血开关
 
-- **配置秒级推送与异常配置防护**：参见 `CTL-13` [配置秒级推送与异常配置防护：分阶段推送、配置校验、最后已知良好版本与全局开关](https://zyaochen.github.io/sre-control/13-config-push-poison-pill/)，针对 Quicksilver 型秒级 KV 落地不可变版本指针秒级回滚、最后已知良好版本（LKG）备用保护及应急通道与日常通道物理隔离。
-- **功能开关与熔断开关反自锁架构**：参见 `CTL-16` [功能开关与熔断开关：评估一致性、开关依赖、过期开关清理与开关系统自身故障](https://zyaochen.github.io/sre-control/16-feature-flags-kill-switch/)，直击 14:02–14:07 UTC Access 与凭据自锁痛点，给出脱离边缘数据面的独立带外 Kill Switch 拓扑、应急硬件凭据防闲置策略与常态切换演练。
-- **渐进发布、排队论拐点与变更治理**：参见 `CTL-14` [渐进发布控制器：Argo Rollouts 与 Flagger 分析阶段、自动回滚判据与回滚本身的风险](https://zyaochen.github.io/sre-control/14-progressive-delivery-controllers/)、`CTL-02` [排队论给控制器的约束：利特尔定律、利用率拐点、尾延迟放大与滞后信号](https://zyaochen.github.io/sre-control/02-queueing-for-controllers/) 与 `SRE-09` [变更是头号故障源：发布、灰度、回滚与冻结](https://zyaochen.github.io/sre-runbook/09-change-management/)，落实动物机房分波权重、$`M/M/c`$ 饱和拐点自动止损阈值与零日快道双人审批。
+- **配置秒级推送与异常配置防护**：针对 Quicksilver 型秒级 KV 落地不可变版本指针秒级回滚、最后已知良好版本（LKG）备用保护及应急通道与日常通道物理隔离。
+- **功能开关与熔断开关反自锁架构**：直击 14:02–14:07 UTC Access 与凭据自锁痛点，给出脱离边缘数据面的独立带外 Kill Switch 拓扑、应急硬件凭据防闲置策略与常态切换演练。
+- **渐进发布、排队论拐点与变更治理**：`CTL-02` 排队论给控制器的约束：利特尔定律、利用率拐点、尾延迟放大与滞后信号 与 `SRE-09` 变更是头号故障源：发布、灰度、回滚与冻结，落实动物机房分波权重、$`M/M/c`$ 饱和拐点自动止损阈值与零日快道双人审批。
 
 ### 5.3 观测与排障层：消除 15 分钟归因盲区与独立状态面
 
-- **观测系统自身的独立故障域与带外告警**：参见 `OBS-05` [观测系统自身的独立故障域：Dead Man's Switch 心跳、带外控制面解耦、断网逃生通道与公开监控失明复盘](https://zyaochen.github.io/sre-observability/05-meta-monitoring-plane/)，消除全局流量下跌告警迟滞、状态页人工延迟与客户 Dashboard/API 同域失明。
-- **全集群持续性能剖析**：参见 `OBS-14` [全集群持续性能剖析：PMU 硬件采样、Frame Pointer vs DWARF/ORC/eBPF 栈回溯、JIT 符号化与低开销证明](https://zyaochen.github.io/sre-observability/14-continuous-profiling-ebpf/)，把 14:00 UTC 人工登机抓 CPU 数据和 `strace` 升级为常驻低开销 eBPF/PMU 连续火焰图，将归因从 15 分钟压进秒级。
+- **观测系统自身的独立故障域与带外告警**：消除全局流量下跌告警迟滞、状态页人工延迟与客户 Dashboard/API 同域失明。
+- **全集群持续性能剖析**：把 14:00 UTC 人工登机抓 CPU 数据和 `strace` 升级为常驻低开销 eBPF/PMU 连续火焰图，将归因从 15 分钟压进秒级。
 
 | 事故暴露的脆弱环节 | 所属基础设施层 | 精确回链 SRE 正传章节 | 核心工程手段 |
 |---|---|---|---|

@@ -267,7 +267,7 @@ $$
 
 ---
 
-## 第 5 章 · 回归 SRE 正传的工程落点
+## 第 5 章 · 跨层工程治理落点
 
 面向运营数十至数百个 Kubernetes 集群的平台工程与 SRE 团队，图 6 把本案提炼出的三层设防体系整理为可逐项自检的落地决策树，并精确映射回 12 本 SRE 正传的对应在线章节，方便直接查阅完整配置模板、定量阈值与排障 Runbook。
 
@@ -275,13 +275,13 @@ $$
 
 | 本次事故暴露的跨层短板 | 工程落地动作与关键核查项 | 对应 SRE 正传在线章节 |
 |---|---|---|
-| $`O(N^2)`$ 全量 `LIST/WATCH` 击穿 API Server 内存墙、缺乏 APF 席位硬隔离 | 审计全量查询的字段选择器与 `resourceVersion=0`；配置 APF `FlowSchema` 将观测组件锁在 10% 席位且禁止借用；设立序列化带宽与 Go 堆内存红线告警 | [`CTL-11`｜Kubernetes 控制面过载保护与 APF 限流](https://zyaochen.github.io/sre-control/11-k8s-control-plane-overload/) |
-| 高并发全表读取穿透至 etcd、引发 MVCC 内存膨胀与 Raft 心跳失稳 | 核查 etcd 读放大阈值、DB 容量红线、WAL `fsync` p99 监控与 BoltDB 压缩策略，隔离控制面存储层雪崩风险 | [`DATA-08`｜etcd 与 ZooKeeper 控制面存储高可用与容量边界](https://zyaochen.github.io/sre-data/08-etcd-zk-controlplane/) |
-| 控制面过载自锁导致常规 API 回滚失效、被迫耗时 80 分钟带外三路破冰 | 建设网络与进程双隔离的独立 Admin API 破冰入口、收紧 `exempt` 短时审批审计，将网络封堵 ACL 与应急削峰固化为可演练工具链 | [`PLT-08`｜Break-Glass 应急破冰通道与自锁逃逸交付](https://zyaochen.github.io/sre-platform/08-break-glass-emergency-delivery/) |
-| 29 分钟同步推送覆盖数百集群、缺乏大尺度金丝雀与覆盖 20 分钟缓存窗的浸泡校验机制 | 改造多集群舰队发布状态机：强制纳入 Top 10% 生产尺度金丝雀、设置 `> 1.5x 最大缓存 TTL` 浸泡窗并以控制面领先指标自动熔断 | [`PLT-09`｜大规模多集群舰队架构与渐进式交付校验机制](https://zyaochen.github.io/sre-platform/09-multi-cluster-fleet-architecture/) |
-| 旁路遥测 DaemonSet 缺乏客户端限速、退避抖动与 429 背压降级，反向击毙生产 | 为全部采集代理植入令牌桶限速、带抖动指数退避（Exponential Backoff with Jitter）与 HTTP 429 自适应降频逻辑，严守观测不拖垮生产红线 | [`OBS-03`｜采集管道背压控制与观测自身过载防护](https://zyaochen.github.io/sre-observability/03-collector-pipeline-backpressure/) |
-| 超大规模 AI 推理与大模型集群的遥测缩放失真与恢复期模型冷启动长尾 | 构建适配千节点 LLM 集群的分层低开销可观测性架构、生产尺度仿真压测基线与大模型恢复期预热阶梯回切纪律 | [`AI-24`｜大规模 LLM 基础设施可观测性与遥测架构](https://zyaochen.github.io/sre-ai-infra/24-llm-infra-observability/) |
-| 节点本地 DNS 缓存 20 分钟集中到期、CoreDNS 失联诱发全局微服务解析断崖 | 评估 NodeLocal DNSCache 的 TTL 与负缓存语义，落地 Serve-Stale 陈旧快照续命并配套客户端主动异常摘除，补齐静态稳定完整链路 | [`EDGE-02`｜DNS 解析架构、缓存语义与全局流量调度](https://zyaochen.github.io/sre-edge/02-dns-global-traffic-routing/) |
+| $`O(N^2)`$ 全量 `LIST/WATCH` 击穿 API Server 内存墙、缺乏 APF 席位硬隔离 | 审计全量查询的字段选择器与 `resourceVersion=0`；配置 APF `FlowSchema` 将观测组件锁在 10% 席位且禁止借用；设立序列化带宽与 Go 堆内存红线告警 | `CTL-11`｜Kubernetes 控制面过载保护与 APF 限流 |
+| 高并发全表读取穿透至 etcd、引发 MVCC 内存膨胀与 Raft 心跳失稳 | 核查 etcd 读放大阈值、DB 容量红线、WAL `fsync` p99 监控与 BoltDB 压缩策略，隔离控制面存储层雪崩风险 | `DATA-08`｜etcd 与 ZooKeeper 控制面存储高可用与容量边界 |
+| 控制面过载自锁导致常规 API 回滚失效、被迫耗时 80 分钟带外三路破冰 | 建设网络与进程双隔离的独立 Admin API 破冰入口、收紧 `exempt` 短时审批审计，将网络封堵 ACL 与应急削峰固化为可演练工具链 | `PLT-08`｜Break-Glass 应急破冰通道与自锁逃逸交付 |
+| 29 分钟同步推送覆盖数百集群、缺乏大尺度金丝雀与覆盖 20 分钟缓存窗的浸泡校验机制 | 改造多集群舰队发布状态机：强制纳入 Top 10% 生产尺度金丝雀、设置 `> 1.5x 最大缓存 TTL` 浸泡窗并以控制面领先指标自动熔断 | `PLT-09`｜大规模多集群舰队架构与渐进式交付校验机制 |
+| 旁路遥测 DaemonSet 缺乏客户端限速、退避抖动与 429 背压降级，反向击毙生产 | 为全部采集代理植入令牌桶限速、带抖动指数退避（Exponential Backoff with Jitter）与 HTTP 429 自适应降频逻辑，严守观测不拖垮生产红线 | `OBS-03`｜采集管道背压控制与观测自身过载防护 |
+| 超大规模 AI 推理与大模型集群的遥测缩放失真与恢复期模型冷启动长尾 | 构建适配千节点 LLM 集群的分层低开销可观测性架构、生产尺度仿真压测基线与大模型恢复期预热阶梯回切纪律 | `AI-24`｜大规模 LLM 基础设施可观测性与遥测架构 |
+| 节点本地 DNS 缓存 20 分钟集中到期、CoreDNS 失联诱发全局微服务解析断崖 | 评估 NodeLocal DNSCache 的 TTL 与负缓存语义，落地 Serve-Stale 陈旧快照续命并配套客户端主动异常摘除，补齐静态稳定完整链路 | `EDGE-02`｜DNS 解析架构、缓存语义与全局流量调度 |
 
 ### 5.1 立即可以落地的三项生产等价红线演练
 

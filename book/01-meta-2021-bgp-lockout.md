@@ -236,7 +236,7 @@ $$\beta_{\text{cold}} = \frac{1 - h_{\text{cold}}}{1 - h_{\text{warm}}} = \frac{
 
 ---
 
-## 第 5 章 · 回归 SRE 正传的工程落点
+## 第 5 章 · 跨层工程治理落点
 
 本书聚焦跨层事故全景解剖，具体排障指令、BGP 策略模板、带外应急清单与配电算术模型沉淀在 12 本 SRE 正传对应卷册中。面对「全局路由撤回、控制面自锁与冷启动功率爬坡」问题，可按下图路径直接索引对应章节。
 
@@ -244,22 +244,22 @@ $$\beta_{\text{cold}} = \frac{1 - h_{\text{cold}}}{1 - h_{\text{warm}}} = \frac{
 
 ### 5.1 网络与边缘层：截断 BGP 共振撤回与 30 倍 DNS 重试风暴
 
-- **公网 BGP 与 Anycast 健康联动**：参见 `NET-11` [公网 BGP 与 Anycast 接入](https://zyaochen.github.io/sre-network/11-internet-bgp-anycast/)，详解 RFC 4271 路由撤回收敛、Anycast 防黑洞与「全局最低存活宣告下限」及边界最大前缀撤回熔断设计。
-- **跨数据中心骨干多平面隔离**：参见 `NET-10` [跨数据中心骨干互联与 SRv6](https://zyaochen.github.io/sre-network/10-dci-backbone-srv6/)，对应 Express Backbone 四平面物理隔离、段路由与单平面维护摘除的跨洲冗余核算。
-- **全球权威 DNS 容灾与 Serve-Stale**：参见 `EDGE-02` [DNS 与全球流量调度](https://zyaochen.github.io/sre-edge/02-dns-global-traffic-routing/)，拆解自有 ASN 单点风险、跨厂商次级权威 DNS（尤其是内部应急运维域独立托管）、RFC 2308 负缓存上限与 RFC 8767 过期缓存备用保护。
-- **客户端重试风暴治理**：参见 `EDGE-14` [客户端重试退避与弱网降级](https://zyaochen.github.io/sre-edge/14-client-retry-backoff-degradation/)，针对 30 倍查询放大给出端侧带随机抖动（Jitter）指数退避、客户端熔断与全局重试预算落地规范。
+- **公网 BGP 与 Anycast 健康联动**：详解 RFC 4271 路由撤回收敛、Anycast 防黑洞与「全局最低存活宣告下限」及边界最大前缀撤回熔断设计。
+- **跨数据中心骨干多平面隔离**：对应 Express Backbone 四平面物理隔离、段路由与单平面维护摘除的跨洲冗余核算。
+- **全球权威 DNS 容灾与 Serve-Stale**：拆解自有 ASN 单点风险、跨厂商次级权威 DNS（尤其是内部应急运维域独立托管）、RFC 2308 负缓存上限与 RFC 8767 过期缓存备用保护。
+- **客户端重试风暴治理**：针对 30 倍查询放大给出端侧带随机抖动（Jitter）指数退避、客户端熔断与全局重试预算落地规范。
 
 ### 5.2 平台、安全与观测层：打破恢复通道的循环依赖
 
-- **独立带外与 Break-Glass 逃生舱**：参见 `PLT-08` [Break-Glass 应急交付与逃生通道](https://zyaochen.github.io/sre-platform/08-break-glass-emergency-delivery/)，涵盖异构双运营商 OOB、静态 IP 应急手册、离线凭证保管及常态断网演练，防止带外退化为伪带外。
-- **特权跳板与安全加固和恢复效率的权衡**：参见 `SEC-13` [堡垒机、SSH 与特权审计](https://zyaochen.github.io/sre-security/13-bastion-ssh-audit/)，回应 Meta 复盘结尾关于「日常防入侵加固 vs 自误事故恢复耗时」的权衡 [[1]](https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/)，设计离线双人复核与本地硬件安全密钥接管流程。
-- **独立于生产平面的元监控**：参见 `OBS-05` [元监控平面与监控自身故障域](https://zyaochen.github.io/sre-observability/05-meta-monitoring-plane/)，说明如何在生产骨干与自有 DNS 之外布设异云合成探针、外部 BGP 路由观测与独立带外告警通路，消除故障前 15 分钟的观测盲区。
+- **独立带外与 Break-Glass 逃生舱**：涵盖异构双运营商 OOB、静态 IP 应急手册、离线凭证保管及常态断网演练，防止带外退化为伪带外。
+- **特权跳板与安全加固和恢复效率的权衡**：回应 Meta 复盘结尾关于「日常防入侵加固 vs 自误事故恢复耗时」的权衡 [[1]](https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/)，设计离线双人复核与本地硬件安全密钥接管流程。
+- **独立于生产平面的元监控**：说明如何在生产骨干与自有 DNS 之外布设异云合成探针、外部 BGP 路由观测与独立带外告警通路，消除故障前 15 分钟的观测盲区。
 
 ### 5.3 控制、变更与设施层：封顶变更半径与受控冷启动爬坡
 
-- **自动化调谐与变更爆炸半径封顶**：参见 `CTL-12` [自动化调谐与变更爆炸半径控制](https://zyaochen.github.io/sre-control/12-reconcile-automation-blast-radius/) 与 `SRE-09` [变更管理与安全发布](https://zyaochen.github.io/sre-runbook/09-change-management/)，落实只读评估与生产写路径隔离、多道异构变更校验与高危操作仿真校验。
-- **区域冷启动与分波放量编排**：参见 `PLT-20` [区域冷启动与自举恢复](https://zyaochen.github.io/sre-platform/20-regional-cold-start-bootstrap/)，对照 Storm / Maelstrom 分波恢复实践，提供冷缓存穿透倍率核算、分波权重推进表与边缘限流配合方案。
-- **配电功率预算与动态功耗封顶**：参见 `FAC-03` [机架与园区配电功率预算](https://zyaochen.github.io/sre-facility/03-rack-power-budget/) 与 `CTL-17` [数据中心动态功耗封顶控制](https://zyaochen.github.io/sre-control/17-power-capping-control/)，结合 Dynamo 与 Power Loss Siren 工程思想，校核停流恢复期 MW/min 安全爬坡上限与冷却热响应窗口，确保恢复动作本身不再触发二次停电。
+- **自动化调谐与变更爆炸半径封顶**：与 `SRE-09` 变更管理与安全发布，落实只读评估与生产写路径隔离、多道异构变更校验与高危操作仿真校验。
+- **区域冷启动与分波放量编排**：对照 Storm / Maelstrom 分波恢复实践，提供冷缓存穿透倍率核算、分波权重推进表与边缘限流配合方案。
+- **配电功率预算与动态功耗封顶**：与 `CTL-17` 数据中心动态功耗封顶控制，结合 Dynamo 与 Power Loss Siren 工程思想，校核停流恢复期 MW/min 安全爬坡上限与冷却热响应窗口，确保恢复动作本身不再触发二次停电。
 
 | 事故暴露的脆弱环节 | 所属基础设施层 | 精确回链 SRE 正传章节 | 核心工程手段 |
 |---|---|---|---|

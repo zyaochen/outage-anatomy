@@ -235,7 +235,7 @@ $$
 
 ---
 
-## 第 5 章 · 回归 SRE 正传的工程落点
+## 第 5 章 · 跨层工程治理落点
 
 GitHub 2018 事故几乎无死角地击穿了光网络、控制面自动化、数据库复制共识、多 TB 灾备恢复与元监控沟通五大工程防线。下面这张决策树凝练了跨地域有状态集群的硬边界判定路径，随后将八个维度的具体设计规格与排障 Runbook 精确索引回 12 本 SRE 正传对应章节。
 
@@ -243,14 +243,14 @@ GitHub 2018 事故几乎无死角地击穿了光网络、控制面自动化、�
 
 ### 5.1 八维工程病灶与 SRE 正传精准映射
 
-- **MySQL 异步/半同步复制、Orchestrator 边界与 GTID 分叉处置**：本案核心病灶是跨岸异步复制与自动切主碰撞导致 GTID 集合互不包含 [[1]](https://github.blog/news-insights/company-news/oct21-post-incident-analysis/) [[2]](https://github.com/openark/orchestrator) [[9]](https://dev.mysql.com/doc/refman/8.4/en/replication-semisync.html) [[4]](https://dev.mysql.com/doc/refman/8.4/en/replication-gtids-concepts.html)。关于同城 `AFTER_SYNC` 防退化配置、Orchestrator 跨区禁切规则与 Errant Transaction 无损处置，详见 [《SRE-Data》第 10 篇：MySQL/PG 复制与高可用](https://zyaochen.github.io/sre-data/10-mysql-pg-replication-ha/)（`DATA-10`）。
-- **分布式租约失效与旧主强制隔离（Fencing）**：异步网络中控制面选主不等于旧主停写，必须依赖存储或代理层 Epoch 校验与带外隔离阻断孤儿事务 [[10]](https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html)。具体实现详见 [《SRE-Data》第 07 篇：时钟、租约与 Fencing 隔离](https://zyaochen.github.io/sre-data/07-clock-lease-fencing/)（`DATA-07`）。
-- **Raft 多数派排布与跨区共识延迟权衡**：关于奇数仲裁票与数据主中心亲和排布法则、以及 3 地域 Raft 延迟代价建模 [[3]](https://raft.github.io/raft.pdf)，详见 [《SRE-Data》第 06 篇：Raft/Paxos 与法定人数拓扑](https://zyaochen.github.io/sre-data/06-raft-paxos-quorum/)（`DATA-06`）。
-- **双主分叉数据对账与多 TB 灾备快速重建**：面对 461.5 倍抛弃代价不对称的冲突事务核对合并、本地 CoW 延迟副本与跨岸专线流式直传建设，详见 [《SRE-Data》第 13 篇：多地域数据对账与容灾重建](https://zyaochen.github.io/sre-data/13-multi-region-data-reconcile/)（`DATA-13`）。
-- **DCI 骨干光层冗余与硬件维护优雅排空**：避免更换单台 100G 光设备割断整座主数据中心出口的 DCI 多平面冗余与 BGP/SRv6 流量无损排空方法，详见 [《SRE-Network》第 10 篇：DCI 骨干网与 SRv6 流量工程](https://zyaochen.github.io/sre-network/10-dci-backbone-srv6/)（`NET-10`）。
-- **控制面自动化爆炸半径收口与静态稳定性**：为自动切主控制器配置跨集群并发熔断配额、作用域围栏与静态稳定性保护机制 [[6]](https://builder.aws.com/content/3K9SiqiJ369TGkkGzqPM95BuYWI/static-stability-using-availability-zones)，详见 [《SRE-Control》第 12 篇：调谐自动化与爆炸半径收口](https://zyaochen.github.io/sre-control/12-reconcile-automation-blast-radius/)（`CTL-12`）。
-- **跨岸亚稳态降级、过载卸载与多副本追平泄洪**：跨岸 70 ms RTT 下主动卸除 Webhook/Pages 流量、抑制连接池过载、数十台只读副本高峰追平卸压及逾 500 万积压队列限流泄洪（含 TTL 保护） [[12]](https://sre.google/sre-book/handling-overload/) [[14]](https://sre.google/sre-book/addressing-cascading-failures/) [[5]](https://sigops.org/s/conferences/hotos/2021/papers/hotos21-s11-bronson.pdf)，详见 [《SRE-RunBook》第 14 篇：数据面高可用与跨区降级](https://zyaochen.github.io/sre-runbook/14-data-plane-ha/)（`SRE-14`）。
-- **元监控与事故沟通平面的物理带外解耦**：杜绝官方状态博客与 GitHub Pages 共享命运的独立带外监控及状态通报底座 [[8]](https://sre.google/sre-book/managing-incidents/)，详见 [《SRE-Observability》第 05 篇：元监控平面与独立观测底座](https://zyaochen.github.io/sre-observability/05-meta-monitoring-plane/)（`OBS-05`）。
+- **MySQL 异步/半同步复制、Orchestrator 边界与 GTID 分叉处置**：本案核心病灶是跨岸异步复制与自动切主碰撞导致 GTID 集合互不包含 [[1]](https://github.blog/news-insights/company-news/oct21-post-incident-analysis/) [[2]](https://github.com/openark/orchestrator) [[9]](https://dev.mysql.com/doc/refman/8.4/en/replication-semisync.html) [[4]](https://dev.mysql.com/doc/refman/8.4/en/replication-gtids-concepts.html)。关于同城 `AFTER_SYNC` 防退化配置、Orchestrator 跨区禁切规则与 Errant Transaction 无损处置，详见 《SRE-Data》第 10 篇：MySQL/PG 复制与高可用（`DATA-10`）。
+- **分布式租约失效与旧主强制隔离（Fencing）**：异步网络中控制面选主不等于旧主停写，必须依赖存储或代理层 Epoch 校验与带外隔离阻断孤儿事务 [[10]](https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html)。具体实现详见 《SRE-Data》第 07 篇：时钟、租约与 Fencing 隔离（`DATA-07`）。
+- **Raft 多数派排布与跨区共识延迟权衡**：关于奇数仲裁票与数据主中心亲和排布法则、以及 3 地域 Raft 延迟代价建模 [[3]](https://raft.github.io/raft.pdf)，详见 《SRE-Data》第 06 篇：Raft/Paxos 与法定人数拓扑（`DATA-06`）。
+- **双主分叉数据对账与多 TB 灾备快速重建**：面对 461.5 倍抛弃代价不对称的冲突事务核对合并、本地 CoW 延迟副本与跨岸专线流式直传建设，详见 《SRE-Data》第 13 篇：多地域数据对账与容灾重建（`DATA-13`）。
+- **DCI 骨干光层冗余与硬件维护优雅排空**：避免更换单台 100G 光设备割断整座主数据中心出口的 DCI 多平面冗余与 BGP/SRv6 流量无损排空方法，详见 《SRE-Network》第 10 篇：DCI 骨干网与 SRv6 流量工程（`NET-10`）。
+- **控制面自动化爆炸半径收口与静态稳定性**：为自动切主控制器配置跨集群并发熔断配额、作用域围栏与静态稳定性保护机制 [[6]](https://builder.aws.com/content/3K9SiqiJ369TGkkGzqPM95BuYWI/static-stability-using-availability-zones)，详见 《SRE-Control》第 12 篇：调谐自动化与爆炸半径收口（`CTL-12`）。
+- **跨岸亚稳态降级、过载卸载与多副本追平泄洪**：跨岸 70 ms RTT 下主动卸除 Webhook/Pages 流量、抑制连接池过载、数十台只读副本高峰追平卸压及逾 500 万积压队列限流泄洪（含 TTL 保护） [[12]](https://sre.google/sre-book/handling-overload/) [[14]](https://sre.google/sre-book/addressing-cascading-failures/) [[5]](https://sigops.org/s/conferences/hotos/2021/papers/hotos21-s11-bronson.pdf)，详见 《SRE-RunBook》第 14 篇：数据面高可用与跨区降级（`SRE-14`）。
+- **元监控与事故沟通平面的物理带外解耦**：杜绝官方状态博客与 GitHub Pages 共享命运的独立带外监控及状态通报底座 [[8]](https://sre.google/sre-book/managing-incidents/)，详见 《SRE-Observability》第 05 篇：元监控平面与独立观测底座（`OBS-05`）。
 
 ### 5.2 可直接嵌入架构评审校验机制的五条硬红线
 

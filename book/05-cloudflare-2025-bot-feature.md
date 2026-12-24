@@ -242,7 +242,7 @@ $$\rho(e) = \rho_0\bigl(1 + e(\alpha - 1)\bigr), \qquad e_{\text{sat}} = \frac{1
 
 ---
 
-## 第 5 章 · 回归 SRE 正传的工程落点
+## 第 5 章 · 跨层工程治理落点
 
 本书专注还原跨层事故因果与量化机理，不展开具体值班命令；每一层对应的校验清单、灰度控制器参数、运行时热加载模板与变更定界算法，均可在 12 本 SRE 正传的对应章节直接查阅。
 
@@ -250,31 +250,31 @@ $$\rho(e) = \rho_0\bigl(1 + e(\alpha - 1)\bigr), \qquad e_{\text{sat}} = \frac{1
 
 ### 5.1 控制面与变更层：异常配置拦截、健康介导灰度与全局熔断
 
-- **配置秒级推送与异常配置防护**：[CTL-13｜配置秒级推送与异常配置防护](https://zyaochen.github.io/sre-control/13-config-push-poison-pill/) 详述出库四道约定（模式、去重、硬顶、波动率）、消费端 LKG 本地持久化与防止定时任务覆盖回滚的冻结锁。
-- **渐进发布控制器**：[CTL-14｜渐进发布控制器](https://zyaochen.github.io/sre-control/14-progressive-delivery-controllers/) 给出配置包健康介导发布（HMD / Snapstone 范式）的队列切片、观测窗口与自动回滚判据。
-- **功能开关与熔断开关**：[CTL-16｜功能开关与熔断开关](https://zyaochen.github.io/sre-control/16-feature-flags-kill-switch/) 覆盖无需重启代理进程即可毫秒级旁路异常安全模块的独立 Kill Switch 设计。
+- **配置秒级推送与异常配置防护**：CTL-13｜配置秒级推送与异常配置防护 详述出库四道约定（模式、去重、硬顶、波动率）、消费端 LKG 本地持久化与防止定时任务覆盖回滚的冻结锁。
+- **渐进发布控制器**：CTL-14｜渐进发布控制器 给出配置包健康介导发布（HMD / Snapstone 范式）的队列切片、观测窗口与自动回滚判据。
+- **功能开关与熔断开关**：CTL-16｜功能开关与熔断开关 覆盖无需重启代理进程即可毫秒级旁路异常安全模块的独立 Kill Switch 设计。
 
 ### 5.2 运行时与边缘安全层：生产热路径防 panic、调试限流与双代失效治理
 
-- **热配置加载与进程内故障半径**：[RT-18｜热配置加载、SDK 依赖与进程内故障半径](https://zyaochen.github.io/sre-runtime/18-runtime-config-reload-sdk-bloat/) 剖析热加载双缓冲原子切换、禁用裸 `unwrap` 保旧，以及防止错误回溯与 core dump 耗尽工作线程 CPU 的令牌桶采样公式。
-- **边缘 L7 WAF、Bot 防护与 DDoS 清洗**：[EDGE-11｜边缘 L7 WAF、Bot 防护与 DDoS 清洗](https://zyaochen.github.io/sre-edge/11-edge-waf-bot-ddos-mitigation/) 讨论 Bot 评分模块 `fail stale` / `fail open` / `fail close` 误杀权衡，以及高强度 DDoS 背景下甄别内部自锁与真实清洗压力的方法。
-- **应用边界防护与规则安全变更**：[SEC-17｜应用边界防护与规则安全变更](https://zyaochen.github.io/sre-security/17-waf-bot-edge-guardrails/) 串联 2019 年正则 ReDoS 与 2025 年特征越界两类边缘事故，提供离线沙箱回放与边界压测基线。
+- **热配置加载与进程内故障半径**：RT-18｜热配置加载、SDK 依赖与进程内故障半径 剖析热加载双缓冲原子切换、禁用裸 `unwrap` 保旧，以及防止错误回溯与 core dump 耗尽工作线程 CPU 的令牌桶采样公式。
+- **边缘 L7 WAF、Bot 防护与 DDoS 清洗**：EDGE-11｜边缘 L7 WAF、Bot 防护与 DDoS 清洗 讨论 Bot 评分模块 `fail stale` / `fail open` / `fail close` 误杀权衡，以及高强度 DDoS 背景下甄别内部自锁与真实清洗压力的方法。
+- **应用边界防护与规则安全变更**：SEC-17｜应用边界防护与规则安全变更 串联 2019 年正则 ReDoS 与 2025 年特征越界两类边缘事故，提供离线沙箱回放与边界压测基线。
 
 ### 5.3 数据存储、可观测与应急平台层：元数据权限治理、变更定界与破环逃生
 
-- **列式存储与元数据控制面**：[DATA-17｜列式分析与检索存储运维](https://zyaochen.github.io/sre-data/17-olap-search-engines/) 拆解 ClickHouse `Distributed`/分片本地表架构及 RBAC 改变 `system.*` 行可见性的排雷要点；广义元数据控制面容量与配额防线见 [DATA-08｜元数据控制面高可用](https://zyaochen.github.io/sre-data/08-etcd-zk-controlplane/)。
-- **变更感知定界与独立观测**：[OBS-16｜变更感知与自动定界工程](https://zyaochen.github.io/sre-observability/16-change-aware-triage/) 提供跨库变更事件时间窗对齐与固定周期锯齿频谱识别；外部独立状态页信号甄别见 [OBS-05｜观测系统自身的独立故障域](https://zyaochen.github.io/sre-observability/05-meta-monitoring-plane/)。
-- **无循环依赖 Break-Glass 应急通道**：[PLT-08｜应急变更通道与 Break-Glass 工程](https://zyaochen.github.io/sre-platform/08-break-glass-emergency-delivery/) 给出控制台登录解耦核心代理/Turnstile 的架构蓝图及灾后登录惊群预扩容策略。
+- **列式存储与元数据控制面**：DATA-17｜列式分析与检索存储运维 拆解 ClickHouse `Distributed`/分片本地表架构及 RBAC 改变 `system.*` 行可见性的排雷要点；广义元数据控制面容量与配额防线见 DATA-08｜元数据控制面高可用。
+- **变更感知定界与独立观测**：OBS-16｜变更感知与自动定界工程 提供跨库变更事件时间窗对齐与固定周期锯齿频谱识别；外部独立状态页信号甄别见 OBS-05｜观测系统自身的独立故障域。
+- **无循环依赖 Break-Glass 应急通道**：PLT-08｜应急变更通道与 Break-Glass 工程 给出控制台登录解耦核心代理/Turnstile 的架构蓝图及灾后登录惊群预扩容策略。
 
 | 暴露层级 | PM-05 关键病灶 | 对应 SRE 正传章节 | 重点查阅内容 |
 |---|---|---|---|
-| Control（推送） | 内部特征文件零校验、无灰度秒级推送全网 | [CTL-13](https://zyaochen.github.io/sre-control/13-config-push-poison-pill/) / [CTL-14](https://zyaochen.github.io/sre-control/14-progressive-delivery-controllers/) | 出库约定、LKG 冻结锁、HMD 渐进发布 |
-| Control（熔断） | 缺一键模块熔断，被迫强制重启代理与人工绕行 | [CTL-16](https://zyaochen.github.io/sre-control/16-feature-flags-kill-switch/) | 独立 Kill Switch 一致性与毫秒级旁路 |
-| Runtime（代理） | 200 槽预分配遇裸 `.unwrap()` + 调试增强抢 CPU | [RT-18](https://zyaochen.github.io/sre-runtime/18-runtime-config-reload-sdk-bloat/) | 热配置 `fail stale`、错误栈采样限流 |
-| Edge / Security | FL2 5xx 与 FL1 `bot score = 0` 失效语义分裂 | [EDGE-11](https://zyaochen.github.io/sre-edge/11-edge-waf-bot-ddos-mitigation/) / [SEC-17](https://zyaochen.github.io/sre-security/17-waf-bot-edge-guardrails/) | Bot 评分降级矩阵与规则离线沙箱回放 |
-| Data（元数据） | ClickHouse `r0` 显式授权改写 `system.columns` | [DATA-17](https://zyaochen.github.io/sre-data/17-olap-search-engines/) / [DATA-08](https://zyaochen.github.io/sre-data/08-etcd-zk-controlplane/) | ClickHouse RBAC 坑点与元数据控制面解耦 |
-| Observability | 5 min 锯齿 + 状态页巧合诱发近 2 小时 DDoS 误判 | [OBS-16](https://zyaochen.github.io/sre-observability/16-change-aware-triage/) / [OBS-05](https://zyaochen.github.io/sre-observability/05-meta-monitoring-plane/) | 跨层变更对齐、周期检测与外部信号甄别 |
-| Platform（逃生） | KV / Turnstile / Dashboard 反向依赖核心代理 | [PLT-08](https://zyaochen.github.io/sre-platform/08-break-glass-emergency-delivery/) | 无环 Break-Glass 入口与灾后登录预扩容 |
+| Control（推送） | 内部特征文件零校验、无灰度秒级推送全网 | CTL-13 / CTL-14 | 出库约定、LKG 冻结锁、HMD 渐进发布 |
+| Control（熔断） | 缺一键模块熔断，被迫强制重启代理与人工绕行 | CTL-16 | 独立 Kill Switch 一致性与毫秒级旁路 |
+| Runtime（代理） | 200 槽预分配遇裸 `.unwrap` + 调试增强抢 CPU | RT-18 | 热配置 `fail stale`、错误栈采样限流 |
+| Edge / Security | FL2 5xx 与 FL1 `bot score = 0` 失效语义分裂 | EDGE-11 / SEC-17 | Bot 评分降级矩阵与规则离线沙箱回放 |
+| Data（元数据） | ClickHouse `r0` 显式授权改写 `system.columns` | DATA-17 / DATA-08 | ClickHouse RBAC 坑点与元数据控制面解耦 |
+| Observability | 5 min 锯齿 + 状态页巧合诱发近 2 小时 DDoS 误判 | OBS-16 / OBS-05 | 跨层变更对齐、周期检测与外部信号甄别 |
+| Platform（逃生） | KV / Turnstile / Dashboard 反向依赖核心代理 | PLT-08 | 无环 Break-Glass 入口与灾后登录预扩容 |
 
 ---
 

@@ -214,7 +214,7 @@ $$T_{\text{serial}} = \left\lceil \frac{N_1}{c_1} \right\rceil t_1 + \left\lceil
 
 ---
 
-## 第 5 章 · 回归 SRE 正传的工程落点
+## 第 5 章 · 跨层工程治理落点
 
 事故解剖负责把跨层因果与定量边界彻底摊开，而日常落地的内核加固基线、镜像审计清单、云 API 限速范式与演练剧本，已系统沉淀于《SRE 正传》各分卷之中。下图汇总了面向大规模云原生节点编队的安全更新与故障自愈架构选型树，逐关拦截本次事故暴露的三类反模式。
 
@@ -222,21 +222,21 @@ $$T_{\text{serial}} = \left\lceil \frac{N_1}{c_1} \right\rceil t_1 + \left\lceil
 
 对照本次事故跨越的六个基础设施层面，读者可按图索骥查阅《SRE 正传》对应专章：
 
-1. 容器网络 CNI 策略路由与宿主机网络守护隔离 → [NET-14（容器网络 CNI 与策略路由治理）](https://zyaochen.github.io/sre-network/14-container-cni/)：拆解 Cilium / Calico 在公有云多 ENI 模式下的 Linux RPDB（`ip rule`）与 SDN 反欺骗校验，给出禁用 `systemd-networkd` / `NetworkManager` 清空外部策略路由的加固基线。
-2. 系统启动时序、守护进程热重启竞态与补丁边界 → [SYS-09（系统引导、热补丁与崩溃转储治理）](https://zyaochen.github.io/sre-system/09-boot-kpatch-kdump/)：剖析 `systemd` 依赖图与包升级 post-install 钩子触发热重启的隐性副作用，给出将「运行态关键守护进程独立热重启」纳入镜像 CI 的混沌验收规范。
-3. 自动扩缩反馈环、云 API 令牌桶与静态稳定性 → [CTL-09（自动扩缩反馈环与过载震荡控制）](https://zyaochen.github.io/sre-control/09-autoscaling-loops/)：建立多控制器共享云 API 令牌桶模型，规定拓扑感知群体熔断阀、全抖动指数退避、控制面读缓存隔离与静态稳定冗余容量设计。
-4. 不可变基础设施黄金镜像工厂与清零暗门 → [PLT-04（不可变基础设施与黄金镜像工厂）](https://zyaochen.github.io/sre-platform/04-immutable-infra-image-factory/)：沉淀黄金镜像不可变审计清单（禁用 `unattended-upgrades` 与定时更新、冻结软件源、签名溯源）以及高吞吐自动化重烤与蓝绿替换流水线。
-5. 超大规模 Kubernetes 集群编队升级与父子拓扑 → [PLT-10（Kubernetes 集群编队升级与生命周期治理）](https://zyaochen.github.io/sre-platform/10-k8s-fleet-upgrades-lifecycle/)：提供跨云跨区 24 小时错峰蓝绿矩阵、金丝雀自动回滚校验机制，以及父子集群极端停摆下的三层冷启动拓扑序与去循环化拆分原则。
-6. 元监控平面与灾后实时遥测优先保护 → [OBS-05（元监控平面与监控自盲防线）](https://zyaochen.github.io/sre-observability/05-meta-monitoring-plane/)：阐述零共因独立带外元监控架构、定期缺少监控信号演练机制，以及摄取入口实时遥测绝对优先、历史积压限速让路的双轨队列隔离模式。
+1. 容器网络 CNI 策略路由与宿主机网络守护隔离 → NET-14（容器网络 CNI 与策略路由治理）：拆解 Cilium / Calico 在公有云多 ENI 模式下的 Linux RPDB（`ip rule`）与 SDN 反欺骗校验，给出禁用 `systemd-networkd` / `NetworkManager` 清空外部策略路由的加固基线。
+2. 系统启动时序、守护进程热重启竞态与补丁边界 → SYS-09（系统引导、热补丁与崩溃转储治理）：剖析 `systemd` 依赖图与包升级 post-install 钩子触发热重启的隐性副作用，给出将「运行态关键守护进程独立热重启」纳入镜像 CI 的混沌验收规范。
+3. 自动扩缩反馈环、云 API 令牌桶与静态稳定性 → CTL-09（自动扩缩反馈环与过载震荡控制）：建立多控制器共享云 API 令牌桶模型，规定拓扑感知群体熔断阀、全抖动指数退避、控制面读缓存隔离与静态稳定冗余容量设计。
+4. 不可变基础设施黄金镜像工厂与清零暗门 → PLT-04（不可变基础设施与黄金镜像工厂）：沉淀黄金镜像不可变审计清单（禁用 `unattended-upgrades` 与定时更新、冻结软件源、签名溯源）以及高吞吐自动化重烤与蓝绿替换流水线。
+5. 超大规模 Kubernetes 集群编队升级与父子拓扑 → PLT-10（Kubernetes 集群编队升级与生命周期治理）：提供跨云跨区 24 小时错峰蓝绿矩阵、金丝雀自动回滚校验机制，以及父子集群极端停摆下的三层冷启动拓扑序与去循环化拆分原则。
+6. 元监控平面与灾后实时遥测优先保护 → OBS-05（元监控平面与监控自盲防线）：阐述零共因独立带外元监控架构、定期缺少监控信号演练机制，以及摄取入口实时遥测绝对优先、历史积压限速让路的双轨队列隔离模式。
 
 | 事故暴露的跨层脆弱点 | 核心工程治理命题 | 《SRE 正传》直达落点 |
 |---|---|---|
-| 容器 CNI 与 OS 网络守护冲突 | 禁止 `systemd-networkd` 接管清空外部策略路由 | [NET-14](https://zyaochen.github.io/sre-network/14-container-cni/) |
-| 冷启动掩盖运行态热重启竞态 | 补齐守护进程运行态热重启混沌 CI 验收 | [SYS-09](https://zyaochen.github.io/sre-system/09-boot-kpatch-kdump/) |
-| 自愈替换风暴超出云 API 限流 | 增设跨 AZ 共因熔断阀、读缓存与客户端控速 | [CTL-09](https://zyaochen.github.io/sre-control/09-autoscaling-loops/) |
-| 镜像残留自动安全更新暗门 | 全面禁用 `unattended-upgrades`，收口镜像工厂 | [PLT-04](https://zyaochen.github.io/sre-platform/04-immutable-infra-image-factory/) |
-| 多云同步更新窗与父子串行锁 | 强制跨云跨区 24h 错峰蓝绿与分层冷启动剧本 | [PLT-10](https://zyaochen.github.io/sre-platform/10-k8s-fleet-upgrades-lifecycle/) |
-| 监控平台自盲与回补抢占实时 | 建设零共因带外元监控并确立实时遥测绝对优先 | [OBS-05](https://zyaochen.github.io/sre-observability/05-meta-monitoring-plane/) |
+| 容器 CNI 与 OS 网络守护冲突 | 禁止 `systemd-networkd` 接管清空外部策略路由 | NET-14 |
+| 冷启动掩盖运行态热重启竞态 | 补齐守护进程运行态热重启混沌 CI 验收 | SYS-09 |
+| 自愈替换风暴超出云 API 限流 | 增设跨 AZ 共因熔断阀、读缓存与客户端控速 | CTL-09 |
+| 镜像残留自动安全更新暗门 | 全面禁用 `unattended-upgrades`，收口镜像工厂 | PLT-04 |
+| 多云同步更新窗与父子串行锁 | 强制跨云跨区 24h 错峰蓝绿与分层冷启动剧本 | PLT-10 |
+| 监控平台自盲与回补抢占实时 | 建设零共因带外元监控并确立实时遥测绝对优先 | OBS-05 |
 
 Datadog 2023 年 3 月 8 日这场历时 27 小时的监控失明留下了一条穿透云原生时代的底层教训：多云部署与蓝绿发布只能隔离你亲手推开的变更，永远防不住一条躲在镜像底层、按同一座 UTC 时钟自动苏醒的遗留暗道。真正可靠的超大规模基础设施，既要靠不可变镜像与错峰波次把共因挡在门外，更要在极端击穿发生时，让自愈循环懂得及时踩刹车、让父子拓扑握有清晰冷启动顺序、让摄取管道誓死护住实时遥测，并始终保留一双绝不与主平台同生共死的带外眼睛。
 
