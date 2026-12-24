@@ -266,35 +266,35 @@ $$P_R = 1 - (1 - P_1)^R, \qquad \lambda_{\text{panic}}(R) = \frac{Q_{\text{user}
 
 ## 第 5 章 · 跨层工程治理落点
 
-Slack 事后提出的四项核心整改——监控看板迁入指标库同 VPC 剥离 TGW 依赖、节假日结束前提前协调 AWS 预扩 TGW、对 `provision-service` 做超大规模扩容压测、重审健康检查与反向 CPU 扩缩规则[[1]](https://slack.engineering/slacks-outage-on-january-4th-2021/)——在 12 本 SRE 正传中均有精确对应的工程卷册、量化公式与值班 Runbook。
+Slack 事后提出的四项核心整改——监控看板迁入指标库同 VPC 剥离 TGW 依赖、节假日结束前提前协调 AWS 预扩 TGW、对 `provision-service` 做超大规模扩容压测、重审健康检查与反向 CPU 扩缩规则[[1]](https://slack.engineering/slacks-outage-on-january-4th-2021/)——在十二大基础设施域中均有精确对应的工程卷册、量化公式与值班 Runbook。
 
-![跨 VPC 过载与扩缩失控排障树：按信号背离定位根因并直达 SRE 正传防线](assets/13-slack-2021-tgw-metastable/fig-06.svg)
+![跨 VPC 过载与扩缩失控排障树：按信号背离定位根因与控制面自锁剥离防线](assets/13-slack-2021-tgw-metastable/fig-06.svg)
 
-| 事故暴露的失效层与机理 | 对应 SRE 正传卷号与在线链接 | 该卷提供的系统化防线与 Runbook 口径 |
-|---|---|---|
-| 跨层亚稳态自锁与维持反馈回路 | `CTL-03` 亚稳态故障与恢复死锁 | 亚稳态三阶段诊断、重试预算与入口降载、切断维持回路的解套优先级手册 |
-| 双信号脑裂与低 CPU 反向缩容 | `CTL-09` 自动扩缩容反馈环与震荡治理 | I/O 阻塞型服务扩缩指标选型、非对称互斥校验机制（扩容 OR / 缩容 AND）、冷却与步长封顶 |
-| 探活雪崩与 LB Panic Mode 边界 | `CTL-08` 熔断、离群点摘除与恐慌阈值 | `panic_threshold` 按冗余度校准（避开 50%–75% 死亡峡谷）、`max_ejection_percent` 与浅探活设计 |
-| Apache 线程池饱和与排队放大 | `RT-05` 线程池、连接池与舱壁隔离 | Little 定律线程池核算、截止时间传播与快速失败、冷缓存同步与实时消息的舱壁隔离 |
-| TGW 丢包与 TCP RTO 指数膨胀 | `NET-03` TCP 拥塞控制、重传超时与丢包放大 | `TCP_RTO_MIN` 尾延迟定量评估、跨 VPC 共享枢纽 PPS 容量基线与多枢纽/直连分片策略 |
-| `provision-service` 枯竭、API 配额与僵尸占槽 | `PLT-15` 云配额、资源供给极限与静态稳定性 | `RLIMIT_NOFILE` 与云 API 令牌桶极限核算、丢包混沌压测、ASG 僵尸自动回收与静态稳定性审计 |
-| 监控看板跨 TGW 失明与排障缺少监控信号 | `OBS-05` 元监控平面与独立故障域 | 元监控与业务网解耦、看板与指标库同 VPC 部署准则、只读带外应急排障通道 |
+| 事故暴露的失效层与机理 | 该卷提供的系统化防线与 Runbook 口径 |
+| --- | --- |
+| 跨层亚稳态自锁与维持反馈回路 | 亚稳态三阶段诊断、重试预算与入口降载、切断维持回路的解套优先级手册 |
+| 双信号脑裂与低 CPU 反向缩容 | I/O 阻塞型服务扩缩指标选型、非对称互斥校验机制（扩容 OR / 缩容 AND）、冷却与步长封顶 |
+| 探活雪崩与 LB Panic Mode 边界 | `panic_threshold` 按冗余度校准（避开 50%–75% 死亡峡谷）、`max_ejection_percent` 与浅探活设计 |
+| Apache 线程池饱和与排队放大 | Little 定律线程池核算、截止时间传播与快速失败、冷缓存同步与实时消息的舱壁隔离 |
+| TGW 丢包与 TCP RTO 指数膨胀 | `TCP_RTO_MIN` 尾延迟定量评估、跨 VPC 共享枢纽 PPS 容量基线与多枢纽/直连分片策略 |
+| `provision-service` 枯竭、API 配额与僵尸占槽 | `RLIMIT_NOFILE` 与云 API 令牌桶极限核算、丢包混沌压测、ASG 僵尸自动回收与静态稳定性审计 |
+| 监控看板跨 TGW 失明与排障缺少监控信号 | 元监控与业务网解耦、看板与指标库同 VPC 部署准则、只读带外应急排障通道 |
 
-### 5.1 控制面防线：给自动化装上跨层负反馈保护机制（`CTL-03` / `CTL-09` / `CTL-08`）
+### 5.1 控制面防线：给自动化装上跨层负反馈保护机制
 
-- **在 `CTL-09`（自动扩缩容反馈环与震荡治理）落地非对称缩容锁**：强制规定多信号扩缩容必须扩容取 OR、缩容取 AND；只要工作线程、连接队列或 5xx 错误率越线，低 CPU 缩容一律否决，并为每分钟最大销毁比例设硬上限，保护排障跳板机不被误杀。
-- **在 `CTL-08`（熔断、离群点摘除与恐慌阈值）校准恐慌阈值与浅探活**：按常态峰值负载与降级单机上限联动校准 `panic_threshold`，消除 `50%–75%` 死亡峡谷；健康检查优先采用本机浅探活，防止把跨 VPC 下游丢包直接映射为本机摘除[[8]](https://www.envoyproxy.io/docs/envoy/latest/intro/arch_overview/upstream/load_balancing/panic_threshold)[[11]](https://builder.aws.com/content/3Ev53O39izHCtWLzp4XU6t8PC1O/implementing-health-checks)。
-- **在 `CTL-03`（亚稳态故障与恢复死锁）落实重试预算与解套纪律**：配合 RFC 9110 `503 + Retry-After` 与指数退避抖动，将客户端重试总量锁在全站流量的 10%–20% 预算内，避免重试把 Panic Mode 重新压垮[[6]](https://sigops.org/s/conferences/hotos/2021/papers/hotos21-s11-bronson.pdf)[[14]](https://builder.aws.com/content/3EumjoZascWd1oZiEgL8ORlv3qE/timeouts-retries-and-backoff-with-jitter)[[15]](https://datatracker.ietf.org/doc/html/rfc9110)。
+- **在 （自动扩缩容反馈环与震荡治理）落地非对称缩容锁**：强制规定多信号扩缩容必须扩容取 OR、缩容取 AND；只要工作线程、连接队列或 5xx 错误率越线，低 CPU 缩容一律否决，并为每分钟最大销毁比例设硬上限，保护排障跳板机不被误杀。
+- **在 （熔断、离群点摘除与恐慌阈值）校准恐慌阈值与浅探活**：按常态峰值负载与降级单机上限联动校准 `panic_threshold`，消除 `50%–75%` 死亡峡谷；健康检查优先采用本机浅探活，防止把跨 VPC 下游丢包直接映射为本机摘除[[8]](https://www.envoyproxy.io/docs/envoy/latest/intro/arch_overview/upstream/load_balancing/panic_threshold)[[11]](https://builder.aws.com/content/3Ev53O39izHCtWLzp4XU6t8PC1O/implementing-health-checks)。
+- **在 （亚稳态故障与恢复死锁）落实重试预算与解套纪律**：配合 RFC 9110 `503 + Retry-After` 与指数退避抖动，将客户端重试总量锁在全站流量的 10%–20% 预算内，避免重试把 Panic Mode 重新压垮[[6]](https://sigops.org/s/conferences/hotos/2021/papers/hotos21-s11-bronson.pdf)[[14]](https://builder.aws.com/content/3EumjoZascWd1oZiEgL8ORlv3qE/timeouts-retries-and-backoff-with-jitter)[[15]](https://datatracker.ietf.org/doc/html/rfc9110)。
 
-### 5.2 运行时与网络防线：管住排队驻留与托管枢纽水位（`RT-05` / `NET-03`）
+### 5.2 运行时与网络防线：管住排队驻留与托管枢纽水位
 
-- **在 `RT-05`（线程池、连接池与舱壁隔离）阻断慢依赖抽干整池**：为跨 VPC 调用设定紧致的建连/读超时与截止时间传播，用快速失败释放工作线程；将节后冷缓存全量拉取与核心实时发消息拆入独立线程池舱壁，防止低优大请求拖死核心交互[[4]](https://builder.aws.com/content/3EuRcgkTP1MI0c7zM8W6HL3WIqA/avoiding-insurmountable-queue-backlogs)。
-- **在 `NET-03`（TCP 拥塞控制、重传超时与丢包放大）把托管网络纳入容量清单**：持续追踪跨 VPC 聚合 PPS、新建连接率与丢包基线，在长假复工等高斜率节点提前与云厂商预扩 TGW，并针对极高 PPS 核心业务 VPC 对评估多 TGW 分片或专用 Peering[[2]](https://docs.aws.amazon.com/vpc/latest/tgw/what-is-transit-gateway.html)[[3]](https://builder.aws.com/content/3Ev2H7t3l2eZa9xBXiZcAjz12JK/minimizing-correlated-failures-in-distributed-systems)。
+- **在 （线程池、连接池与舱壁隔离）阻断慢依赖抽干整池**：为跨 VPC 调用设定紧致的建连/读超时与截止时间传播，用快速失败释放工作线程；将节后冷缓存全量拉取与核心实时发消息拆入独立线程池舱壁，防止低优大请求拖死核心交互[[4]](https://builder.aws.com/content/3EuRcgkTP1MI0c7zM8W6HL3WIqA/avoiding-insurmountable-queue-backlogs)。
+- **在 （TCP 拥塞控制、重传超时与丢包放大）把托管网络纳入容量清单**：持续追踪跨 VPC 聚合 PPS、新建连接率与丢包基线，在长假复工等高斜率节点提前与云厂商预扩 TGW，并针对极高 PPS 核心业务 VPC 对评估多 TGW 分片或专用 Peering[[2]](https://docs.aws.amazon.com/vpc/latest/tgw/what-is-transit-gateway.html)[[3]](https://builder.aws.com/content/3Ev2H7t3l2eZa9xBXiZcAjz12JK/minimizing-correlated-failures-in-distributed-systems)。
 
-### 5.3 平台供给与元观测防线：压测供给极限并守住排障视野（`PLT-15` / `OBS-05`）
+### 5.3 平台供给与元观测防线：压测供给极限并守住排障视野
 
-- **在 `PLT-15`（云配额、资源供给极限与静态稳定性）压测供给面并严守静态稳定性**：以存量冗余和主动降载顶住冲击，而非指望灾时暴扩 1,200 台新机；在模拟丢包与 5 倍延迟的混沌环境下实测 `provision-service` 的 `RLIMIT_NOFILE` 峰值与 AWS API 令牌桶边界，并上线带断路器的未验收僵尸 EC2 自动回收机制[[5]](https://man7.org/linux/man-pages/man2/getrlimit.2.html)[[10]](https://builder.aws.com/content/3K9SiqiJ369TGkkGzqPM95BuYWI/static-stability-using-availability-zones)。
-- **在 `OBS-05`（元监控平面与独立故障域）消除监控共因依赖**：定期审计看板、告警与指标库的完整网络路径，将看板实例与核心指标库同 VPC 部署，并常备一条绕开业务转发枢纽的只读带外应急通道，确保任何全站级网络异常下第一视角不失明[[1]](https://slack.engineering/slacks-outage-on-january-4th-2021/)[[9]](https://sre.google/sre-book/managing-incidents/)。
+- **在 （云配额、资源供给极限与静态稳定性）压测供给面并严守静态稳定性**：以存量冗余和主动降载顶住冲击，而非指望灾时暴扩 1,200 台新机；在模拟丢包与 5 倍延迟的混沌环境下实测 `provision-service` 的 `RLIMIT_NOFILE` 峰值与 AWS API 令牌桶边界，并上线带断路器的未验收僵尸 EC2 自动回收机制[[5]](https://man7.org/linux/man-pages/man2/getrlimit.2.html)[[10]](https://builder.aws.com/content/3K9SiqiJ369TGkkGzqPM95BuYWI/static-stability-using-availability-zones)。
+- **在 （元监控平面与独立故障域）消除监控共因依赖**：定期审计看板、告警与指标库的完整网络路径，将看板实例与核心指标库同 VPC 部署，并常备一条绕开业务转发枢纽的只读带外应急通道，确保任何全站级网络异常下第一视角不失明[[1]](https://slack.engineering/slacks-outage-on-january-4th-2021/)[[9]](https://sre.google/sre-book/managing-incidents/)。
 
 Slack 2021 年 1 月 4 日的 3 小时 43 分钟停摆告诉每一位云架构师：把服务拆进独立 VPC 并不自动带来故障隔离，装满自动扩缩容也不自动带来韧性。只有把隐藏的共因枢纽画到拓扑图上、给每一条自动化控制环补齐反直觉 I/O 阻塞校验机制、在丢包混沌下实测资源供给极限并守住独立观测平面，系统才能在下一次节后阶跃洪峰袭来时稳在可控降级线之上，而不是在十五分钟内亲手把自己锁死在亚稳态铁笼中。
 

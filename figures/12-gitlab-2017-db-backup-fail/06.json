@@ -1,6 +1,6 @@
 {
   "type": "decision_tree",
-  "title": "数据库可验证备份与防误删决策树：精准映射回 SRE 正传各卷落点",
+  "title": "数据库可验证备份与防误删决策树：四层工程检验与防线落点",
   "subtitle": "从 WAL 持续归档、元监控恢复演练到不可变备份与无指责终端保护机制的四层检验路径",
   "badge": "工程选型树",
   "width": 1160,
@@ -15,7 +15,7 @@
       "id": "a1",
       "kind": "antipattern",
       "label": "先补齐 PITR 与复制槽",
-      "detail": "查 DATA-05 / DATA-10：配置 archive_timeout <= 60s 与独立 WAL 归档，告别 24h 裸快照",
+      "detail": "配置 archive_timeout <= 60s 与独立 WAL 归档，告别 24h 裸快照",
       "tone": "red"
     },
     {
@@ -28,7 +28,7 @@
       "id": "a2",
       "kind": "antipattern",
       "label": "补建元监控与定期演练",
-      "detail": "查 OBS-05 / PLT-17：沙箱周期性还原并校验行数，超期无成功心跳立即触发告警",
+      "detail": "沙箱周期性还原并校验行数，超期无成功心跳立即触发告警",
       "tone": "red"
     },
     {
@@ -41,14 +41,14 @@
       "id": "r1",
       "kind": "recommend",
       "label": "部署延迟备库 + 不可变备份",
-      "detail": "查 SEC-23 / SRE-11：延迟应用防逻辑误删，WORM 对象锁隔离高权限账号，对齐 DB/NFS 恢复点",
+      "detail": "延迟应用防逻辑误删，WORM 对象锁隔离高权限账号，对齐 DB/NFS 恢复点",
       "tone": "green"
     },
     {
       "id": "r2",
       "kind": "recommend",
       "label": "落地终端防呆与无指责复盘",
-      "detail": "查 SRE-08：消除交互式 rm -rf，工具强制输出进度并校验主机角色，整改项纳入回归校验机制",
+      "detail": "消除交互式 rm -rf，工具强制输出进度并校验主机角色，整改项纳入回归校验机制",
       "tone": "teal"
     }
   ],
@@ -90,5 +90,5 @@
       "tone": "teal"
     }
   ],
-  "note": "对应 SRE 正传 7 篇核心落点：DATA-05、DATA-10、OBS-05、PLT-17、SEC-23、SRE-11、SRE-08。"
+  "note": "对应 基础设施域 7 篇核心落点：DATA-05、DATA-10、OBS-05、PLT-17、SEC-23、SRE-11、SRE-08。"
 }

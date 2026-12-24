@@ -1,10 +1,10 @@
 {
   "type": "decision_tree",
-  "title": "跨 VPC 过载与扩缩失控排障树：按信号背离定位根因并直达 SRE 正传防线",
+  "title": "跨 VPC 过载与扩缩失控排障树：按信号背离定位根因与控制面自锁剥离防线",
   "subtitle": "遇到“工作线程满、CPU 反降、扩容越扩越糟”的组合症状时，按四步剥离控制面自锁",
-  "badge": "排障与正传",
+  "badge": "排障分流",
   "width": 1160,
-  "note": "叶节点标注对应 SRE 正传卷号：OBS-05 / CTL-09 / PLT-15 / CTL-08 / CTL-03 / RT-05 / NET-03",
+  "note": "叶节点标注对应 基础设施域卷号：OBS-05 / CTL-09 / PLT-15 / CTL-08 / CTL-03 / RT-05 / NET-03",
   "nodes": [
     {
       "id": "q0",
@@ -24,14 +24,14 @@
       "id": "r_obs",
       "kind": "recommend",
       "label": "切带外原始指标+同VPC部署",
-      "detail": "先恢复排障视野，再查跨VPC丢包\n正传：OBS-05 / NET-03",
+      "detail": "先恢复排障视野，再查跨VPC丢包",
       "tone": "teal"
     },
     {
       "id": "r_anti_scale",
       "kind": "antipattern",
       "label": "立即冻结自动缩容与无上限暴扩",
-      "detail": "严禁低CPU砍节点，防踢SSH与压垮供给\n正传：CTL-09 / RT-05",
+      "detail": "严禁低CPU砍节点，防踢SSH与压垮供给",
       "tone": "red"
     },
     {
@@ -45,21 +45,21 @@
       "id": "r_cpu",
       "kind": "recommend",
       "label": "常规计算瓶颈：平滑扩容+限流",
-      "detail": "按步长上限扩容并开启入口准入控制\n正传：CTL-03 / CTL-09",
+      "detail": "按步长上限扩容并开启入口准入控制",
       "tone": "green"
     },
     {
       "id": "r_prov",
       "kind": "recommend",
       "label": "清僵尸机+修供给+验Panic阈值",
-      "detail": "释放ASG槽位，确认僵尸<10%再靠Panic降级\n正传：PLT-15 / CTL-08",
+      "detail": "释放ASG槽位，确认僵尸<10%再靠Panic降级",
       "tone": "green"
     },
     {
       "id": "r_tgw",
       "kind": "recommend",
       "label": "锁定云托管网络瓶颈并降重试",
-      "detail": "升级云厂商扩TGW，客户端退避减PPS\n正传：NET-03 / CTL-03",
+      "detail": "升级云厂商扩TGW，客户端退避减PPS",
       "tone": "blue"
     }
   ],

@@ -237,28 +237,28 @@ $$
 
 ## 第 5 章 · 跨层工程治理落点
 
-GitHub 2018 事故几乎无死角地击穿了光网络、控制面自动化、数据库复制共识、多 TB 灾备恢复与元监控沟通五大工程防线。下面这张决策树凝练了跨地域有状态集群的硬边界判定路径，随后将八个维度的具体设计规格与排障 Runbook 精确索引回 12 本 SRE 正传对应章节。
+GitHub 2018 事故几乎无死角地击穿了光网络、控制面自动化、数据库复制共识、多 TB 灾备恢复与元监控沟通五大工程防线。下面这张决策树凝练了跨地域有状态集群的硬边界判定路径，随后将八个维度的具体设计规格与排障 Runbook 精确索引回 对应基础设施域。
 
 ![跨地域数据库高可用必须在自动切主范围、复制一致性与独立重建通道间划清硬边界](assets/11-github-2018-split-brain/fig-06.svg)
 
-### 5.1 八维工程病灶与 SRE 正传精准映射
+### 5.1 八维工程病灶与 基础设施域精准映射
 
-- **MySQL 异步/半同步复制、Orchestrator 边界与 GTID 分叉处置**：本案核心病灶是跨岸异步复制与自动切主碰撞导致 GTID 集合互不包含 [[1]](https://github.blog/news-insights/company-news/oct21-post-incident-analysis/) [[2]](https://github.com/openark/orchestrator) [[9]](https://dev.mysql.com/doc/refman/8.4/en/replication-semisync.html) [[4]](https://dev.mysql.com/doc/refman/8.4/en/replication-gtids-concepts.html)。关于同城 `AFTER_SYNC` 防退化配置、Orchestrator 跨区禁切规则与 Errant Transaction 无损处置，详见 《SRE-Data》第 10 篇：MySQL/PG 复制与高可用（`DATA-10`）。
-- **分布式租约失效与旧主强制隔离（Fencing）**：异步网络中控制面选主不等于旧主停写，必须依赖存储或代理层 Epoch 校验与带外隔离阻断孤儿事务 [[10]](https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html)。具体实现详见 《SRE-Data》第 07 篇：时钟、租约与 Fencing 隔离（`DATA-07`）。
-- **Raft 多数派排布与跨区共识延迟权衡**：关于奇数仲裁票与数据主中心亲和排布法则、以及 3 地域 Raft 延迟代价建模 [[3]](https://raft.github.io/raft.pdf)，详见 《SRE-Data》第 06 篇：Raft/Paxos 与法定人数拓扑（`DATA-06`）。
-- **双主分叉数据对账与多 TB 灾备快速重建**：面对 461.5 倍抛弃代价不对称的冲突事务核对合并、本地 CoW 延迟副本与跨岸专线流式直传建设，详见 《SRE-Data》第 13 篇：多地域数据对账与容灾重建（`DATA-13`）。
-- **DCI 骨干光层冗余与硬件维护优雅排空**：避免更换单台 100G 光设备割断整座主数据中心出口的 DCI 多平面冗余与 BGP/SRv6 流量无损排空方法，详见 《SRE-Network》第 10 篇：DCI 骨干网与 SRv6 流量工程（`NET-10`）。
-- **控制面自动化爆炸半径收口与静态稳定性**：为自动切主控制器配置跨集群并发熔断配额、作用域围栏与静态稳定性保护机制 [[6]](https://builder.aws.com/content/3K9SiqiJ369TGkkGzqPM95BuYWI/static-stability-using-availability-zones)，详见 《SRE-Control》第 12 篇：调谐自动化与爆炸半径收口（`CTL-12`）。
-- **跨岸亚稳态降级、过载卸载与多副本追平泄洪**：跨岸 70 ms RTT 下主动卸除 Webhook/Pages 流量、抑制连接池过载、数十台只读副本高峰追平卸压及逾 500 万积压队列限流泄洪（含 TTL 保护） [[12]](https://sre.google/sre-book/handling-overload/) [[14]](https://sre.google/sre-book/addressing-cascading-failures/) [[5]](https://sigops.org/s/conferences/hotos/2021/papers/hotos21-s11-bronson.pdf)，详见 《SRE-RunBook》第 14 篇：数据面高可用与跨区降级（`SRE-14`）。
-- **元监控与事故沟通平面的物理带外解耦**：杜绝官方状态博客与 GitHub Pages 共享命运的独立带外监控及状态通报底座 [[8]](https://sre.google/sre-book/managing-incidents/)，详见 《SRE-Observability》第 05 篇：元监控平面与独立观测底座（`OBS-05`）。
+- **MySQL 异步/半同步复制、Orchestrator 边界与 GTID 分叉处置**：本案核心病灶是跨岸异步复制与自动切主碰撞导致 GTID 集合互不包含 [[1]](https://github.blog/news-insights/company-news/oct21-post-incident-analysis/) [[2]](https://github.com/openark/orchestrator) [[9]](https://dev.mysql.com/doc/refman/8.4/en/replication-semisync.html) [[4]](https://dev.mysql.com/doc/refman/8.4/en/replication-gtids-concepts.html)。关于同城 `AFTER_SYNC` 防退化配置、Orchestrator 跨区禁切规则与 Errant Transaction 无损处置，详见 存储与数据面工程第 10 篇：MySQL/PG 复制与高可用。
+- **分布式租约失效与旧主强制隔离（Fencing）**：异步网络中控制面选主不等于旧主停写，必须依赖存储或代理层 Epoch 校验与带外隔离阻断孤儿事务 [[10]](https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html)。具体实现详见 存储与数据面工程第 07 篇：时钟、租约与 Fencing 隔离。
+- **Raft 多数派排布与跨区共识延迟权衡**：关于奇数仲裁票与数据主中心亲和排布法则、以及 3 地域 Raft 延迟代价建模 [[3]](https://raft.github.io/raft.pdf)，详见 存储与数据面工程第 06 篇：Raft/Paxos 与法定人数拓扑。
+- **双主分叉数据对账与多 TB 灾备快速重建**：面对 461.5 倍抛弃代价不对称的冲突事务核对合并、本地 CoW 延迟副本与跨岸专线流式直传建设，详见 存储与数据面工程第 13 篇：多地域数据对账与容灾重建。
+- **DCI 骨干光层冗余与硬件维护优雅排空**：避免更换单台 100G 光设备割断整座主数据中心出口的 DCI 多平面冗余与 BGP/SRv6 流量无损排空方法，详见 网络与边界工程第 10 篇：DCI 骨干网与 SRv6 流量工程。
+- **控制面自动化爆炸半径收口与静态稳定性**：为自动切主控制器配置跨集群并发熔断配额、作用域围栏与静态稳定性保护机制 [[6]](https://builder.aws.com/content/3K9SiqiJ369TGkkGzqPM95BuYWI/static-stability-using-availability-zones)，详见 控制论与反馈回路工程第 12 篇：调谐自动化与爆炸半径收口。
+- **跨岸亚稳态降级、过载卸载与多副本追平泄洪**：跨岸 70 ms RTT 下主动卸除 Webhook/Pages 流量、抑制连接池过载、数十台只读副本高峰追平卸压及逾 500 万积压队列限流泄洪（含 TTL 保护） [[12]](https://sre.google/sre-book/handling-overload/) [[14]](https://sre.google/sre-book/addressing-cascading-failures/) [[5]](https://sigops.org/s/conferences/hotos/2021/papers/hotos21-s11-bronson.pdf)，详见 通用运维与 SLO 治理第 14 篇：数据面高可用与跨区降级。
+- **元监控与事故沟通平面的物理带外解耦**：杜绝官方状态博客与 GitHub Pages 共享命运的独立带外监控及状态通报底座 [[8]](https://sre.google/sre-book/managing-incidents/)，详见 可观测性工程第 05 篇：元监控平面与独立观测底座。
 
 ### 5.2 可直接嵌入架构评审校验机制的五条硬红线
 
-- **红线一：自动切主边界必须与强一致复制边界严格重合**：严禁在跨地域异步复制数据面上授权跨区自动切主；自动故障转移仅限同城半同步或跨区 Raft 强一致域，跨岸切换一律锁死为人工确认机制（查 `DATA-10`、`CTL-12`）。
-- **红线二：探活确认窗必须覆过物理层瞬断尾端并内置集群级熔断器**：允许自动切主的同城域须覆盖常规光倒换与 GC 停顿，并对单时间窗内并发切主集群数设硬上限（如 5 分钟内超过 1 个核心分片失联即自动熔断转人工），阻断单一网络枢纽分区将全站分片一锅端（查 `CTL-12`、`NET-10`）。
-- **红线三：切主必带旧主 Fencing，分叉必先核算不对称损失**：建立独立于旧主自愿配合的代理/存储层强制只读与 Epoch 隔离；确认 GTID 双主分叉后严禁盲目回切，须先量化两侧写入量级并恪守数据完整性优先原则（查 `DATA-07`、`DATA-13`）。
-- **红线四：多 TB 有状态集群必须演练非对象存储快重建通道**：每 4 小时公有云备份仅作整站毁灭的最后底线，生产必须按季演练同城延迟 CoW 副本快照与跨岸隔离从库专线流式直传，并预设只读副本高峰追平卸压与积压队列 TTL 保护参数（查 `DATA-13`、`SRE-14`）。
-- **红线五：外部状态通报与内部指挥工具必须彻底物理带外化**：状态页、官方博客与告警分发器不得共享主业务数据库、主构建流水线或主发布校验，确保最严酷止血期依然秒级畅通（查 `OBS-05`）。
+- **红线一：自动切主边界必须与强一致复制边界严格重合**：严禁在跨地域异步复制数据面上授权跨区自动切主；自动故障转移仅限同城半同步或跨区 Raft 强一致域，跨岸切换一律锁死为人工确认机制。
+- **红线二：探活确认窗必须覆过物理层瞬断尾端并内置集群级熔断器**：允许自动切主的同城域须覆盖常规光倒换与 GC 停顿，并对单时间窗内并发切主集群数设硬上限（如 5 分钟内超过 1 个核心分片失联即自动熔断转人工），阻断单一网络枢纽分区将全站分片一锅端。
+- **红线三：切主必带旧主 Fencing，分叉必先核算不对称损失**：建立独立于旧主自愿配合的代理/存储层强制只读与 Epoch 隔离；确认 GTID 双主分叉后严禁盲目回切，须先量化两侧写入量级并恪守数据完整性优先原则。
+- **红线四：多 TB 有状态集群必须演练非对象存储快重建通道**：每 4 小时公有云备份仅作整站毁灭的最后底线，生产必须按季演练同城延迟 CoW 副本快照与跨岸隔离从库专线流式直传，并预设只读副本高峰追平卸压与积压队列 TTL 保护参数。
+- **红线五：外部状态通报与内部指挥工具必须彻底物理带外化**：状态页、官方博客与告警分发器不得共享主业务数据库、主构建流水线或主发布校验，确保最严酷止血期依然秒级畅通。
 
 ---
 

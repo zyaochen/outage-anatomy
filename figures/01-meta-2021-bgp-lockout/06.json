@@ -2,7 +2,7 @@
   "type": "decision_tree",
   "width": 1140,
   "title": "当控制面与权威 DNS 同步失联时，按带外独立性与功率缓存余量分流抢修路径",
-  "subtitle": "从 PM-01 事故提炼的跨层应急分流图与 12 本 SRE 正传对应排障章节索引",
+  "subtitle": "从 PM-01 事故提炼的跨层应急分流图与 十二大基础设施域对应排障章节索引",
   "nodes": [
     {
       "id": "q1",
@@ -14,7 +14,7 @@
       "id": "c_local",
       "kind": "choice",
       "label": "常规局部排障",
-      "detail": "排查单 POP 路由策略与 BFD -> 见 NET-11 / EDGE-02",
+      "detail": "排查单 POP 路由策略与 BFD",
       "tone": "blue"
     },
     {
@@ -27,7 +27,7 @@
       "id": "c_oob",
       "kind": "choice",
       "label": "走 Break-Glass 远程回滚",
-      "detail": "绕开内部 DNS 经独立跳板恢复骨干 -> 见 PLT-08 / OBS-05",
+      "detail": "绕开内部 DNS 经独立跳板恢复骨干",
       "tone": "green"
     },
     {
@@ -47,14 +47,14 @@
       "id": "c_staged",
       "kind": "choice",
       "label": "多波次渐进放量爬坡",
-      "detail": "按 10%->25%->50%->75%->100% 预热缓存并控爬坡 <=3 MW/min -> 见 PLT-20 / FAC-03",
+      "detail": "按 10%->25%->50%->75%->100% 预热缓存并控爬坡 <=3 MW/min",
       "tone": "teal"
     },
     {
       "id": "a_flip",
       "kind": "anti_pattern",
       "label": "禁止 1 分钟全量硬切 BGP",
-      "detail": "冷缓存 6x 回源叠加 12x 功率尖峰将触发配电保护与缓存二级雪崩 -> 见 CTL-17",
+      "detail": "冷缓存 6x 回源叠加 12x 功率尖峰将触发配电保护与缓存二级雪崩",
       "tone": "red"
     }
   ],
@@ -108,5 +108,5 @@
       "tone": "red"
     }
   ],
-  "note": "本书聚焦事故全景与跨层决策逻辑；具体命令清单、BGP 熔断脚本与配电爬坡公式请按节点指引查阅对应 SRE 正传章节。"
+  "note": "本书聚焦事故全景与跨层决策逻辑；具体命令清单、BGP 熔断脚本与配电爬坡公式请按节点指引查阅对应 基础设施域章节。"
 }

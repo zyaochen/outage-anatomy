@@ -3,7 +3,7 @@
   "width": 1160,
   "badge": "SRE 落点路由",
   "title": "面向数百集群的 K8s 舰队应按静态稳定、APF 隔离与领先校验机制三层设防",
-  "subtitle": "把 OpenAI 2024 故障的架构改造拆解为可执行判定链，并精确映射回 SRE 正传对应章节",
+  "subtitle": "把 OpenAI 2024 故障的架构改造拆解为可执行判定链，并精确映射回 基础设施域对应章节",
   "nodes": [
     {
       "id": "q1",
@@ -90,5 +90,5 @@
       "tone": "green"
     }
   ],
-  "note": "节点内括号编号对应 SRE 正传在线章节：CTL-11、DATA-08、PLT-08、PLT-09、OBS-03、AI-24、EDGE-02。"
+  "note": "节点内括号编号对应 基础设施域在线章节：CTL-11、DATA-08、PLT-08、PLT-09、OBS-03、AI-24、EDGE-02。"
 }

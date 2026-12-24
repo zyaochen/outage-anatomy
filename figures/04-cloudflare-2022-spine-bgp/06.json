@@ -2,7 +2,7 @@
   "type": "decision_tree",
   "width": 1140,
   "title": "变更 BGP 策略与大规模边缘灰度前，按架构异构性与回滚自愈力分流防线",
-  "subtitle": "将 PM-04 暴露的四类根因映射为可执行准入校验，并指向 12 本 SRE 正传对应章节",
+  "subtitle": "将 PM-04 暴露的四类根因映射为可执行准入校验，并指向 十二大基础设施域对应章节",
   "nodes": [
     {
       "id": "root",
@@ -101,5 +101,5 @@
       "tone": "green"
     }
   ],
-  "note": "括号内章节代号对应第 5 章 SRE 正传精确回链：NET-06（Clos 拓扑）、NET-07（DC BGP/BFD）、EDGE-01（Anycast 接入）、CTL-14（渐进发布）、SRE-09（变更管理）、PLT-08（Break-Glass 应急）。"
+  "note": "括号内章节代号对应第 5 章 基础设施域精确映射：NET-06（Clos 拓扑）、NET-07（DC BGP/BFD）、EDGE-01（Anycast 接入）、CTL-14（渐进发布）、SRE-09（变更管理）、PLT-08（Break-Glass 应急）。"
 }

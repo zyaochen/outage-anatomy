@@ -233,7 +233,7 @@ AWS 公布的四大整改项（修复并加固 DynamoDB DNS 自动化、NLB 速�
 
 ## 第 5 章 · 跨层工程治理落点
 
-本书专注跨层事故全景与机理推演，不堆砌值班命令清单；将 PM-09 暴露的六类结构问题落地为配置阈值、校验脚本与容灾演练 Runbook，请精确回链至《12 本 SRE 正传》对应章节：
+针对本起事故暴露的六类结构性问题，下面按基础设施域梳理配置阈值、校验防线与容灾演练要点：
 
 ### 5.1 数据、租约与 DNS 边缘层：消除无 Fencing Token 并发与空解析风险
 
@@ -251,16 +251,16 @@ AWS 公布的四大整改项（修复并加固 DynamoDB DNS 自动化、NLB 速�
 
 - **隐性依赖测绘与脏响应校验**：常态审计跨区调用美东 IAM、旁路逻辑漏验语义脏响应及控制面反向依赖托管存储等隐蔽耦合。
 - **区域冷启动与分层自举编排**：对照本次「先修内部工具 → 恢复存储 → 限流清队列建租约 → 消化网络积压 → 分步松绑节流」的恢复序固化自举手册与规模演练。
-- **流量切离与公有云跨区容灾边界**：与 `SRE-22` 云也会宕机：跨区与多云容灾边界，指导云上架构依托静态稳定存量容量抗过单区冻结、配合 ARC Zonal Shift 与跨区切换逃生，并为 IAM/Redshift 类跨区耦合预备本地应急凭证。
+- **流量切离与公有云跨区容灾边界**：云也会宕机：跨区与多云容灾边界，指导云上架构依托静态稳定存量容量抗过单区冻结、配合 ARC Zonal Shift 与跨区切换逃生，并为 IAM/Redshift 类跨区耦合预备本地应急凭证。
 
-| 事故暴露的脆弱环节 | 所属基础设施层 | 精确回链 SRE 正传章节 | 核心工程落点 |
-|---|---|---|---|
-| 3-AZ DNS Enactor 无提交期 CAS 致旧代覆写并被清理删空 | Data / Edge / Control | `DATA-07` / `EDGE-02` / `CTL-12` | 逐端点单调 Fencing Token、活跃计划引用锁、空 RRset 硬守卫 |
-| 合法 `NODATA` 击穿 Serve-Stale 与 15 min 负缓存权衡 | Edge / DNS | `EDGE-02` / `SRE-13` | SOA `MINIMUM` 负缓存整定、重连惊群速率与 TTL 联合评估 |
-| DynamoDB 恢复瞬间 DWFM 陷 109 min 零吞吐拥塞崩塌 | Control / Platform | `CTL-03` / `CTL-07` / `PLT-20` | 按队列深度反压准入、LIFO/CoDel 弃旧、全区冷重建规模测试 |
-| Network Manager 5 h 08 min 积压与半就绪实例入池 | Control / Network / Platform | `CTL-03` / `CTL-12` / `PLT-20` | 净排空余量预留、网络收敛显式就绪校验机制、队列感知限流 |
-| NLB 探活振荡压垮探活系统并误摘健康 AZ | Network / Control / Edge | `CTL-12` / `SRE-13` | NLB 切区速度控制上限、关联失败 fail-open、手动 ARC Zonal Shift |
-| 全球登录、他区 Redshift IAM 查询与 Support 脏响应 | Platform / Security / Data | `PLT-18` / `DATA-23` / `SRE-22` | 切断跨区隐性单区锚定、语义完整性旁路校验、本地凭证与多活副本 |
+| 事故暴露的脆弱环节 | 所属基础设施层 | 核心工程落点 |
+| --- | --- | --- |
+| 3-AZ DNS Enactor 无提交期 CAS 致旧代覆写并被清理删空 | Data / Edge / Control | 逐端点单调 Fencing Token、活跃计划引用锁、空 RRset 硬守卫 |
+| 合法 `NODATA` 击穿 Serve-Stale 与 15 min 负缓存权衡 | Edge / DNS | SOA `MINIMUM` 负缓存整定、重连惊群速率与 TTL 联合评估 |
+| DynamoDB 恢复瞬间 DWFM 陷 109 min 零吞吐拥塞崩塌 | Control / Platform | 按队列深度反压准入、LIFO/CoDel 弃旧、全区冷重建规模测试 |
+| Network Manager 5 h 08 min 积压与半就绪实例入池 | Control / Network / Platform | 净排空余量预留、网络收敛显式就绪校验机制、队列感知限流 |
+| NLB 探活振荡压垮探活系统并误摘健康 AZ | Network / Control / Edge | NLB 切区速度控制上限、关联失败 fail-open、手动 ARC Zonal Shift |
+| 全球登录、他区 Redshift IAM 查询与 Support 脏响应 | Platform / Security / Data | 切断跨区隐性单区锚定、语义完整性旁路校验、本地凭证与多活副本 |
 
 ---
 

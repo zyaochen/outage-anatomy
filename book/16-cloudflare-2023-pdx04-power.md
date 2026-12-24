@@ -227,34 +227,34 @@ $$
 
 ## 第 5 章 · 跨层工程治理落点
 
-将 PDX-04 事故暴露的每一层结构性缺口映射回《SRE 正传》对应卷章，团队可沿下面这张决策树按「静态稳定 → 跨平面解耦 → 物理供电共因 → 整域孤岛演练」四关逐项过筛，落实定量门槛与审计动作。
+将 PDX-04 事故暴露的每一层结构性缺口映射回十二大基础设施域对应卷章，团队可沿下面这张决策树按「静态稳定 → 跨平面解耦 → 物理供电共因 → 整域孤岛演练」四关逐项过筛，落实定量门槛与审计动作。
 
 ![多机房架构与托管机房审计决策树：先斩断跨平面隐性依赖，再验收物理孤岛演练](assets/16-cloudflare-2023-pdx04-power/fig-06.svg)
 
-### 5.1 物理设施与供电共因防线（SRE-Facility）
+### 5.1 物理设施与供电共因防线（数据中心物理设施工程）
 
-- **UPS 放电物理、柴发开路隔离与黑启动可达性**：见 FAC-02 · UPS 电池放电物理与柴油发电机黑启动工程，涵盖 VRLA/锂电 Peukert 衰减曲线、单节电芯内阻淘汰门槛、开路转移与并网联跳差异，以及校验机制/照明/BMS 独立长时直流备电验收项。
-- **Tier 分级可用性数学与 $`\beta`$ 因子共因审查**：见 FAC-04 · Tier 分级可用性数学与共因失效建模，以 IEC 61508 框架拆穿纸面 Tier III 99.982% 幻觉 [[2]](https://uptimeinstitute.com/tiers)，给出高压馈线、变压器、并机开关柜与夜班排班共因审计清单。
-- **物理故障域建模与带外遥测隔离**：见 FAC-11 · 物理故障域建模与带外基础设施隔离，针对双核路由与 OOB 同域失联、托管商滞后 44 分钟才发首报的教训，给出独立供电异构 OOB 拓扑与供电降级态秒级 Webhook 合同条款 [[11]](https://sre.google/sre-book/managing-incidents/)。
+- **UPS 放电物理、柴发开路隔离与黑启动可达性**： · UPS 电池放电物理与柴油发电机黑启动工程，涵盖 VRLA/锂电 Peukert 衰减曲线、单节电芯内阻淘汰门槛、开路转移与并网联跳差异，以及校验机制/照明/BMS 独立长时直流备电验收项。
+- **Tier 分级可用性数学与 $`\beta`$ 因子共因审查**： · Tier 分级可用性数学与共因失效建模，以 IEC 61508 框架拆穿纸面 Tier III 99.982% 幻觉 [[2]](https://uptimeinstitute.com/tiers)，给出高压馈线、变压器、并机开关柜与夜班排班共因审计清单。
+- **物理故障域建模与带外遥测隔离**： · 物理故障域建模与带外基础设施隔离，针对双核路由与 OOB 同域失联、托管商滞后 44 分钟才发首报的教训，给出独立供电异构 OOB 拓扑与供电降级态秒级 Webhook 合同条款 [[11]](https://sre.google/sre-book/managing-incidents/)。
 
-### 5.2 日志流与分析面解耦防线（SRE-Data / SRE-Observability）
+### 5.2 日志流与分析面解耦防线（存储与数据面工程 / 可观测性工程）
 
-- **高吞吐日志流有界缓冲、背压降级与回放限流**：见 DATA-16 · Kafka / Pulsar 日志流架构、背压边界与跨机房容灾，推导边缘缓冲满槽时间与跨日级 RTO 的物理配比，规范客户端非阻塞发送、有界丢弃及灾后冷启分波限速回放 [[5]](https://sre.google/sre-book/handling-overload/)[[8]](https://kafka.apache.org/documentation/)[[14]](https://sre.google/workbook/managing-load/)。
-- **分布式分析存储高可用边界与查询降级**：见 OBS-08 · 分布式时序与分析存储高可用架构，解析 ClickHouse ReplicatedMergeTree 跨机房复制代价 [[9]](https://clickhouse.com/docs/reference/engines/table-engines/mergetree-family/replication)，确立观测分析库严禁进入控制面强依赖路径的红线。
+- **高吞吐日志流有界缓冲、背压降级与回放限流**： · Kafka / Pulsar 日志流架构、背压边界与跨机房容灾，推导边缘缓冲满槽时间与跨日级 RTO 的物理配比，规范客户端非阻塞发送、有界丢弃及灾后冷启分波限速回放 [[5]](https://sre.google/sre-book/handling-overload/)[[8]](https://kafka.apache.org/documentation/)[[14]](https://sre.google/workbook/managing-load/)。
+- **分布式分析存储高可用边界与查询降级**： · 分布式时序与分析存储高可用架构，解析 ClickHouse ReplicatedMergeTree 跨机房复制代价 [[9]](https://clickhouse.com/docs/reference/engines/table-engines/mergetree-family/replication)，确立观测分析库严禁进入控制面强依赖路径的红线。
 
-### 5.3 边缘静态稳定与整域演练防线（SRE-Edge / SRE-Platform）
+### 5.3 边缘静态稳定与整域演练防线（全球边缘与端侧工程 / 平台与交付工程）
 
-- **边缘静态稳定与 PoP 断联自治演练**：见 EDGE-20 · 边缘混沌工程与 PoP 排空孤岛演练，固化本地不可变配置快照与长周期无控制面自治验证，防范证书/租约过期误杀数据面 [[4]](https://builder.aws.com/content/3K9SiqiJ369TGkkGzqPM95BuYWI/static-stability-using-availability-zones)[[7]](https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/control-planes-and-data-planes.html)。
-- **跨平面隐性依赖测绘与持续校验机制**：见 PLT-18 · 分布式依赖测绘与隐性耦合持续治理，基于全流量观测自动绘制跨平面调用图，拦截高可用控制面对低可用分析面或未多活新产品的隐性同步耦合 [[6]](https://builder.aws.com/content/3Ev2H7t3l2eZa9xBXiZcAjz12JK/minimizing-correlated-failures-in-distributed-systems)。
-- **整物理故障域拉黑演练与整改完整链路**：见 PLT-17 · 混沌工程、整域拉黑演练与 Game Day 治理，强制按整座机房物理出口黑洞（含非 HA 分析集群与同域 OOB）执行季度演练，配套独立故障域自动回退闸门与复盘行动项复验完整链路 [[3]](https://sre.google/sre-book/testing-reliability/)[[12]](https://sre.google/sre-book/postmortem-culture/)[[15]](https://sre.google/workbook/postmortem-culture/)。
+- **边缘静态稳定与 PoP 断联自治演练**： · 边缘混沌工程与 PoP 排空孤岛演练，固化本地不可变配置快照与长周期无控制面自治验证，防范证书/租约过期误杀数据面 [[4]](https://builder.aws.com/content/3K9SiqiJ369TGkkGzqPM95BuYWI/static-stability-using-availability-zones)[[7]](https://docs.aws.amazon.com/whitepapers/latest/aws-fault-isolation-boundaries/control-planes-and-data-planes.html)。
+- **跨平面隐性依赖测绘与持续校验机制**： · 分布式依赖测绘与隐性耦合持续治理，基于全流量观测自动绘制跨平面调用图，拦截高可用控制面对低可用分析面或未多活新产品的隐性同步耦合 [[6]](https://builder.aws.com/content/3Ev2H7t3l2eZa9xBXiZcAjz12JK/minimizing-correlated-failures-in-distributed-systems)。
+- **整物理故障域拉黑演练与整改完整链路**： · 混沌工程、整域拉黑演练与 Game Day 治理，强制按整座机房物理出口黑洞（含非 HA 分析集群与同域 OOB）执行季度演练，配套独立故障域自动回退闸门与复盘行动项复验完整链路 [[3]](https://sre.google/sre-book/testing-reliability/)[[12]](https://sre.google/sre-book/postmortem-culture/)[[15]](https://sre.google/workbook/postmortem-culture/)。
 
-| 事故暴露的结构性缺口 | 对应 SRE 正传章节与链接 | 核心落地动作与验收门槛 |
-|---|---|---|
-| 标称 10 min UPS 4 min 失稳、并网柴发齐跳、校验机制无备电自锁 | FAC-02 / FAC-04 | 核验托管商开路隔离（消除 $`\beta_{\text{bus}}`$ 共因）、季度电池内阻与短板筛查、校验机制独立直流备电与 7×24 资深电工值守 |
-| 双核路由与 OOB 同域失联、切柴发零通知且首报迟滞 44 min | FAC-11 | 建设独立供电异构 OOB 通道，合同强制托管商秒级 API 推送市电/柴发/UPS 降级告警 |
-| 单机房 Kafka/ClickHouse 断流 40h41m，有限缓冲约 2 h 满槽 | DATA-16 / OBS-08 | 按跨日级 RTO 评估多机房摄入，强制客户端非阻塞有界缓冲、软失败降级与灾后限速回放 |
-| 全球边缘数据面在控制面停摆 6h13m 期间零中断（正向标杆） | EDGE-20 | 固化本地不可变快照与长时无控制面自治演练，阻断控制面故障向数据面传播 |
-| 多活控制面暗绑单机房分析库、新产品未多活、未演练整座拉黑 | PLT-18 / PLT-17 | 部署全流量跨平面依赖红线拦截校验机制，每季度对含非 HA 资产的整座机房执行物理黑洞演练 |
+| 事故暴露的结构性缺口 | 核心落地动作与验收门槛 |
+| --- | --- |
+| 标称 10 min UPS 4 min 失稳、并网柴发齐跳、校验机制无备电自锁 | 核验托管商开路隔离（消除 $`\beta_{\text{bus}}`$ 共因）、季度电池内阻与短板筛查、校验机制独立直流备电与 7×24 资深电工值守 |
+| 双核路由与 OOB 同域失联、切柴发零通知且首报迟滞 44 min | 建设独立供电异构 OOB 通道，合同强制托管商秒级 API 推送市电/柴发/UPS 降级告警 |
+| 单机房 Kafka/ClickHouse 断流 40h41m，有限缓冲约 2 h 满槽 | 按跨日级 RTO 评估多机房摄入，强制客户端非阻塞有界缓冲、软失败降级与灾后限速回放 |
+| 全球边缘数据面在控制面停摆 6h13m 期间零中断（正向标杆） | 固化本地不可变快照与长时无控制面自治演练，阻断控制面故障向数据面传播 |
+| 多活控制面暗绑单机房分析库、新产品未多活、未演练整座拉黑 | 部署全流量跨平面依赖红线拦截校验机制，每季度对含非 HA 资产的整座机房执行物理黑洞演练 |
 
 纸面上的三机房多活与墙上的 Tier III 认证书本身从不生产可靠性；真正护送系统穿越 12,470 V 接地故障与四分钟蓄电池倒计时的，只有事前在代码层斩断跨平面同步耦合的静态稳定纪律，以及在演练层敢于连同非 HA 资产一起整座机房真拉黑的工程诚实。
 

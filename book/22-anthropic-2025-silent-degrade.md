@@ -218,34 +218,34 @@ $$n_{\text{two}} = \left\lceil \frac{\left(z_{1-\alpha_{\text{sig}}}\sqrt{2\bar{
 
 ## 第 5 章 · 跨层工程治理落点
 
-PM-22 标志着 SRE 学科的边界正式从「协议可达与低延迟」延伸至「推理语义可靠性」与「跨异构加速器数值等价治理」。下图与映射表将全栈教训精确落回 12 本 SRE 正传对应卷，便于团队按图查阅具体 Runbook 与校验机制参数。
+PM-22 标志着 SRE 学科的边界正式从「协议可达与低延迟」延伸至「推理语义可靠性」与「跨异构加速器数值等价治理」。下图与映射表将全栈教训精确落回十二大基础设施域对应卷，便于团队按图查阅具体 Runbook 与校验机制参数。
 
 ![大模型推理 HTTP 200 静默劣化排障与发布校验决策树](assets/22-anthropic-2025-silent-degrade/fig-06.svg)
 
 ### 5.1 路由控制面与粘性治理
 
-在推理网关层将 200K 与 1M 上下文池隔离为强能力约定并配服务端反向断言，同时把 KV Cache 粘性路由升级为带负反馈单点驱逐的弹性亲和，打破跨池误路由造成的亚稳态锁死 [[7]](https://docs.anthropic.com/en/docs/build-with-claude/context-windows) [[14]](https://builder.aws.com/content/3Ev2H7t3l2eZa9xBXiZcAjz12JK/minimizing-correlated-failures-in-distributed-systems) [[11]](https://www.usenix.org/conference/osdi22/presentation/huang-lexiang)。具体多池隔离与网关降级方案见 《SRE-AI Infra》第 14 篇：模型网关、路由与降级回退。
+在推理网关层将 200K 与 1M 上下文池隔离为强能力约定并配服务端反向断言，同时把 KV Cache 粘性路由升级为带负反馈单点驱逐的弹性亲和，打破跨池误路由造成的亚稳态锁死 [[7]](https://docs.anthropic.com/en/docs/build-with-claude/context-windows) [[14]](https://builder.aws.com/content/3Ev2H7t3l2eZa9xBXiZcAjz12JK/minimizing-correlated-failures-in-distributed-systems) [[11]](https://www.usenix.org/conference/osdi22/presentation/huang-lexiang)。具体多池隔离与网关降级方案见 AI 基础设施工程第 14 篇：模型网关、路由与降级回退。
 
 ### 5.2 运行时与编译器数值等价校验机制
 
-跨 Trainium / GPU / TPU 维护等价约定时，将基于 exact top-k 基线的 logits 分布散度校验与流式异常字符/语法旁路探针写进 CI/CD 阻断条件，用自动回滚替代人工抽检 [[2]](https://www.anthropic.com/research/a-postmortem-of-three-recent-issues) [[6]](https://openxla.org/xla) [[8]](https://sre.google/sre-book/testing-reliability/)。详细评测校验与行业故障对照见 《SRE-AI Infra》第 15 篇：量化漂移与评测校验 与 《SRE-AI Infra》第 26 篇：大模型基础设施经典案例剖析。
+跨 Trainium / GPU / TPU 维护等价约定时，将基于 exact top-k 基线的 logits 分布散度校验与流式异常字符/语法旁路探针写进 CI/CD 阻断条件，用自动回滚替代人工抽检 [[2]](https://www.anthropic.com/research/a-postmortem-of-three-recent-issues) [[6]](https://openxla.org/xla) [[8]](https://sre.google/sre-book/testing-reliability/)。详细评测校验与行业故障对照见 AI 基础设施工程第 15 篇：量化漂移与评测校验 与 AI 基础设施工程第 26 篇：大模型基础设施经典案例剖析。
 
 ### 5.3 池级独立金丝雀与序贯检验（SPRT）
 
-按「模型 × 硬件 × 上下文池 × 编译版本」建立独立金丝雀切片与直连真实分布评测通道，吃满万倍样本压缩红利，并用 Wald SPRT 取代僵化固定窗口以兼顾检出速度与误报控制 [[12]](https://sre.google/workbook/canarying-releases/) [[13]](https://builder.aws.com/content/3ErTKQOTKc5NIw031UePBPxTQ6I/automating-safe-hands-off-deployments)。完整统计推导与回滚状态机见 《SRE-Control》第 15 篇：金丝雀发布与序贯假设检验。
+按「模型 × 硬件 × 上下文池 × 编译版本」建立独立金丝雀切片与直连真实分布评测通道，吃满万倍样本压缩红利，并用 Wald SPRT 取代僵化固定窗口以兼顾检出速度与误报控制 [[12]](https://sre.google/workbook/canarying-releases/) [[13]](https://builder.aws.com/content/3ErTKQOTKc5NIw031UePBPxTQ6I/automating-safe-hands-off-deployments)。完整统计推导与回滚状态机见 控制论与反馈回路工程第 15 篇：金丝雀发布与序贯假设检验。
 
 ### 5.4 语义 SLO 与隐私友好全链路追踪
 
-在延迟、流量、错误、饱和度之外，将异常字符率、工具调用合法率、池级评测通过率与同会话重试率纳入语义 SLO 燃烧率告警，并用不触碰明文的匿名拓扑 Trace 打通质量反馈归因 [[3]](https://sre.google/sre-book/monitoring-distributed-systems/) [[15]](https://sre.google/sre-book/postmortem-culture/) [[4]](https://sre.google/workbook/alerting-on-slos/) [[1]](https://datatracker.ietf.org/doc/html/rfc9110)。具体指标与埋点规范见 《SRE-AI Infra》第 24 篇：大模型基础设施可观测性 与 《SRE-Observability》第 19 篇：大模型推理与智能体全链路追踪。
+在延迟、流量、错误、饱和度之外，将异常字符率、工具调用合法率、池级评测通过率与同会话重试率纳入语义 SLO 燃烧率告警，并用不触碰明文的匿名拓扑 Trace 打通质量反馈归因 [[3]](https://sre.google/sre-book/monitoring-distributed-systems/) [[15]](https://sre.google/sre-book/postmortem-culture/) [[4]](https://sre.google/workbook/alerting-on-slos/) [[1]](https://datatracker.ietf.org/doc/html/rfc9110)。具体指标与埋点规范见 AI 基础设施工程第 24 篇：大模型基础设施可观测性 与 可观测性工程第 19 篇：大模型推理与智能体全链路追踪。
 
-| 暴露的事故层 | PM-22 核心痛点 | SRE 正传对应章节 | 可直接查阅的落地内容 |
-|---|---|---|---|
-| 路由与流量调度层 | 1M 误路由 + 粘性锁死放大为 30% 踩坑与 12.3x 崩坏 | AI-14 · 模型网关、路由与降级回退 | 上下文池硬隔离约定、负反馈粘性驱逐、多渠道切流 |
-| 硬件运行时与编译层 | TPU 概率乱码 + XLA 近似 top-k 误编译逃逸 | AI-15 · 量化漂移与评测校验 | 跨硬件 logits 等价校验机制、exact top-k 校验、字符流检 |
-| 发布与统计验证层 | 0.8% 稀释致双样本检验需 834,377 样本/臂 | CTL-15 · 金丝雀发布与序贯假设检验 | 单元级独立金丝雀、Wald SPRT、多波次自动回滚 |
-| 推理可观测与 SLO 层 | HTTP 200 绕过 5xx 告警，并发误归因 46.25% | AI-24 · 大模型基础设施可观测性 | 语义质量第五黄金信号、匿名拓扑切片看板、隐私完整链路 |
-| 多轮 Agent 追踪层 | Claude Code 多轮工具退化与重试链路不可见 | OBS-19 · 大模型推理与智能体全链路追踪 | 会话级 Span 关联、粘性命中追踪、工具语法失败埋点 |
-| 行业案例对照层 | 静默语义劣化与传统宕机模式的结构演化 | AI-26 · 大模型基础设施经典案例剖析 | 行业级推理故障横向解剖、无指责复盘与整改清单 |
+| 暴露的事故层 | PM-22 核心痛点 | 可直接查阅的落地内容 |
+| --- | --- | --- |
+| 路由与流量调度层 | 1M 误路由 + 粘性锁死放大为 30% 踩坑与 12.3x 崩坏 | 上下文池硬隔离约定、负反馈粘性驱逐、多渠道切流 |
+| 硬件运行时与编译层 | TPU 概率乱码 + XLA 近似 top-k 误编译逃逸 | 跨硬件 logits 等价校验机制、exact top-k 校验、字符流检 |
+| 发布与统计验证层 | 0.8% 稀释致双样本检验需 834,377 样本/臂 | 单元级独立金丝雀、Wald SPRT、多波次自动回滚 |
+| 推理可观测与 SLO 层 | HTTP 200 绕过 5xx 告警，并发误归因 46.25% | 语义质量第五黄金信号、匿名拓扑切片看板、隐私完整链路 |
+| 多轮 Agent 追踪层 | Claude Code 多轮工具退化与重试链路不可见 | 会话级 Span 关联、粘性命中追踪、工具语法失败埋点 |
+| 行业案例对照层 | 静默语义劣化与传统宕机模式的结构演化 | 行业级推理故障横向解剖、无指责复盘与整改清单 |
 
 回望 2025 年 8 月 5 日至 9 月 18 日的 44 天，Anthropic 最终以极高透明度公开三起独立缺陷的完整细节并重申绝不因负载降质，兑现了无指责复盘的行业标杆 [[2]](https://www.anthropic.com/research/a-postmortem-of-three-recent-issues) [[15]](https://sre.google/sre-book/postmortem-culture/)。对所有守护大模型生产线的 SRE 而言，PM-22 留下的铁律再清晰不过：返回 HTTP 200 OK 只说明服务器还活着，绝不说明模型还在正常思考。唯有将上下文池隔离、跨硬件数值等价校验机制、池级序贯金丝雀与匿名拓扑追踪嵌入日常发布，才能在下一场不报错、不超时的静默风暴来临前提前数分钟拉下止血闸刀。
 

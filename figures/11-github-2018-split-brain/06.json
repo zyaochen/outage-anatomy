@@ -90,5 +90,5 @@
       "tone": "red"
     }
   ],
-  "note": "对应 SRE 正传落点：同城半同步见 DATA-10、租约 Fencing 见 DATA-07、跨区共识见 DATA-06、自动化爆炸半径见 CTL-12、元监控解耦见 OBS-05。"
+  "note": "对应 基础设施域落点：同城半同步见 DATA-10、租约 Fencing 见 DATA-07、跨区共识见 DATA-06、自动化爆炸半径见 CTL-12、元监控解耦见 OBS-05。"
 }
