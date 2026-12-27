@@ -48,7 +48,7 @@ Cloudflare 上一次全球性大中断还要追溯到 2013 年 3 月 3 日——
 
 PCRE 采用基于递归或显式栈的回溯型 NFA 求值模型，为换取反向引用与环视等高级语法，放弃了最坏情况下的线性时间保证 [[12]](https://swtch.com/~rsc/regexp/regexp1.html) [[13]](https://swtch.com/~rsc/regexp/regexp2.html)。只要模式中出现重叠或嵌套的重复量词，引擎在匹配失败时会穷举所有子串切分方式，计算量随输入长度呈立方级（$`O(n^3)`$）乃至指数级（$`O(2^n)`$）暴涨。
 
-Cloudflare 原本在 WAF 代码中设有防止正则过度占用 CPU 的保护机制（类似 PCRE 的 `match_limit` 步数上限） [[2]](https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/) [[11]](https://www.pcre.org/original/doc/html/pcreapi.html)。极具讽刺意味的是，就在事发数周前，团队为了压低 WAF 常态 CPU 消耗发起一次代码重构，过程中不慎删掉了这条 CPU 保护逻辑；由于测试套件没有专门验证「保护保护机制仍在生效」的回归用例，这次误删悄无声息地滑入了生产环境 [[2]](https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/)。
+Cloudflare 原本在 WAF 代码中设有防止正则过度占用 CPU 的保护机制（类似 PCRE 的 `match_limit` 步数上限） [[2]](https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/) [[11]](https://www.pcre.org/original/doc/html/pcreapi.html)。极具讽刺意味的是，就在事发数周前，团队为了压低 WAF 常态 CPU 消耗发起一次代码重构，过程中不慎删掉了这条 CPU 保护逻辑；由于测试套件没有专门验证「保护机制仍在生效」的回归用例，这次误删悄无声息地滑入了生产环境 [[2]](https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/)。
 
 同样缺位的是 CI 性能校验机制。规则仓库托管在内部 BitBucket，由 TeamCity 构建并跑完单元测试与海量 HTTP 请求样本，严格校验漏报率与误报率，却完全没有规则级 CPU 剖析与静态回溯检查；事后翻看构建日志，涉事规则在测试套件里甚至未引起总耗时波动 [[2]](https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/)。
 
